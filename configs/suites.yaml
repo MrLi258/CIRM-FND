@@ -1,0 +1,58 @@
+smoke_core_weibo21:
+- erm
+- textcnn
+- bigru
+- plain_moe
+- eann_text
+- vrex
+- groupdro
+- cirm_fnd
+smoke_reference:
+- mdfend
+- m3fend
+smoke_recent_weibo21:
+- dear
+- mermaid
+smoke_cirm_ablations:
+- disentangled_moe
+- prediction_consistency
+- routing_consistency
+- full
+pilot_weibo21:
+- erm
+- plain_moe
+- cirm_fnd
+full_weibo21_dg:
+- erm
+- textcnn
+- bigru
+- plain_moe
+- eann_text
+- vrex
+- groupdro
+- cirm_fnd
+- dear
+- mermaid
+full_en3_dg:
+- erm
+- textcnn
+- bigru
+- plain_moe
+- eann_text
+- vrex
+- groupdro
+- cirm_fnd
+- dear
+- mermaid
+full_cirm_ablations:
+- disentangled_moe
+- prediction_consistency
+- routing_consistency
+- full
+- no_domain_adversary
+- no_domain_supervision
+- route_only_consistency
+- no_specialization
+- unmasked_expert_input
+- unmasked_router_input
+- plain_moe

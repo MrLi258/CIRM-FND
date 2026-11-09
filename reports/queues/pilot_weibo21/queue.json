@@ -1,0 +1,77 @@
+{
+  "suite": "pilot_weibo21",
+  "runs": 3,
+  "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+  "jobs": [
+    {
+      "index": 0,
+      "model": "erm",
+      "target": "politics",
+      "seed": 2021,
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\pilot_weibo21\\0000_erm_politics_2021.yaml",
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\ERM\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\pilot_weibo21\\0000_erm_politics_2021.yaml --device auto",
+      "argv": [
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\ERM\\train.py",
+        "--config",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\pilot_weibo21\\0000_erm_politics_2021.yaml",
+        "--device",
+        "auto"
+      ],
+      "protocol": "weibo21_lodo_v1",
+      "profile": "matched_frozen_v1",
+      "stage": "pilot"
+    },
+    {
+      "index": 1,
+      "model": "plain_moe",
+      "target": "politics",
+      "seed": 2021,
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\pilot_weibo21\\0001_plain_moe_politics_2021.yaml",
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\PlainMoE\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\pilot_weibo21\\0001_plain_moe_politics_2021.yaml --device auto",
+      "argv": [
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\PlainMoE\\train.py",
+        "--config",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\pilot_weibo21\\0001_plain_moe_politics_2021.yaml",
+        "--device",
+        "auto"
+      ],
+      "protocol": "weibo21_lodo_v1",
+      "profile": "matched_frozen_v1",
+      "stage": "pilot"
+    },
+    {
+      "index": 2,
+      "model": "cirm_fnd",
+      "target": "politics",
+      "seed": 2021,
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\pilot_weibo21\\0002_cirm_fnd_politics_2021.yaml",
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\CIRM-FND\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\pilot_weibo21\\0002_cirm_fnd_politics_2021.yaml --device auto",
+      "argv": [
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\CIRM-FND\\train.py",
+        "--config",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\pilot_weibo21\\0002_cirm_fnd_politics_2021.yaml",
+        "--device",
+        "auto"
+      ],
+      "protocol": "weibo21_lodo_v1",
+      "profile": "matched_frozen_v1",
+      "stage": "pilot"
+    }
+  ],
+  "dependencies": [
+    {
+      "language": "zh",
+      "encoder_locked": true,
+      "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44"
+    }
+  ],
+  "estimated_retained_checkpoint_gib": 0.2418944388628006,
+  "checkpoint_budget_passed": true,
+  "target_scores_read": false,
+  "execution_authorized_this_session": true,
+  "calibration_policy": "exact model/stage/batch config before execution",
+  "disk_policy": "60 GiB project, 25 GiB free, 25 GiB active checkpoints; checked before each job"
+}

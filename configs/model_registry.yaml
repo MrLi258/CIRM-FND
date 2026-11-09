@@ -1,0 +1,108 @@
+erm:
+  directory: ERM
+  implementation_variant: source_only_text_adaptation
+  supported_profiles:
+  - matched_frozen_v1
+  requires_domain_at_inference: false
+  input_scope: article_text_only
+  uses_target_data_during_training: false
+  publication_reproduction_status: not_claimed
+textcnn:
+  directory: TextCNN
+  implementation_variant: source_only_text_adaptation
+  supported_profiles:
+  - matched_frozen_v1
+  requires_domain_at_inference: false
+  input_scope: article_text_only
+  uses_target_data_during_training: false
+  publication_reproduction_status: not_claimed
+bigru:
+  directory: BiGRU
+  implementation_variant: source_only_text_adaptation
+  supported_profiles:
+  - matched_frozen_v1
+  requires_domain_at_inference: false
+  input_scope: article_text_only
+  uses_target_data_during_training: false
+  publication_reproduction_status: not_claimed
+plain_moe:
+  directory: PlainMoE
+  implementation_variant: domain_blind_adaptation
+  supported_profiles:
+  - matched_frozen_v1
+  requires_domain_at_inference: false
+  input_scope: article_text_only
+  uses_target_data_during_training: false
+  publication_reproduction_status: not_claimed
+eann_text:
+  directory: EANN-Text
+  implementation_variant: source_only_text_adaptation
+  supported_profiles:
+  - matched_frozen_v1
+  requires_domain_at_inference: false
+  input_scope: article_text_only
+  uses_target_data_during_training: false
+  publication_reproduction_status: not_claimed
+vrex:
+  directory: VREx
+  implementation_variant: source_only_text_adaptation
+  supported_profiles:
+  - matched_frozen_v1
+  requires_domain_at_inference: false
+  input_scope: article_text_only
+  uses_target_data_during_training: false
+  publication_reproduction_status: not_claimed
+groupdro:
+  directory: GroupDRO
+  implementation_variant: source_only_text_adaptation
+  supported_profiles:
+  - matched_frozen_v1
+  requires_domain_at_inference: false
+  input_scope: article_text_only
+  uses_target_data_during_training: false
+  publication_reproduction_status: not_claimed
+cirm_fnd:
+  directory: CIRM-FND
+  implementation_variant: proposed_v1
+  supported_profiles:
+  - matched_frozen_v1
+  requires_domain_at_inference: false
+  input_scope: article_text_only
+  uses_target_data_during_training: false
+  publication_reproduction_status: not_claimed
+mdfend:
+  directory: MDFEND
+  implementation_variant: author_core_compat_v1
+  supported_profiles:
+  - upstream_compat_v1
+  requires_domain_at_inference: true
+  input_scope: text_known_domain
+  uses_target_data_during_training: false
+  publication_reproduction_status: not_claimed
+m3fend:
+  directory: M3FEND
+  implementation_variant: author_core_compat_v1
+  supported_profiles:
+  - upstream_compat_v1
+  requires_domain_at_inference: true
+  input_scope: text_auxiliary
+  uses_target_data_during_training: false
+  publication_reproduction_status: not_claimed
+dear:
+  directory: DEAR
+  implementation_variant: DEAR-paper-reimplementation
+  supported_profiles:
+  - matched_frozen_v1
+  requires_domain_at_inference: false
+  input_scope: article_text_only
+  uses_target_data_during_training: false
+  publication_reproduction_status: not_claimed
+mermaid:
+  directory: MERMAID
+  implementation_variant: MERMAID-encoder-controlled
+  supported_profiles:
+  - matched_frozen_v1
+  requires_domain_at_inference: false
+  input_scope: article_text_only
+  uses_target_data_during_training: false
+  publication_reproduction_status: not_claimed

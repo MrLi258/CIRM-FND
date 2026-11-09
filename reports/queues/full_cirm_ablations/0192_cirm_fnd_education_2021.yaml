@@ -1,0 +1,41 @@
+ablation: no_specialization
+alpha_max: 0.2
+batch_size: 32
+cache_mode: frozen_token
+cache_storage_dtype: float16
+compute_dtype: float32
+dataset: weibo21
+device: auto
+epochs: 20
+grad_clip: 1.0
+gradient_accumulation_steps: 1
+h: 768
+hardware_profile: local_rtx5060ti_16gb
+implementation_variant: proposed_v1
+loss:
+  domain_adv: 0.1
+  domain_specific: 0.1
+  prediction: 1.0
+  route: 1.0
+  specialization: 0.0
+lr: 0.0003
+max_length: 128
+max_train_samples: null
+max_val_samples: null
+model_id: cirm_fnd
+num_domains: 8
+num_workers: 0
+paper_result_reproduced: false
+patience: 5
+profile: matched_frozen_v1
+protocol: weibo21_lodo_v1
+ramp_epochs: 2
+ramp_steps: 0
+run_stage: formal
+seed: 2021
+split_seed: 2021
+steps: null
+target_domain: education
+warmup_epochs: 1
+warmup_steps: 0
+weight_decay: 0.01

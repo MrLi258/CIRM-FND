@@ -1,0 +1,37 @@
+dataset: weibo21
+protocol: weibo21_lodo_v1
+target_domain: politics
+profile: matched_frozen_v1
+run_stage: smoke
+hardware_profile: local_rtx5060ti_16gb
+seed: 2021
+split_seed: 2021
+device: auto
+max_length: 128
+num_domains: 8
+h: 768
+batch_size: 16
+compute_dtype: float32
+cache_storage_dtype: float16
+cache_mode: frozen_token
+num_workers: 0
+gradient_accumulation_steps: 1
+steps: 20
+max_train_samples: 256
+max_val_samples: 64
+lr: 0.0003
+weight_decay: 0.01
+grad_clip: 1.0
+alpha_max: 0.2
+loss:
+  domain_specific: 0.1
+  domain_adv: 0.1
+  route: 1.0
+  prediction: 1.0
+  specialization: 0.01
+warmup_steps: 0
+ramp_steps: 0
+paper_result_reproduced: false
+model_id: dear
+implementation_variant: DEAR-paper-reimplementation
+stage_steps: 3

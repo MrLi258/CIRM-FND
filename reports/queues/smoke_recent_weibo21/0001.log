@@ -1,0 +1,24 @@
+mermaid base_0_0 updated
+mermaid base_1_1 updated
+mermaid base_2_2 updated
+mermaid base_3_3 updated
+mermaid base_4_4 updated
+mermaid base_5_5 updated
+mermaid base_6_6 updated
+mermaid base_7_7 updated
+Traceback (most recent call last):
+  File "D:\course_files\mentor_group\graduate_paper\experiments\MERMAID\train.py", line 5, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\common\training.py", line 109, in main
+    run(cfg,a.resume)
+  File "D:\course_files\mentor_group\graduate_paper\experiments\common\training.py", line 76, in run
+    return run_multistage(cfg,train,val,device,resume)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\common\multistage.py", line 73, in run_multistage
+    if pair:trainer.setup(model,stage,assets,pair)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\common\multistage.py", line 36, in setup
+    if stage=='adapt':model.experts[i].load_state_dict(assets[f'base_{i}']['state'])
+                                                       ~~~~~~^^^^^^^^^^^^^
+KeyError: 'base_0'

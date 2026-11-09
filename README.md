@@ -1,0 +1,40 @@
+# CIRM-FND experiment workspace
+
+Original files are preserved. Start continuation from STATUS.md and reports/REPRODUCIBILITY_MATRIX.csv; do not infer a pass from directory existence.
+
+Use project Python: `.venv/Scripts/python.exe`. The local hardware profile is `configs/hardware/local_rtx5060ti_16gb.yaml`. Install torch from the official Windows CUDA 12.8 wheel; actual tested versions are locked after verification. Do not install legacy author requirements globally.
+
+Data: fixed-author Weibo21 and M3FEND En-3. Processed JSONL views, auxiliary sidecars, data hashes and all immutable LODO manifests are under `data/`. DG training opens only the source-specific files; politics is the sealed smoke/pilot outer target. Reference tracks use author splits, with their original overlap audited separately.
+
+```powershell
+.venv/Scripts/python.exe scripts/doctor.py --verify-cuda
+.venv/Scripts/python.exe -m pytest tests -q
+.venv/Scripts/python.exe scripts/audit_protocol.py --all
+.venv/Scripts/python.exe scripts/calibrate_resources.py --suite smoke_core_weibo21
+.venv/Scripts/python.exe scripts/run_suite.py --suite smoke_core_weibo21 --device auto --resume
+.venv/Scripts/python.exe scripts/run_suite.py --suite smoke_reference --device auto --resume
+.venv/Scripts/python.exe scripts/run_suite.py --suite smoke_recent_weibo21 --device auto --resume
+.venv/Scripts/python.exe scripts/run_suite.py --suite smoke_cirm_ablations --device auto --resume
+.venv/Scripts/python.exe scripts/run_suite.py --suite pilot_weibo21 --device auto --resume
+.venv/Scripts/python.exe scripts/build_acceptance_report.py
+```
+
+Single model: `.venv/Scripts/python.exe CIRM-FND/train.py --config CIRM-FND/configs/smoke.yaml --device auto`. Resume uses `--resume <last.pt>` and rejects mismatched data/config/model identity. Independent evaluation: `.venv/Scripts/python.exe scripts/evaluate_run.py --run-dir <actual run directory> --split source_val`. Every acceptance reload also reloads the real pretrained encoder and compares online vs FP16 cached logits. Text-only inference is `common.modules.TextModel(head, encoder_path).predict_texts(texts)`; known-domain reference heads require separate domain/auxiliary inputs.
+
+Full queues (not executed by default):
+
+```powershell
+.venv/Scripts/python.exe scripts/run_suite.py --suite full_weibo21_dg --dry-run
+.venv/Scripts/python.exe scripts/run_suite.py --suite full_en3_dg --dry-run
+.venv/Scripts/python.exe scripts/run_suite.py --suite full_cirm_ablations --dry-run
+```
+
+After review, `--execute` starts a formal queue, serially calibrates every exact configuration, selects on source validation and then independently evaluates target once. `--resume` skips successful jobs. Queue execution checks free disk and stops at the floor; retain best/last without deleting previous user assets. Full campaign projected checkpoint storage must be checked before execution. Different profiles, reference inputs, smoke and formal runs are reported separately. Small source validation metrics are engineering evidence only.
+
+The complete ablation queue estimates 36.73 GiB retained checkpoints, exceeding the 25 GiB active budget. Three checked 99-run shards are available via --shard-count 3 --shard-index 0 (also 1/2). Archive completed artifacts between shards using an explicit retention policy; this task does not delete checkpoints.
+
+Verified phase continuation: `scripts/verify_phase_resume.py` ran DEAR and MERMAID uninterrupted, stopped a separate real run after its first phase, and resumed that run in another process. Batches, losses and final parameters matched exactly. Use `last.pt` at a completed phase boundary; a mid-phase best checkpoint is for evaluation. Single-stage continuation restores optimizer, batch queues, all RNG streams and schedule/selection counters; incompatible code/config/data is rejected.
+
+Historical successful checkpoints retain their original code identity. Current-code compatibility verification is explicit: `.venv/Scripts/python.exe scripts/recheck_saved_runs.py`; a single checkpoint uses `scripts/evaluate_run.py --run-dir "<run directory>" --reload-check --allow-code-change`. This compares the original saved source predictions and reloads the exact real encoder. It does not permit cross-version training continuation. Exact source snapshots are in `reports/code/`.
+
+Formal target aggregation: `.venv/Scripts/python.exe scripts/collect_results.py`. It currently reports zero formal target evaluations, as intended. A synthetic engineering test verifies source-selection gating and equal-domain averaging within seed before statistics across seeds; it does not read real target scores.

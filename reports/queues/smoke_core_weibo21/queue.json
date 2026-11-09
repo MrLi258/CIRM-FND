@@ -1,0 +1,172 @@
+{
+  "suite": "smoke_core_weibo21",
+  "runs": 8,
+  "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+  "jobs": [
+    {
+      "index": 0,
+      "model": "erm",
+      "target": "politics",
+      "seed": 2021,
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0000_erm_politics_2021.yaml",
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\ERM\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0000_erm_politics_2021.yaml --device auto",
+      "argv": [
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\ERM\\train.py",
+        "--config",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0000_erm_politics_2021.yaml",
+        "--device",
+        "auto"
+      ],
+      "protocol": "weibo21_lodo_v1",
+      "profile": "matched_frozen_v1",
+      "stage": "smoke"
+    },
+    {
+      "index": 1,
+      "model": "textcnn",
+      "target": "politics",
+      "seed": 2021,
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0001_textcnn_politics_2021.yaml",
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\TextCNN\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0001_textcnn_politics_2021.yaml --device auto",
+      "argv": [
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\TextCNN\\train.py",
+        "--config",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0001_textcnn_politics_2021.yaml",
+        "--device",
+        "auto"
+      ],
+      "protocol": "weibo21_lodo_v1",
+      "profile": "matched_frozen_v1",
+      "stage": "smoke"
+    },
+    {
+      "index": 2,
+      "model": "bigru",
+      "target": "politics",
+      "seed": 2021,
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0002_bigru_politics_2021.yaml",
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\BiGRU\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0002_bigru_politics_2021.yaml --device auto",
+      "argv": [
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\BiGRU\\train.py",
+        "--config",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0002_bigru_politics_2021.yaml",
+        "--device",
+        "auto"
+      ],
+      "protocol": "weibo21_lodo_v1",
+      "profile": "matched_frozen_v1",
+      "stage": "smoke"
+    },
+    {
+      "index": 3,
+      "model": "plain_moe",
+      "target": "politics",
+      "seed": 2021,
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0003_plain_moe_politics_2021.yaml",
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\PlainMoE\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0003_plain_moe_politics_2021.yaml --device auto",
+      "argv": [
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\PlainMoE\\train.py",
+        "--config",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0003_plain_moe_politics_2021.yaml",
+        "--device",
+        "auto"
+      ],
+      "protocol": "weibo21_lodo_v1",
+      "profile": "matched_frozen_v1",
+      "stage": "smoke"
+    },
+    {
+      "index": 4,
+      "model": "eann_text",
+      "target": "politics",
+      "seed": 2021,
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0004_eann_text_politics_2021.yaml",
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\EANN-Text\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0004_eann_text_politics_2021.yaml --device auto",
+      "argv": [
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\EANN-Text\\train.py",
+        "--config",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0004_eann_text_politics_2021.yaml",
+        "--device",
+        "auto"
+      ],
+      "protocol": "weibo21_lodo_v1",
+      "profile": "matched_frozen_v1",
+      "stage": "smoke"
+    },
+    {
+      "index": 5,
+      "model": "vrex",
+      "target": "politics",
+      "seed": 2021,
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0005_vrex_politics_2021.yaml",
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\VREx\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0005_vrex_politics_2021.yaml --device auto",
+      "argv": [
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\VREx\\train.py",
+        "--config",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0005_vrex_politics_2021.yaml",
+        "--device",
+        "auto"
+      ],
+      "protocol": "weibo21_lodo_v1",
+      "profile": "matched_frozen_v1",
+      "stage": "smoke"
+    },
+    {
+      "index": 6,
+      "model": "groupdro",
+      "target": "politics",
+      "seed": 2021,
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0006_groupdro_politics_2021.yaml",
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\GroupDRO\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0006_groupdro_politics_2021.yaml --device auto",
+      "argv": [
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\GroupDRO\\train.py",
+        "--config",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0006_groupdro_politics_2021.yaml",
+        "--device",
+        "auto"
+      ],
+      "protocol": "weibo21_lodo_v1",
+      "profile": "matched_frozen_v1",
+      "stage": "smoke"
+    },
+    {
+      "index": 7,
+      "model": "cirm_fnd",
+      "target": "politics",
+      "seed": 2021,
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0007_cirm_fnd_politics_2021.yaml",
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\CIRM-FND\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0007_cirm_fnd_politics_2021.yaml --device auto",
+      "argv": [
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\CIRM-FND\\train.py",
+        "--config",
+        "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0007_cirm_fnd_politics_2021.yaml",
+        "--device",
+        "auto"
+      ],
+      "protocol": "weibo21_lodo_v1",
+      "profile": "matched_frozen_v1",
+      "stage": "smoke"
+    }
+  ],
+  "dependencies": [
+    {
+      "language": "zh",
+      "encoder_locked": true,
+      "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44"
+    }
+  ],
+  "estimated_retained_checkpoint_gib": 0.328917033970356,
+  "checkpoint_budget_passed": true,
+  "target_scores_read": false,
+  "execution_authorized_this_session": true,
+  "calibration_policy": "exact model/stage/batch config before execution",
+  "disk_policy": "60 GiB project, 25 GiB free, 25 GiB active checkpoints; checked before each job"
+}

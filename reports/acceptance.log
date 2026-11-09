@@ -1,0 +1,25 @@
+# Implementation acceptance report
+
+Real smoke accepted: 11/12. Formal runs: 0. Paper-result reproduction: false.
+
+| Model | Implemented | Real smoke/reload | Blocker |
+|---|---|---|---|
+| erm | True | True |  |
+| textcnn | True | True |  |
+| bigru | True | True |  |
+| plain_moe | True | True |  |
+| eann_text | True | True |  |
+| vrex | True | True |  |
+| groupdro | True | True |  |
+| cirm_fnd | True | True |  |
+| mdfend | True | True |  |
+| m3fend | True | True |  |
+| dear | True | True |  |
+| mermaid | True | False | execution failed; logs: D:\course_files\mentor_group\graduate_paper\experiments\reports\queues\smoke_recent_weibo21\0001.log |
+
+Commands and logs: reports/EXECUTED_COMMANDS.jsonl and reports/queues/*/*.log. All concrete checkpoints and run directories are in REPRODUCIBILITY_MATRIX.csv and SMOKE_RESULTS.csv; no smoke metrics are formal ranking evidence.
+
+Original PDF and plan protection: True.
+
+Tests: {"passed": true, "exit_code": 0, "log": "reports/pytest.log"}
+

@@ -1,0 +1,122 @@
+[
+  {
+    "model_id": "erm",
+    "implementation_variant": "source_only_text_adaptation",
+    "run_dir": "ERM\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174135293701",
+    "checkpoint": "ERM\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174135293701\\best.pt",
+    "log": "reports\\queues\\smoke_core_weibo21\\0000.log",
+    "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\ERM\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0000_erm_politics_2021.yaml --device auto",
+    "optimizer_steps": 20,
+    "status": "accepted"
+  },
+  {
+    "model_id": "textcnn",
+    "implementation_variant": "source_only_text_adaptation",
+    "run_dir": "TextCNN\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174148991448",
+    "checkpoint": "TextCNN\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174148991448\\best.pt",
+    "log": "reports\\queues\\smoke_core_weibo21\\0001.log",
+    "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\TextCNN\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0001_textcnn_politics_2021.yaml --device auto",
+    "optimizer_steps": 20,
+    "status": "accepted"
+  },
+  {
+    "model_id": "bigru",
+    "implementation_variant": "source_only_text_adaptation",
+    "run_dir": "BiGRU\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174201708113",
+    "checkpoint": "BiGRU\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174201708113\\best.pt",
+    "log": "reports\\queues\\smoke_core_weibo21\\0002.log",
+    "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\BiGRU\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0002_bigru_politics_2021.yaml --device auto",
+    "optimizer_steps": 20,
+    "status": "accepted"
+  },
+  {
+    "model_id": "plain_moe",
+    "implementation_variant": "domain_blind_adaptation",
+    "run_dir": "PlainMoE\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174214671439",
+    "checkpoint": "PlainMoE\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174214671439\\best.pt",
+    "log": "reports\\queues\\smoke_core_weibo21\\0003.log",
+    "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\PlainMoE\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0003_plain_moe_politics_2021.yaml --device auto",
+    "optimizer_steps": 20,
+    "status": "accepted"
+  },
+  {
+    "model_id": "eann_text",
+    "implementation_variant": "source_only_text_adaptation",
+    "run_dir": "EANN-Text\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174228116632",
+    "checkpoint": "EANN-Text\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174228116632\\best.pt",
+    "log": "reports\\queues\\smoke_core_weibo21\\0004.log",
+    "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\EANN-Text\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0004_eann_text_politics_2021.yaml --device auto",
+    "optimizer_steps": 20,
+    "status": "accepted"
+  },
+  {
+    "model_id": "vrex",
+    "implementation_variant": "source_only_text_adaptation",
+    "run_dir": "VREx\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174241170743",
+    "checkpoint": "VREx\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174241170743\\best.pt",
+    "log": "reports\\queues\\smoke_core_weibo21\\0005.log",
+    "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\VREx\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0005_vrex_politics_2021.yaml --device auto",
+    "optimizer_steps": 20,
+    "status": "accepted"
+  },
+  {
+    "model_id": "groupdro",
+    "implementation_variant": "source_only_text_adaptation",
+    "run_dir": "GroupDRO\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174253984251",
+    "checkpoint": "GroupDRO\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174253984251\\best.pt",
+    "log": "reports\\queues\\smoke_core_weibo21\\0006.log",
+    "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\GroupDRO\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0006_groupdro_politics_2021.yaml --device auto",
+    "optimizer_steps": 20,
+    "status": "accepted"
+  },
+  {
+    "model_id": "cirm_fnd",
+    "implementation_variant": "proposed_v1",
+    "run_dir": "CIRM-FND\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174306485302",
+    "checkpoint": "CIRM-FND\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174306485302\\best.pt",
+    "log": "reports\\queues\\smoke_core_weibo21\\0007.log",
+    "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\CIRM-FND\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_core_weibo21\\0007_cirm_fnd_politics_2021.yaml --device auto",
+    "optimizer_steps": 20,
+    "status": "accepted"
+  },
+  {
+    "model_id": "mdfend",
+    "implementation_variant": "author_core_compat_v1",
+    "run_dir": "MDFEND\\outputs\\weibo21\\upstream_seen_domain\\seen\\upstream_compat_v1\\smoke\\2021\\20261108T174326826666",
+    "checkpoint": "MDFEND\\outputs\\weibo21\\upstream_seen_domain\\seen\\upstream_compat_v1\\smoke\\2021\\20261108T174326826666\\best.pt",
+    "log": "reports\\queues\\smoke_reference\\0000.log",
+    "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\MDFEND\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_reference\\0000_mdfend_seen_2021.yaml --device auto",
+    "optimizer_steps": 20,
+    "status": "accepted"
+  },
+  {
+    "model_id": "m3fend",
+    "implementation_variant": "author_core_compat_v1",
+    "run_dir": "M3FEND\\outputs\\en3\\upstream_seen_domain\\seen\\upstream_compat_v1\\smoke\\2021\\20261108T174349051288",
+    "checkpoint": "M3FEND\\outputs\\en3\\upstream_seen_domain\\seen\\upstream_compat_v1\\smoke\\2021\\20261108T174349051288\\best.pt",
+    "log": "reports\\queues\\smoke_reference\\0001.log",
+    "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe D:\\course_files\\mentor_group\\graduate_paper\\experiments\\M3FEND\\train.py --config D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\queues\\smoke_reference\\0001_m3fend_seen_2021.yaml --device auto",
+    "optimizer_steps": 20,
+    "status": "accepted"
+  },
+  {
+    "model_id": "dear",
+    "implementation_variant": "DEAR-paper-reimplementation",
+    "run_dir": "DEAR\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T175634315022",
+    "checkpoint": "DEAR\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T175634315022\\best.pt",
+    "log": "reports\\resume_checks\\DEAR_resumed.log",
+    "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe DEAR/train.py --config DEAR/configs/smoke.yaml --device auto --resume D:\\course_files\\mentor_group\\graduate_paper\\experiments\\DEAR\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T175628716788\\last.pt",
+    "optimizer_steps": 6,
+    "status": "accepted"
+  },
+  {
+    "model_id": "mermaid",
+    "implementation_variant": "MERMAID-encoder-controlled",
+    "run_dir": "MERMAID\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T175709836311",
+    "checkpoint": "MERMAID\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T175709836311\\best.pt",
+    "log": "reports\\resume_checks\\MERMAID_resumed.log",
+    "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe MERMAID/train.py --config MERMAID/configs/smoke.yaml --device auto --resume D:\\course_files\\mentor_group\\graduate_paper\\experiments\\MERMAID\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T175704294424\\last.pt",
+    "optimizer_steps": 198,
+    "status": "accepted"
+  }
+]

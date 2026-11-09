@@ -1,0 +1,2384 @@
+{
+  "c4246f903949c00c214e8576edde3770b15effb7df55fe31f88c719fe512fe2f": {
+    "key": "c4246f903949c00c214e8576edde3770b15effb7df55fe31f88c719fe512fe2f",
+    "config": {
+      "model_id": "erm",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_specific": 0.1,
+        "domain_adv": 0.1,
+        "route": 1.0,
+        "prediction": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "cc811485cc5a17ef57e040dc92c3c55f4a8162a6769eb8aac4f2d821f32c4073"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.12179149999671306,
+    "peak_allocated_gib": 0.027659893035888672,
+    "peak_reserved_gib": 0.052734375,
+    "free_vram_gib": 14.71875,
+    "ram_gib": 1.9456863403320312,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.7633396983146667,
+        "total": 0.7633396983146667,
+        "gradient_norm": 1.2804038524627686
+      },
+      {
+        "cls": 0.7299765348434448,
+        "total": 0.7299765348434448,
+        "gradient_norm": 2.488917112350464
+      },
+      {
+        "cls": 0.6778823137283325,
+        "total": 0.6778823137283325,
+        "gradient_norm": 0.9522870182991028
+      }
+    ]
+  },
+  "2a1980066d1ec66c864e67cf02c0e171a82042b348e822a1698e5f841b2ad13b": {
+    "key": "2a1980066d1ec66c864e67cf02c0e171a82042b348e822a1698e5f841b2ad13b",
+    "config": {
+      "model_id": "textcnn",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_specific": 0.1,
+        "domain_adv": 0.1,
+        "route": 1.0,
+        "prediction": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "cc811485cc5a17ef57e040dc92c3c55f4a8162a6769eb8aac4f2d821f32c4073"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.04241723334416747,
+    "peak_allocated_gib": 0.06532096862792969,
+    "peak_reserved_gib": 0.083984375,
+    "free_vram_gib": 14.685546875,
+    "ram_gib": 2.1160545349121094,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6827589273452759,
+        "total": 0.6827589273452759,
+        "gradient_norm": 3.425790786743164
+      },
+      {
+        "cls": 0.7797629833221436,
+        "total": 0.7797629833221436,
+        "gradient_norm": 5.885314464569092
+      },
+      {
+        "cls": 0.6290643215179443,
+        "total": 0.6290643215179443,
+        "gradient_norm": 2.519887924194336
+      }
+    ]
+  },
+  "88244d54649473d990ab126ca5116075c5fd340b93ab64bb2b573bea590fdab9": {
+    "key": "88244d54649473d990ab126ca5116075c5fd340b93ab64bb2b573bea590fdab9",
+    "config": {
+      "model_id": "bigru",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_specific": 0.1,
+        "domain_adv": 0.1,
+        "route": 1.0,
+        "prediction": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "cc811485cc5a17ef57e040dc92c3c55f4a8162a6769eb8aac4f2d821f32c4073"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.030145066673867404,
+    "peak_allocated_gib": 0.11924028396606445,
+    "peak_reserved_gib": 0.162109375,
+    "free_vram_gib": 14.607421875,
+    "ram_gib": 1.6982421875,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.7025494575500488,
+        "total": 0.7025494575500488,
+        "gradient_norm": 1.0747886896133423
+      },
+      {
+        "cls": 0.7249616384506226,
+        "total": 0.7249616384506226,
+        "gradient_norm": 1.462719202041626
+      },
+      {
+        "cls": 0.6968750357627869,
+        "total": 0.6968750357627869,
+        "gradient_norm": 1.3364055156707764
+      }
+    ]
+  },
+  "728b8c5db0ffc06cee1d8f247621fe5fae0e7a010d23de8ed70107b64e7220f6": {
+    "key": "728b8c5db0ffc06cee1d8f247621fe5fae0e7a010d23de8ed70107b64e7220f6",
+    "config": {
+      "model_id": "plain_moe",
+      "implementation_variant": "domain_blind_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_specific": 0.1,
+        "domain_adv": 0.1,
+        "route": 1.0,
+        "prediction": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "cc811485cc5a17ef57e040dc92c3c55f4a8162a6769eb8aac4f2d821f32c4073"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.027502266651329894,
+    "peak_allocated_gib": 0.15670299530029297,
+    "peak_reserved_gib": 0.169921875,
+    "free_vram_gib": 14.599609375,
+    "ram_gib": 1.7095146179199219,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.7031341791152954,
+        "total": 0.7031341791152954,
+        "gradient_norm": 1.288280725479126
+      },
+      {
+        "cls": 0.6953747272491455,
+        "total": 0.6953747272491455,
+        "gradient_norm": 2.2901861667633057
+      },
+      {
+        "cls": 0.7198843359947205,
+        "total": 0.7198843359947205,
+        "gradient_norm": 2.996100664138794
+      }
+    ]
+  },
+  "a5119e50c68e511e33644c40e7532eb9608611ca71352f3409bee3d647625ecf": {
+    "key": "a5119e50c68e511e33644c40e7532eb9608611ca71352f3409bee3d647625ecf",
+    "config": {
+      "model_id": "eann_text",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_specific": 0.1,
+        "domain_adv": 0.1,
+        "route": 1.0,
+        "prediction": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "cc811485cc5a17ef57e040dc92c3c55f4a8162a6769eb8aac4f2d821f32c4073"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.020285733335185796,
+    "peak_allocated_gib": 0.06904220581054688,
+    "peak_reserved_gib": 0.087890625,
+    "free_vram_gib": 14.681640625,
+    "ram_gib": 1.7333908081054688,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6959964036941528,
+        "domain_adv": 2.095402240753174,
+        "total": 0.9055366516113281,
+        "gradient_norm": 1.2557599544525146
+      },
+      {
+        "cls": 0.6766287088394165,
+        "domain_adv": 2.113527536392212,
+        "total": 0.8879814743995667,
+        "gradient_norm": 1.5673116445541382
+      },
+      {
+        "cls": 0.7377775311470032,
+        "domain_adv": 2.101081371307373,
+        "total": 0.9478856921195984,
+        "gradient_norm": 2.4498291015625
+      }
+    ]
+  },
+  "cd1097796901fef22c7043c14da5ebef1a31857d4a3bffda06d2f1924c1c3ccc": {
+    "key": "cd1097796901fef22c7043c14da5ebef1a31857d4a3bffda06d2f1924c1c3ccc",
+    "config": {
+      "model_id": "vrex",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_specific": 0.1,
+        "domain_adv": 0.1,
+        "route": 1.0,
+        "prediction": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "cc811485cc5a17ef57e040dc92c3c55f4a8162a6769eb8aac4f2d821f32c4073"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.026540533329049747,
+    "peak_allocated_gib": 0.027659893035888672,
+    "peak_reserved_gib": 0.052734375,
+    "free_vram_gib": 14.716796875,
+    "ram_gib": 1.8909873962402344,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.7633396983146667,
+        "risk_variance": 0.009409367106854916,
+        "total": 0.7727490663528442,
+        "gradient_norm": 1.8960484266281128
+      },
+      {
+        "cls": 0.7271608114242554,
+        "risk_variance": 0.0034108893014490604,
+        "total": 0.7305716872215271,
+        "gradient_norm": 2.6520488262176514
+      },
+      {
+        "cls": 0.6786116361618042,
+        "risk_variance": 0.006714573595672846,
+        "total": 0.6853262186050415,
+        "gradient_norm": 1.0551612377166748
+      }
+    ]
+  },
+  "ac249e748e0c83154b2d65cc816c7b83cb2c6d5f435769b53b48054f1877b883": {
+    "key": "ac249e748e0c83154b2d65cc816c7b83cb2c6d5f435769b53b48054f1877b883",
+    "config": {
+      "model_id": "groupdro",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_specific": 0.1,
+        "domain_adv": 0.1,
+        "route": 1.0,
+        "prediction": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "cc811485cc5a17ef57e040dc92c3c55f4a8162a6769eb8aac4f2d821f32c4073"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.012940433322607229,
+    "peak_allocated_gib": 0.027660369873046875,
+    "peak_reserved_gib": 0.052734375,
+    "free_vram_gib": 14.716796875,
+    "ram_gib": 1.8994369506835938,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.7633396983146667,
+        "q": [
+          0.12480229139328003,
+          0.12505848705768585,
+          0.1249178871512413,
+          0.12511393427848816,
+          0.12518656253814697,
+          0.12507325410842896,
+          0.12488138675689697,
+          0.12496618181467056
+        ],
+        "total": 0.7634337544441223,
+        "gradient_norm": 1.2829511165618896
+      },
+      {
+        "cls": 0.7299255728721619,
+        "q": [
+          0.12474779784679413,
+          0.12502391636371613,
+          0.12504898011684418,
+          0.1250576227903366,
+          0.1251831203699112,
+          0.12495932728052139,
+          0.12494461238384247,
+          0.1250346302986145
+        ],
+        "total": 0.7299407720565796,
+        "gradient_norm": 2.48785138130188
+      },
+      {
+        "cls": 0.677861213684082,
+        "q": [
+          0.12479298561811447,
+          0.12492688745260239,
+          0.12500926852226257,
+          0.1252729594707489,
+          0.12502920627593994,
+          0.1250152587890625,
+          0.12486816942691803,
+          0.12508529424667358
+        ],
+        "total": 0.6779147386550903,
+        "gradient_norm": 0.9522477984428406
+      }
+    ]
+  },
+  "8099df8f0d8651eff3cbc61d113cbf11a9260e43cecbf1c5d5e06d66b58e06e1": {
+    "key": "8099df8f0d8651eff3cbc61d113cbf11a9260e43cecbf1c5d5e06d66b58e06e1",
+    "config": {
+      "model_id": "cirm_fnd",
+      "implementation_variant": "proposed_v1",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_specific": 0.1,
+        "domain_adv": 0.1,
+        "route": 1.0,
+        "prediction": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "cc811485cc5a17ef57e040dc92c3c55f4a8162a6769eb8aac4f2d821f32c4073"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.07389360000767435,
+    "peak_allocated_gib": 0.24893665313720703,
+    "peak_reserved_gib": 0.279296875,
+    "free_vram_gib": 14.48828125,
+    "ram_gib": 1.9812164306640625,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6970611810684204,
+        "domain_specific": 2.0898525714874268,
+        "domain_adv": 2.092658519744873,
+        "prediction_delta": 0.0011320803314447403,
+        "route": 1.198205382024753e-06,
+        "prediction": 1.0796092055898043e-06,
+        "specialization": -0.0005197525024414062,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04168912023305893,
+        "mask_mean": 0.5717490315437317,
+        "mask_quantiles": [
+          0.5017176270484924,
+          0.5740405917167664,
+          0.638242781162262
+        ],
+        "expert_mean": [
+          0.1789112389087677,
+          0.1938927173614502,
+          0.22403715550899506,
+          0.17599862813949585,
+          0.2271602600812912
+        ],
+        "sample_entropy": 1.603013515472412,
+        "batch_entropy": 1.6035332679748535,
+        "weighted_domain_specific": 0.20898525416851044,
+        "weighted_domain_adv": 0.20926585793495178,
+        "weighted_route": 1.198205382024753e-06,
+        "weighted_prediction": 1.0796092055898043e-06,
+        "weighted_specialization": -5.197524842515122e-06,
+        "total": 1.1153093576431274,
+        "gradient_norm": 0.7393082976341248
+      },
+      {
+        "cls": 0.7267240881919861,
+        "domain_specific": 2.079897403717041,
+        "domain_adv": 2.0814192295074463,
+        "prediction_delta": 0.0009419284760951996,
+        "route": 8.995463645078416e-07,
+        "prediction": 6.959339771128725e-07,
+        "specialization": -0.0002079010009765625,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.044356558471918106,
+        "mask_mean": 0.5614970922470093,
+        "mask_quantiles": [
+          0.4914398491382599,
+          0.5632761120796204,
+          0.6311327219009399
+        ],
+        "expert_mean": [
+          0.1834132969379425,
+          0.1879633516073227,
+          0.230503648519516,
+          0.17465969920158386,
+          0.22346003353595734
+        ],
+        "sample_entropy": 1.602933645248413,
+        "batch_entropy": 1.6031415462493896,
+        "weighted_domain_specific": 0.20798973739147186,
+        "weighted_domain_adv": 0.20814192295074463,
+        "weighted_route": 8.995463645078416e-07,
+        "weighted_prediction": 6.959339771128725e-07,
+        "weighted_specialization": -2.079010073430254e-06,
+        "total": 1.1428554058074951,
+        "gradient_norm": 1.7459639310836792
+      },
+      {
+        "cls": 0.6604510545730591,
+        "domain_specific": 2.0727670192718506,
+        "domain_adv": 2.080109119415283,
+        "prediction_delta": 0.0011484716087579727,
+        "route": 1.5003259932200308e-06,
+        "prediction": 1.1162466080349986e-06,
+        "specialization": -0.0003285408020019531,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04678671807050705,
+        "mask_mean": 0.5391831994056702,
+        "mask_quantiles": [
+          0.4661464989185333,
+          0.5412402153015137,
+          0.6080598831176758
+        ],
+        "expert_mean": [
+          0.1814638376235962,
+          0.18917134404182434,
+          0.23020389676094055,
+          0.16982370615005493,
+          0.2293372005224228
+        ],
+        "sample_entropy": 1.6012959480285645,
+        "batch_entropy": 1.6016244888305664,
+        "weighted_domain_specific": 0.20727670192718506,
+        "weighted_domain_adv": 0.20801091194152832,
+        "weighted_route": 1.5003259932200308e-06,
+        "weighted_prediction": 1.1162466080349986e-06,
+        "weighted_specialization": -3.285407956354902e-06,
+        "total": 1.0757379531860352,
+        "gradient_norm": 0.7597156763076782
+      }
+    ]
+  },
+  "d079dd8ca86ac7614ff198e37114c3e76899b64a8b0b04fe969aa53c971abf6b": {
+    "key": "d079dd8ca86ac7614ff198e37114c3e76899b64a8b0b04fe969aa53c971abf6b",
+    "config": {
+      "model_id": "mdfend",
+      "implementation_variant": "author_core_compat_v1",
+      "dataset": "weibo21",
+      "num_domains": 9,
+      "profile": "upstream_compat_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 170,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "67807dd8ef9a5cefa5b8d9622807e49f18d3e3546ca01ae828aa031bc2afe6ae",
+      "source_ids_hash": "e0cea467e3dac1a750e8e7157fafdeb4b618366af5ff37e47a77617947e5fd68"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.17580789998949817,
+    "peak_allocated_gib": 0.1714344024658203,
+    "peak_reserved_gib": 0.2109375,
+    "free_vram_gib": 14.55859375,
+    "ram_gib": 2.1895713806152344,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6305738687515259,
+        "total": 0.6305738687515259,
+        "gradient_norm": 7.13608980178833
+      },
+      {
+        "cls": 0.7482330799102783,
+        "total": 0.7482330799102783,
+        "gradient_norm": 8.797293663024902
+      },
+      {
+        "cls": 0.452480673789978,
+        "total": 0.452480673789978,
+        "gradient_norm": 3.7650814056396484
+      }
+    ]
+  },
+  "eec346b919001765582a879625e0493886fbd0fc75c8e9c4c489992c33ef4d81": {
+    "key": "eec346b919001765582a879625e0493886fbd0fc75c8e9c4c489992c33ef4d81",
+    "config": {
+      "model_id": "m3fend",
+      "implementation_variant": "author_core_compat_v1",
+      "dataset": "en3",
+      "num_domains": 3,
+      "profile": "upstream_compat_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 170,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      },
+      "split_manifest_hash": "4d2d67b03d490bfcb3da5ff4650bd7c3bf3a856077f93f31ace07ed3ca5c7375",
+      "source_ids_hash": "06047bd30af930cdc2bb480e5cc5f30a2fcd6b910636c445c726299756a3a83f"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.1183852666678528,
+    "peak_allocated_gib": 0.25852203369140625,
+    "peak_reserved_gib": 0.310546875,
+    "free_vram_gib": 14.458984375,
+    "ram_gib": 1.8248443603515625,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "total": 0.6721674799919128,
+        "cls": 0.6721674799919128,
+        "gradient_norm": 6.8072967529296875
+      },
+      {
+        "total": 0.6342037916183472,
+        "cls": 0.6342037916183472,
+        "gradient_norm": 7.112452983856201
+      },
+      {
+        "total": 0.7916189432144165,
+        "cls": 0.7916189432144165,
+        "gradient_norm": 8.577573776245117
+      }
+    ]
+  },
+  "c2f8843a32c8dcc592862c3d627007a6aa56fdb3567695e700e05c736bce7616": {
+    "key": "c2f8843a32c8dcc592862c3d627007a6aa56fdb3567695e700e05c736bce7616",
+    "config": {
+      "model_id": "cirm_fnd",
+      "implementation_variant": "proposed_v1",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 0.0,
+        "route": 0.0,
+        "specialization": 0.0
+      },
+      "ablation": "disentangled_moe",
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "cc811485cc5a17ef57e040dc92c3c55f4a8162a6769eb8aac4f2d821f32c4073"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.14880766667192802,
+    "peak_allocated_gib": 0.1754908561706543,
+    "peak_reserved_gib": 0.203125,
+    "free_vram_gib": 14.56640625,
+    "ram_gib": 1.8065605163574219,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6970611810684204,
+        "domain_specific": 2.0898525714874268,
+        "domain_adv": 2.092658519744873,
+        "route": 0.0,
+        "prediction": 0.0,
+        "specialization": -0.0005197525024414062,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04168912023305893,
+        "mask_mean": 0.5717490315437317,
+        "mask_quantiles": [
+          0.5017176270484924,
+          0.5740405917167664,
+          0.638242781162262
+        ],
+        "expert_mean": [
+          0.1789112389087677,
+          0.1938927173614502,
+          0.22403715550899506,
+          0.17599862813949585,
+          0.2271602600812912
+        ],
+        "sample_entropy": 1.603013515472412,
+        "batch_entropy": 1.6035332679748535,
+        "weighted_domain_specific": 0.20898525416851044,
+        "weighted_domain_adv": 0.20926585793495178,
+        "weighted_route": 0.0,
+        "weighted_prediction": 0.0,
+        "weighted_specialization": -0.0,
+        "total": 1.1153123378753662,
+        "gradient_norm": 0.7401752471923828
+      },
+      {
+        "cls": 0.7269578576087952,
+        "domain_specific": 2.079897880554199,
+        "domain_adv": 2.0814192295074463,
+        "route": 0.0,
+        "prediction": 0.0,
+        "specialization": -0.0002073049545288086,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04437923803925514,
+        "mask_mean": 0.5612489581108093,
+        "mask_quantiles": [
+          0.4912511110305786,
+          0.5630351901054382,
+          0.6308468580245972
+        ],
+        "expert_mean": [
+          0.18376101553440094,
+          0.1878969669342041,
+          0.2301708459854126,
+          0.1749739646911621,
+          0.22319725155830383
+        ],
+        "sample_entropy": 1.6030782461166382,
+        "batch_entropy": 1.603285551071167,
+        "weighted_domain_specific": 0.20798979699611664,
+        "weighted_domain_adv": 0.20814192295074463,
+        "weighted_route": 0.0,
+        "weighted_prediction": 0.0,
+        "weighted_specialization": -0.0,
+        "total": 1.1430895328521729,
+        "gradient_norm": 1.7500230073928833
+      },
+      {
+        "cls": 0.6603541374206543,
+        "domain_specific": 2.0727603435516357,
+        "domain_adv": 2.0801103115081787,
+        "route": 0.0,
+        "prediction": 0.0,
+        "specialization": -0.0003261566162109375,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04682399705052376,
+        "mask_mean": 0.5388047695159912,
+        "mask_quantiles": [
+          0.46587634086608887,
+          0.5408681035041809,
+          0.6077597737312317
+        ],
+        "expert_mean": [
+          0.18219119310379028,
+          0.18910878896713257,
+          0.2294064164161682,
+          0.17042508721351624,
+          0.2288685142993927
+        ],
+        "sample_entropy": 1.6016359329223633,
+        "batch_entropy": 1.6019620895385742,
+        "weighted_domain_specific": 0.20727603137493134,
+        "weighted_domain_adv": 0.20801103115081787,
+        "weighted_route": 0.0,
+        "weighted_prediction": 0.0,
+        "weighted_specialization": -0.0,
+        "total": 1.07564115524292,
+        "gradient_norm": 0.7577360272407532
+      }
+    ]
+  },
+  "51e5d66159071c6485d44b27d2bf657a6dfa418d6a39290969b53f21808747ec": {
+    "key": "51e5d66159071c6485d44b27d2bf657a6dfa418d6a39290969b53f21808747ec",
+    "config": {
+      "model_id": "cirm_fnd",
+      "implementation_variant": "proposed_v1",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 0.0,
+        "specialization": 0.0
+      },
+      "ablation": "prediction_consistency",
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "cc811485cc5a17ef57e040dc92c3c55f4a8162a6769eb8aac4f2d821f32c4073"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.17862023333630836,
+    "peak_allocated_gib": 0.24905872344970703,
+    "peak_reserved_gib": 0.287109375,
+    "free_vram_gib": 14.482421875,
+    "ram_gib": 1.884521484375,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6970611810684204,
+        "domain_specific": 2.0898525714874268,
+        "domain_adv": 2.092658519744873,
+        "prediction_delta": 0.0011320803314447403,
+        "route": 1.198205382024753e-06,
+        "prediction": 1.0796092055898043e-06,
+        "specialization": -0.0005197525024414062,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04168912023305893,
+        "mask_mean": 0.5717490315437317,
+        "mask_quantiles": [
+          0.5017176270484924,
+          0.5740405917167664,
+          0.638242781162262
+        ],
+        "expert_mean": [
+          0.1789112389087677,
+          0.1938927173614502,
+          0.22403715550899506,
+          0.17599862813949585,
+          0.2271602600812912
+        ],
+        "sample_entropy": 1.603013515472412,
+        "batch_entropy": 1.6035332679748535,
+        "weighted_domain_specific": 0.20898525416851044,
+        "weighted_domain_adv": 0.20926585793495178,
+        "weighted_route": 0.0,
+        "weighted_prediction": 1.0796092055898043e-06,
+        "weighted_specialization": -0.0,
+        "total": 1.1153134107589722,
+        "gradient_norm": 0.7393056154251099
+      },
+      {
+        "cls": 0.7267196178436279,
+        "domain_specific": 2.07989764213562,
+        "domain_adv": 2.081418514251709,
+        "prediction_delta": 0.0009425058960914612,
+        "route": 8.720117534721794e-07,
+        "prediction": 7.081665671648807e-07,
+        "specialization": -0.0002073049545288086,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.044375229626894,
+        "mask_mean": 0.5612898468971252,
+        "mask_quantiles": [
+          0.4912863075733185,
+          0.5630247592926025,
+          0.6308796405792236
+        ],
+        "expert_mean": [
+          0.18375596404075623,
+          0.18789763748645782,
+          0.23016901314258575,
+          0.17497017979621887,
+          0.22320717573165894
+        ],
+        "sample_entropy": 1.603076457977295,
+        "batch_entropy": 1.6032837629318237,
+        "weighted_domain_specific": 0.20798976719379425,
+        "weighted_domain_adv": 0.20814184844493866,
+        "weighted_route": 0.0,
+        "weighted_prediction": 7.081665671648807e-07,
+        "weighted_specialization": -0.0,
+        "total": 1.1428519487380981,
+        "gradient_norm": 1.7452164888381958
+      },
+      {
+        "cls": 0.6604517698287964,
+        "domain_specific": 2.072761058807373,
+        "domain_adv": 2.080108880996704,
+        "prediction_delta": 0.001148207113146782,
+        "route": 1.4481302059721202e-06,
+        "prediction": 1.1262917496424052e-06,
+        "specialization": -0.0003262758255004883,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04680846631526947,
+        "mask_mean": 0.5389691591262817,
+        "mask_quantiles": [
+          0.46595537662506104,
+          0.5410372018814087,
+          0.6077956557273865
+        ],
+        "expert_mean": [
+          0.18217667937278748,
+          0.1891137659549713,
+          0.2294008731842041,
+          0.17042112350463867,
+          0.22888749837875366
+        ],
+        "sample_entropy": 1.6016323566436768,
+        "batch_entropy": 1.6019586324691772,
+        "weighted_domain_specific": 0.2072761058807373,
+        "weighted_domain_adv": 0.20801089704036713,
+        "weighted_route": 0.0,
+        "weighted_prediction": 1.1262917496424052e-06,
+        "weighted_specialization": -0.0,
+        "total": 1.075739860534668,
+        "gradient_norm": 0.759026288986206
+      }
+    ]
+  },
+  "45c3edfe40d2d62ff81db2dbc58a53da490cc0c323fc92731c633ab30dd5c8db": {
+    "key": "45c3edfe40d2d62ff81db2dbc58a53da490cc0c323fc92731c633ab30dd5c8db",
+    "config": {
+      "model_id": "cirm_fnd",
+      "implementation_variant": "proposed_v1",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.0
+      },
+      "ablation": "routing_consistency",
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "cc811485cc5a17ef57e040dc92c3c55f4a8162a6769eb8aac4f2d821f32c4073"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.18669719999888912,
+    "peak_allocated_gib": 0.24905872344970703,
+    "peak_reserved_gib": 0.287109375,
+    "free_vram_gib": 14.482421875,
+    "ram_gib": 1.9077987670898438,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6970611810684204,
+        "domain_specific": 2.0898525714874268,
+        "domain_adv": 2.092658519744873,
+        "prediction_delta": 0.0011320803314447403,
+        "route": 1.198205382024753e-06,
+        "prediction": 1.0796092055898043e-06,
+        "specialization": -0.0005197525024414062,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04168912023305893,
+        "mask_mean": 0.5717490315437317,
+        "mask_quantiles": [
+          0.5017176270484924,
+          0.5740405917167664,
+          0.638242781162262
+        ],
+        "expert_mean": [
+          0.1789112389087677,
+          0.1938927173614502,
+          0.22403715550899506,
+          0.17599862813949585,
+          0.2271602600812912
+        ],
+        "sample_entropy": 1.603013515472412,
+        "batch_entropy": 1.6035332679748535,
+        "weighted_domain_specific": 0.20898525416851044,
+        "weighted_domain_adv": 0.20926585793495178,
+        "weighted_route": 1.198205382024753e-06,
+        "weighted_prediction": 1.0796092055898043e-06,
+        "weighted_specialization": -0.0,
+        "total": 1.1153146028518677,
+        "gradient_norm": 0.7393078207969666
+      },
+      {
+        "cls": 0.7267261743545532,
+        "domain_specific": 2.079897403717041,
+        "domain_adv": 2.0814192295074463,
+        "prediction_delta": 0.0009421184659004211,
+        "route": 8.957904924500326e-07,
+        "prediction": 6.959706979614566e-07,
+        "specialization": -0.00020802021026611328,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04435690864920616,
+        "mask_mean": 0.5614919066429138,
+        "mask_quantiles": [
+          0.4914349317550659,
+          0.563264012336731,
+          0.6311162710189819
+        ],
+        "expert_mean": [
+          0.18341602385044098,
+          0.18795880675315857,
+          0.23049867153167725,
+          0.1746518462896347,
+          0.2234746813774109
+        ],
+        "sample_entropy": 1.6029316186904907,
+        "batch_entropy": 1.6031396389007568,
+        "weighted_domain_specific": 0.20798973739147186,
+        "weighted_domain_adv": 0.20814192295074463,
+        "weighted_route": 8.957904924500326e-07,
+        "weighted_prediction": 6.959706979614566e-07,
+        "weighted_specialization": -0.0,
+        "total": 1.1428594589233398,
+        "gradient_norm": 1.7460083961486816
+      },
+      {
+        "cls": 0.6604565382003784,
+        "domain_specific": 2.072765588760376,
+        "domain_adv": 2.0801098346710205,
+        "prediction_delta": 0.001150958240032196,
+        "route": 1.5028757616164512e-06,
+        "prediction": 1.130875489252503e-06,
+        "specialization": -0.0003281831741333008,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.046789590269327164,
+        "mask_mean": 0.5391505360603333,
+        "mask_quantiles": [
+          0.4660605788230896,
+          0.5413306951522827,
+          0.6080228686332703
+        ],
+        "expert_mean": [
+          0.18146485090255737,
+          0.18915322422981262,
+          0.23020143806934357,
+          0.16981980204582214,
+          0.2293606698513031
+        ],
+        "sample_entropy": 1.6012918949127197,
+        "batch_entropy": 1.601620078086853,
+        "weighted_domain_specific": 0.20727656781673431,
+        "weighted_domain_adv": 0.2080109864473343,
+        "weighted_route": 1.5028757616164512e-06,
+        "weighted_prediction": 1.130875489252503e-06,
+        "weighted_specialization": -0.0,
+        "total": 1.075746774673462,
+        "gradient_norm": 0.75975102186203
+      }
+    ]
+  },
+  "707c6a4d054f6ccbc6fe48e6ede2d9ce5e55943ae783db32211845faac52bacf": {
+    "key": "707c6a4d054f6ccbc6fe48e6ede2d9ce5e55943ae783db32211845faac52bacf",
+    "config": {
+      "model_id": "cirm_fnd",
+      "implementation_variant": "proposed_v1",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "smoke",
+      "batch_size": 16,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": "full",
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "cc811485cc5a17ef57e040dc92c3c55f4a8162a6769eb8aac4f2d821f32c4073"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.1748276999957549,
+    "peak_allocated_gib": 0.24905872344970703,
+    "peak_reserved_gib": 0.287109375,
+    "free_vram_gib": 14.482421875,
+    "ram_gib": 1.8867988586425781,
+    "passed": true,
+    "batch_size": 16,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6970611810684204,
+        "domain_specific": 2.0898525714874268,
+        "domain_adv": 2.092658519744873,
+        "prediction_delta": 0.0011320803314447403,
+        "route": 1.198205382024753e-06,
+        "prediction": 1.0796092055898043e-06,
+        "specialization": -0.0005197525024414062,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04168912023305893,
+        "mask_mean": 0.5717490315437317,
+        "mask_quantiles": [
+          0.5017176270484924,
+          0.5740405917167664,
+          0.638242781162262
+        ],
+        "expert_mean": [
+          0.1789112389087677,
+          0.1938927173614502,
+          0.22403715550899506,
+          0.17599862813949585,
+          0.2271602600812912
+        ],
+        "sample_entropy": 1.603013515472412,
+        "batch_entropy": 1.6035332679748535,
+        "weighted_domain_specific": 0.20898525416851044,
+        "weighted_domain_adv": 0.20926585793495178,
+        "weighted_route": 1.198205382024753e-06,
+        "weighted_prediction": 1.0796092055898043e-06,
+        "weighted_specialization": -5.197524842515122e-06,
+        "total": 1.1153093576431274,
+        "gradient_norm": 0.7393082976341248
+      },
+      {
+        "cls": 0.7267240881919861,
+        "domain_specific": 2.079897403717041,
+        "domain_adv": 2.0814192295074463,
+        "prediction_delta": 0.0009419284760951996,
+        "route": 8.995463645078416e-07,
+        "prediction": 6.959339771128725e-07,
+        "specialization": -0.0002079010009765625,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.044356558471918106,
+        "mask_mean": 0.5614970922470093,
+        "mask_quantiles": [
+          0.4914398491382599,
+          0.5632761120796204,
+          0.6311327219009399
+        ],
+        "expert_mean": [
+          0.1834132969379425,
+          0.1879633516073227,
+          0.230503648519516,
+          0.17465969920158386,
+          0.22346003353595734
+        ],
+        "sample_entropy": 1.602933645248413,
+        "batch_entropy": 1.6031415462493896,
+        "weighted_domain_specific": 0.20798973739147186,
+        "weighted_domain_adv": 0.20814192295074463,
+        "weighted_route": 8.995463645078416e-07,
+        "weighted_prediction": 6.959339771128725e-07,
+        "weighted_specialization": -2.079010073430254e-06,
+        "total": 1.1428554058074951,
+        "gradient_norm": 1.7459639310836792
+      },
+      {
+        "cls": 0.6604510545730591,
+        "domain_specific": 2.0727670192718506,
+        "domain_adv": 2.080109119415283,
+        "prediction_delta": 0.0011484716087579727,
+        "route": 1.5003259932200308e-06,
+        "prediction": 1.1162466080349986e-06,
+        "specialization": -0.0003285408020019531,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04678671807050705,
+        "mask_mean": 0.5391831994056702,
+        "mask_quantiles": [
+          0.4661464989185333,
+          0.5412402153015137,
+          0.6080598831176758
+        ],
+        "expert_mean": [
+          0.1814638376235962,
+          0.18917134404182434,
+          0.23020389676094055,
+          0.16982370615005493,
+          0.2293372005224228
+        ],
+        "sample_entropy": 1.6012959480285645,
+        "batch_entropy": 1.6016244888305664,
+        "weighted_domain_specific": 0.20727670192718506,
+        "weighted_domain_adv": 0.20801091194152832,
+        "weighted_route": 1.5003259932200308e-06,
+        "weighted_prediction": 1.1162466080349986e-06,
+        "weighted_specialization": -3.285407956354902e-06,
+        "total": 1.0757379531860352,
+        "gradient_norm": 0.7597156763076782
+      }
+    ]
+  },
+  "5d3fc53d0012067c89772710e32e262f18dde8ffc8311d70bfb00375737cd698": {
+    "key": "5d3fc53d0012067c89772710e32e262f18dde8ffc8311d70bfb00375737cd698",
+    "config": {
+      "model_id": "erm",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "pilot",
+      "batch_size": 32,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.19009956665104255,
+    "peak_allocated_gib": 0.03943967819213867,
+    "peak_reserved_gib": 0.044921875,
+    "free_vram_gib": 14.7265625,
+    "ram_gib": 1.5245590209960938,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.7123568058013916,
+        "total": 0.7123568058013916,
+        "gradient_norm": 1.0939576625823975
+      },
+      {
+        "cls": 0.7276179790496826,
+        "total": 0.7276179790496826,
+        "gradient_norm": 1.6990501880645752
+      },
+      {
+        "cls": 0.7075557112693787,
+        "total": 0.7075557112693787,
+        "gradient_norm": 1.1444275379180908
+      }
+    ]
+  },
+  "ea5b7aa8e2a13ffc4cdb02e6754a843e2ad83dd8ecf9d340cd7e4173e8017311": {
+    "key": "ea5b7aa8e2a13ffc4cdb02e6754a843e2ad83dd8ecf9d340cd7e4173e8017311",
+    "config": {
+      "model_id": "plain_moe",
+      "implementation_variant": "domain_blind_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "pilot",
+      "batch_size": 32,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.1384556333262784,
+    "peak_allocated_gib": 0.22509193420410156,
+    "peak_reserved_gib": 0.2578125,
+    "free_vram_gib": 14.51171875,
+    "ram_gib": 1.6382560729980469,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6879616379737854,
+        "total": 0.6879616379737854,
+        "gradient_norm": 0.9407458305358887
+      },
+      {
+        "cls": 0.6663755178451538,
+        "total": 0.6663755178451538,
+        "gradient_norm": 0.8526831865310669
+      },
+      {
+        "cls": 0.6832013130187988,
+        "total": 0.6832013130187988,
+        "gradient_norm": 1.6170991659164429
+      }
+    ]
+  },
+  "1dfc8ea7c948042d97bd738e51083f64990571d3789251868c4c10dcbb940a8d": {
+    "key": "1dfc8ea7c948042d97bd738e51083f64990571d3789251868c4c10dcbb940a8d",
+    "config": {
+      "model_id": "cirm_fnd",
+      "implementation_variant": "proposed_v1",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "pilot",
+      "batch_size": 32,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "1f9d377f1f1f8e1bf0ac546aac5de566ae9a44a63bad9b36795baa57255280f1",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.19932763332811496,
+    "peak_allocated_gib": 0.41617488861083984,
+    "peak_reserved_gib": 0.470703125,
+    "free_vram_gib": 14.298828125,
+    "ram_gib": 1.9218788146972656,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6919602155685425,
+        "domain_specific": 2.0868875980377197,
+        "domain_adv": 2.0801572799682617,
+        "prediction_delta": 0.0009352080523967743,
+        "route": 7.821339522706694e-07,
+        "prediction": 7.121539056242909e-07,
+        "specialization": -0.00026977062225341797,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.042246416211128235,
+        "mask_mean": 0.5690298080444336,
+        "mask_quantiles": [
+          0.5045164227485657,
+          0.5708128809928894,
+          0.6317468881607056
+        ],
+        "expert_mean": [
+          0.18032357096672058,
+          0.1941794753074646,
+          0.2247626632452011,
+          0.1772572249174118,
+          0.2234770655632019
+        ],
+        "sample_entropy": 1.603935956954956,
+        "batch_entropy": 1.6042057275772095,
+        "weighted_domain_specific": 0.20868876576423645,
+        "weighted_domain_adv": 0.20801572501659393,
+        "weighted_route": 7.821339522706694e-07,
+        "weighted_prediction": 7.121539056242909e-07,
+        "weighted_specialization": -2.6977061224897625e-06,
+        "total": 1.1086634397506714,
+        "gradient_norm": 0.49676749110221863
+      },
+      {
+        "cls": 0.6859874725341797,
+        "domain_specific": 2.0822455883026123,
+        "domain_adv": 2.077603578567505,
+        "prediction_delta": 0.0006743501871824265,
+        "route": 8.473331263303407e-07,
+        "prediction": 3.925019882444758e-07,
+        "specialization": -0.00033783912658691406,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04582343250513077,
+        "mask_mean": 0.5715051889419556,
+        "mask_quantiles": [
+          0.5021002292633057,
+          0.574388861656189,
+          0.6369628310203552
+        ],
+        "expert_mean": [
+          0.18530209362506866,
+          0.1961078941822052,
+          0.2234651893377304,
+          0.17908722162246704,
+          0.21603761613368988
+        ],
+        "sample_entropy": 1.6054224967956543,
+        "batch_entropy": 1.6057603359222412,
+        "weighted_domain_specific": 0.2082245647907257,
+        "weighted_domain_adv": 0.20776036381721497,
+        "weighted_route": 8.473331263303407e-07,
+        "weighted_prediction": 3.925019882444758e-07,
+        "weighted_specialization": -3.3783912840590347e-06,
+        "total": 1.1019701957702637,
+        "gradient_norm": 0.8584001064300537
+      },
+      {
+        "cls": 0.6786103248596191,
+        "domain_specific": 2.0778160095214844,
+        "domain_adv": 2.0775322914123535,
+        "prediction_delta": 0.0018790746107697487,
+        "route": 8.276338121504523e-07,
+        "prediction": 2.4332580323971342e-06,
+        "specialization": -0.00040435791015625,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04285372793674469,
+        "mask_mean": 0.5878618359565735,
+        "mask_quantiles": [
+          0.5161513686180115,
+          0.589396059513092,
+          0.6574721932411194
+        ],
+        "expert_mean": [
+          0.1819833666086197,
+          0.20521152019500732,
+          0.22180838882923126,
+          0.17685575783252716,
+          0.21414101123809814
+        ],
+        "sample_entropy": 1.6050987243652344,
+        "batch_entropy": 1.6055030822753906,
+        "weighted_domain_specific": 0.2077815979719162,
+        "weighted_domain_adv": 0.2077532261610031,
+        "weighted_route": 8.276338121504523e-07,
+        "weighted_prediction": 2.4332580323971342e-06,
+        "weighted_specialization": -4.0435788832837716e-06,
+        "total": 1.094144344329834,
+        "gradient_norm": 0.6324505805969238
+      }
+    ]
+  },
+  "f6d2af0b486965a0c7aa5eb132e9fb6fa255baf574c156eb81f5642c3941b5f8": {
+    "key": "f6d2af0b486965a0c7aa5eb132e9fb6fa255baf574c156eb81f5642c3941b5f8",
+    "config": {
+      "model_id": "erm",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "formal",
+      "batch_size": 32,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.06298173333440597,
+    "peak_allocated_gib": 0.039443016052246094,
+    "peak_reserved_gib": 0.056640625,
+    "free_vram_gib": 14.716796875,
+    "ram_gib": 1.3181610107421875,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.7123568058013916,
+        "total": 0.7123568058013916,
+        "gradient_norm": 1.0939576625823975
+      },
+      {
+        "cls": 0.7276179790496826,
+        "total": 0.7276179790496826,
+        "gradient_norm": 1.6990501880645752
+      },
+      {
+        "cls": 0.7075557112693787,
+        "total": 0.7075557112693787,
+        "gradient_norm": 1.1444275379180908
+      }
+    ]
+  },
+  "48f90b83f649febb611b231434013c37f0cd2644b2b038002fac7028a082fd53": {
+    "key": "48f90b83f649febb611b231434013c37f0cd2644b2b038002fac7028a082fd53",
+    "config": {
+      "model_id": "textcnn",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "formal",
+      "batch_size": 32,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.05451600001348803,
+    "peak_allocated_gib": 0.09523391723632812,
+    "peak_reserved_gib": 0.13671875,
+    "free_vram_gib": 14.6328125,
+    "ram_gib": 1.6183052062988281,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.7113149762153625,
+        "total": 0.7113149762153625,
+        "gradient_norm": 3.0138747692108154
+      },
+      {
+        "cls": 0.760151207447052,
+        "total": 0.760151207447052,
+        "gradient_norm": 4.857085227966309
+      },
+      {
+        "cls": 0.6731094121932983,
+        "total": 0.6731094121932983,
+        "gradient_norm": 2.577495574951172
+      }
+    ]
+  },
+  "a8b1d39e1f2d0612c1664b010e9e395cae6d03f9b27a83882fb1ed148c077889": {
+    "key": "a8b1d39e1f2d0612c1664b010e9e395cae6d03f9b27a83882fb1ed148c077889",
+    "config": {
+      "model_id": "bigru",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "formal",
+      "batch_size": 32,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.030843599990475923,
+    "peak_allocated_gib": 0.1835169792175293,
+    "peak_reserved_gib": 0.2578125,
+    "free_vram_gib": 14.51171875,
+    "ram_gib": 1.6680107116699219,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.7099591493606567,
+        "total": 0.7099591493606567,
+        "gradient_norm": 0.9877848625183105
+      },
+      {
+        "cls": 0.6687846779823303,
+        "total": 0.6687846779823303,
+        "gradient_norm": 0.6728902459144592
+      },
+      {
+        "cls": 0.6839193105697632,
+        "total": 0.6839193105697632,
+        "gradient_norm": 0.923142671585083
+      }
+    ]
+  },
+  "e1b5f9b156a84b1fa4bbba12227ec0a49f2157abe934c76a4d11f7900ffc8d82": {
+    "key": "e1b5f9b156a84b1fa4bbba12227ec0a49f2157abe934c76a4d11f7900ffc8d82",
+    "config": {
+      "model_id": "plain_moe",
+      "implementation_variant": "domain_blind_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "formal",
+      "batch_size": 32,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.04180183333422368,
+    "peak_allocated_gib": 0.24506759643554688,
+    "peak_reserved_gib": 0.2734375,
+    "free_vram_gib": 14.49609375,
+    "ram_gib": 1.7732696533203125,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6879616379737854,
+        "total": 0.6879616379737854,
+        "gradient_norm": 0.9407458305358887
+      },
+      {
+        "cls": 0.6663755178451538,
+        "total": 0.6663755178451538,
+        "gradient_norm": 0.8526831865310669
+      },
+      {
+        "cls": 0.6832013130187988,
+        "total": 0.6832013130187988,
+        "gradient_norm": 1.6170991659164429
+      }
+    ]
+  },
+  "a608cae03585f1d9001b14762a5e085caf04da3179491c3b97329951ffa7a33b": {
+    "key": "a608cae03585f1d9001b14762a5e085caf04da3179491c3b97329951ffa7a33b",
+    "config": {
+      "model_id": "eann_text",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "formal",
+      "batch_size": 32,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.023751300002913922,
+    "peak_allocated_gib": 0.09988546371459961,
+    "peak_reserved_gib": 0.140625,
+    "free_vram_gib": 14.62890625,
+    "ram_gib": 1.7538223266601562,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6933260560035706,
+        "domain_adv": 2.11458420753479,
+        "total": 0.9047845005989075,
+        "gradient_norm": 0.8820380568504333
+      },
+      {
+        "cls": 0.6737619042396545,
+        "domain_adv": 2.116835117340088,
+        "total": 0.8854454159736633,
+        "gradient_norm": 0.8653523325920105
+      },
+      {
+        "cls": 0.6999247074127197,
+        "domain_adv": 2.092628002166748,
+        "total": 0.9091874957084656,
+        "gradient_norm": 1.5329406261444092
+      }
+    ]
+  },
+  "6f6fd49e5960561e5549ccdd9a0296602045cd02f493f8980cbc86cf64f1f15c": {
+    "key": "6f6fd49e5960561e5549ccdd9a0296602045cd02f493f8980cbc86cf64f1f15c",
+    "config": {
+      "model_id": "vrex",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "formal",
+      "batch_size": 32,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.03133193333633244,
+    "peak_allocated_gib": 0.039443016052246094,
+    "peak_reserved_gib": 0.056640625,
+    "free_vram_gib": 14.712890625,
+    "ram_gib": 1.8731536865234375,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.7123568058013916,
+        "risk_variance": 0.003245169762521982,
+        "total": 0.7156019806861877,
+        "gradient_norm": 1.3454774618148804
+      },
+      {
+        "cls": 0.7272485494613647,
+        "risk_variance": 0.006277506705373526,
+        "total": 0.7335260510444641,
+        "gradient_norm": 2.274479389190674
+      },
+      {
+        "cls": 0.7073327898979187,
+        "risk_variance": 0.006627946626394987,
+        "total": 0.7139607071876526,
+        "gradient_norm": 1.566651463508606
+      }
+    ]
+  },
+  "525508091415d7b3c6c98cfeefb926250419731518b71df4f3ab6433ccaea3be": {
+    "key": "525508091415d7b3c6c98cfeefb926250419731518b71df4f3ab6433ccaea3be",
+    "config": {
+      "model_id": "groupdro",
+      "implementation_variant": "source_only_text_adaptation",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "formal",
+      "batch_size": 32,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.020982899994123727,
+    "peak_allocated_gib": 0.0394439697265625,
+    "peak_reserved_gib": 0.056640625,
+    "free_vram_gib": 14.712890625,
+    "ram_gib": 1.9044609069824219,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.7123568058013916,
+        "q": [
+          0.12497323751449585,
+          0.12503091990947723,
+          0.12505270540714264,
+          0.12502697110176086,
+          0.12500545382499695,
+          0.12482735514640808,
+          0.12500977516174316,
+          0.1250736266374588
+        ],
+        "total": 0.7123892307281494,
+        "gradient_norm": 1.0951623916625977
+      },
+      {
+        "cls": 0.7275927066802979,
+        "q": [
+          0.12480131536722183,
+          0.12501665949821472,
+          0.12513305246829987,
+          0.12518270313739777,
+          0.12489639222621918,
+          0.12482565641403198,
+          0.12509562075138092,
+          0.1250486671924591
+        ],
+        "total": 0.7276661396026611,
+        "gradient_norm": 1.7022279500961304
+      },
+      {
+        "cls": 0.707553505897522,
+        "q": [
+          0.12474547326564789,
+          0.12484860420227051,
+          0.1252097338438034,
+          0.12523330748081207,
+          0.12509363889694214,
+          0.12476906180381775,
+          0.12503302097320557,
+          0.12506715953350067
+        ],
+        "total": 0.7076321244239807,
+        "gradient_norm": 1.1471877098083496
+      }
+    ]
+  },
+  "f0ca11cc0e15d61e096b7e13e894aaa0e028a35b7917c1b5594e321f4c391860": {
+    "key": "f0ca11cc0e15d61e096b7e13e894aaa0e028a35b7917c1b5594e321f4c391860",
+    "config": {
+      "model_id": "cirm_fnd",
+      "implementation_variant": "proposed_v1",
+      "dataset": "weibo21",
+      "num_domains": 8,
+      "profile": "matched_frozen_v1",
+      "run_stage": "formal",
+      "batch_size": 32,
+      "max_length": 128,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_adv": 0.1,
+        "domain_specific": 0.1,
+        "prediction": 1.0,
+        "route": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+      "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.13327980000758544,
+    "peak_allocated_gib": 0.43738222122192383,
+    "peak_reserved_gib": 0.482421875,
+    "free_vram_gib": 14.28515625,
+    "ram_gib": 2.0469284057617188,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6919602155685425,
+        "domain_specific": 2.0868875980377197,
+        "domain_adv": 2.0801572799682617,
+        "prediction_delta": 0.0009352080523967743,
+        "route": 7.821339522706694e-07,
+        "prediction": 7.121539056242909e-07,
+        "specialization": -0.00026977062225341797,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.042246416211128235,
+        "mask_mean": 0.5690298080444336,
+        "mask_quantiles": [
+          0.5045164227485657,
+          0.5708128809928894,
+          0.6317468881607056
+        ],
+        "expert_mean": [
+          0.18032357096672058,
+          0.1941794753074646,
+          0.2247626632452011,
+          0.1772572249174118,
+          0.2234770655632019
+        ],
+        "sample_entropy": 1.603935956954956,
+        "batch_entropy": 1.6042057275772095,
+        "weighted_domain_specific": 0.20868876576423645,
+        "weighted_domain_adv": 0.20801572501659393,
+        "weighted_route": 7.821339522706694e-07,
+        "weighted_prediction": 7.121539056242909e-07,
+        "weighted_specialization": -2.6977061224897625e-06,
+        "total": 1.1086634397506714,
+        "gradient_norm": 0.49676749110221863
+      },
+      {
+        "cls": 0.6859874725341797,
+        "domain_specific": 2.0822455883026123,
+        "domain_adv": 2.077603578567505,
+        "prediction_delta": 0.0006743501871824265,
+        "route": 8.473331263303407e-07,
+        "prediction": 3.925019882444758e-07,
+        "specialization": -0.00033783912658691406,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04582343250513077,
+        "mask_mean": 0.5715051889419556,
+        "mask_quantiles": [
+          0.5021002292633057,
+          0.574388861656189,
+          0.6369628310203552
+        ],
+        "expert_mean": [
+          0.18530209362506866,
+          0.1961078941822052,
+          0.2234651893377304,
+          0.17908722162246704,
+          0.21603761613368988
+        ],
+        "sample_entropy": 1.6054224967956543,
+        "batch_entropy": 1.6057603359222412,
+        "weighted_domain_specific": 0.2082245647907257,
+        "weighted_domain_adv": 0.20776036381721497,
+        "weighted_route": 8.473331263303407e-07,
+        "weighted_prediction": 3.925019882444758e-07,
+        "weighted_specialization": -3.3783912840590347e-06,
+        "total": 1.1019701957702637,
+        "gradient_norm": 0.8584001064300537
+      },
+      {
+        "cls": 0.6786103248596191,
+        "domain_specific": 2.0778160095214844,
+        "domain_adv": 2.0775322914123535,
+        "prediction_delta": 0.0018790746107697487,
+        "route": 8.276338121504523e-07,
+        "prediction": 2.4332580323971342e-06,
+        "specialization": -0.00040435791015625,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04285372793674469,
+        "mask_mean": 0.5878618359565735,
+        "mask_quantiles": [
+          0.5161513686180115,
+          0.589396059513092,
+          0.6574721932411194
+        ],
+        "expert_mean": [
+          0.1819833666086197,
+          0.20521152019500732,
+          0.22180838882923126,
+          0.17685575783252716,
+          0.21414101123809814
+        ],
+        "sample_entropy": 1.6050987243652344,
+        "batch_entropy": 1.6055030822753906,
+        "weighted_domain_specific": 0.2077815979719162,
+        "weighted_domain_adv": 0.2077532261610031,
+        "weighted_route": 8.276338121504523e-07,
+        "weighted_prediction": 2.4332580323971342e-06,
+        "weighted_specialization": -4.0435788832837716e-06,
+        "total": 1.094144344329834,
+        "gradient_norm": 0.6324505805969238
+      }
+    ]
+  }
+}

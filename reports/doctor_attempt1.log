@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\course_files\mentor_group\graduate_paper\experiments\scripts\doctor.py", line 26, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\scripts\doctor.py", line 21, in main
+    scaler.scale(loss).backward(); scaler.unscale_(opt); assert all(torch.isfinite(v.grad).all() for v in model.parameters()); scaler.step(opt); scaler.update(); torch.cuda.synchronize(); vals.append(loss.item())
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

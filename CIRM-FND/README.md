@@ -1,0 +1,31 @@
+# CIRM-FND
+
+Implementation: proposed_v1. Not a paper-result reproduction.
+
+Train: `.venv/Scripts/python.exe CIRM-FND/train.py --config CIRM-FND/configs/smoke.yaml --device auto`
+
+Evaluation: `.venv/Scripts/python.exe scripts/evaluate_run.py --run-dir RUN_DIR --split source_val`
+
+See reports/REPRODUCIBILITY_MATRIX.csv for actual verification status.
+
+## 本次实际验收
+
+实现：`proposed_v1`；协议：`weibo21_lodo_v1`；真实 smoke 和独立 reload：True。
+
+Checkpoint：`CIRM-FND\outputs\weibo21\weibo21_lodo_v1\politics\matched_frozen_v1\smoke\2021\20261108T174306485302\best.pt`
+
+日志：`reports\queues\smoke_core_weibo21\0007.log`
+
+已执行命令：
+
+```powershell
+D:\course_files\mentor_group\graduate_paper\experiments\.venv\Scripts\python.exe D:\course_files\mentor_group\graduate_paper\experiments\CIRM-FND\train.py --config D:\course_files\mentor_group\graduate_paper\experiments\reports\queues\smoke_core_weibo21\0007_cirm_fnd_politics_2021.yaml --device auto
+```
+
+当前代码兼容性复查：
+
+```powershell
+.venv/Scripts/python.exe scripts/evaluate_run.py --run-dir "D:\course_files\mentor_group\graduate_paper\experiments\CIRM-FND\outputs\weibo21\weibo21_lodo_v1\politics\matched_frozen_v1\smoke\2021\20261108T174306485302" --reload-check --allow-code-change
+```
+
+正式结果尚未运行；本次 smoke 不属于原论文结果复现。

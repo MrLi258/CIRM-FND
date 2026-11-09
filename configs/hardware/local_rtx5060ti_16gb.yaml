@@ -1,0 +1,21 @@
+hardware_profile: local_rtx5060ti_16gb
+expected_gpu_name: NVIDIA GeForce RTX 5060 Ti
+max_concurrent_trainers: 1
+gpu_peak_reserved_soft_limit_gib: 12
+gpu_free_headroom_gib: 2
+cpu_num_threads: 6
+num_workers_smoke: 0
+host_process_memory_soft_limit_gib: 12
+host_available_headroom_gib: 6
+project_disk_soft_limit_gib: 60
+disk_free_floor_gib: 25
+feature_cache_soft_limit_gib: 12
+active_checkpoints_soft_limit_gib: 25
+encoder_extract_batch_start: 16
+frozen_smoke_logical_batch_target: 16
+frozen_formal_logical_batch_target: 32
+finetune_logical_batch_target: 8
+gradient_accumulation_steps: 1
+frozen_compute_dtype: float32
+encoder_cache_storage_dtype: float16
+finetune_amp_preference: bf16_after_probe

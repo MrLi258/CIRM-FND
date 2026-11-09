@@ -1,0 +1,1692 @@
+{
+  "passed": true,
+  "target_accessed": false,
+  "compute_dtype": "float32",
+  "cache_mode": "frozen_token_fp16_storage",
+  "runs": [
+    {
+      "model_id": "erm",
+      "dataset": "weibo21",
+      "outer_target": "politics",
+      "source_train_n": 6334,
+      "source_val_n": 1583,
+      "stages": [
+        {
+          "stage": "joint",
+          "key": "f6d2af0b486965a0c7aa5eb132e9fb6fa255baf574c156eb81f5642c3941b5f8",
+          "config": {
+            "model_id": "erm",
+            "implementation_variant": "source_only_text_adaptation",
+            "dataset": "weibo21",
+            "num_domains": 8,
+            "profile": "matched_frozen_v1",
+            "run_stage": "formal",
+            "batch_size": 32,
+            "max_length": 128,
+            "compute_dtype": "float32",
+            "cache_mode": "frozen_token",
+            "h": 768,
+            "loss": {
+              "domain_adv": 0.1,
+              "domain_specific": 0.1,
+              "prediction": 1.0,
+              "route": 1.0,
+              "specialization": 0.01
+            },
+            "ablation": null,
+            "torch": "2.7.1+cu128",
+            "gpu": "cuda:0",
+            "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+            "encoder": {
+              "repo": "hfl/chinese-roberta-wwm-ext",
+              "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+              "path": "pretrained\\zh",
+              "assets": {
+                "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+                "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+                "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+                "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+                "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+                "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+              }
+            },
+            "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+            "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+          },
+          "steps": 3,
+          "seconds_per_step": 0.06298173333440597,
+          "peak_allocated_gib": 0.039443016052246094,
+          "peak_reserved_gib": 0.056640625,
+          "free_vram_gib": 14.716796875,
+          "ram_gib": 1.3181610107421875,
+          "passed": true,
+          "batch_size": 32,
+          "compute_dtype": "float32",
+          "cache_mode": "frozen_token",
+          "logs": [
+            {
+              "cls": 0.7123568058013916,
+              "total": 0.7123568058013916,
+              "gradient_norm": 1.0939576625823975
+            },
+            {
+              "cls": 0.7276179790496826,
+              "total": 0.7276179790496826,
+              "gradient_norm": 1.6990501880645752
+            },
+            {
+              "cls": 0.7075557112693787,
+              "total": 0.7075557112693787,
+              "gradient_norm": 1.1444275379180908
+            }
+          ],
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "source_validation_seconds": 0.5711230000015348,
+      "checkpoint_save_seconds": 0.0013077000039629638,
+      "checkpoint_load_seconds": 0.00857399997767061,
+      "checkpoint_bytes": 44251,
+      "estimated_max_epoch20_optimization_seconds": 249.40766400424766,
+      "estimated_20_validation_seconds": 11.422460000030696,
+      "estimated_40_checkpoint_seconds": 0.05230800015851855,
+      "estimated_training_validation_checkpoint_seconds": 260.88243200443685,
+      "notes": "Estimate for this source fold only, no early stopping; excludes cold download/extraction, multistage assets/merge and startup; each formal run re-calibrates exact config. Three-step timing probes are not formal training. No target scores read."
+    },
+    {
+      "model_id": "textcnn",
+      "dataset": "weibo21",
+      "outer_target": "politics",
+      "source_train_n": 6334,
+      "source_val_n": 1583,
+      "stages": [
+        {
+          "stage": "joint",
+          "key": "48f90b83f649febb611b231434013c37f0cd2644b2b038002fac7028a082fd53",
+          "config": {
+            "model_id": "textcnn",
+            "implementation_variant": "source_only_text_adaptation",
+            "dataset": "weibo21",
+            "num_domains": 8,
+            "profile": "matched_frozen_v1",
+            "run_stage": "formal",
+            "batch_size": 32,
+            "max_length": 128,
+            "compute_dtype": "float32",
+            "cache_mode": "frozen_token",
+            "h": 768,
+            "loss": {
+              "domain_adv": 0.1,
+              "domain_specific": 0.1,
+              "prediction": 1.0,
+              "route": 1.0,
+              "specialization": 0.01
+            },
+            "ablation": null,
+            "torch": "2.7.1+cu128",
+            "gpu": "cuda:0",
+            "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+            "encoder": {
+              "repo": "hfl/chinese-roberta-wwm-ext",
+              "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+              "path": "pretrained\\zh",
+              "assets": {
+                "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+                "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+                "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+                "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+                "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+                "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+              }
+            },
+            "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+            "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+          },
+          "steps": 3,
+          "seconds_per_step": 0.05451600001348803,
+          "peak_allocated_gib": 0.09523391723632812,
+          "peak_reserved_gib": 0.13671875,
+          "free_vram_gib": 14.6328125,
+          "ram_gib": 1.6183052062988281,
+          "passed": true,
+          "batch_size": 32,
+          "compute_dtype": "float32",
+          "cache_mode": "frozen_token",
+          "logs": [
+            {
+              "cls": 0.7113149762153625,
+              "total": 0.7113149762153625,
+              "gradient_norm": 3.0138747692108154
+            },
+            {
+              "cls": 0.760151207447052,
+              "total": 0.760151207447052,
+              "gradient_norm": 4.857085227966309
+            },
+            {
+              "cls": 0.6731094121932983,
+              "total": 0.6731094121932983,
+              "gradient_norm": 2.577495574951172
+            }
+          ],
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "source_validation_seconds": 0.6832509000087157,
+      "checkpoint_save_seconds": 0.006999500037636608,
+      "checkpoint_load_seconds": 0.008761000004597008,
+      "checkpoint_bytes": 12438291,
+      "estimated_max_epoch20_optimization_seconds": 215.88336005341262,
+      "estimated_20_validation_seconds": 13.665018000174314,
+      "estimated_40_checkpoint_seconds": 0.2799800015054643,
+      "estimated_training_validation_checkpoint_seconds": 229.8283580550924,
+      "notes": "Estimate for this source fold only, no early stopping; excludes cold download/extraction, multistage assets/merge and startup; each formal run re-calibrates exact config. Three-step timing probes are not formal training. No target scores read."
+    },
+    {
+      "model_id": "bigru",
+      "dataset": "weibo21",
+      "outer_target": "politics",
+      "source_train_n": 6334,
+      "source_val_n": 1583,
+      "stages": [
+        {
+          "stage": "joint",
+          "key": "a8b1d39e1f2d0612c1664b010e9e395cae6d03f9b27a83882fb1ed148c077889",
+          "config": {
+            "model_id": "bigru",
+            "implementation_variant": "source_only_text_adaptation",
+            "dataset": "weibo21",
+            "num_domains": 8,
+            "profile": "matched_frozen_v1",
+            "run_stage": "formal",
+            "batch_size": 32,
+            "max_length": 128,
+            "compute_dtype": "float32",
+            "cache_mode": "frozen_token",
+            "h": 768,
+            "loss": {
+              "domain_adv": 0.1,
+              "domain_specific": 0.1,
+              "prediction": 1.0,
+              "route": 1.0,
+              "specialization": 0.01
+            },
+            "ablation": null,
+            "torch": "2.7.1+cu128",
+            "gpu": "cuda:0",
+            "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+            "encoder": {
+              "repo": "hfl/chinese-roberta-wwm-ext",
+              "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+              "path": "pretrained\\zh",
+              "assets": {
+                "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+                "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+                "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+                "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+                "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+                "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+              }
+            },
+            "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+            "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+          },
+          "steps": 3,
+          "seconds_per_step": 0.030843599990475923,
+          "peak_allocated_gib": 0.1835169792175293,
+          "peak_reserved_gib": 0.2578125,
+          "free_vram_gib": 14.51171875,
+          "ram_gib": 1.6680107116699219,
+          "passed": true,
+          "batch_size": 32,
+          "compute_dtype": "float32",
+          "cache_mode": "frozen_token",
+          "logs": [
+            {
+              "cls": 0.7099591493606567,
+              "total": 0.7099591493606567,
+              "gradient_norm": 0.9877848625183105
+            },
+            {
+              "cls": 0.6687846779823303,
+              "total": 0.6687846779823303,
+              "gradient_norm": 0.6728902459144592
+            },
+            {
+              "cls": 0.6839193105697632,
+              "total": 0.6839193105697632,
+              "gradient_norm": 0.923142671585083
+            }
+          ],
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "source_validation_seconds": 1.109448999981396,
+      "checkpoint_save_seconds": 0.009899399999994785,
+      "checkpoint_load_seconds": 0.011262900021392852,
+      "checkpoint_bytes": 18958558,
+      "estimated_max_epoch20_optimization_seconds": 122.14065596228465,
+      "estimated_20_validation_seconds": 22.188979999627918,
+      "estimated_40_checkpoint_seconds": 0.3959759999997914,
+      "estimated_training_validation_checkpoint_seconds": 144.72561196191236,
+      "notes": "Estimate for this source fold only, no early stopping; excludes cold download/extraction, multistage assets/merge and startup; each formal run re-calibrates exact config. Three-step timing probes are not formal training. No target scores read."
+    },
+    {
+      "model_id": "plain_moe",
+      "dataset": "weibo21",
+      "outer_target": "politics",
+      "source_train_n": 6334,
+      "source_val_n": 1583,
+      "stages": [
+        {
+          "stage": "joint",
+          "key": "e1b5f9b156a84b1fa4bbba12227ec0a49f2157abe934c76a4d11f7900ffc8d82",
+          "config": {
+            "model_id": "plain_moe",
+            "implementation_variant": "domain_blind_adaptation",
+            "dataset": "weibo21",
+            "num_domains": 8,
+            "profile": "matched_frozen_v1",
+            "run_stage": "formal",
+            "batch_size": 32,
+            "max_length": 128,
+            "compute_dtype": "float32",
+            "cache_mode": "frozen_token",
+            "h": 768,
+            "loss": {
+              "domain_adv": 0.1,
+              "domain_specific": 0.1,
+              "prediction": 1.0,
+              "route": 1.0,
+              "specialization": 0.01
+            },
+            "ablation": null,
+            "torch": "2.7.1+cu128",
+            "gpu": "cuda:0",
+            "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+            "encoder": {
+              "repo": "hfl/chinese-roberta-wwm-ext",
+              "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+              "path": "pretrained\\zh",
+              "assets": {
+                "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+                "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+                "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+                "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+                "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+                "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+              }
+            },
+            "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+            "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+          },
+          "steps": 3,
+          "seconds_per_step": 0.04180183333422368,
+          "peak_allocated_gib": 0.24506759643554688,
+          "peak_reserved_gib": 0.2734375,
+          "free_vram_gib": 14.49609375,
+          "ram_gib": 1.7732696533203125,
+          "passed": true,
+          "batch_size": 32,
+          "compute_dtype": "float32",
+          "cache_mode": "frozen_token",
+          "logs": [
+            {
+              "cls": 0.6879616379737854,
+              "total": 0.6879616379737854,
+              "gradient_norm": 0.9407458305358887
+            },
+            {
+              "cls": 0.6663755178451538,
+              "total": 0.6663755178451538,
+              "gradient_norm": 0.8526831865310669
+            },
+            {
+              "cls": 0.6832013130187988,
+              "total": 0.6832013130187988,
+              "gradient_norm": 1.6170991659164429
+            }
+          ],
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "source_validation_seconds": 1.1455678999773227,
+      "checkpoint_save_seconds": 0.032766500022262335,
+      "checkpoint_load_seconds": 0.023087299952749163,
+      "checkpoint_bytes": 63229155,
+      "estimated_max_epoch20_optimization_seconds": 165.53526000352576,
+      "estimated_20_validation_seconds": 22.911357999546453,
+      "estimated_40_checkpoint_seconds": 1.3106600008904934,
+      "estimated_training_validation_checkpoint_seconds": 189.7572780039627,
+      "notes": "Estimate for this source fold only, no early stopping; excludes cold download/extraction, multistage assets/merge and startup; each formal run re-calibrates exact config. Three-step timing probes are not formal training. No target scores read."
+    },
+    {
+      "model_id": "eann_text",
+      "dataset": "weibo21",
+      "outer_target": "politics",
+      "source_train_n": 6334,
+      "source_val_n": 1583,
+      "stages": [
+        {
+          "stage": "joint",
+          "key": "a608cae03585f1d9001b14762a5e085caf04da3179491c3b97329951ffa7a33b",
+          "config": {
+            "model_id": "eann_text",
+            "implementation_variant": "source_only_text_adaptation",
+            "dataset": "weibo21",
+            "num_domains": 8,
+            "profile": "matched_frozen_v1",
+            "run_stage": "formal",
+            "batch_size": 32,
+            "max_length": 128,
+            "compute_dtype": "float32",
+            "cache_mode": "frozen_token",
+            "h": 768,
+            "loss": {
+              "domain_adv": 0.1,
+              "domain_specific": 0.1,
+              "prediction": 1.0,
+              "route": 1.0,
+              "specialization": 0.01
+            },
+            "ablation": null,
+            "torch": "2.7.1+cu128",
+            "gpu": "cuda:0",
+            "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+            "encoder": {
+              "repo": "hfl/chinese-roberta-wwm-ext",
+              "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+              "path": "pretrained\\zh",
+              "assets": {
+                "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+                "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+                "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+                "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+                "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+                "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+              }
+            },
+            "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+            "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+          },
+          "steps": 3,
+          "seconds_per_step": 0.023751300002913922,
+          "peak_allocated_gib": 0.09988546371459961,
+          "peak_reserved_gib": 0.140625,
+          "free_vram_gib": 14.62890625,
+          "ram_gib": 1.7538223266601562,
+          "passed": true,
+          "batch_size": 32,
+          "compute_dtype": "float32",
+          "cache_mode": "frozen_token",
+          "logs": [
+            {
+              "cls": 0.6933260560035706,
+              "domain_adv": 2.11458420753479,
+              "total": 0.9047845005989075,
+              "gradient_norm": 0.8820380568504333
+            },
+            {
+              "cls": 0.6737619042396545,
+              "domain_adv": 2.116835117340088,
+              "total": 0.8854454159736633,
+              "gradient_norm": 0.8653523325920105
+            },
+            {
+              "cls": 0.6999247074127197,
+              "domain_adv": 2.092628002166748,
+              "total": 0.9091874957084656,
+              "gradient_norm": 1.5329406261444092
+            }
+          ],
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "source_validation_seconds": 0.7191413000109605,
+      "checkpoint_save_seconds": 0.009304000006522983,
+      "checkpoint_load_seconds": 0.020052600011695176,
+      "checkpoint_bytes": 15439835,
+      "estimated_max_epoch20_optimization_seconds": 94.05514801153913,
+      "estimated_20_validation_seconds": 14.382826000219211,
+      "estimated_40_checkpoint_seconds": 0.37216000026091933,
+      "estimated_training_validation_checkpoint_seconds": 108.81013401201926,
+      "notes": "Estimate for this source fold only, no early stopping; excludes cold download/extraction, multistage assets/merge and startup; each formal run re-calibrates exact config. Three-step timing probes are not formal training. No target scores read."
+    },
+    {
+      "model_id": "vrex",
+      "dataset": "weibo21",
+      "outer_target": "politics",
+      "source_train_n": 6334,
+      "source_val_n": 1583,
+      "stages": [
+        {
+          "stage": "joint",
+          "key": "6f6fd49e5960561e5549ccdd9a0296602045cd02f493f8980cbc86cf64f1f15c",
+          "config": {
+            "model_id": "vrex",
+            "implementation_variant": "source_only_text_adaptation",
+            "dataset": "weibo21",
+            "num_domains": 8,
+            "profile": "matched_frozen_v1",
+            "run_stage": "formal",
+            "batch_size": 32,
+            "max_length": 128,
+            "compute_dtype": "float32",
+            "cache_mode": "frozen_token",
+            "h": 768,
+            "loss": {
+              "domain_adv": 0.1,
+              "domain_specific": 0.1,
+              "prediction": 1.0,
+              "route": 1.0,
+              "specialization": 0.01
+            },
+            "ablation": null,
+            "torch": "2.7.1+cu128",
+            "gpu": "cuda:0",
+            "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+            "encoder": {
+              "repo": "hfl/chinese-roberta-wwm-ext",
+              "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+              "path": "pretrained\\zh",
+              "assets": {
+                "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+                "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+                "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+                "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+                "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+                "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+              }
+            },
+            "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+            "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+          },
+          "steps": 3,
+          "seconds_per_step": 0.03133193333633244,
+          "peak_allocated_gib": 0.039443016052246094,
+          "peak_reserved_gib": 0.056640625,
+          "free_vram_gib": 14.712890625,
+          "ram_gib": 1.8731536865234375,
+          "passed": true,
+          "batch_size": 32,
+          "compute_dtype": "float32",
+          "cache_mode": "frozen_token",
+          "logs": [
+            {
+              "cls": 0.7123568058013916,
+              "risk_variance": 0.003245169762521982,
+              "total": 0.7156019806861877,
+              "gradient_norm": 1.3454774618148804
+            },
+            {
+              "cls": 0.7272485494613647,
+              "risk_variance": 0.006277506705373526,
+              "total": 0.7335260510444641,
+              "gradient_norm": 2.274479389190674
+            },
+            {
+              "cls": 0.7073327898979187,
+              "risk_variance": 0.006627946626394987,
+              "total": 0.7139607071876526,
+              "gradient_norm": 1.566651463508606
+            }
+          ],
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "source_validation_seconds": 0.5867308999877423,
+      "checkpoint_save_seconds": 0.0011440999805927277,
+      "checkpoint_load_seconds": 0.007715400017332286,
+      "checkpoint_bytes": 44251,
+      "estimated_max_epoch20_optimization_seconds": 124.07445601187646,
+      "estimated_20_validation_seconds": 11.734617999754846,
+      "estimated_40_checkpoint_seconds": 0.045763999223709106,
+      "estimated_training_validation_checkpoint_seconds": 135.85483801085502,
+      "notes": "Estimate for this source fold only, no early stopping; excludes cold download/extraction, multistage assets/merge and startup; each formal run re-calibrates exact config. Three-step timing probes are not formal training. No target scores read."
+    },
+    {
+      "model_id": "groupdro",
+      "dataset": "weibo21",
+      "outer_target": "politics",
+      "source_train_n": 6334,
+      "source_val_n": 1583,
+      "stages": [
+        {
+          "stage": "joint",
+          "key": "525508091415d7b3c6c98cfeefb926250419731518b71df4f3ab6433ccaea3be",
+          "config": {
+            "model_id": "groupdro",
+            "implementation_variant": "source_only_text_adaptation",
+            "dataset": "weibo21",
+            "num_domains": 8,
+            "profile": "matched_frozen_v1",
+            "run_stage": "formal",
+            "batch_size": 32,
+            "max_length": 128,
+            "compute_dtype": "float32",
+            "cache_mode": "frozen_token",
+            "h": 768,
+            "loss": {
+              "domain_adv": 0.1,
+              "domain_specific": 0.1,
+              "prediction": 1.0,
+              "route": 1.0,
+              "specialization": 0.01
+            },
+            "ablation": null,
+            "torch": "2.7.1+cu128",
+            "gpu": "cuda:0",
+            "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+            "encoder": {
+              "repo": "hfl/chinese-roberta-wwm-ext",
+              "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+              "path": "pretrained\\zh",
+              "assets": {
+                "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+                "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+                "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+                "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+                "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+                "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+              }
+            },
+            "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+            "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+          },
+          "steps": 3,
+          "seconds_per_step": 0.020982899994123727,
+          "peak_allocated_gib": 0.0394439697265625,
+          "peak_reserved_gib": 0.056640625,
+          "free_vram_gib": 14.712890625,
+          "ram_gib": 1.9044609069824219,
+          "passed": true,
+          "batch_size": 32,
+          "compute_dtype": "float32",
+          "cache_mode": "frozen_token",
+          "logs": [
+            {
+              "cls": 0.7123568058013916,
+              "q": [
+                0.12497323751449585,
+                0.12503091990947723,
+                0.12505270540714264,
+                0.12502697110176086,
+                0.12500545382499695,
+                0.12482735514640808,
+                0.12500977516174316,
+                0.1250736266374588
+              ],
+              "total": 0.7123892307281494,
+              "gradient_norm": 1.0951623916625977
+            },
+            {
+              "cls": 0.7275927066802979,
+              "q": [
+                0.12480131536722183,
+                0.12501665949821472,
+                0.12513305246829987,
+                0.12518270313739777,
+                0.12489639222621918,
+                0.12482565641403198,
+                0.12509562075138092,
+                0.1250486671924591
+              ],
+              "total": 0.7276661396026611,
+              "gradient_norm": 1.7022279500961304
+            },
+            {
+              "cls": 0.707553505897522,
+              "q": [
+                0.12474547326564789,
+                0.12484860420227051,
+                0.1252097338438034,
+                0.12523330748081207,
+                0.12509363889694214,
+                0.12476906180381775,
+                0.12503302097320557,
+                0.12506715953350067
+              ],
+              "total": 0.7076321244239807,
+              "gradient_norm": 1.1471877098083496
+            }
+          ],
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "source_validation_seconds": 0.6108792999875732,
+      "checkpoint_save_seconds": 0.0009032999514602125,
+      "checkpoint_load_seconds": 0.007856100040953606,
+      "checkpoint_bytes": 44502,
+      "estimated_max_epoch20_optimization_seconds": 83.09228397672996,
+      "estimated_20_validation_seconds": 12.217585999751464,
+      "estimated_40_checkpoint_seconds": 0.0361319980584085,
+      "estimated_training_validation_checkpoint_seconds": 95.34600197453983,
+      "notes": "Estimate for this source fold only, no early stopping; excludes cold download/extraction, multistage assets/merge and startup; each formal run re-calibrates exact config. Three-step timing probes are not formal training. No target scores read."
+    },
+    {
+      "model_id": "cirm_fnd",
+      "dataset": "weibo21",
+      "outer_target": "politics",
+      "source_train_n": 6334,
+      "source_val_n": 1583,
+      "stages": [
+        {
+          "stage": "joint",
+          "key": "f0ca11cc0e15d61e096b7e13e894aaa0e028a35b7917c1b5594e321f4c391860",
+          "config": {
+            "model_id": "cirm_fnd",
+            "implementation_variant": "proposed_v1",
+            "dataset": "weibo21",
+            "num_domains": 8,
+            "profile": "matched_frozen_v1",
+            "run_stage": "formal",
+            "batch_size": 32,
+            "max_length": 128,
+            "compute_dtype": "float32",
+            "cache_mode": "frozen_token",
+            "h": 768,
+            "loss": {
+              "domain_adv": 0.1,
+              "domain_specific": 0.1,
+              "prediction": 1.0,
+              "route": 1.0,
+              "specialization": 0.01
+            },
+            "ablation": null,
+            "torch": "2.7.1+cu128",
+            "gpu": "cuda:0",
+            "code_hash": "f3c9bf8f3909cc7ee039bccdece17cd1be1a9fc9de84131448f9b1b9ceca1a4c",
+            "encoder": {
+              "repo": "hfl/chinese-roberta-wwm-ext",
+              "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+              "path": "pretrained\\zh",
+              "assets": {
+                "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+                "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+                "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+                "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+                "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+                "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+              }
+            },
+            "split_manifest_hash": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+            "source_ids_hash": "eb342c384e043ab096fbd5180546ece1ae89348cb86744d734f9cdb965866558"
+          },
+          "steps": 3,
+          "seconds_per_step": 0.13327980000758544,
+          "peak_allocated_gib": 0.43738222122192383,
+          "peak_reserved_gib": 0.482421875,
+          "free_vram_gib": 14.28515625,
+          "ram_gib": 2.0469284057617188,
+          "passed": true,
+          "batch_size": 32,
+          "compute_dtype": "float32",
+          "cache_mode": "frozen_token",
+          "logs": [
+            {
+              "cls": 0.6919602155685425,
+              "domain_specific": 2.0868875980377197,
+              "domain_adv": 2.0801572799682617,
+              "prediction_delta": 0.0009352080523967743,
+              "route": 7.821339522706694e-07,
+              "prediction": 7.121539056242909e-07,
+              "specialization": -0.00026977062225341797,
+              "donor_ratio": 1.0,
+              "perturb_relative": 0.042246416211128235,
+              "mask_mean": 0.5690298080444336,
+              "mask_quantiles": [
+                0.5045164227485657,
+                0.5708128809928894,
+                0.6317468881607056
+              ],
+              "expert_mean": [
+                0.18032357096672058,
+                0.1941794753074646,
+                0.2247626632452011,
+                0.1772572249174118,
+                0.2234770655632019
+              ],
+              "sample_entropy": 1.603935956954956,
+              "batch_entropy": 1.6042057275772095,
+              "weighted_domain_specific": 0.20868876576423645,
+              "weighted_domain_adv": 0.20801572501659393,
+              "weighted_route": 7.821339522706694e-07,
+              "weighted_prediction": 7.121539056242909e-07,
+              "weighted_specialization": -2.6977061224897625e-06,
+              "total": 1.1086634397506714,
+              "gradient_norm": 0.49676749110221863
+            },
+            {
+              "cls": 0.6859874725341797,
+              "domain_specific": 2.0822455883026123,
+              "domain_adv": 2.077603578567505,
+              "prediction_delta": 0.0006743501871824265,
+              "route": 8.473331263303407e-07,
+              "prediction": 3.925019882444758e-07,
+              "specialization": -0.00033783912658691406,
+              "donor_ratio": 1.0,
+              "perturb_relative": 0.04582343250513077,
+              "mask_mean": 0.5715051889419556,
+              "mask_quantiles": [
+                0.5021002292633057,
+                0.574388861656189,
+                0.6369628310203552
+              ],
+              "expert_mean": [
+                0.18530209362506866,
+                0.1961078941822052,
+                0.2234651893377304,
+                0.17908722162246704,
+                0.21603761613368988
+              ],
+              "sample_entropy": 1.6054224967956543,
+              "batch_entropy": 1.6057603359222412,
+              "weighted_domain_specific": 0.2082245647907257,
+              "weighted_domain_adv": 0.20776036381721497,
+              "weighted_route": 8.473331263303407e-07,
+              "weighted_prediction": 3.925019882444758e-07,
+              "weighted_specialization": -3.3783912840590347e-06,
+              "total": 1.1019701957702637,
+              "gradient_norm": 0.8584001064300537
+            },
+            {
+              "cls": 0.6786103248596191,
+              "domain_specific": 2.0778160095214844,
+              "domain_adv": 2.0775322914123535,
+              "prediction_delta": 0.0018790746107697487,
+              "route": 8.276338121504523e-07,
+              "prediction": 2.4332580323971342e-06,
+              "specialization": -0.00040435791015625,
+              "donor_ratio": 1.0,
+              "perturb_relative": 0.04285372793674469,
+              "mask_mean": 0.5878618359565735,
+              "mask_quantiles": [
+                0.5161513686180115,
+                0.589396059513092,
+                0.6574721932411194
+              ],
+              "expert_mean": [
+                0.1819833666086197,
+                0.20521152019500732,
+                0.22180838882923126,
+                0.17685575783252716,
+                0.21414101123809814
+              ],
+              "sample_entropy": 1.6050987243652344,
+              "batch_entropy": 1.6055030822753906,
+              "weighted_domain_specific": 0.2077815979719162,
+              "weighted_domain_adv": 0.2077532261610031,
+              "weighted_route": 8.276338121504523e-07,
+              "weighted_prediction": 2.4332580323971342e-06,
+              "weighted_specialization": -4.0435788832837716e-06,
+              "total": 1.094144344329834,
+              "gradient_norm": 0.6324505805969238
+            }
+          ],
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "source_validation_seconds": 1.3125827999901958,
+      "checkpoint_save_seconds": 0.03465739998500794,
+      "checkpoint_load_seconds": 0.02423780004028231,
+      "checkpoint_bytes": 66810595,
+      "estimated_max_epoch20_optimization_seconds": 527.7880080300383,
+      "estimated_20_validation_seconds": 26.251655999803916,
+      "estimated_40_checkpoint_seconds": 1.3862959994003177,
+      "estimated_training_validation_checkpoint_seconds": 555.4259600292426,
+      "notes": "Estimate for this source fold only, no early stopping; excludes cold download/extraction, multistage assets/merge and startup; each formal run re-calibrates exact config. Three-step timing probes are not formal training. No target scores read."
+    },
+    {
+      "model_id": "dear",
+      "dataset": "weibo21",
+      "outer_target": "politics",
+      "source_train_n": 6334,
+      "source_val_n": 1583,
+      "stages": [
+        {
+          "stage": "representation_cp",
+          "steps": 3,
+          "batch_size": 32,
+          "seconds_per_step": 0.022865466657094657,
+          "peak_allocated_gib": 0.04355907440185547,
+          "peak_reserved_gib": 0.05078125,
+          "free_vram_gib": 14.716796875,
+          "ram_gib": 2.004077911376953,
+          "maximum_epoch20_steps": 3960,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "refinement",
+          "steps": 3,
+          "batch_size": 32,
+          "seconds_per_step": 0.014455366666273525,
+          "peak_allocated_gib": 0.039411067962646484,
+          "peak_reserved_gib": 0.048828125,
+          "free_vram_gib": 14.71875,
+          "ram_gib": 2.004161834716797,
+          "maximum_epoch20_steps": 3960,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        }
+      ],
+      "source_validation_seconds": 0.6457836999907158,
+      "checkpoint_save_seconds": 0.0019789999932982028,
+      "checkpoint_load_seconds": 0.007709900033660233,
+      "checkpoint_bytes": 1361709,
+      "estimated_max_epoch20_optimization_seconds": 147.790499960538,
+      "estimated_20_validation_seconds": 12.915673999814317,
+      "estimated_40_checkpoint_seconds": 0.07915999973192811,
+      "estimated_training_validation_checkpoint_seconds": 160.78533396008424,
+      "notes": "Estimate for this source fold only, no early stopping; excludes cold download/extraction, multistage assets/merge and startup; each formal run re-calibrates exact config. Three-step timing probes are not formal training. No target scores read."
+    },
+    {
+      "model_id": "mermaid",
+      "dataset": "weibo21",
+      "outer_target": "politics",
+      "source_train_n": 6334,
+      "source_val_n": 1583,
+      "stages": [
+        {
+          "stage": "base_0",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.03565403334020326,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.122028350830078,
+          "maximum_epoch20_steps": 380,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "base_1",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009904799982905388,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.122112274169922,
+          "maximum_epoch20_steps": 240,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "base_2",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.06835620000492781,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1017303466796875,
+          "maximum_epoch20_steps": 700,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "base_3",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.04716823333486294,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.102191925048828,
+          "maximum_epoch20_steps": 640,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "base_4",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.047566066651294626,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0935134887695312,
+          "maximum_epoch20_steps": 480,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "base_5",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.00939260000207772,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0996780395507812,
+          "maximum_epoch20_steps": 160,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "base_6",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008491666677097479,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0998916625976562,
+          "maximum_epoch20_steps": 120,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "base_7",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.07208266668021679,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1000938415527344,
+          "maximum_epoch20_steps": 1280,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_0_1",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.00942090000413979,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1002578735351562,
+          "maximum_epoch20_steps": 240,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_0_2",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.05040936666773632,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0945892333984375,
+          "maximum_epoch20_steps": 700,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_0_3",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.059909033336831875,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0921707153320312,
+          "maximum_epoch20_steps": 640,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_0_4",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.03940223332028836,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0985488891601562,
+          "maximum_epoch20_steps": 480,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_0_5",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009217133338097483,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0988426208496094,
+          "maximum_epoch20_steps": 160,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_0_6",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008652799995616078,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0991744995117188,
+          "maximum_epoch20_steps": 120,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_0_7",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.07037569999617214,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0995330810546875,
+          "maximum_epoch20_steps": 1280,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_1_0",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.036591200002779566,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0996360778808594,
+          "maximum_epoch20_steps": 380,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_1_2",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008948166660654048,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.099853515625,
+          "maximum_epoch20_steps": 700,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_1_3",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.00865146667153264,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0999832153320312,
+          "maximum_epoch20_steps": 640,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_1_4",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009334533339521537,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.100055694580078,
+          "maximum_epoch20_steps": 480,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_1_5",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008638066666511198,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1001319885253906,
+          "maximum_epoch20_steps": 160,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_1_6",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.00989253333924959,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1001930236816406,
+          "maximum_epoch20_steps": 120,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_1_7",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009458633333755037,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.100231170654297,
+          "maximum_epoch20_steps": 1280,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_2_0",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008919899992179126,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.100311279296875,
+          "maximum_epoch20_steps": 380,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_2_1",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.00940226666474094,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1003646850585938,
+          "maximum_epoch20_steps": 240,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_2_3",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008978200009247908,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1003990173339844,
+          "maximum_epoch20_steps": 640,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_2_4",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008984666666947305,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1004409790039062,
+          "maximum_epoch20_steps": 480,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_2_5",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.00866016666016852,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1004905700683594,
+          "maximum_epoch20_steps": 160,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_2_6",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009027833332462857,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1005287170410156,
+          "maximum_epoch20_steps": 120,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_2_7",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008689200001147887,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0976295471191406,
+          "maximum_epoch20_steps": 1280,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_3_0",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008600399984667698,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0981788635253906,
+          "maximum_epoch20_steps": 380,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_3_1",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008355933338558922,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.098499298095703,
+          "maximum_epoch20_steps": 240,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_3_2",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009139933332335204,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0988388061523438,
+          "maximum_epoch20_steps": 700,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_3_4",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008484333346132189,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0990524291992188,
+          "maximum_epoch20_steps": 480,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_3_5",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009261033323127776,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0991744995117188,
+          "maximum_epoch20_steps": 160,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_3_6",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009059733323131999,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0993690490722656,
+          "maximum_epoch20_steps": 120,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_3_7",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008461199991870672,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0995025634765625,
+          "maximum_epoch20_steps": 1280,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_4_0",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.00921469998623555,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.099590301513672,
+          "maximum_epoch20_steps": 380,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_4_1",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.00924130001415809,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0996551513671875,
+          "maximum_epoch20_steps": 240,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_4_2",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008333266654517502,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0997390747070312,
+          "maximum_epoch20_steps": 700,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_4_3",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009706000001945844,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0998573303222656,
+          "maximum_epoch20_steps": 640,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_4_5",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009088000011009475,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0998878479003906,
+          "maximum_epoch20_steps": 160,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_4_6",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.00905196665553376,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.099933624267578,
+          "maximum_epoch20_steps": 120,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_4_7",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008999499996813634,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.099994659423828,
+          "maximum_epoch20_steps": 1280,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_5_0",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.00872713333228603,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1000137329101562,
+          "maximum_epoch20_steps": 380,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_5_1",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.0086317333431604,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1000213623046875,
+          "maximum_epoch20_steps": 240,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_5_2",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008946333332763364,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.100067138671875,
+          "maximum_epoch20_steps": 700,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_5_3",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008020766661502421,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.100078582763672,
+          "maximum_epoch20_steps": 640,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_5_4",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008810699994986257,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1001052856445312,
+          "maximum_epoch20_steps": 480,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_5_6",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008658666668149332,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.10015869140625,
+          "maximum_epoch20_steps": 120,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_5_7",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009062066674232483,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1001968383789062,
+          "maximum_epoch20_steps": 1280,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_6_0",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009071800004070004,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1002349853515625,
+          "maximum_epoch20_steps": 380,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_6_1",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008647966664284468,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1002578735351562,
+          "maximum_epoch20_steps": 240,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_6_2",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.00894696667091921,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.10028076171875,
+          "maximum_epoch20_steps": 700,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_6_3",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008953000011388212,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1002960205078125,
+          "maximum_epoch20_steps": 640,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_6_4",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009462766659756502,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.100299835205078,
+          "maximum_epoch20_steps": 480,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_6_5",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008864599997953823,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1003150939941406,
+          "maximum_epoch20_steps": 160,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_6_7",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009078433329705149,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1003265380859375,
+          "maximum_epoch20_steps": 1280,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_7_0",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009421666676644236,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1003341674804688,
+          "maximum_epoch20_steps": 380,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_7_1",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.010143699997570366,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.1003456115722656,
+          "maximum_epoch20_steps": 240,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_7_2",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008491933326392124,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0976524353027344,
+          "maximum_epoch20_steps": 700,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_7_3",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.01019146665930748,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.098346710205078,
+          "maximum_epoch20_steps": 640,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_7_4",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.009792900003958493,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0986061096191406,
+          "maximum_epoch20_steps": 480,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_7_5",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.008791633338357011,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.0988731384277344,
+          "maximum_epoch20_steps": 160,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "adapt_7_6",
+          "steps": 3,
+          "batch_size": 16,
+          "seconds_per_step": 0.010114400007296354,
+          "peak_allocated_gib": 0.05896902084350586,
+          "peak_reserved_gib": 0.072265625,
+          "free_vram_gib": 14.6953125,
+          "ram_gib": 2.099048614501953,
+          "maximum_epoch20_steps": 120,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "gate_domain",
+          "steps": 3,
+          "batch_size": 32,
+          "seconds_per_step": 0.03712739999173209,
+          "peak_allocated_gib": 0.08419275283813477,
+          "peak_reserved_gib": 0.10546875,
+          "free_vram_gib": 14.662109375,
+          "ram_gib": 2.105388641357422,
+          "maximum_epoch20_steps": 1980,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        },
+        {
+          "stage": "gate_joint",
+          "steps": 3,
+          "batch_size": 32,
+          "seconds_per_step": 0.01856170000974089,
+          "peak_allocated_gib": 0.0841975212097168,
+          "peak_reserved_gib": 0.103515625,
+          "free_vram_gib": 14.6640625,
+          "ram_gib": 2.152515411376953,
+          "maximum_epoch20_steps": 1980,
+          "initialization": "accepted smoke checkpoint; disposable timing probe"
+        }
+      ],
+      "source_validation_seconds": 0.7783493000315502,
+      "checkpoint_save_seconds": 0.05426669999724254,
+      "checkpoint_load_seconds": 0.0344688999466598,
+      "checkpoint_bytes": 89239171,
+      "estimated_max_epoch20_optimization_seconds": 738.9188193316418,
+      "estimated_20_validation_seconds": 15.566986000631005,
+      "estimated_40_checkpoint_seconds": 2.1706679998897016,
+      "estimated_training_validation_checkpoint_seconds": 756.6564733321625,
+      "notes": "Estimate for this source fold only, no early stopping; excludes cold download/extraction, multistage assets/merge and startup; each formal run re-calibrates exact config. Three-step timing probes are not formal training. No target scores read."
+    }
+  ]
+}
