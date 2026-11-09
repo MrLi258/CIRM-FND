@@ -1,0 +1,166 @@
+{
+  "passed": true,
+  "target_accessed": false,
+  "runs": [
+    {
+      "model_id": "mdfend",
+      "calibration": {
+        "key": "e43034e343bb4d261f4bfd59630cd378b0a5bc67e51bd7a85b895cb79adb009b",
+        "config": {
+          "model_id": "mdfend",
+          "implementation_variant": "author_core_compat_v1",
+          "dataset": "weibo21",
+          "num_domains": 9,
+          "profile": "upstream_compat_v1",
+          "run_stage": "formal",
+          "batch_size": 32,
+          "max_length": 170,
+          "compute_dtype": "float32",
+          "cache_mode": "frozen_token",
+          "h": 768,
+          "loss": {
+            "domain_specific": 0.1,
+            "domain_adv": 0.1,
+            "route": 1.0,
+            "prediction": 1.0,
+            "specialization": 0.01
+          },
+          "ablation": null,
+          "torch": "2.7.1+cu128",
+          "gpu": "cuda:0",
+          "code_hash": "6cd2899567ab780fb4d3534790ab5999babaf87077403879cf00ded55827456f",
+          "encoder": {
+            "repo": "hfl/chinese-roberta-wwm-ext",
+            "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+            "path": "pretrained\\zh",
+            "assets": {
+              "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+              "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+              "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+              "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+              "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+              "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+            }
+          },
+          "split_manifest_hash": "67807dd8ef9a5cefa5b8d9622807e49f18d3e3546ca01ae828aa031bc2afe6ae",
+          "source_ids_hash": "e0cea467e3dac1a750e8e7157fafdeb4b618366af5ff37e47a77617947e5fd68"
+        },
+        "steps": 3,
+        "seconds_per_step": 0.19856303332683942,
+        "peak_allocated_gib": 0.25014162063598633,
+        "peak_reserved_gib": 0.296875,
+        "free_vram_gib": 14.47265625,
+        "ram_gib": 1.6578254699707031,
+        "passed": true,
+        "batch_size": 32,
+        "compute_dtype": "float32",
+        "cache_mode": "frozen_token",
+        "logs": [
+          {
+            "cls": 0.7111881375312805,
+            "total": 0.7111881375312805,
+            "gradient_norm": 6.693253517150879
+          },
+          {
+            "cls": 0.5942592024803162,
+            "total": 0.5942592024803162,
+            "gradient_norm": 4.451244831085205
+          },
+          {
+            "cls": 0.5750190019607544,
+            "total": 0.5750190019607544,
+            "gradient_norm": 4.196622848510742
+          }
+        ]
+      },
+      "probe_source_train_n": 256,
+      "probe_source_val_n": 64,
+      "full_source_train_n": 5473,
+      "full_source_val_n": 1825,
+      "source_validation_subset_seconds": 0.09746999997878447,
+      "estimated_20epoch_training_seconds": 683.0568346443276,
+      "estimated_20epoch_validation_seconds": 55.58835936290052,
+      "caveat": "B32 steps on existing real source subset; full validation scaled linearly. M3FEND full KMeans initialization not measured. Not a full formal run."
+    },
+    {
+      "model_id": "m3fend",
+      "calibration": {
+        "key": "57d756ae0d95f41a7e2d7322899e6c474d6e33c99cf1065491949047ff9f81ec",
+        "config": {
+          "model_id": "m3fend",
+          "implementation_variant": "author_core_compat_v1",
+          "dataset": "en3",
+          "num_domains": 3,
+          "profile": "upstream_compat_v1",
+          "run_stage": "formal",
+          "batch_size": 32,
+          "max_length": 170,
+          "compute_dtype": "float32",
+          "cache_mode": "frozen_token",
+          "h": 768,
+          "loss": {
+            "domain_specific": 0.1,
+            "domain_adv": 0.1,
+            "route": 1.0,
+            "prediction": 1.0,
+            "specialization": 0.01
+          },
+          "ablation": null,
+          "torch": "2.7.1+cu128",
+          "gpu": "cuda:0",
+          "code_hash": "6cd2899567ab780fb4d3534790ab5999babaf87077403879cf00ded55827456f",
+          "encoder": {
+            "repo": "FacebookAI/roberta-base",
+            "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+            "path": "pretrained\\en",
+            "assets": {
+              "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+              "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+              "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+              "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+              "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+              "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+            }
+          },
+          "split_manifest_hash": "4d2d67b03d490bfcb3da5ff4650bd7c3bf3a856077f93f31ace07ed3ca5c7375",
+          "source_ids_hash": "06047bd30af930cdc2bb480e5cc5f30a2fcd6b910636c445c726299756a3a83f"
+        },
+        "steps": 3,
+        "seconds_per_step": 0.08651826666512837,
+        "peak_allocated_gib": 0.36368370056152344,
+        "peak_reserved_gib": 0.41015625,
+        "free_vram_gib": 14.359375,
+        "ram_gib": 1.816375732421875,
+        "passed": true,
+        "batch_size": 32,
+        "compute_dtype": "float32",
+        "cache_mode": "frozen_token",
+        "logs": [
+          {
+            "total": 0.6595932841300964,
+            "cls": 0.6595932841300964,
+            "gradient_norm": 3.464277982711792
+          },
+          {
+            "total": 0.7099142074584961,
+            "cls": 0.7099142074584961,
+            "gradient_norm": 4.424231052398682
+          },
+          {
+            "total": 0.5623360872268677,
+            "cls": 0.5623360872268677,
+            "gradient_norm": 2.9166595935821533
+          }
+        ]
+      },
+      "probe_source_train_n": 192,
+      "probe_source_val_n": 48,
+      "full_source_train_n": 19068,
+      "full_source_val_n": 5605,
+      "source_validation_subset_seconds": 0.063598099979572,
+      "estimated_20epoch_training_seconds": 1031.29773864833,
+      "estimated_20epoch_validation_seconds": 148.52806266062544,
+      "caveat": "B32 steps on existing real source subset; full validation scaled linearly. M3FEND full KMeans initialization not measured. Not a full formal run."
+    }
+  ]
+}

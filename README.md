@@ -1,3 +1,14 @@
+# 科研代码与实验文档入口
+
+当前已补充逐模型公式、详细参数、生效范围及本机资源耗时预算：
+
+- [完整代码调用链与命令入口](docs/RESEARCH_CODE_GUIDE.md)
+- [12模型公式／参数／资源索引](docs/EXPERIMENT_PARAMETERS.md)
+- [逐模型资源和时间汇总](reports/MODEL_RESOURCE_ESTIMATES.md)
+- [本次重构核对记录](reports/refactor/REFACTOR_REPORT.md)
+
+下面保留既有实验交付说明。
+
 # CIRM-FND experiment workspace
 
 Original files are preserved. Start continuation from STATUS.md and reports/REPRODUCIBILITY_MATRIX.csv; do not infer a pass from directory existence.

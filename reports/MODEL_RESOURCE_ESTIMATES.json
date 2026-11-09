@@ -1,0 +1,941 @@
+{
+  "assumptions": "frozen FP32, local RTX5060Ti; max20epochs; source-only timing; no full campaign executed",
+  "models": [
+    {
+      "model_id": "erm",
+      "directory": "ERM",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "batch_size": 32,
+      "train_n": 6334,
+      "val_n": 1583,
+      "head_parameters": 769,
+      "active_stage_parameters": {},
+      "stage_details": [
+        {
+          "stage": "joint",
+          "batch_size": 32,
+          "seconds_per_step": 0.06298173333440597,
+          "peak_reserved_gib": 0.056640625,
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "encoder_peak_reserved_gib": 0.57421875,
+      "head_peak_reserved_gib": 0.056640625,
+      "process_ram_gib": 1.5927658081054688,
+      "train_seconds": 249.40766400424766,
+      "validation_seconds": 11.422460000030696,
+      "checkpoint_seconds": 0.05230800015851855,
+      "multistage_overhead_proxy_seconds": 0,
+      "cold_source_encoder_seconds": 59.11722299584653,
+      "warm_point_minutes": 4.348040533407281,
+      "cold_point_minutes": 5.333327583338057,
+      "smoke_loop_seconds": 1.7639514000038616,
+      "smoke_new_steps": 20,
+      "checkpoint_mib": 0.08448982238769531,
+      "source_cache_gib": 1.4571962356567383,
+      "basis": "当前Weibo21 politics源折、B32完整三步/阶段校准",
+      "source_run": "ERM\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174135293701",
+      "limitations": "3-step timing is noisy; no cold downloads/process startup/independent reload; target evaluation excluded; reference full KMeans/I/O not separately measured"
+    },
+    {
+      "model_id": "textcnn",
+      "directory": "TextCNN",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "batch_size": 32,
+      "train_n": 6334,
+      "val_n": 1583,
+      "head_parameters": 1032833,
+      "active_stage_parameters": {},
+      "stage_details": [
+        {
+          "stage": "joint",
+          "batch_size": 32,
+          "seconds_per_step": 0.05451600001348803,
+          "peak_reserved_gib": 0.13671875,
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "encoder_peak_reserved_gib": 0.57421875,
+      "head_peak_reserved_gib": 0.13671875,
+      "process_ram_gib": 1.6183052062988281,
+      "train_seconds": 215.88336005341262,
+      "validation_seconds": 13.665018000174314,
+      "checkpoint_seconds": 0.2799800015054643,
+      "multistage_overhead_proxy_seconds": 0,
+      "cold_source_encoder_seconds": 59.11722299584653,
+      "warm_point_minutes": 3.83047263425154,
+      "cold_point_minutes": 4.815759684182315,
+      "smoke_loop_seconds": 0.6588599000242539,
+      "smoke_new_steps": 20,
+      "checkpoint_mib": 23.72490119934082,
+      "source_cache_gib": 1.4571962356567383,
+      "basis": "当前Weibo21 politics源折、B32完整三步/阶段校准",
+      "source_run": "TextCNN\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174148991448",
+      "limitations": "3-step timing is noisy; no cold downloads/process startup/independent reload; target evaluation excluded; reference full KMeans/I/O not separately measured"
+    },
+    {
+      "model_id": "bigru",
+      "directory": "BiGRU",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "batch_size": 32,
+      "train_n": 6334,
+      "val_n": 1583,
+      "head_parameters": 1576449,
+      "active_stage_parameters": {},
+      "stage_details": [
+        {
+          "stage": "joint",
+          "batch_size": 32,
+          "seconds_per_step": 0.030843599990475923,
+          "peak_reserved_gib": 0.2578125,
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "encoder_peak_reserved_gib": 0.57421875,
+      "head_peak_reserved_gib": 0.2578125,
+      "process_ram_gib": 1.6680107116699219,
+      "train_seconds": 122.14065596228465,
+      "validation_seconds": 22.188979999627918,
+      "checkpoint_seconds": 0.3959759999997914,
+      "multistage_overhead_proxy_seconds": 0,
+      "cold_source_encoder_seconds": 59.11722299584653,
+      "warm_point_minutes": 2.4120935326985395,
+      "cold_point_minutes": 3.397380582629315,
+      "smoke_loop_seconds": 0.8394866000162438,
+      "smoke_new_steps": 20,
+      "checkpoint_mib": 36.16147422790527,
+      "source_cache_gib": 1.4571962356567383,
+      "basis": "当前Weibo21 politics源折、B32完整三步/阶段校准",
+      "source_run": "BiGRU\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174201708113",
+      "limitations": "3-step timing is noisy; no cold downloads/process startup/independent reload; target evaluation excluded; reference full KMeans/I/O not separately measured"
+    },
+    {
+      "model_id": "plain_moe",
+      "directory": "PlainMoE",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "batch_size": 32,
+      "train_n": 6334,
+      "val_n": 1583,
+      "head_parameters": 5261958,
+      "active_stage_parameters": {},
+      "stage_details": [
+        {
+          "stage": "joint",
+          "batch_size": 32,
+          "seconds_per_step": 0.04180183333422368,
+          "peak_reserved_gib": 0.2734375,
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "encoder_peak_reserved_gib": 0.57421875,
+      "head_peak_reserved_gib": 0.2734375,
+      "process_ram_gib": 1.7732696533203125,
+      "train_seconds": 165.53526000352576,
+      "validation_seconds": 22.911357999546453,
+      "checkpoint_seconds": 1.3106600008904934,
+      "multistage_overhead_proxy_seconds": 0,
+      "cold_source_encoder_seconds": 59.11722299584653,
+      "warm_point_minutes": 3.162621300066045,
+      "cold_point_minutes": 4.147908349996821,
+      "smoke_loop_seconds": 1.1755302000092342,
+      "smoke_new_steps": 20,
+      "checkpoint_mib": 120.60460090637207,
+      "source_cache_gib": 1.4571962356567383,
+      "basis": "当前Weibo21 politics源折、B32完整三步/阶段校准",
+      "source_run": "PlainMoE\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174214671439",
+      "limitations": "3-step timing is noisy; no cold downloads/process startup/independent reload; target evaluation excluded; reference full KMeans/I/O not separately measured"
+    },
+    {
+      "model_id": "eann_text",
+      "directory": "EANN-Text",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "batch_size": 32,
+      "train_n": 6334,
+      "val_n": 1583,
+      "head_parameters": 1282505,
+      "active_stage_parameters": {},
+      "stage_details": [
+        {
+          "stage": "joint",
+          "batch_size": 32,
+          "seconds_per_step": 0.023751300002913922,
+          "peak_reserved_gib": 0.140625,
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "encoder_peak_reserved_gib": 0.57421875,
+      "head_peak_reserved_gib": 0.140625,
+      "process_ram_gib": 1.7538223266601562,
+      "train_seconds": 94.05514801153913,
+      "validation_seconds": 14.382826000219211,
+      "checkpoint_seconds": 0.37216000026091933,
+      "multistage_overhead_proxy_seconds": 0,
+      "cold_source_encoder_seconds": 59.11722299584653,
+      "warm_point_minutes": 1.8135022335336544,
+      "cold_point_minutes": 2.79878928346443,
+      "smoke_loop_seconds": 0.7192736999713816,
+      "smoke_new_steps": 20,
+      "checkpoint_mib": 29.450578689575195,
+      "source_cache_gib": 1.4571962356567383,
+      "basis": "当前Weibo21 politics源折、B32完整三步/阶段校准",
+      "source_run": "EANN-Text\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174228116632",
+      "limitations": "3-step timing is noisy; no cold downloads/process startup/independent reload; target evaluation excluded; reference full KMeans/I/O not separately measured"
+    },
+    {
+      "model_id": "vrex",
+      "directory": "VREx",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "batch_size": 32,
+      "train_n": 6334,
+      "val_n": 1583,
+      "head_parameters": 769,
+      "active_stage_parameters": {},
+      "stage_details": [
+        {
+          "stage": "joint",
+          "batch_size": 32,
+          "seconds_per_step": 0.03133193333633244,
+          "peak_reserved_gib": 0.056640625,
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "encoder_peak_reserved_gib": 0.57421875,
+      "head_peak_reserved_gib": 0.056640625,
+      "process_ram_gib": 1.8731536865234375,
+      "train_seconds": 124.07445601187646,
+      "validation_seconds": 11.734617999754846,
+      "checkpoint_seconds": 0.045763999223709106,
+      "multistage_overhead_proxy_seconds": 0,
+      "cold_source_encoder_seconds": 59.11722299584653,
+      "warm_point_minutes": 2.264247300180917,
+      "cold_point_minutes": 3.2495343501116927,
+      "smoke_loop_seconds": 0.575327800004743,
+      "smoke_new_steps": 20,
+      "checkpoint_mib": 0.08448982238769531,
+      "source_cache_gib": 1.4571962356567383,
+      "basis": "当前Weibo21 politics源折、B32完整三步/阶段校准",
+      "source_run": "VREx\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174241170743",
+      "limitations": "3-step timing is noisy; no cold downloads/process startup/independent reload; target evaluation excluded; reference full KMeans/I/O not separately measured"
+    },
+    {
+      "model_id": "groupdro",
+      "directory": "GroupDRO",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "batch_size": 32,
+      "train_n": 6334,
+      "val_n": 1583,
+      "head_parameters": 769,
+      "active_stage_parameters": {},
+      "stage_details": [
+        {
+          "stage": "joint",
+          "batch_size": 32,
+          "seconds_per_step": 0.020982899994123727,
+          "peak_reserved_gib": 0.056640625,
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "encoder_peak_reserved_gib": 0.57421875,
+      "head_peak_reserved_gib": 0.056640625,
+      "process_ram_gib": 1.9044609069824219,
+      "train_seconds": 83.09228397672996,
+      "validation_seconds": 12.217585999751464,
+      "checkpoint_seconds": 0.0361319980584085,
+      "multistage_overhead_proxy_seconds": 0,
+      "cold_source_encoder_seconds": 59.11722299584653,
+      "warm_point_minutes": 1.5891000329089973,
+      "cold_point_minutes": 2.5743870828397726,
+      "smoke_loop_seconds": 0.5598914999864064,
+      "smoke_new_steps": 20,
+      "checkpoint_mib": 0.08508872985839844,
+      "source_cache_gib": 1.4571962356567383,
+      "basis": "当前Weibo21 politics源折、B32完整三步/阶段校准",
+      "source_run": "GroupDRO\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174253984251",
+      "limitations": "3-step timing is noisy; no cold downloads/process startup/independent reload; target evaluation excluded; reference full KMeans/I/O not separately measured"
+    },
+    {
+      "model_id": "cirm_fnd",
+      "directory": "CIRM-FND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "batch_size": 32,
+      "train_n": 6334,
+      "val_n": 1583,
+      "head_parameters": 5559447,
+      "active_stage_parameters": {},
+      "stage_details": [
+        {
+          "stage": "joint",
+          "batch_size": 32,
+          "seconds_per_step": 0.13327980000758544,
+          "peak_reserved_gib": 0.482421875,
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "encoder_peak_reserved_gib": 0.57421875,
+      "head_peak_reserved_gib": 0.482421875,
+      "process_ram_gib": 2.0469284057617188,
+      "train_seconds": 527.7880080300383,
+      "validation_seconds": 26.251655999803916,
+      "checkpoint_seconds": 1.3862959994003177,
+      "multistage_overhead_proxy_seconds": 0,
+      "cold_source_encoder_seconds": 59.11722299584653,
+      "warm_point_minutes": 9.25709933382071,
+      "cold_point_minutes": 10.242386383751485,
+      "smoke_loop_seconds": 1.7733560999622568,
+      "smoke_new_steps": 20,
+      "checkpoint_mib": 127.43647956848145,
+      "source_cache_gib": 1.4571962356567383,
+      "basis": "当前Weibo21 politics源折、B32完整三步/阶段校准",
+      "source_run": "CIRM-FND\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T174306485302",
+      "limitations": "3-step timing is noisy; no cold downloads/process startup/independent reload; target evaluation excluded; reference full KMeans/I/O not separately measured"
+    },
+    {
+      "model_id": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "batch_size": 32,
+      "train_n": 5473,
+      "val_n": 1825,
+      "head_parameters": 5886791,
+      "active_stage_parameters": {},
+      "stage_details": [
+        {
+          "batch_size": 32,
+          "seconds_per_step": 0.19856303332683942,
+          "peak_reserved_gib": 0.296875
+        }
+      ],
+      "encoder_peak_reserved_gib": 0.62890625,
+      "head_peak_reserved_gib": 0.296875,
+      "process_ram_gib": 1.6578254699707031,
+      "train_seconds": 683.0568346443276,
+      "validation_seconds": 55.58835936290052,
+      "checkpoint_seconds": 0,
+      "multistage_overhead_proxy_seconds": 0,
+      "cold_source_encoder_seconds": 50.9654473621825,
+      "warm_point_minutes": 12.310753233453802,
+      "cold_point_minutes": 13.160177356156845,
+      "smoke_loop_seconds": 2.0226456999662332,
+      "smoke_new_steps": 20,
+      "checkpoint_mib": 134.92571640014648,
+      "source_cache_gib": 1.7840220034122467,
+      "basis": "B32真实reference子集256/64短测，按全量线性外推",
+      "source_run": "MDFEND\\outputs\\weibo21\\upstream_seen_domain\\seen\\upstream_compat_v1\\smoke\\2021\\20261108T174326826666",
+      "limitations": "3-step timing is noisy; no cold downloads/process startup/independent reload; target evaluation excluded; reference full KMeans/I/O not separately measured"
+    },
+    {
+      "model_id": "m3fend",
+      "directory": "M3FEND",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "batch_size": 32,
+      "train_n": 19068,
+      "val_n": 5605,
+      "head_parameters": 11035228,
+      "active_stage_parameters": {},
+      "stage_details": [
+        {
+          "batch_size": 32,
+          "seconds_per_step": 0.08651826666512837,
+          "peak_reserved_gib": 0.41015625
+        }
+      ],
+      "encoder_peak_reserved_gib": 0.712890625,
+      "head_peak_reserved_gib": 0.41015625,
+      "process_ram_gib": 1.816375732421875,
+      "train_seconds": 1031.29773864833,
+      "validation_seconds": 148.52806266062544,
+      "checkpoint_seconds": 0,
+      "multistage_overhead_proxy_seconds": 0,
+      "cold_source_encoder_seconds": 176.23935125950567,
+      "warm_point_minutes": 19.66376335514926,
+      "cold_point_minutes": 22.60108587614102,
+      "smoke_loop_seconds": 1.8333571999683045,
+      "smoke_new_steps": 20,
+      "checkpoint_mib": 253.28033256530762,
+      "source_cache_gib": 6.031402423977852,
+      "basis": "B32真实reference子集192/48短测，按全量线性外推",
+      "source_run": "M3FEND\\outputs\\en3\\upstream_seen_domain\\seen\\upstream_compat_v1\\smoke\\2021\\20261108T174349051288",
+      "limitations": "3-step timing is noisy; no cold downloads/process startup/independent reload; target evaluation excluded; reference full KMeans/I/O not separately measured"
+    },
+    {
+      "model_id": "dear",
+      "directory": "DEAR",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "batch_size": 32,
+      "train_n": 6334,
+      "val_n": 1583,
+      "head_parameters": 263562,
+      "active_stage_parameters": {
+        "representation_cp": 263562,
+        "refinement": 33024
+      },
+      "stage_details": [
+        {
+          "stage": "representation_cp",
+          "batch_size": 32,
+          "seconds_per_step": 0.022865466657094657,
+          "peak_reserved_gib": 0.05078125,
+          "maximum_epoch20_steps": 3960
+        },
+        {
+          "stage": "refinement",
+          "batch_size": 32,
+          "seconds_per_step": 0.014455366666273525,
+          "peak_reserved_gib": 0.048828125,
+          "maximum_epoch20_steps": 3960
+        }
+      ],
+      "encoder_peak_reserved_gib": 0.57421875,
+      "head_peak_reserved_gib": 0.05078125,
+      "process_ram_gib": 2.004161834716797,
+      "train_seconds": 147.790499960538,
+      "validation_seconds": 12.915673999814317,
+      "checkpoint_seconds": 0.07915999973192811,
+      "multistage_overhead_proxy_seconds": 0,
+      "cold_source_encoder_seconds": 59.11722299584653,
+      "warm_point_minutes": 2.679755566001404,
+      "cold_point_minutes": 3.6650426159321796,
+      "smoke_loop_seconds": 0.3538318000501022,
+      "smoke_new_steps": 3,
+      "checkpoint_mib": 2.597909927368164,
+      "source_cache_gib": 1.4571962356567383,
+      "basis": "当前Weibo21 politics源折、B32完整三步/阶段校准",
+      "source_run": "DEAR\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T175634315022",
+      "limitations": "3-step timing is noisy; no cold downloads/process startup/independent reload; target evaluation excluded; reference full KMeans/I/O not separately measured"
+    },
+    {
+      "model_id": "mermaid",
+      "directory": "MERMAID",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "batch_size": 32,
+      "train_n": 6334,
+      "val_n": 1583,
+      "head_parameters": 3742808,
+      "active_stage_parameters": {
+        "base/adapt（单个专家）": 229889,
+        "gate_domain": 1903176,
+        "gate_joint": 1903696
+      },
+      "stage_details": [
+        {
+          "stage": "base_0",
+          "batch_size": 16,
+          "seconds_per_step": 0.03565403334020326,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 380
+        },
+        {
+          "stage": "base_1",
+          "batch_size": 16,
+          "seconds_per_step": 0.009904799982905388,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 240
+        },
+        {
+          "stage": "base_2",
+          "batch_size": 16,
+          "seconds_per_step": 0.06835620000492781,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 700
+        },
+        {
+          "stage": "base_3",
+          "batch_size": 16,
+          "seconds_per_step": 0.04716823333486294,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 640
+        },
+        {
+          "stage": "base_4",
+          "batch_size": 16,
+          "seconds_per_step": 0.047566066651294626,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 480
+        },
+        {
+          "stage": "base_5",
+          "batch_size": 16,
+          "seconds_per_step": 0.00939260000207772,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 160
+        },
+        {
+          "stage": "base_6",
+          "batch_size": 16,
+          "seconds_per_step": 0.008491666677097479,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 120
+        },
+        {
+          "stage": "base_7",
+          "batch_size": 16,
+          "seconds_per_step": 0.07208266668021679,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 1280
+        },
+        {
+          "stage": "adapt_0_1",
+          "batch_size": 16,
+          "seconds_per_step": 0.00942090000413979,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 240
+        },
+        {
+          "stage": "adapt_0_2",
+          "batch_size": 16,
+          "seconds_per_step": 0.05040936666773632,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 700
+        },
+        {
+          "stage": "adapt_0_3",
+          "batch_size": 16,
+          "seconds_per_step": 0.059909033336831875,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 640
+        },
+        {
+          "stage": "adapt_0_4",
+          "batch_size": 16,
+          "seconds_per_step": 0.03940223332028836,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 480
+        },
+        {
+          "stage": "adapt_0_5",
+          "batch_size": 16,
+          "seconds_per_step": 0.009217133338097483,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 160
+        },
+        {
+          "stage": "adapt_0_6",
+          "batch_size": 16,
+          "seconds_per_step": 0.008652799995616078,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 120
+        },
+        {
+          "stage": "adapt_0_7",
+          "batch_size": 16,
+          "seconds_per_step": 0.07037569999617214,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 1280
+        },
+        {
+          "stage": "adapt_1_0",
+          "batch_size": 16,
+          "seconds_per_step": 0.036591200002779566,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 380
+        },
+        {
+          "stage": "adapt_1_2",
+          "batch_size": 16,
+          "seconds_per_step": 0.008948166660654048,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 700
+        },
+        {
+          "stage": "adapt_1_3",
+          "batch_size": 16,
+          "seconds_per_step": 0.00865146667153264,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 640
+        },
+        {
+          "stage": "adapt_1_4",
+          "batch_size": 16,
+          "seconds_per_step": 0.009334533339521537,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 480
+        },
+        {
+          "stage": "adapt_1_5",
+          "batch_size": 16,
+          "seconds_per_step": 0.008638066666511198,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 160
+        },
+        {
+          "stage": "adapt_1_6",
+          "batch_size": 16,
+          "seconds_per_step": 0.00989253333924959,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 120
+        },
+        {
+          "stage": "adapt_1_7",
+          "batch_size": 16,
+          "seconds_per_step": 0.009458633333755037,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 1280
+        },
+        {
+          "stage": "adapt_2_0",
+          "batch_size": 16,
+          "seconds_per_step": 0.008919899992179126,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 380
+        },
+        {
+          "stage": "adapt_2_1",
+          "batch_size": 16,
+          "seconds_per_step": 0.00940226666474094,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 240
+        },
+        {
+          "stage": "adapt_2_3",
+          "batch_size": 16,
+          "seconds_per_step": 0.008978200009247908,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 640
+        },
+        {
+          "stage": "adapt_2_4",
+          "batch_size": 16,
+          "seconds_per_step": 0.008984666666947305,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 480
+        },
+        {
+          "stage": "adapt_2_5",
+          "batch_size": 16,
+          "seconds_per_step": 0.00866016666016852,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 160
+        },
+        {
+          "stage": "adapt_2_6",
+          "batch_size": 16,
+          "seconds_per_step": 0.009027833332462857,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 120
+        },
+        {
+          "stage": "adapt_2_7",
+          "batch_size": 16,
+          "seconds_per_step": 0.008689200001147887,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 1280
+        },
+        {
+          "stage": "adapt_3_0",
+          "batch_size": 16,
+          "seconds_per_step": 0.008600399984667698,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 380
+        },
+        {
+          "stage": "adapt_3_1",
+          "batch_size": 16,
+          "seconds_per_step": 0.008355933338558922,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 240
+        },
+        {
+          "stage": "adapt_3_2",
+          "batch_size": 16,
+          "seconds_per_step": 0.009139933332335204,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 700
+        },
+        {
+          "stage": "adapt_3_4",
+          "batch_size": 16,
+          "seconds_per_step": 0.008484333346132189,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 480
+        },
+        {
+          "stage": "adapt_3_5",
+          "batch_size": 16,
+          "seconds_per_step": 0.009261033323127776,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 160
+        },
+        {
+          "stage": "adapt_3_6",
+          "batch_size": 16,
+          "seconds_per_step": 0.009059733323131999,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 120
+        },
+        {
+          "stage": "adapt_3_7",
+          "batch_size": 16,
+          "seconds_per_step": 0.008461199991870672,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 1280
+        },
+        {
+          "stage": "adapt_4_0",
+          "batch_size": 16,
+          "seconds_per_step": 0.00921469998623555,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 380
+        },
+        {
+          "stage": "adapt_4_1",
+          "batch_size": 16,
+          "seconds_per_step": 0.00924130001415809,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 240
+        },
+        {
+          "stage": "adapt_4_2",
+          "batch_size": 16,
+          "seconds_per_step": 0.008333266654517502,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 700
+        },
+        {
+          "stage": "adapt_4_3",
+          "batch_size": 16,
+          "seconds_per_step": 0.009706000001945844,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 640
+        },
+        {
+          "stage": "adapt_4_5",
+          "batch_size": 16,
+          "seconds_per_step": 0.009088000011009475,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 160
+        },
+        {
+          "stage": "adapt_4_6",
+          "batch_size": 16,
+          "seconds_per_step": 0.00905196665553376,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 120
+        },
+        {
+          "stage": "adapt_4_7",
+          "batch_size": 16,
+          "seconds_per_step": 0.008999499996813634,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 1280
+        },
+        {
+          "stage": "adapt_5_0",
+          "batch_size": 16,
+          "seconds_per_step": 0.00872713333228603,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 380
+        },
+        {
+          "stage": "adapt_5_1",
+          "batch_size": 16,
+          "seconds_per_step": 0.0086317333431604,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 240
+        },
+        {
+          "stage": "adapt_5_2",
+          "batch_size": 16,
+          "seconds_per_step": 0.008946333332763364,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 700
+        },
+        {
+          "stage": "adapt_5_3",
+          "batch_size": 16,
+          "seconds_per_step": 0.008020766661502421,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 640
+        },
+        {
+          "stage": "adapt_5_4",
+          "batch_size": 16,
+          "seconds_per_step": 0.008810699994986257,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 480
+        },
+        {
+          "stage": "adapt_5_6",
+          "batch_size": 16,
+          "seconds_per_step": 0.008658666668149332,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 120
+        },
+        {
+          "stage": "adapt_5_7",
+          "batch_size": 16,
+          "seconds_per_step": 0.009062066674232483,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 1280
+        },
+        {
+          "stage": "adapt_6_0",
+          "batch_size": 16,
+          "seconds_per_step": 0.009071800004070004,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 380
+        },
+        {
+          "stage": "adapt_6_1",
+          "batch_size": 16,
+          "seconds_per_step": 0.008647966664284468,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 240
+        },
+        {
+          "stage": "adapt_6_2",
+          "batch_size": 16,
+          "seconds_per_step": 0.00894696667091921,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 700
+        },
+        {
+          "stage": "adapt_6_3",
+          "batch_size": 16,
+          "seconds_per_step": 0.008953000011388212,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 640
+        },
+        {
+          "stage": "adapt_6_4",
+          "batch_size": 16,
+          "seconds_per_step": 0.009462766659756502,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 480
+        },
+        {
+          "stage": "adapt_6_5",
+          "batch_size": 16,
+          "seconds_per_step": 0.008864599997953823,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 160
+        },
+        {
+          "stage": "adapt_6_7",
+          "batch_size": 16,
+          "seconds_per_step": 0.009078433329705149,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 1280
+        },
+        {
+          "stage": "adapt_7_0",
+          "batch_size": 16,
+          "seconds_per_step": 0.009421666676644236,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 380
+        },
+        {
+          "stage": "adapt_7_1",
+          "batch_size": 16,
+          "seconds_per_step": 0.010143699997570366,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 240
+        },
+        {
+          "stage": "adapt_7_2",
+          "batch_size": 16,
+          "seconds_per_step": 0.008491933326392124,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 700
+        },
+        {
+          "stage": "adapt_7_3",
+          "batch_size": 16,
+          "seconds_per_step": 0.01019146665930748,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 640
+        },
+        {
+          "stage": "adapt_7_4",
+          "batch_size": 16,
+          "seconds_per_step": 0.009792900003958493,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 480
+        },
+        {
+          "stage": "adapt_7_5",
+          "batch_size": 16,
+          "seconds_per_step": 0.008791633338357011,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 160
+        },
+        {
+          "stage": "adapt_7_6",
+          "batch_size": 16,
+          "seconds_per_step": 0.010114400007296354,
+          "peak_reserved_gib": 0.072265625,
+          "maximum_epoch20_steps": 120
+        },
+        {
+          "stage": "gate_domain",
+          "batch_size": 32,
+          "seconds_per_step": 0.03712739999173209,
+          "peak_reserved_gib": 0.10546875,
+          "maximum_epoch20_steps": 1980
+        },
+        {
+          "stage": "gate_joint",
+          "batch_size": 32,
+          "seconds_per_step": 0.01856170000974089,
+          "peak_reserved_gib": 0.103515625,
+          "maximum_epoch20_steps": 1980
+        }
+      ],
+      "encoder_peak_reserved_gib": 0.57421875,
+      "head_peak_reserved_gib": 0.10546875,
+      "process_ram_gib": 2.152515411376953,
+      "train_seconds": 738.9188193316418,
+      "validation_seconds": 15.566986000631005,
+      "checkpoint_seconds": 2.1706679998897016,
+      "multistage_overhead_proxy_seconds": 3.647313999943435,
+      "cold_source_encoder_seconds": 59.11722299584653,
+      "warm_point_minutes": 12.671729788868431,
+      "cold_point_minutes": 13.657016838799207,
+      "smoke_loop_seconds": 7.079314400034491,
+      "smoke_new_steps": 195,
+      "checkpoint_mib": 233.620943069458,
+      "source_cache_gib": 1.4571962356567383,
+      "basis": "当前Weibo21 politics源折、B32完整三步/阶段校准",
+      "source_run": "MERMAID\\outputs\\weibo21\\weibo21_lodo_v1\\politics\\matched_frozen_v1\\smoke\\2021\\20261108T175709836311",
+      "limitations": "3-step timing is noisy; no cold downloads/process startup/independent reload; target evaluation excluded; reference full KMeans/I/O not separately measured"
+    }
+  ],
+  "all_view_cache_planning": [
+    {
+      "view": "Weibo21 DG",
+      "records": 8713,
+      "max_length": 128,
+      "estimated_gib": 1.6037073135375977
+    },
+    {
+      "view": "Weibo21 reference",
+      "records": 9128,
+      "max_length": 170,
+      "estimated_gib": 2.2313719987869263
+    },
+    {
+      "view": "En-3 DG",
+      "records": 26341,
+      "max_length": 128,
+      "estimated_gib": 4.848301887512207
+    },
+    {
+      "view": "En-3 reference",
+      "records": 30347,
+      "max_length": 170,
+      "estimated_gib": 7.418431863188744
+    }
+  ],
+  "all_view_cache_estimated_gib": 16.101813063025475
+}

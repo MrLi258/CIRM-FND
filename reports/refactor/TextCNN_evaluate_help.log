@@ -1,0 +1,12 @@
+usage: evaluate.py [-h] --run-dir RUN_DIR [--split {source_val,target_test}]
+                   [--reload-check] [--checkpoint CHECKPOINT]
+                   [--allow-code-change]
+
+options:
+  -h, --help            show this help message and exit
+  --run-dir RUN_DIR
+  --split {source_val,target_test}
+  --reload-check
+  --checkpoint CHECKPOINT
+  --allow-code-change   Explicit compatibility check only; does not permit
+                        incompatible training resume

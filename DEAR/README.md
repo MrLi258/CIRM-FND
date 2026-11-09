@@ -1,3 +1,44 @@
+# DEAR 科研代码入口
+
+实现：`DEAR-paper-reimplementation`；协议：`weibo21_lodo_v1`。
+
+- [逐公式说明](docs/FORMULAS.md)
+- [全部实验参数与生效范围](docs/EXPERIMENT_PARAMETERS.md)
+- [资源与时间预算](docs/RESOURCE_BUDGET.md)
+
+`model.py` 是下游网络；`loss.py` 是目标函数入口；DEAR/MERMAID另有 `trainer.py` 保存完整阶段逻辑。共享encoder、数据、checkpoint和评估在根目录common。
+
+从项目根目录运行（VS Code请打开 experiments 根目录，并选择 .venv/Scripts/python.exe）：
+
+```powershell
+.venv/Scripts/python.exe DEAR/train.py --help
+.venv/Scripts/python.exe DEAR/train.py --config DEAR/configs/smoke.yaml --device auto
+.venv/Scripts/python.exe DEAR/train.py --config DEAR/configs/pilot.yaml --device auto
+.venv/Scripts/python.exe DEAR/evaluate.py --run-dir "<实际run目录>" --reload-check --allow-code-change
+```
+
+新run会打印RUN_DIR。evaluate命令默认仅source_val；旧checkpoint因重构代码hash变化需显式兼容性检查。
+
+同版本续训：
+
+```powershell
+.venv/Scripts/python.exe DEAR/train.py --config "<run目录>/resolved_config.yaml" --resume "<run目录>/last.pt" --device auto
+```
+
+续训要求代码/配置/数据/encoder身份一致；旧版本checkpoint不能直接跨源码hash续训。原始源码Git基线与代码快照保留，兼容性评估通过不等于放宽续训校验。
+
+正文推理（不需要domain/label）：
+
+```powershell
+.venv/Scripts/python.exe scripts/predict.py --run-dir "<实际run目录>" --text "要判断的新闻正文" --allow-code-change
+```
+
+阶段边界验证可传 --stop-after-phases 1；继续使用last.pt。中途best.pt可能未完成阶段，会拒绝用作续训边界。pilot YAML仍由stage_steps=3控制每阶段步数，不是steps=100。
+
+完整调用链、公共命令与旧源码恢复规则见 [研究代码指南](../docs/RESEARCH_CODE_GUIDE.md)。
+
+<!-- RESEARCH_GUIDE_END -->
+
 # DEAR
 
 Implementation: DEAR-paper-reimplementation. Not a paper-result reproduction.

@@ -1,3 +1,13 @@
+# 最新状态：科研代码与实验说明整理完成
+
+12个模型已补齐公式、参数、资源三类独立说明（共36份），共享框架和模型代码已展开整理。完整入口见 docs/RESEARCH_CODE_GUIDE.md，文档索引见 docs/EXPERIMENT_PARAMETERS.md，资源估计见 reports/MODEL_RESOURCE_ESTIMATES.md，本次验收见 reports/refactor/REFACTOR_REPORT.md。
+
+验证：23个模型/消融夹具、2488个张量重构前后完全一致；18项测试通过；24个旧run独立恢复通过；新CIRM真实20步、DEAR/MERMAID完整阶段及跨进程续跑、纯正文CLI均通过。12模型24个CLI帮助入口通过，正式队列已按新代码dry-run，真实target评分仍为0。
+
+旧checkpoint可做显式兼容性评价；跨源码hash的训练resume仍拒绝。finetune/AMP和正式长实验未纳入此次整理。全视图cache约16.10GiB高于12GiB预算，后续需分批保留。
+
+以下保留之前实施记录。
+
 # 实施状态 — 2026-11-09
 
 P0–P7 本轮默认范围已完成，最终交付审计通过。完整证据见 reports/IMPLEMENTATION_REPORT.md、REPRODUCIBILITY_MATRIX.csv、RUN_INDEX.json 和 DELIVERY_CHECK.json。
@@ -82,6 +92,15 @@ P5：DEAR 两阶段真实 smoke/reload 通过；MERMAID 已完成 8 个 base 专
 - 2026-11-09T01:47:17.896182 pilot_weibo21/plain_moe: exit 0; reports\queues\pilot_weibo21\0001.log
 
 - 2026-11-09T01:47:52.128161 pilot_weibo21/cirm_fnd: exit 0; reports\queues\pilot_weibo21\0002.log
+
+DEAR 真实完整训练与阶段边界独立进程续跑对照通过：6 步；参数最大差 0；逐步 batch 与 loss 一致。
+
+MERMAID 真实完整训练与阶段边界独立进程续跑对照通过：198 步；参数最大差 0；逐步 batch 与 loss 一致。
+
+## 科研代码整理（进行中）
+用户要求补齐科研组织、逐公式注释、完整入口、逐模型参数及资源耗时说明。原代码 Git 基线 5a341da6d24607a30b82e37e97daf623135e561f；将保留已有 checkpoint，并做重构前后数值及独立加载核对。
+
+科研整理进展：12模型×公式/参数/资源三类文档已生成，完整调用链与正文推理CLI已补齐。23个数值夹具/2488张量重构前后完全一致，18项测试通过，旧24个run独立恢复通过。新CIRM真实20步训练、DEAR/MERMAID完整阶段与断点对照、正文推理均通过；正在完成全部CLI帮助、正式队列dry-run和文档一致性检查。正式训练与目标评价仍未运行。
 
 DEAR 真实完整训练与阶段边界独立进程续跑对照通过：6 步；参数最大差 0；逐步 batch 与 loss 一致。
 

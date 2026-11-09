@@ -5,3 +5,11 @@ requires-python = ">=3.11"
 dependencies = ["torch>=2.7", "transformers>=4.46,<5", "numpy", "pandas>=2.2,<3", "scikit-learn", "PyYAML", "tqdm", "pytest", "pypdf", "psutil"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[project.optional-dependencies]
+dev = ["black==25.1.0"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+extend-exclude = "outputs|third_party|cache|pretrained|data"
