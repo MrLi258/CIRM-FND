@@ -1,0 +1,20 @@
+{
+  "dataset": "en3",
+  "protocol": "en3_m3fend_lodo_v1",
+  "target": "politifact",
+  "source_domains": [
+    "covid",
+    "gossipcop"
+  ],
+  "split_seed": 2021,
+  "data_view": "dg_records",
+  "data_hash": "8bc73b6ca8c495bc733a43bbdd313dfa6c2e87a818a3fbf6d7c3570e2f8188af",
+  "label_mapping_hash": "e7117876832f8c80b2867d2dacc6906e0c10177fe775abed8eb41a78fb9c3bdf",
+  "cleaning": "nfc_newline_strip_v1",
+  "group_rule": "exact_normalized_text_sha256",
+  "id_hashes": {
+    "source_train": "68ee2f9de98f28b57a924554b69859a2780f3733267cebe2766414c7430f9501",
+    "source_val": "a5f5e197d8f7953f1f506ee6e02114bdacd95a57f9a6504fb27fd2605c7048f5",
+    "target_test": "28ac315f4b242c611210f364dd5036baa913049823f2017d8a16d5b0a4bac669"
+  }
+}

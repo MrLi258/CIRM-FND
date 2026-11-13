@@ -1,0 +1,287 @@
+{
+  "state": "completed",
+  "updated_utc": "2026-11-12T07:18:27.381696+00:00",
+  "total": 6,
+  "completed": 6,
+  "failed": 0,
+  "running": 0,
+  "pending": 0,
+  "jobs": [
+    {
+      "model": "MDFEND",
+      "dataset": "weibo21",
+      "seed": 2021,
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "id": "MDFEND_2021",
+      "config": "MDFEND/configs/formal.yaml",
+      "status": "completed",
+      "attempt": 1,
+      "started_utc": "2026-11-12T06:36:15.916938+00:00",
+      "run_dir": "C:\\Users\\ljt\\AppData\\Local\\FNDReference\\20261112\\MDFEND\\outputs\\weibo21\\upstream_seen_domain\\seen\\upstream_compat_v1\\formal\\2021\\20261112T064036653692",
+      "test_macro_f1": 0.9129981333035921,
+      "target_metrics": {
+        "n": 1830,
+        "accuracy": 0.9131147540983606,
+        "macro_f1": 0.9129981333035921,
+        "domain_macro_f1": 0.893795859200586,
+        "per_domain_macro_f1": {
+          "disasters": 0.8837622513899237,
+          "education": 0.8989795918367347,
+          "entertainment": 0.8969404186795491,
+          "finance": 0.8932234432234432,
+          "health": 0.9249530956848031,
+          "military": 0.9419191919191919,
+          "politics": 0.913109756097561,
+          "science": 0.7856079404466502,
+          "society": 0.9056670435274167
+        },
+        "precision": [
+          0.9080459770114943,
+          0.9186712485681557
+        ],
+        "recall": [
+          0.924468085106383,
+          0.9011235955056179
+        ],
+        "f1": [
+          0.9161834475487612,
+          0.9098128190584232
+        ],
+        "bce": 0.3194276459455931,
+        "auroc": 0.9696426010040642
+      },
+      "finished_utc": "2026-11-12T06:44:27.195099+00:00"
+    },
+    {
+      "model": "MDFEND",
+      "dataset": "weibo21",
+      "seed": 2022,
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "id": "MDFEND_2022",
+      "config": "MDFEND/configs/formal.yaml",
+      "status": "completed",
+      "attempt": 1,
+      "started_utc": "2026-11-12T06:44:27.203599+00:00",
+      "run_dir": "C:\\Users\\ljt\\AppData\\Local\\FNDReference\\20261112\\MDFEND\\outputs\\weibo21\\upstream_seen_domain\\seen\\upstream_compat_v1\\formal\\2022\\20261112T064433644104",
+      "test_macro_f1": 0.8950097352653263,
+      "target_metrics": {
+        "n": 1830,
+        "accuracy": 0.8950819672131147,
+        "macro_f1": 0.8950097352653263,
+        "domain_macro_f1": 0.8698646509736188,
+        "per_domain_macro_f1": {
+          "disasters": 0.8608385370205174,
+          "education": 0.8375717801476621,
+          "entertainment": 0.8961538461538461,
+          "finance": 0.8718316166592028,
+          "health": 0.9049786201895427,
+          "military": 0.9121392190152802,
+          "politics": 0.8791619902731014,
+          "science": 0.7777777777777777,
+          "society": 0.8883284715256388
+        },
+        "precision": [
+          0.8987206823027718,
+          0.8912556053811659
+        ],
+        "recall": [
+          0.8968085106382979,
+          0.8932584269662921
+        ],
+        "f1": [
+          0.8977635782747604,
+          0.8922558922558923
+        ],
+        "bce": 0.43634545234257033,
+        "auroc": 0.9607351183361225
+      },
+      "finished_utc": "2026-11-12T06:48:28.925859+00:00"
+    },
+    {
+      "model": "MDFEND",
+      "dataset": "weibo21",
+      "seed": 2023,
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "id": "MDFEND_2023",
+      "config": "MDFEND/configs/formal.yaml",
+      "status": "completed",
+      "attempt": 1,
+      "started_utc": "2026-11-12T06:48:28.933360+00:00",
+      "run_dir": "C:\\Users\\ljt\\AppData\\Local\\FNDReference\\20261112\\MDFEND\\outputs\\weibo21\\upstream_seen_domain\\seen\\upstream_compat_v1\\formal\\2023\\20261112T064835326359",
+      "test_macro_f1": 0.9076038944568611,
+      "target_metrics": {
+        "n": 1830,
+        "accuracy": 0.9076502732240437,
+        "macro_f1": 0.9076038944568611,
+        "domain_macro_f1": 0.8875777198391315,
+        "per_domain_macro_f1": {
+          "disasters": 0.8837622513899237,
+          "education": 0.8887072049054676,
+          "entertainment": 0.9159663865546218,
+          "finance": 0.8760434657455383,
+          "health": 0.934998374959374,
+          "military": 0.9419191919191919,
+          "politics": 0.8632863454660215,
+          "science": 0.7856079404466502,
+          "society": 0.8979083171653944
+        },
+        "precision": [
+          0.9140708915145005,
+          0.9010011123470523
+        ],
+        "recall": [
+          0.9053191489361702,
+          0.9101123595505618
+        ],
+        "f1": [
+          0.9096739711384286,
+          0.9055338177752935
+        ],
+        "bce": 0.3144095831406361,
+        "auroc": 0.9686923260817594
+      },
+      "finished_utc": "2026-11-12T06:51:57.035856+00:00"
+    },
+    {
+      "model": "M3FEND",
+      "dataset": "en3",
+      "seed": 2021,
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "id": "M3FEND_2021",
+      "config": "M3FEND/configs/formal.yaml",
+      "status": "completed",
+      "attempt": 1,
+      "started_utc": "2026-11-12T06:36:15.917437+00:00",
+      "run_dir": "C:\\Users\\ljt\\AppData\\Local\\FNDReference\\20261112\\M3FEND\\outputs\\en3\\upstream_seen_domain\\seen\\upstream_compat_v1\\formal\\2021\\20261112T064352898642",
+      "test_macro_f1": 0.8307579290408793,
+      "target_metrics": {
+        "n": 5674,
+        "accuracy": 0.8766302432146634,
+        "macro_f1": 0.8307579290408793,
+        "domain_macro_f1": 0.8678926366953995,
+        "per_domain_macro_f1": {
+          "covid": 0.9457607581967213,
+          "gossipcop": 0.7969899995715964,
+          "politifact": 0.8609271523178808
+        },
+        "precision": [
+          0.9305164319248826,
+          0.7142857142857143
+        ],
+        "recall": [
+          0.9075091575091575,
+          0.7733537519142419
+        ],
+        "f1": [
+          0.9188687992582291,
+          0.7426470588235294
+        ],
+        "bce": 0.4629301878293797,
+        "auroc": 0.9260036798321638
+      },
+      "finished_utc": "2026-11-12T06:58:55.842984+00:00"
+    },
+    {
+      "model": "M3FEND",
+      "dataset": "en3",
+      "seed": 2022,
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "id": "M3FEND_2022",
+      "config": "M3FEND/configs/formal.yaml",
+      "status": "completed",
+      "attempt": 1,
+      "started_utc": "2026-11-12T06:58:55.860401+00:00",
+      "run_dir": "C:\\Users\\ljt\\AppData\\Local\\FNDReference\\20261112\\M3FEND\\outputs\\en3\\upstream_seen_domain\\seen\\upstream_compat_v1\\formal\\2022\\20261112T065921444595",
+      "test_macro_f1": 0.851351110659393,
+      "target_metrics": {
+        "n": 5674,
+        "accuracy": 0.8976031018681706,
+        "macro_f1": 0.851351110659393,
+        "domain_macro_f1": 0.8866139639732249,
+        "per_domain_macro_f1": {
+          "covid": 0.955220904246175,
+          "gossipcop": 0.8172037691304532,
+          "politifact": 0.8874172185430463
+        },
+        "precision": [
+          0.9235070454037129,
+          0.801330008312552
+        ],
+        "recall": [
+          0.9452838827838828,
+          0.7381316998468607
+        ],
+        "f1": [
+          0.9342685824188257,
+          0.7684336388999602
+        ],
+        "bce": 0.3912029696864901,
+        "auroc": 0.9302676012094082
+      },
+      "finished_utc": "2026-11-12T07:08:36.878456+00:00"
+    },
+    {
+      "model": "M3FEND",
+      "dataset": "en3",
+      "seed": 2023,
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "id": "M3FEND_2023",
+      "config": "M3FEND/configs/formal.yaml",
+      "status": "completed",
+      "attempt": 1,
+      "started_utc": "2026-11-12T07:08:36.890967+00:00",
+      "run_dir": "C:\\Users\\ljt\\AppData\\Local\\FNDReference\\20261112\\M3FEND\\outputs\\en3\\upstream_seen_domain\\seen\\upstream_compat_v1\\formal\\2023\\20261112T070901819550",
+      "test_macro_f1": 0.8295752706910018,
+      "target_metrics": {
+        "n": 5674,
+        "accuracy": 0.8919633415579837,
+        "macro_f1": 0.8295752706910018,
+        "domain_macro_f1": 0.8503667647880225,
+        "per_domain_macro_f1": {
+          "covid": 0.9301587301587302,
+          "gossipcop": 0.7937408599799853,
+          "politifact": 0.8272007042253522
+        },
+        "precision": [
+          0.8961806288246466,
+          0.8705882352941177
+        ],
+        "recall": [
+          0.9722985347985348,
+          0.6232771822358346
+        ],
+        "f1": [
+          0.9326891402218074,
+          0.7264614011601963
+        ],
+        "bce": 0.49738265617050204,
+        "auroc": 0.9216861176087823
+      },
+      "finished_utc": "2026-11-12T07:18:27.372697+00:00"
+    }
+  ]
+}

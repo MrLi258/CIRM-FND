@@ -1,0 +1,26 @@
+{
+  "dataset": "weibo21",
+  "protocol": "weibo21_lodo_v1",
+  "target": "health",
+  "source_domains": [
+    "disasters",
+    "education",
+    "entertainment",
+    "finance",
+    "military",
+    "politics",
+    "science",
+    "society"
+  ],
+  "split_seed": 2021,
+  "data_view": "dg_records",
+  "data_hash": "39e0f230fce07514b790a9759d3acb93aedbd6647b1b1069a4af1c4f858d11b9",
+  "label_mapping_hash": "846608118be348b4647db2f6fa2938fad2c2ce530741d581841bfba46d37c349",
+  "cleaning": "nfc_newline_strip_v1",
+  "group_rule": "exact_normalized_text_sha256",
+  "id_hashes": {
+    "source_train": "419c63fcc09d3cf7f25cfc65ddca633cd16849b61a8051d2f42550a3a31a70dc",
+    "source_val": "dd7d90e99070ea4976f894cbe62cf23e52ab87e6c8b29e30d248b12c71df1b4f",
+    "target_test": "4584d1a2a27fd16b320098b2b65d2039324bfaefa978caf6551baa3a9fcaf071"
+  }
+}

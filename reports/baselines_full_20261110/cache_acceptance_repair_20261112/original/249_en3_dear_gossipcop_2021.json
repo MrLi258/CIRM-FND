@@ -1,0 +1,9 @@
+{
+  "job_id": "249_en3_dear_gossipcop_2021",
+  "status": "failed",
+  "started_utc": "2026-11-10T20:57:46.478977+00:00",
+  "attempts": 1,
+  "run_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\DEAR\\outputs\\en3\\en3_m3fend_lodo_v1\\gossipcop\\matched_frozen_v1\\formal\\2021\\20261110T205754115283",
+  "failed_utc": "2026-11-10T21:00:40.894444+00:00",
+  "error": "Traceback (most recent call last):\n  File \"D:\\course_files\\mentor_group\\graduate_paper\\experiments\\scripts\\run_baseline_campaign.py\", line 154, in execute_job\n    run_command(folder, [sys.executable, \"-u\", str(ROOT / \"scripts/evaluate_run.py\"), \"--run-dir\", str(rd), \"--split\", \"target_test\"],\n  File \"D:\\course_files\\mentor_group\\graduate_paper\\experiments\\scripts\\run_baseline_campaign.py\", line 99, in run_command\n    if rc: raise RuntimeError(f'Exit {rc}: {log_path}')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Exit 1: D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\baselines_full_20261110\\logs\\249_en3_dear_gossipcop_2021.target.attempt1.log\n"
+}

@@ -1,0 +1,9 @@
+{
+  "job_id": "190_weibo21_dear_science_2023",
+  "status": "failed",
+  "started_utc": "2026-11-10T19:28:29.949811+00:00",
+  "attempts": 1,
+  "run_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\DEAR\\outputs\\weibo21\\weibo21_lodo_v1\\science\\matched_frozen_v1\\formal\\2023\\20261110T192837260951",
+  "failed_utc": "2026-11-10T19:32:01.086596+00:00",
+  "error": "Traceback (most recent call last):\n  File \"D:\\course_files\\mentor_group\\graduate_paper\\experiments\\scripts\\run_baseline_campaign.py\", line 154, in execute_job\n    run_command(folder, [sys.executable, \"-u\", str(ROOT / \"scripts/evaluate_run.py\"), \"--run-dir\", str(rd), \"--split\", \"target_test\"],\n  File \"D:\\course_files\\mentor_group\\graduate_paper\\experiments\\scripts\\run_baseline_campaign.py\", line 99, in run_command\n    if rc: raise RuntimeError(f'Exit {rc}: {log_path}')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Exit 1: D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\baselines_full_20261110\\logs\\190_weibo21_dear_science_2023.target.attempt1.log\n"
+}

@@ -1,0 +1,8 @@
+{
+  "job_id": "030_weibo21_dear_education_2021",
+  "status": "failed",
+  "started_utc": "2026-11-10T16:10:37.652997+00:00",
+  "attempts": 1,
+  "failed_utc": "2026-11-10T16:13:15.257018+00:00",
+  "error": "Traceback (most recent call last):\n  File \"D:\\course_files\\mentor_group\\graduate_paper\\experiments\\scripts\\run_baseline_campaign.py\", line 136, in execute_job\n    run_command(folder, cmd, logdir / f\"{job['job_id']}.train.attempt{attempt}.log\", job[\"job_id\"])\n  File \"D:\\course_files\\mentor_group\\graduate_paper\\experiments\\scripts\\run_baseline_campaign.py\", line 99, in run_command\n    if rc: raise RuntimeError(f'Exit {rc}: {log_path}')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Exit 1: D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\baselines_full_20261110\\logs\\030_weibo21_dear_education_2021.train.attempt1.log\n"
+}

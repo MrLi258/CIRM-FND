@@ -1,0 +1,42 @@
+dataset: en3
+protocol: en3_m3fend_lodo_v1
+target_domain: politifact
+profile: matched_frozen_v1
+run_stage: formal
+hardware_profile: local_rtx5060ti_16gb
+seed: 2023
+split_seed: 2021
+device: auto
+max_length: 128
+num_domains: 2
+h: 768
+batch_size: 32
+compute_dtype: float32
+cache_storage_dtype: float16
+cache_mode: frozen_token
+num_workers: 0
+gradient_accumulation_steps: 1
+steps: null
+max_train_samples: null
+max_val_samples: null
+lr: 0.0003
+weight_decay: 0.01
+grad_clip: 1.0
+alpha_max: 0.2
+loss:
+  domain_specific: 0.1
+  domain_adv: 0.1
+  route: 1.0
+  prediction: 1.0
+  specialization: 0.01
+warmup_steps: 0
+ramp_steps: 0
+paper_result_reproduced: false
+model_id: groupdro
+implementation_variant: source_only_text_adaptation
+epochs: 20
+patience: 5
+warmup_epochs: 1
+ramp_epochs: 2
+campaign_id: baselines_full_20261110
+campaign_job_id: 293_en3_groupdro_politifact_2023

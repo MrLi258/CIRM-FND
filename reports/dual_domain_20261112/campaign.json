@@ -1,0 +1,1841 @@
+{
+  "created_utc": "2026-11-12T14:19:35.426020+00:00",
+  "runtime": "C:\\Users\\ljt\\AppData\\Local\\FNDDualDomain\\20261112",
+  "code_hash": "37646a63e11553a167f38acc9fcb67fdd7257d838b12f869e3e9eefebc6e18f2",
+  "jobs": [
+    {
+      "id": "seen_weibo21_groupdro_seen_2021",
+      "model": "groupdro",
+      "directory": "GroupDRO",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_groupdro_seen_2021.yaml",
+      "config_sha256": "b76421572931498b2037fd5f9c32db3c268dcf9652f999fa763fb5f7ff191e52"
+    },
+    {
+      "id": "unseen_en3_m3fend_covid_2021",
+      "model": "m3fend",
+      "directory": "M3FEND",
+      "dataset": "en3",
+      "protocol": "en3_m3fend_lodo_v1",
+      "role": "unseen",
+      "target": "covid",
+      "seed": 2021,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 16298,
+        "source_val": 4075,
+        "target_test": 5968
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_en3_m3fend_covid_2021.yaml",
+      "config_sha256": "5a8bb8645c55af9167a9ee3589c137e95e85ad8d9732c2b568d2c1c57a121dbf"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_disasters_2021",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "disasters",
+      "seed": 2021,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6372,
+        "source_val": 1592,
+        "target_test": 749
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_disasters_2021.yaml",
+      "config_sha256": "1b36adff6067756c524d1e56aae2dd5fc8f14d0e3072f34913420c0d6c2dc2e5"
+    },
+    {
+      "id": "seen_weibo21_erm_seen_2021",
+      "model": "erm",
+      "directory": "ERM",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_erm_seen_2021.yaml",
+      "config_sha256": "3052e051063e3c69e4557d6c790a574d4b0bd2f028502d694afd255f6fba0594"
+    },
+    {
+      "id": "seen_en3_erm_seen_2021",
+      "model": "erm",
+      "directory": "ERM",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_erm_seen_2021.yaml",
+      "config_sha256": "a583c14759dd2d758dadab071181d55938596cde96303eebde04dcbd5027c0d5"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_education_2021",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "education",
+      "seed": 2021,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6592,
+        "source_val": 1648,
+        "target_test": 473
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_education_2021.yaml",
+      "config_sha256": "6a16d699a06b1615bb86e10296ba4072f76806873a2f9075c1054ecdb5320b85"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_entertainment_2021",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "entertainment",
+      "seed": 2021,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 5862,
+        "source_val": 1465,
+        "target_test": 1386
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_entertainment_2021.yaml",
+      "config_sha256": "64ebc1afdfb33270639a47ad5e4c44dd34280b099df80e9ea15e390167e6d6f6"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_finance_2021",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "finance",
+      "seed": 2021,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 5955,
+        "source_val": 1488,
+        "target_test": 1270
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_finance_2021.yaml",
+      "config_sha256": "1716c878e8aa8ad6878a4b7a8719db0e9029888a1433a545f4803d144bf9278b"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_health_2021",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "health",
+      "seed": 2021,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6207,
+        "source_val": 1551,
+        "target_test": 955
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_health_2021.yaml",
+      "config_sha256": "b32af63b6fea2b6e4f8d092e7013ea2b61525072909511db92b43377d2bc9d86"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_military_2021",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "military",
+      "seed": 2021,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6716,
+        "source_val": 1678,
+        "target_test": 319
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_military_2021.yaml",
+      "config_sha256": "e783db792c4e93c829555a771f02435662949e64dc80f91620fe35f136760b38"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_politics_2021",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "politics",
+      "seed": 2021,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6334,
+        "source_val": 1583,
+        "target_test": 796
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_politics_2021.yaml",
+      "config_sha256": "1ba2c5d946443996ded083b4a99b59f84f9f693a41c07f6e0e7b866c259acd6f"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_science_2021",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "science",
+      "seed": 2021,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6791,
+        "source_val": 1697,
+        "target_test": 225
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_science_2021.yaml",
+      "config_sha256": "e67f47ab951089653bb091df473172fb7f076f3c9fff3e1731eb87d8dee1637b"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_society_2021",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "society",
+      "seed": 2021,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 4939,
+        "source_val": 1234,
+        "target_test": 2540
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_society_2021.yaml",
+      "config_sha256": "c3545e6e2f4c2faa7a93f67a8c05efb9ee64392db9729ad5136ecb5df472654a"
+    },
+    {
+      "id": "unseen_en3_m3fend_gossipcop_2021",
+      "model": "m3fend",
+      "directory": "M3FEND",
+      "dataset": "en3",
+      "protocol": "en3_m3fend_lodo_v1",
+      "role": "unseen",
+      "target": "gossipcop",
+      "seed": 2021,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 5267,
+        "source_val": 1318,
+        "target_test": 19756
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_en3_m3fend_gossipcop_2021.yaml",
+      "config_sha256": "d3bed432da76ad97855cd91d3cdb46d00c54a556be9e61aa8df02693efe5814a"
+    },
+    {
+      "id": "unseen_en3_m3fend_politifact_2021",
+      "model": "m3fend",
+      "directory": "M3FEND",
+      "dataset": "en3",
+      "protocol": "en3_m3fend_lodo_v1",
+      "role": "unseen",
+      "target": "politifact",
+      "seed": 2021,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 20579,
+        "source_val": 5145,
+        "target_test": 617
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_en3_m3fend_politifact_2021.yaml",
+      "config_sha256": "cd706960b12fe346ff47e9dc675230d7bbcd0de554b6a8fd4429891b55e0a222"
+    },
+    {
+      "id": "seen_en3_groupdro_seen_2021",
+      "model": "groupdro",
+      "directory": "GroupDRO",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_groupdro_seen_2021.yaml",
+      "config_sha256": "3193c0e10f285ce6a10e2933381e7c5e9050c85c2dcf152cf8566c6679dbbc24"
+    },
+    {
+      "id": "seen_weibo21_textcnn_seen_2021",
+      "model": "textcnn",
+      "directory": "TextCNN",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_textcnn_seen_2021.yaml",
+      "config_sha256": "7f0d9ff1b7b38b098a68d1f81fa85f710d7e567ae9aa59856e625108d18a5c42"
+    },
+    {
+      "id": "seen_en3_textcnn_seen_2021",
+      "model": "textcnn",
+      "directory": "TextCNN",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_textcnn_seen_2021.yaml",
+      "config_sha256": "e3a0e518ad9f9e29ed1827370ad34dca8a77f81d735dbea79cb430f801b366e8"
+    },
+    {
+      "id": "seen_weibo21_bigru_seen_2021",
+      "model": "bigru",
+      "directory": "BiGRU",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_bigru_seen_2021.yaml",
+      "config_sha256": "851bb604c4e9d2f86ac841dd61ba0adc203dfdc7bc1a8bff5fdcc2bd45a6d925"
+    },
+    {
+      "id": "seen_en3_bigru_seen_2021",
+      "model": "bigru",
+      "directory": "BiGRU",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_bigru_seen_2021.yaml",
+      "config_sha256": "6f4ec45daef0b426c8a6a7d0f7401568096165b9c20290f78fd0120ef3d2a7be"
+    },
+    {
+      "id": "seen_weibo21_plain_moe_seen_2021",
+      "model": "plain_moe",
+      "directory": "PlainMoE",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_plain_moe_seen_2021.yaml",
+      "config_sha256": "d7e6720b2b79418350abd6734deb4549aa18b917ab10bceff1f7829723ffc77a"
+    },
+    {
+      "id": "seen_en3_plain_moe_seen_2021",
+      "model": "plain_moe",
+      "directory": "PlainMoE",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_plain_moe_seen_2021.yaml",
+      "config_sha256": "d07203e012b853f51d5a6582c9028166bc6cd6a1186e7c13116c40a9cf6eeea9"
+    },
+    {
+      "id": "seen_weibo21_eann_text_seen_2021",
+      "model": "eann_text",
+      "directory": "EANN-Text",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_eann_text_seen_2021.yaml",
+      "config_sha256": "daa102cd73f7e068d1fd1a570d5903e773d632ffb6f7f6378b69497895444c1c"
+    },
+    {
+      "id": "seen_en3_eann_text_seen_2021",
+      "model": "eann_text",
+      "directory": "EANN-Text",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_eann_text_seen_2021.yaml",
+      "config_sha256": "276337b5d26b2da6a9441e9b2dc45dc2f30c94688ff23aede88fb83025e10103"
+    },
+    {
+      "id": "seen_weibo21_vrex_seen_2021",
+      "model": "vrex",
+      "directory": "VREx",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_vrex_seen_2021.yaml",
+      "config_sha256": "1908de14f84eb607c3aa2aba4c936b13e12d99b5682360852a73b0958db3a5c4"
+    },
+    {
+      "id": "seen_en3_vrex_seen_2021",
+      "model": "vrex",
+      "directory": "VREx",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_vrex_seen_2021.yaml",
+      "config_sha256": "525c29519bb04cb5819cac9a76e0b533e7df1658f60816e092c377bd6a315124"
+    },
+    {
+      "id": "seen_weibo21_dear_seen_2021",
+      "model": "dear",
+      "directory": "DEAR",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_dear_seen_2021.yaml",
+      "config_sha256": "f44625c0331572313989e72bd75f6c2c06cee584cd224afd7a8ec772b6ed943e"
+    },
+    {
+      "id": "seen_en3_dear_seen_2021",
+      "model": "dear",
+      "directory": "DEAR",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_dear_seen_2021.yaml",
+      "config_sha256": "d420b9f27cdb60f46c172f552797d3e051d18977551c7ad1b2caec3dd413e0c7"
+    },
+    {
+      "id": "seen_weibo21_mermaid_seen_2021",
+      "model": "mermaid",
+      "directory": "MERMAID",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_mermaid_seen_2021.yaml",
+      "config_sha256": "5e9fc6917388c42122f6f58cbd2d5de2743b237dc156bdf2ee3e95100c1268cd"
+    },
+    {
+      "id": "seen_en3_mermaid_seen_2021",
+      "model": "mermaid",
+      "directory": "MERMAID",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2021,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_mermaid_seen_2021.yaml",
+      "config_sha256": "0bea0ef89b12c952f410f1864d128d89d92ccbe2aa8f96508dd29d61f7b6258c"
+    },
+    {
+      "id": "seen_weibo21_erm_seen_2022",
+      "model": "erm",
+      "directory": "ERM",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_erm_seen_2022.yaml",
+      "config_sha256": "6776a153d3389b800c25538f8f220d2cf4f75d9780af283316576fdde1ca40c8"
+    },
+    {
+      "id": "seen_en3_erm_seen_2022",
+      "model": "erm",
+      "directory": "ERM",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_erm_seen_2022.yaml",
+      "config_sha256": "030fe4c6db609d2cdd6eb9e4292c60ece26961411044d9d1122df4b4fadb1c72"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_disasters_2022",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "disasters",
+      "seed": 2022,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6372,
+        "source_val": 1592,
+        "target_test": 749
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_disasters_2022.yaml",
+      "config_sha256": "92844277274c99c48ad4299aed0fe366d52245d43bdb3a136b58d220dc9a6cea"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_education_2022",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "education",
+      "seed": 2022,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6592,
+        "source_val": 1648,
+        "target_test": 473
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_education_2022.yaml",
+      "config_sha256": "b2e2ac377a643538e992095205858961431a449d11f464dcde0e3a3bc1114fe0"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_entertainment_2022",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "entertainment",
+      "seed": 2022,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 5862,
+        "source_val": 1465,
+        "target_test": 1386
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_entertainment_2022.yaml",
+      "config_sha256": "9aeb3ddf54443bd34518ef737573afba69bc4cfc532efa06fba57ed1c74bbf32"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_finance_2022",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "finance",
+      "seed": 2022,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 5955,
+        "source_val": 1488,
+        "target_test": 1270
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_finance_2022.yaml",
+      "config_sha256": "a398be995d0862bfbaa03b04ec2c7b7b35eaaa25d512f5733e56cf92af37a02f"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_health_2022",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "health",
+      "seed": 2022,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6207,
+        "source_val": 1551,
+        "target_test": 955
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_health_2022.yaml",
+      "config_sha256": "b0feb80dd55687813a8ea501e059eaa2f086a7fb3858d7abc3145c6e04a57f64"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_military_2022",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "military",
+      "seed": 2022,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6716,
+        "source_val": 1678,
+        "target_test": 319
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_military_2022.yaml",
+      "config_sha256": "2202e9c44c73a440f01cd5842e1ec24752501663990dee0783cb399fac83f46d"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_politics_2022",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "politics",
+      "seed": 2022,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6334,
+        "source_val": 1583,
+        "target_test": 796
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_politics_2022.yaml",
+      "config_sha256": "57c274ec31bebc73c7dea54eb825b5415919449a32073eedc602806b4270d6ab"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_science_2022",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "science",
+      "seed": 2022,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6791,
+        "source_val": 1697,
+        "target_test": 225
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_science_2022.yaml",
+      "config_sha256": "c4483d4809690fc87de62d47693aa4745f49903bda56c5dafd4ae5f470844a79"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_society_2022",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "society",
+      "seed": 2022,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 4939,
+        "source_val": 1234,
+        "target_test": 2540
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_society_2022.yaml",
+      "config_sha256": "32e10960a7e704edc06c9a043c97b28ccb1576735faabb85ed70f320f3876005"
+    },
+    {
+      "id": "unseen_en3_m3fend_covid_2022",
+      "model": "m3fend",
+      "directory": "M3FEND",
+      "dataset": "en3",
+      "protocol": "en3_m3fend_lodo_v1",
+      "role": "unseen",
+      "target": "covid",
+      "seed": 2022,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 16298,
+        "source_val": 4075,
+        "target_test": 5968
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_en3_m3fend_covid_2022.yaml",
+      "config_sha256": "b9eec2b82a0525c2f491c81766e404f237f872cbdd175a8e24cf6ddddef2cb6a"
+    },
+    {
+      "id": "unseen_en3_m3fend_gossipcop_2022",
+      "model": "m3fend",
+      "directory": "M3FEND",
+      "dataset": "en3",
+      "protocol": "en3_m3fend_lodo_v1",
+      "role": "unseen",
+      "target": "gossipcop",
+      "seed": 2022,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 5267,
+        "source_val": 1318,
+        "target_test": 19756
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_en3_m3fend_gossipcop_2022.yaml",
+      "config_sha256": "bc6678c877d6bafbd3d205282ad766e21b3cc7e9d857a431283ea8a208a4384a"
+    },
+    {
+      "id": "unseen_en3_m3fend_politifact_2022",
+      "model": "m3fend",
+      "directory": "M3FEND",
+      "dataset": "en3",
+      "protocol": "en3_m3fend_lodo_v1",
+      "role": "unseen",
+      "target": "politifact",
+      "seed": 2022,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 20579,
+        "source_val": 5145,
+        "target_test": 617
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_en3_m3fend_politifact_2022.yaml",
+      "config_sha256": "c78d0a1c58022f4c9362b7524966666e131b14c88705c0cc326409395dc1b6af"
+    },
+    {
+      "id": "seen_weibo21_groupdro_seen_2022",
+      "model": "groupdro",
+      "directory": "GroupDRO",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_groupdro_seen_2022.yaml",
+      "config_sha256": "bedef4441468c6b6949c8d68900e2ee948cda3442f80d29d2cec19296976e0b3"
+    },
+    {
+      "id": "seen_en3_groupdro_seen_2022",
+      "model": "groupdro",
+      "directory": "GroupDRO",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_groupdro_seen_2022.yaml",
+      "config_sha256": "4557e53a12713f33542596565cae30edb89ae95e90a56e4f63c10e4beea23973"
+    },
+    {
+      "id": "seen_weibo21_textcnn_seen_2022",
+      "model": "textcnn",
+      "directory": "TextCNN",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_textcnn_seen_2022.yaml",
+      "config_sha256": "41fc2600d777c9fbc5862b0e2cd20aa33de6f33bf8fbb1daaebb95c20015ef59"
+    },
+    {
+      "id": "seen_en3_textcnn_seen_2022",
+      "model": "textcnn",
+      "directory": "TextCNN",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_textcnn_seen_2022.yaml",
+      "config_sha256": "a1836f2bc090db48750abbfba5a719a88bb22fe6f8fe49d759fe70e0d5b12632"
+    },
+    {
+      "id": "seen_weibo21_bigru_seen_2022",
+      "model": "bigru",
+      "directory": "BiGRU",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_bigru_seen_2022.yaml",
+      "config_sha256": "93a86cd7ef5f17366322ed1429d021e81191b058d3f4356f1aa29a4119c28090"
+    },
+    {
+      "id": "seen_en3_bigru_seen_2022",
+      "model": "bigru",
+      "directory": "BiGRU",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_bigru_seen_2022.yaml",
+      "config_sha256": "03a1240dfe5cf2c57646513bfbc15a71a1a887aa260a3dce6e7483e88dc72142"
+    },
+    {
+      "id": "seen_weibo21_plain_moe_seen_2022",
+      "model": "plain_moe",
+      "directory": "PlainMoE",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_plain_moe_seen_2022.yaml",
+      "config_sha256": "5e59455c6c0bc7de1ea921fe0db4afdd0a2c700720f9ee52382d39967c599300"
+    },
+    {
+      "id": "seen_en3_plain_moe_seen_2022",
+      "model": "plain_moe",
+      "directory": "PlainMoE",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_plain_moe_seen_2022.yaml",
+      "config_sha256": "4fae640c4360d8fbd3e871d2ea016b2516348090e86c9c17f128b4643030de88"
+    },
+    {
+      "id": "seen_weibo21_eann_text_seen_2022",
+      "model": "eann_text",
+      "directory": "EANN-Text",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_eann_text_seen_2022.yaml",
+      "config_sha256": "6e7f4530c60c87475ba13feef3241133ba0e7aac5580b7608928b7dc9a0910bf"
+    },
+    {
+      "id": "seen_en3_eann_text_seen_2022",
+      "model": "eann_text",
+      "directory": "EANN-Text",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_eann_text_seen_2022.yaml",
+      "config_sha256": "a9cb343659a7cef0ec0b179193df70472aa6ac8bd943cf3d55a07a99e15babd9"
+    },
+    {
+      "id": "seen_weibo21_vrex_seen_2022",
+      "model": "vrex",
+      "directory": "VREx",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_vrex_seen_2022.yaml",
+      "config_sha256": "1b948f0893c1e95734e1fd4ff440c3beaef98d5289d5ad33ee01adaff3ce29bd"
+    },
+    {
+      "id": "seen_en3_vrex_seen_2022",
+      "model": "vrex",
+      "directory": "VREx",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_vrex_seen_2022.yaml",
+      "config_sha256": "3fb8ea0f2733c58728c0a149f21f5569c55ea15399c292537d90696e9ea01c9b"
+    },
+    {
+      "id": "seen_weibo21_dear_seen_2022",
+      "model": "dear",
+      "directory": "DEAR",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_dear_seen_2022.yaml",
+      "config_sha256": "06358040dc223b1a831714cf53c3012dfd0a3994b29f2b1dacfb12e8e34c325a"
+    },
+    {
+      "id": "seen_en3_dear_seen_2022",
+      "model": "dear",
+      "directory": "DEAR",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_dear_seen_2022.yaml",
+      "config_sha256": "0feb54a82523fc928b9b53e2c01481c107d0d78db1ea8df9a021b64318ce37d2"
+    },
+    {
+      "id": "seen_weibo21_mermaid_seen_2022",
+      "model": "mermaid",
+      "directory": "MERMAID",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_mermaid_seen_2022.yaml",
+      "config_sha256": "3b1828f8b7476eb989b51b97378f903af2ba7dd57096438ebc4bd4b48dcbc471"
+    },
+    {
+      "id": "seen_en3_mermaid_seen_2022",
+      "model": "mermaid",
+      "directory": "MERMAID",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2022,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_mermaid_seen_2022.yaml",
+      "config_sha256": "25fd2f36316d32ac6945696b161c7e7485cd65055d8f16c36b440d8cdf9ced4b"
+    },
+    {
+      "id": "seen_weibo21_erm_seen_2023",
+      "model": "erm",
+      "directory": "ERM",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_erm_seen_2023.yaml",
+      "config_sha256": "ee48b5c12b9bf5b2a1737c8e0f2d0c93076874a4824d850475d770751c0c58a2"
+    },
+    {
+      "id": "seen_en3_erm_seen_2023",
+      "model": "erm",
+      "directory": "ERM",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_erm_seen_2023.yaml",
+      "config_sha256": "3aa02fe1a8aa92069004a67913695f0cbd28347d54bcda95a898875bdcd7f41e"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_disasters_2023",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "disasters",
+      "seed": 2023,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6372,
+        "source_val": 1592,
+        "target_test": 749
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_disasters_2023.yaml",
+      "config_sha256": "c20bb4225cdfd061c8008ade7c6a4190075c71d379a48d9f8d5c9d26e46c8dec"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_education_2023",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "education",
+      "seed": 2023,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6592,
+        "source_val": 1648,
+        "target_test": 473
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_education_2023.yaml",
+      "config_sha256": "b9be9ff386f130ef43bd095e65d1eb79c031a07e017e28d00bb936f01d6ceea5"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_entertainment_2023",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "entertainment",
+      "seed": 2023,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 5862,
+        "source_val": 1465,
+        "target_test": 1386
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_entertainment_2023.yaml",
+      "config_sha256": "53be9d850a54241352be363c44b4f498ae138ac973a5aa4dfed7263c58ab91db"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_finance_2023",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "finance",
+      "seed": 2023,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 5955,
+        "source_val": 1488,
+        "target_test": 1270
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_finance_2023.yaml",
+      "config_sha256": "e9b7e1b20b90529a9743943c72fe94e5508077ff08d0eaf4e4c6ec8b2dcaef99"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_health_2023",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "health",
+      "seed": 2023,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6207,
+        "source_val": 1551,
+        "target_test": 955
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_health_2023.yaml",
+      "config_sha256": "fe0e3d02a70b1e3d1947be5816f329ace2b99bae997bc1f4e932c1ac9881e266"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_military_2023",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "military",
+      "seed": 2023,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6716,
+        "source_val": 1678,
+        "target_test": 319
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_military_2023.yaml",
+      "config_sha256": "b501950d9bf34222f74354bcf69f185d0d8dfa5c2712b9c35ac1dcdffe00a368"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_politics_2023",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "politics",
+      "seed": 2023,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6334,
+        "source_val": 1583,
+        "target_test": 796
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_politics_2023.yaml",
+      "config_sha256": "f7c691dea4775c1df5ea60245a6bfdaa59ce8c366d04644b82ed9d27ae13a27e"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_science_2023",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "science",
+      "seed": 2023,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 6791,
+        "source_val": 1697,
+        "target_test": 225
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_science_2023.yaml",
+      "config_sha256": "373f4bfb187b446506e2f040cb6510e8e9128346593edc850ccc9396e7deb317"
+    },
+    {
+      "id": "unseen_weibo21_mdfend_society_2023",
+      "model": "mdfend",
+      "directory": "MDFEND",
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "role": "unseen",
+      "target": "society",
+      "seed": 2023,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 4939,
+        "source_val": 1234,
+        "target_test": 2540
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_weibo21_mdfend_society_2023.yaml",
+      "config_sha256": "d7d0c799578524b37e07540d45f56cb94fb3f64628a97ed90a7c7134f5b80b84"
+    },
+    {
+      "id": "unseen_en3_m3fend_covid_2023",
+      "model": "m3fend",
+      "directory": "M3FEND",
+      "dataset": "en3",
+      "protocol": "en3_m3fend_lodo_v1",
+      "role": "unseen",
+      "target": "covid",
+      "seed": 2023,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 16298,
+        "source_val": 4075,
+        "target_test": 5968
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_en3_m3fend_covid_2023.yaml",
+      "config_sha256": "9a7a5175b29ae62ea1803d50ac906c71462b254e1725de386891147058aad892"
+    },
+    {
+      "id": "unseen_en3_m3fend_gossipcop_2023",
+      "model": "m3fend",
+      "directory": "M3FEND",
+      "dataset": "en3",
+      "protocol": "en3_m3fend_lodo_v1",
+      "role": "unseen",
+      "target": "gossipcop",
+      "seed": 2023,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 5267,
+        "source_val": 1318,
+        "target_test": 19756
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_en3_m3fend_gossipcop_2023.yaml",
+      "config_sha256": "27aeb5704a31f70aa49d151339b926e6e4962a12bfd7e729a23e0efab8f2a7aa"
+    },
+    {
+      "id": "unseen_en3_m3fend_politifact_2023",
+      "model": "m3fend",
+      "directory": "M3FEND",
+      "dataset": "en3",
+      "protocol": "en3_m3fend_lodo_v1",
+      "role": "unseen",
+      "target": "politifact",
+      "seed": 2023,
+      "profile": "matched_frozen_v1",
+      "counts": {
+        "source_train": 20579,
+        "source_val": 5145,
+        "target_test": 617
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\unseen_en3_m3fend_politifact_2023.yaml",
+      "config_sha256": "0050df3be5083bd6929c935ff7c0ec19960424e030588d23b406cc069599890e"
+    },
+    {
+      "id": "seen_weibo21_groupdro_seen_2023",
+      "model": "groupdro",
+      "directory": "GroupDRO",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_groupdro_seen_2023.yaml",
+      "config_sha256": "3f6921bf89f62cee1498023c382471f1958699e87ccaad558aec04534db57111"
+    },
+    {
+      "id": "seen_en3_groupdro_seen_2023",
+      "model": "groupdro",
+      "directory": "GroupDRO",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_groupdro_seen_2023.yaml",
+      "config_sha256": "a6780f6e8863abb986aad0a317d2d72804691198d907d1251d60908c0132bb9c"
+    },
+    {
+      "id": "seen_weibo21_textcnn_seen_2023",
+      "model": "textcnn",
+      "directory": "TextCNN",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_textcnn_seen_2023.yaml",
+      "config_sha256": "eda2bc9b36010558546c665f15af24a91c159dce4ed69062f3862b6920cae538"
+    },
+    {
+      "id": "seen_en3_textcnn_seen_2023",
+      "model": "textcnn",
+      "directory": "TextCNN",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_textcnn_seen_2023.yaml",
+      "config_sha256": "9bed150082f300a917fa3f0f35e5729e77b4169f2015e246f345f666e81bae40"
+    },
+    {
+      "id": "seen_weibo21_bigru_seen_2023",
+      "model": "bigru",
+      "directory": "BiGRU",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_bigru_seen_2023.yaml",
+      "config_sha256": "3717a936edf1074c0db74fe4c3fa189922bae9f46830cfc5ff905e371b7c5098"
+    },
+    {
+      "id": "seen_en3_bigru_seen_2023",
+      "model": "bigru",
+      "directory": "BiGRU",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_bigru_seen_2023.yaml",
+      "config_sha256": "0267db0d67b4775901d2b86ef04d0fb91c5968b8b34cf1147c1e177207004682"
+    },
+    {
+      "id": "seen_weibo21_plain_moe_seen_2023",
+      "model": "plain_moe",
+      "directory": "PlainMoE",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_plain_moe_seen_2023.yaml",
+      "config_sha256": "1426bf877ca7b2cbfb20b778bb5872fd5eceb71c521406924c2235d18ee9e107"
+    },
+    {
+      "id": "seen_en3_plain_moe_seen_2023",
+      "model": "plain_moe",
+      "directory": "PlainMoE",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_plain_moe_seen_2023.yaml",
+      "config_sha256": "11212aa4ef99f70dc2c1dbc098836ee7e51f9434f4d78d311fcacc997a0a72e7"
+    },
+    {
+      "id": "seen_weibo21_eann_text_seen_2023",
+      "model": "eann_text",
+      "directory": "EANN-Text",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_eann_text_seen_2023.yaml",
+      "config_sha256": "08ea70a14a90348a4e396f73d08815e1fe6ab3a8fd9dfe2a82b727ce0fddf681"
+    },
+    {
+      "id": "seen_en3_eann_text_seen_2023",
+      "model": "eann_text",
+      "directory": "EANN-Text",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_eann_text_seen_2023.yaml",
+      "config_sha256": "648ac7d6839a076ab160cb2ad4b0c9607832cbdf2d8e3749de228cf13fa6a4d0"
+    },
+    {
+      "id": "seen_weibo21_vrex_seen_2023",
+      "model": "vrex",
+      "directory": "VREx",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_vrex_seen_2023.yaml",
+      "config_sha256": "5eaf82026c283dfafaf13adc2a11fe8ce7fe6c1009f524a1af3d191ad0215ba5"
+    },
+    {
+      "id": "seen_en3_vrex_seen_2023",
+      "model": "vrex",
+      "directory": "VREx",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_vrex_seen_2023.yaml",
+      "config_sha256": "488647ef9b529d1a43dd52424f098884cf939542b8c4d50a0ea64d46523c697a"
+    },
+    {
+      "id": "seen_weibo21_dear_seen_2023",
+      "model": "dear",
+      "directory": "DEAR",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_dear_seen_2023.yaml",
+      "config_sha256": "a206584268dac0eb017cf4a947ab593dd945127301a332bd38ca595b194c4a70"
+    },
+    {
+      "id": "seen_en3_dear_seen_2023",
+      "model": "dear",
+      "directory": "DEAR",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_dear_seen_2023.yaml",
+      "config_sha256": "f6a1c5c3ec3d7b83f4a99479f457ade71fb5c93bb75b324fa9b77243de5ed431"
+    },
+    {
+      "id": "seen_weibo21_mermaid_seen_2023",
+      "model": "mermaid",
+      "directory": "MERMAID",
+      "dataset": "weibo21",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 5473,
+        "source_val": 1825,
+        "target_test": 1830
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_weibo21_mermaid_seen_2023.yaml",
+      "config_sha256": "40dd187f849d557b65d4adca10643faf33876cbb88c9b83fdf2638b4d185fe33"
+    },
+    {
+      "id": "seen_en3_mermaid_seen_2023",
+      "model": "mermaid",
+      "directory": "MERMAID",
+      "dataset": "en3",
+      "protocol": "upstream_seen_domain",
+      "role": "seen",
+      "target": "seen",
+      "seed": 2023,
+      "profile": "upstream_compat_v1",
+      "counts": {
+        "source_train": 19068,
+        "source_val": 5605,
+        "target_test": 5674
+      },
+      "config": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\configs\\seen_en3_mermaid_seen_2023.yaml",
+      "config_sha256": "f7f85dd6df0d7ddd0c0b8c48e7b7f9a7521d66c87cfcadb4b2694575f9828d16"
+    }
+  ],
+  "sources": {
+    "BiGRU/evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "BiGRU/loss.py": "0baec7a6292d77732678f97c055d75428886a7a1bb10e586f559a7d0dab98c1d",
+    "BiGRU/model.py": "d06d2906c9ad76515c22e0d1ce425d22fe222b39d322806b949be43233c2fd2d",
+    "BiGRU/train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "CIRM-FND/evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "CIRM-FND/loss.py": "461c719991aae521bf8cd96e510cc676860c3e5c7e6035203fa3567b68e7cc0f",
+    "CIRM-FND/model.py": "9440b7ed8cb27d70bdbdf42ae6759a6b2d5fc3472da08d2e892481c94ff464e4",
+    "CIRM-FND/train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "common/checkpoint.py": "28ecad44d01dee6c0ade2cf1fb6126ec0365d1b8b712d4ceb8934d94eb26c993",
+    "common/data.py": "76827a2ff6953a04f223fe194977d57df9b548f5075861f5c1ca98ae24850723",
+    "common/evaluation.py": "4351b6e6d87f294b952c50f149b3003920f4359f5c672fc8c5e5ba6da5ccdc91",
+    "common/inference.py": "5487e4b0beb50d17d49c5001c49acf173931c8c27af87a80688761db74e26b35",
+    "common/io.py": "b12f32ff8514c2b5d970b05d8ea4a03a74031d0ad18084d915be87a0888367de",
+    "common/losses.py": "5cbabc092324763a78c9e22290914147be8cf2e67b7d24d2e2c12486db41af22",
+    "common/metrics.py": "e651a13aa05ebc15b6d0ce58c86cd8cd93c36cbde429fbafd24ab5690818a464",
+    "common/modules.py": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+    "common/multistage.py": "7de2b26f3f14beee1ba30d840d822366680cdf7b30afc6f3e186a04332bf193e",
+    "common/objectives.py": "df6a181f42099125ffd101ef901648acf572aeb2376c636139850a0aeacc0f26",
+    "common/reference.py": "36341e86abc003cddaae464b58860fe8ee16cc761dbbb5652e2341c55ada4340",
+    "common/registry.py": "fc26c3612926130bc9f77397801a53ce66c75cfa1a98e73dfa5a445cab1feb4e",
+    "common/runtime_locks.py": "1a9b49903c924f11686813df52514e5ef5f642848a466617ac10863b09607718",
+    "common/training.py": "813771dce22c2eac8ebabe6854e3c4c6699f789ea8a77673982fccd499844514",
+    "DEAR/evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "DEAR/loss.py": "80ff9ee8491c56663a096da7e62d0024effef2b5572d0aaf8000149651a583ac",
+    "DEAR/model.py": "22bd71174012f62d8bb86196a4b05cf32633eb9394650ba0133cd429e502c43a",
+    "DEAR/train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "DEAR/trainer.py": "a440448b9a68da2ba2ee0e223f30122c680756eb2be02a340bdada67b154d7f0",
+    "EANN-Text/evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "EANN-Text/loss.py": "4162aa809a5ae53b6b7c74193cb627aa3ff38408018b5d3765c2d1ddbac03a0a",
+    "EANN-Text/model.py": "21ca334aa5bf0f046dfb0af91e5a4ad2419ec715b33ef8d847ec9b39b0dfa09b",
+    "EANN-Text/train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "ERM/evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "ERM/loss.py": "2e4a459ce8eacb417f30137504e4e793859b7bb17f71363cfab19d2f796dc51a",
+    "ERM/model.py": "529af69b6cb1f48b933b3fe57a6d925846c5633d3c068acd39a0dd45d0dbd86b",
+    "ERM/train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "GroupDRO/evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "GroupDRO/loss.py": "ef4f5eb9f28a209b7da08976d4553f6adcccff156d91e80bc081f27dc79c6fdb",
+    "GroupDRO/model.py": "a48b9a8ea5aed049db39fa60da2406d9cb90315ee4f056a57793bab2facefbeb",
+    "GroupDRO/train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "M3FEND/evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "M3FEND/loss.py": "440a07a8b85ff94ea30755fcba4cdc59877760d3d985d8c1f449375d6756b6d5",
+    "M3FEND/model.py": "8ad58cc698eb323547d7aecc1ebda7148849a180af579b91e66e22cca572fc26",
+    "M3FEND/train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "MDFEND/evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "MDFEND/loss.py": "9a6e39ac1c698fa164a84b64d355a08a1239cfb92f2ce6235777a00d3d9577a4",
+    "MDFEND/model.py": "b239a4ac652a4ae53491f554c62cb05d138e4756a92d4a9770edc1dbb3b8bf17",
+    "MDFEND/train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "MERMAID/evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "MERMAID/loss.py": "9ccd091c1857225b96e9031fd5f45c4853b9d6e0904c6d398b75e0496f4bd7e1",
+    "MERMAID/model.py": "234650fc765c73579ea71263a075b8117f98178e2fb7bf02dd8524bc8cd37eda",
+    "MERMAID/train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "MERMAID/trainer.py": "57b3f70a3cbfa2883525b9609e597fbd047b496433d358269fae16b055e79780",
+    "PlainMoE/evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "PlainMoE/loss.py": "11cdd9460d88b8b75fd7b90db7f754067ed145922961463a9f4fdb2ceda6ea83",
+    "PlainMoE/model.py": "f2dbc4d0252ca152a9908bb613405df2d115062c209e06586c869c166e2d66e5",
+    "PlainMoE/train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "scripts/evaluate_run.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "TextCNN/evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "TextCNN/loss.py": "dd7932b39829333f99c563e9873519ff4efcd8cdf2040db397dba808835ff55c",
+    "TextCNN/model.py": "50de4715f15c1a64625ffb869f0c352ea17683ebc2640edfa7b32d52915f7048",
+    "TextCNN/train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "third_party/MERMAID/utils/merging.py": "a69287d619fe8c2edbeef168551030f03c24d18bf4c0811325f3d323c27bf0f3",
+    "VREx/evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "VREx/loss.py": "3da2eb9b582e58171e38d25c6cea1437ec39aae9c24f12bef007e7fad3f2ffa1",
+    "VREx/model.py": "f437ee508c6ea55eba371d2b08cd1373ac9fac00a1b74e9d72d7a361006f7c01",
+    "VREx/train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8"
+  },
+  "assets": {
+    "configs/hardware/local_rtx5060ti_16gb.yaml": "d8a5ef332c75bb7b01d317e22a6e8e371aeb75ef89b5248c62ef95d9b613648c",
+    "data/processed/en3/auxiliary_sidecar.jsonl": "56e81b6429615a4c631cc8c8efa2f74568aabe0dd15fdbe0e172437b253c1dfc",
+    "data/splits/en3/en3_m3fend_lodo_v1/covid/manifest.json": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8",
+    "data/splits/en3/en3_m3fend_lodo_v1/covid/source_domain_mapping.json": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+    "data/splits/en3/en3_m3fend_lodo_v1/covid/source_train.ids": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+    "data/splits/en3/en3_m3fend_lodo_v1/covid/source_train.jsonl": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+    "data/splits/en3/en3_m3fend_lodo_v1/covid/source_val.ids": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+    "data/splits/en3/en3_m3fend_lodo_v1/covid/source_val.jsonl": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+    "data/splits/en3/en3_m3fend_lodo_v1/covid/target_test.ids": "561c256f00e41be59881a97c7133ab0eaa9cc79f9d63c8f49cf33aeaa87c4e5a",
+    "data/splits/en3/en3_m3fend_lodo_v1/covid/target_test.jsonl": "bc52fee5cb62e7e3aa8e1f4e57383336ac0619cb788436800e0e81c5a7d5c71c",
+    "data/splits/en3/en3_m3fend_lodo_v1/gossipcop/manifest.json": "21b7685464252790e1b9ec990ccb8d7424413e9ce9e6b3dde938459f00604dce",
+    "data/splits/en3/en3_m3fend_lodo_v1/gossipcop/source_domain_mapping.json": "3077df0b8ec506d51fa826de4aa80b1199f5487703234ab333520f761b796a31",
+    "data/splits/en3/en3_m3fend_lodo_v1/gossipcop/source_train.ids": "2cf9874ac7184fc84891acc3641b014049a4a44aa8dff734737ba9765e1d543b",
+    "data/splits/en3/en3_m3fend_lodo_v1/gossipcop/source_train.jsonl": "729bb9ae0249d0a530c9d5618c4553fdca34cb7afe0795c35e96418a400d9a79",
+    "data/splits/en3/en3_m3fend_lodo_v1/gossipcop/source_val.ids": "790e8bdd0fbbae756e3867da1f2799b7422ab40910403447efba1115478bedd0",
+    "data/splits/en3/en3_m3fend_lodo_v1/gossipcop/source_val.jsonl": "0e82db0c8a7a11c8971f105ed46f7b286730df532ebbde3bf1427319c304ec57",
+    "data/splits/en3/en3_m3fend_lodo_v1/gossipcop/target_test.ids": "922cd4fc6d3b5b4af2c60176be6b76d012449f648e533d2855e71e5321b341f0",
+    "data/splits/en3/en3_m3fend_lodo_v1/gossipcop/target_test.jsonl": "b649762346105d048bc9faed10de4a9c6a0558153b630fc21cfee5a5cb62add3",
+    "data/splits/en3/en3_m3fend_lodo_v1/politifact/manifest.json": "908d20b7c63921233efe9d4cc1478b2196a2b38c27653607ef29e9140bbeb81f",
+    "data/splits/en3/en3_m3fend_lodo_v1/politifact/source_domain_mapping.json": "d461a18619808e941cd19bdc53dde144b6fc803be1881580ba808aa6642b6c63",
+    "data/splits/en3/en3_m3fend_lodo_v1/politifact/source_train.ids": "68ee2f9de98f28b57a924554b69859a2780f3733267cebe2766414c7430f9501",
+    "data/splits/en3/en3_m3fend_lodo_v1/politifact/source_train.jsonl": "a5043081ff7cdfa9c5d4dd45400fe7738d67b76fe71d57f9ce8b1356b33eafe0",
+    "data/splits/en3/en3_m3fend_lodo_v1/politifact/source_val.ids": "a5f5e197d8f7953f1f506ee6e02114bdacd95a57f9a6504fb27fd2605c7048f5",
+    "data/splits/en3/en3_m3fend_lodo_v1/politifact/source_val.jsonl": "fbe1bd07924a427835c87a85b854a602ba8e99800c1e331e9ab7c240b9653a9e",
+    "data/splits/en3/en3_m3fend_lodo_v1/politifact/target_test.ids": "28ac315f4b242c611210f364dd5036baa913049823f2017d8a16d5b0a4bac669",
+    "data/splits/en3/en3_m3fend_lodo_v1/politifact/target_test.jsonl": "ffe1773281e65c8cb75bde16e289627932503fd802c9444c68ff7bdc0dd78985",
+    "data/splits/en3/upstream_seen_domain/seen/manifest.json": "4d2d67b03d490bfcb3da5ff4650bd7c3bf3a856077f93f31ace07ed3ca5c7375",
+    "data/splits/en3/upstream_seen_domain/seen/source_domain_mapping.json": "8b15c68d226a302212dea5308b42788c6332ef1fe8550f204c5c974195a47e08",
+    "data/splits/en3/upstream_seen_domain/seen/source_train.ids": "a2f430fd5271609f7ba3e9de18cc040c0288557a007cd4b8546db9de66f9a846",
+    "data/splits/en3/upstream_seen_domain/seen/source_train.jsonl": "e5270c6437fb67eca7b698048542011614ec3ab19d52d726c64d5d1dc462091c",
+    "data/splits/en3/upstream_seen_domain/seen/source_val.ids": "39afd3207c6a3502b0afc0a86a06594085073225d26a87d621761c132bf88e08",
+    "data/splits/en3/upstream_seen_domain/seen/source_val.jsonl": "ea8ab608a40472c8346d1b93e64f985abda7b31c9c303ce5f310334216e81020",
+    "data/splits/en3/upstream_seen_domain/seen/target_test.ids": "081afe8d1b880c3aaa468cb02ef96a868649b30fbab12c9f5279fbf30e9b3810",
+    "data/splits/en3/upstream_seen_domain/seen/target_test.jsonl": "f1316c061587ddbdb5bd63f8d9fd67b8dec1b51ce589a11a5def38df731041d6",
+    "data/splits/weibo21/upstream_seen_domain/seen/manifest.json": "67807dd8ef9a5cefa5b8d9622807e49f18d3e3546ca01ae828aa031bc2afe6ae",
+    "data/splits/weibo21/upstream_seen_domain/seen/source_domain_mapping.json": "854ad54ac98d8f5ab77f05a4347e2804bfe219fd0655e26d979b62a52d3c82e0",
+    "data/splits/weibo21/upstream_seen_domain/seen/source_train.ids": "b30e94de62d5bfdfeec428e3e5bda8fa1bfacbbd2ecefadec46ca25d4f1bc01e",
+    "data/splits/weibo21/upstream_seen_domain/seen/source_train.jsonl": "a49c690d1e3988b8cced5c3a54462d61d660a683e749e74a28e849d98c977e2d",
+    "data/splits/weibo21/upstream_seen_domain/seen/source_val.ids": "2843cd47e9724d83e76186059daddabc37fea0e1e976ecdb2b4d01fe239e0982",
+    "data/splits/weibo21/upstream_seen_domain/seen/source_val.jsonl": "c58118224040bfacbcb7cc5910f4afb514f09dfb51bc34a9c3e68a8741b746ed",
+    "data/splits/weibo21/upstream_seen_domain/seen/target_test.ids": "44bc780e7627fc6b9e6e4accbbd05a0ef36199abf12e99c30b0a277a31fade9b",
+    "data/splits/weibo21/upstream_seen_domain/seen/target_test.jsonl": "df6c5105cbdb3e2f49f2f245b0453df1f7aa58760096a0660d4d6a323831eca0",
+    "data/splits/weibo21/weibo21_lodo_v1/disasters/manifest.json": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792",
+    "data/splits/weibo21/weibo21_lodo_v1/disasters/source_domain_mapping.json": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+    "data/splits/weibo21/weibo21_lodo_v1/disasters/source_train.ids": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+    "data/splits/weibo21/weibo21_lodo_v1/disasters/source_train.jsonl": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+    "data/splits/weibo21/weibo21_lodo_v1/disasters/source_val.ids": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+    "data/splits/weibo21/weibo21_lodo_v1/disasters/source_val.jsonl": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+    "data/splits/weibo21/weibo21_lodo_v1/disasters/target_test.ids": "ad978f999757da2cac5e8439739b18927ff8936bb97585c8937385149bdbf15d",
+    "data/splits/weibo21/weibo21_lodo_v1/disasters/target_test.jsonl": "b977143a89b65ed89a84a76224a84a58ea83a7b3df7e88a33450e147f2b567b2",
+    "data/splits/weibo21/weibo21_lodo_v1/education/manifest.json": "5a3c9aa87b86fe3af6630e9bac31bff93cab4fa41a6b958c413d392998dab518",
+    "data/splits/weibo21/weibo21_lodo_v1/education/source_domain_mapping.json": "7c8a911d3d7872a257caff855ab7c95867e468e685b153d163057d131d61e6cd",
+    "data/splits/weibo21/weibo21_lodo_v1/education/source_train.ids": "27d57cbfc2c4566b95df92ba278ecbb478fbabb6eb9eb835a059252a12dc5d62",
+    "data/splits/weibo21/weibo21_lodo_v1/education/source_train.jsonl": "066dfd108e112e0df48af8a4255e35637ecb1376f9c1085fb4d4bd9f8de4424c",
+    "data/splits/weibo21/weibo21_lodo_v1/education/source_val.ids": "69e1d3387923ab53c26f23a400fb46c7d1757c3b888a806b42182b634c8c5e4f",
+    "data/splits/weibo21/weibo21_lodo_v1/education/source_val.jsonl": "6220426062931b0436179fe9b8c0319e0e69a60afb028c869bff4caa0a193c60",
+    "data/splits/weibo21/weibo21_lodo_v1/education/target_test.ids": "124296b48e6a5e4d69a021e4845e35e55b8254bd8d3073023d3ee6ce243bf26a",
+    "data/splits/weibo21/weibo21_lodo_v1/education/target_test.jsonl": "58b984e444109c5da57264b54493afabf256a62ec749f5583c3497800ee4a2be",
+    "data/splits/weibo21/weibo21_lodo_v1/entertainment/manifest.json": "69b5ec4bd054fada4a714a0182e30e9887694d368b4653c12308e2d571137f39",
+    "data/splits/weibo21/weibo21_lodo_v1/entertainment/source_domain_mapping.json": "2de20a2b5dc34a422f6269baa8b344bb1df52ea33048c157fa22510506e3b712",
+    "data/splits/weibo21/weibo21_lodo_v1/entertainment/source_train.ids": "691d4de60fdfc0ea4c77c44942ea528f9fb5d8e8857402126afc0a2881a04348",
+    "data/splits/weibo21/weibo21_lodo_v1/entertainment/source_train.jsonl": "6bf4c360afce3823c4010b9225a73415e7a2868ef3b2fc0a84f59df45aee3b9f",
+    "data/splits/weibo21/weibo21_lodo_v1/entertainment/source_val.ids": "87af5b5af4f0e73ad82ad0f53ebef92f3e6bc512e4b0899470b07fc8488956d8",
+    "data/splits/weibo21/weibo21_lodo_v1/entertainment/source_val.jsonl": "251797362da22af6a2b3f36dd12e39f2e27e6f363a934d04ab270f777c566e8e",
+    "data/splits/weibo21/weibo21_lodo_v1/entertainment/target_test.ids": "87cd446e93c36d5cd8bff4499edf4c9ea7731487a6f5054afbed7aa70d12af4d",
+    "data/splits/weibo21/weibo21_lodo_v1/entertainment/target_test.jsonl": "e69d6e4b18372cd3b1ce498c58c7d724e8ede9c6590fc43581b8ced841eb4733",
+    "data/splits/weibo21/weibo21_lodo_v1/finance/manifest.json": "ce700b4e5d7fca5fd050cc4bcb87c1488d3beebc2229100fbfbcc69e54a5a4a7",
+    "data/splits/weibo21/weibo21_lodo_v1/finance/source_domain_mapping.json": "36d1a8cfa0338a49b2f13e8befdf144b54d5ae9f47fc9e33c450076dd5f392f0",
+    "data/splits/weibo21/weibo21_lodo_v1/finance/source_train.ids": "22d8bdef364800f1b4e6ae5e880ebf41a1c8fe8e4eb2b816575d746f48549f87",
+    "data/splits/weibo21/weibo21_lodo_v1/finance/source_train.jsonl": "d3a01cb733e985969209774ee02813e8142b6cb2f35a05c981c3682eba858422",
+    "data/splits/weibo21/weibo21_lodo_v1/finance/source_val.ids": "1048bb6c8bc614266a99ba085584f9494dfa6515744a4484aa7248b021e5abb9",
+    "data/splits/weibo21/weibo21_lodo_v1/finance/source_val.jsonl": "2b22f92753fda2706c873063ff2918e4adbc5ab4805b92f5b2fe9bc4cc1a9d28",
+    "data/splits/weibo21/weibo21_lodo_v1/finance/target_test.ids": "d9f23c73eaef4795367b869be4f52c45a1959e9a601fa42d8131a1d055fbd796",
+    "data/splits/weibo21/weibo21_lodo_v1/finance/target_test.jsonl": "48d9cb578148015f916bdf32faf58bdea7eff84868b5fb8aaf6552b80ed6d30c",
+    "data/splits/weibo21/weibo21_lodo_v1/health/manifest.json": "b9a8546adff20b220cad4c64bdc11a7e1069ea22c13fa344dd575578ea602f89",
+    "data/splits/weibo21/weibo21_lodo_v1/health/source_domain_mapping.json": "ec199e1aa7e8621b90731fcacf56b2abbf8c6f6427ef1e3d68b138477f7011f8",
+    "data/splits/weibo21/weibo21_lodo_v1/health/source_train.ids": "419c63fcc09d3cf7f25cfc65ddca633cd16849b61a8051d2f42550a3a31a70dc",
+    "data/splits/weibo21/weibo21_lodo_v1/health/source_train.jsonl": "b96f5d7d3deae20ee499dee0802ac26e076e70caf17e4e4e1380a58bbbf15bf9",
+    "data/splits/weibo21/weibo21_lodo_v1/health/source_val.ids": "dd7d90e99070ea4976f894cbe62cf23e52ab87e6c8b29e30d248b12c71df1b4f",
+    "data/splits/weibo21/weibo21_lodo_v1/health/source_val.jsonl": "8d67d6e6675b2581a55e7790a88222c6ba849577ee278a30a03e8f764f546c28",
+    "data/splits/weibo21/weibo21_lodo_v1/health/target_test.ids": "4584d1a2a27fd16b320098b2b65d2039324bfaefa978caf6551baa3a9fcaf071",
+    "data/splits/weibo21/weibo21_lodo_v1/health/target_test.jsonl": "fe3fff8d77d35f6739e941ae00e5e87ecc9828e43cff8afed3a522bc1e77ba79",
+    "data/splits/weibo21/weibo21_lodo_v1/military/manifest.json": "10a5f2f62cad080bd2e5d75f96fe677dc704bee3d083e5f3a715028bf6913b05",
+    "data/splits/weibo21/weibo21_lodo_v1/military/source_domain_mapping.json": "081efdc09b4ef67062c6259b0c4fd36d79a9e44fe00137fb395ebe3e81462f4d",
+    "data/splits/weibo21/weibo21_lodo_v1/military/source_train.ids": "ce144775d1699c8de0518ccc979068860876b2469292bc33f9fd55c9adf572ab",
+    "data/splits/weibo21/weibo21_lodo_v1/military/source_train.jsonl": "e3bc109d573770a5294363c160f339a96138dc529d5cb1d1b973f0ca7ed56de5",
+    "data/splits/weibo21/weibo21_lodo_v1/military/source_val.ids": "f8e252eb2f4753f466c61ad242ffe24010903c8e4c5130db6931d72f926134d9",
+    "data/splits/weibo21/weibo21_lodo_v1/military/source_val.jsonl": "6ff699ac3d259bbb7cd3ba19289644ed4b3c19cdb8637daccd982eaf7aca011c",
+    "data/splits/weibo21/weibo21_lodo_v1/military/target_test.ids": "de980dfa6fbc17d64f3ad7e26f0b500fecfcbdcf748b009e79077f905c92aca8",
+    "data/splits/weibo21/weibo21_lodo_v1/military/target_test.jsonl": "330f00c2f89c325dae5b32879627fe64dc7d6251cdca28e38f41c040be82f100",
+    "data/splits/weibo21/weibo21_lodo_v1/politics/manifest.json": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+    "data/splits/weibo21/weibo21_lodo_v1/politics/source_domain_mapping.json": "9a84dbad5d95c2c431d3e062cc5460c9e283495831bd9e2470a7191f74d43b4e",
+    "data/splits/weibo21/weibo21_lodo_v1/politics/source_train.ids": "52eb3c1e085ac1aa3355a60ab083215edfc283f36fb62c1e38d5075c7abc347d",
+    "data/splits/weibo21/weibo21_lodo_v1/politics/source_train.jsonl": "72614d5154890aafd86259566f0efca2861f953aa38f147af8a49f9c858848e8",
+    "data/splits/weibo21/weibo21_lodo_v1/politics/source_val.ids": "0a8782cfa259dbaf36a5211bfbca1bc3efd04545f7f34e7266ffbb4e55032134",
+    "data/splits/weibo21/weibo21_lodo_v1/politics/source_val.jsonl": "1cd04710aa2d0e9c52c6eca85f8abcec32afb1e247b91f905dddc195bebb8990",
+    "data/splits/weibo21/weibo21_lodo_v1/politics/target_test.ids": "b32c3c83b7f22e5909619cb58edae22122849101ba3eb76f695a0fa94e45d3ee",
+    "data/splits/weibo21/weibo21_lodo_v1/politics/target_test.jsonl": "d71d7a3fd141329688519dbff689821bee4c3ed689879a1e6afcdb5f5e64aceb",
+    "data/splits/weibo21/weibo21_lodo_v1/science/manifest.json": "06fc87e4a670c345ad5f084863e40e4df1e1a8e6187035172e15ef177465ab77",
+    "data/splits/weibo21/weibo21_lodo_v1/science/source_domain_mapping.json": "7d0dcb4d067f014da8fab71b8d78bc9dd2125695c7cdf11eec4c145b22c6186f",
+    "data/splits/weibo21/weibo21_lodo_v1/science/source_train.ids": "0d368fdcf848366efaeb641f4223d882c85a572be71d44689d1feb1eec9b1760",
+    "data/splits/weibo21/weibo21_lodo_v1/science/source_train.jsonl": "80b706e4b503954865cab4f6b7b4f129f7579aeae908fe795ab7fd1007cc227a",
+    "data/splits/weibo21/weibo21_lodo_v1/science/source_val.ids": "b415788ae8f77ebbba5bd8b4823b7b5b742ec432bd8961c62b027fa267fc9128",
+    "data/splits/weibo21/weibo21_lodo_v1/science/source_val.jsonl": "4b04aa6b42a2d42e0ab1ab97319d2055983fc405fe7fc7f258a582f60e114c67",
+    "data/splits/weibo21/weibo21_lodo_v1/science/target_test.ids": "e66ffd9c1fb9b2920234115a643b5a4b3d799bbbafa8182e85cea38ffb6c092e",
+    "data/splits/weibo21/weibo21_lodo_v1/science/target_test.jsonl": "1fd3a01975f7ee6cd5a71933f0762b892928cd2e34bd364512151aed037c2c49",
+    "data/splits/weibo21/weibo21_lodo_v1/society/manifest.json": "f33bbea77d0fe865d702b25b56e643a4537047cde7a8224434efaba643cef96c",
+    "data/splits/weibo21/weibo21_lodo_v1/society/source_domain_mapping.json": "a16192c56392a0cc605bcf1e353d28743dbdea486a69f210f0a6914a3dd23d1b",
+    "data/splits/weibo21/weibo21_lodo_v1/society/source_train.ids": "6ad4a87d6e7324f2c39778740a9de32117cb3f597362ee64f77e590a29e39acd",
+    "data/splits/weibo21/weibo21_lodo_v1/society/source_train.jsonl": "2e5a4a65df214012241362e83b97be001817ec1ad03a05681b4d75f1d3e531ff",
+    "data/splits/weibo21/weibo21_lodo_v1/society/source_val.ids": "8da931e9b5ea18b42d9113b2a4f0790c35870a4a532cbf4800157b39689c5d98",
+    "data/splits/weibo21/weibo21_lodo_v1/society/source_val.jsonl": "962158fea0fa492d703cc23ede267551284149a9f155be45094f87140da61f17",
+    "data/splits/weibo21/weibo21_lodo_v1/society/target_test.ids": "b3d49601985eed88e7b04cabdbbdbc46ec4a5d530e0023acc0fd534b849abc11",
+    "data/splits/weibo21/weibo21_lodo_v1/society/target_test.jsonl": "aba5a8a89b969124b5d13da68d37b7ce5136ccd8e20b275064d89a78332d0e07",
+    "pretrained/en/config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+    "pretrained/en/merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+    "pretrained/en/model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81",
+    "pretrained/en/tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+    "pretrained/en/tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+    "pretrained/en/vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+    "pretrained/encoders.lock.json": "c016acbce8ff93c938993809f472fb6caa53d6cef46c1feff8831461f52debb8",
+    "pretrained/zh/config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+    "pretrained/zh/pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35",
+    "pretrained/zh/special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "pretrained/zh/tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+    "pretrained/zh/tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+    "pretrained/zh/vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+    "reports/HARDWARE_CHECK.json": "56b23a34acdaa76ef9db3002e17db656d7809b7ee78d99d4a14ae4058cc6d4a4"
+  },
+  "reused": {
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\baselines_full_20261110\\aggregate.json": "1348068e2edce154cfa54dda3ba6b92ac7868de34505a78be532f601bcd10f95",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\baselines_full_20261110\\progress.json": "e441b97ccf09480bb634a97a8b255076e313843ee81a22aa0e4c2c4688c1d058",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\reference_full_20261112\\results\\MDFEND_2021.json": "933e4bd1e5e67c07710cde4fbf1d01679fbc3d3b2a1548132b44af77d0ab8a16",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\reference_full_20261112\\results\\MDFEND_2022.json": "48a9bd8c5854b609be89bdaef0cacb0048637763b5bea3e108be7e93ea65b4f2",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\reference_full_20261112\\results\\MDFEND_2023.json": "f20a4d3b0346f8b52d725fad50c4274173947a8e3a7152522488c6309dc148ba",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\reference_full_20261112\\results\\M3FEND_2021.json": "3201f04aa13c1afd11da8cd066b664b1e7b554031daae46844658263a469b4bb",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\reference_full_20261112\\results\\M3FEND_2022.json": "4e8bfa2135054c19c46ebcc27be1c7a9debf65532bae5cba35d56398f69b8e34",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\reference_full_20261112\\results\\M3FEND_2023.json": "ace67345f18fb98fc2f9a44d95169b12d78f9ab6623db6077630622c8913e03c"
+  },
+  "worker_limit": 2,
+  "unknown_domain_policy": "mean of trained source-domain embeddings; inference only",
+  "target_policy": "freeze best on source validation before target scoring; no target-driven tuning",
+  "seen_sampler": "batch=32, all known domains represented, rotate remainder",
+  "scope": "nine common baselines on both datasets; MDFEND on Weibo21 and M3FEND on En-3"
+}
