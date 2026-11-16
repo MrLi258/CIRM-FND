@@ -63,4 +63,3 @@ Verified phase continuation: `scripts/verify_phase_resume.py` ran DEAR and MERMA
 Historical successful checkpoints retain their original code identity. Current-code compatibility verification is explicit: `.venv/Scripts/python.exe scripts/recheck_saved_runs.py`; a single checkpoint uses `scripts/evaluate_run.py --run-dir "<run directory>" --reload-check --allow-code-change`. This compares the original saved source predictions and reloads the exact real encoder. It does not permit cross-version training continuation. Exact source snapshots are in `reports/code/`.
 
 Formal target aggregation: `.venv/Scripts/python.exe scripts/collect_results.py`. It currently reports zero formal target evaluations, as intended. A synthetic engineering test verifies source-selection gating and equal-domain averaging within seed before statistics across seeds; it does not read real target scores.
-
