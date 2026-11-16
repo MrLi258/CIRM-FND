@@ -18,3 +18,18 @@
 - 正式结果使用源验证选出的 best；`live.json` 是最后记录的单批训练诊断，不是 best 前向或全程均值。机制核对要标明最佳权重、样本范围、执行精度，以及是原联合训练域头还是独立探针。
 
 来源与入口：[单种子队列说明](../../reports/finetune_fulltext_20261113/README.md) · [新版大 batch 配置](../../reports/finetune_fulltext_20261113/batch_ceiling_track_20261114/campaign.json) · [基线自动调优说明](../../reports/finetune_fulltext_20261113/baseline_tuning_20261114/README.md) · [启动与续跑入口](../../START_FINETUNE_FULLTEXT.cmd) · [完整事实审计](../../output/cirm_chatgpt_handoff_20261116/CIRM-FND_架构实验与机制分析_20261116.md)。
+
+## 2026-11-17：GitHub 协作规范 v0.2 生效
+
+用户先确认“一次 Issue 完成整轮模型尝试、保留所有架构历史、主入口保持当前推荐模型”的修订，随后明确要求：“ok，感觉目前这个流程和规则设计挺不错的，请你把上述内容按照你说的整理后写入到github项目中吧”。本段由 ChatGPT 代理转录，发布任务见 [Issue #1](https://github.com/MrLi258/CIRM-FND/issues/1)；不将代理账号或标签本身当作用户授权。
+
+- 采用 [COLLABORATION.md](COLLABORATION.md) v0.2 及 [任务](TASK_TEMPLATE.md)、[回传](RESULT_TEMPLATE.md)模板。一次有限研究尝试可包括设计、实现、检查、已授权诊断与训练、分析、归档和条件晋升；范围内阶段衔接不再重复申请授权。
+- 权限由用户指令、允许动作、运行清单与预算共同限定；单个任务类型不限制只能做一个阶段。超出原范围时只补充新增部分的决定，不阻塞其他已授权工作。
+- 所有方法版本及负结果、失败保留谱系、代码身份与证据。归档和成为默认模型分开判断，可以在同一 Issue/PR 完成；main 保留历史与稳定入口。
+- 本次新增 [版本登记](../../CIRM-FND/variants/registry.yaml) 和 [默认记录](../../CIRM-FND/champion.yaml) 仅为元数据初始化。既有 proposed_v1 沿用原位置，不代表最优、不变更 loader 或正在执行的模型；历史运行身份仍按实际 manifest 和封存依赖核验。
+- 日常交付默认使用任务分支和 PR，同步修订 [GIT_BACKUP.md](../../GIT_BACKUP.md) 的旧直推说明；用户已有合并授权可以在验收后直接完成交付，不引入逐阶段审批。
+- 本次授权是协作制度发布与轻量登记，未批准新训练、GPU 诊断、队列改动或新的模型晋升评比。旧独立训练工作区和已保存资产保持原样。
+- 只修改 GitHub 规则/文档时保留生成快照的原时间。本次不在缺少本机最新资产的环境伪造 CURRENT_STATE、HANDOFF_CURRENT 或 evidence 刷新；后续在实际实验环境中维护事实材料时再按规则生成。
+
+现有目标已被观察后的方法选择须标为探索；独立确认需要此前未参与设计/选择的数据和事先锁定的协议。协作规则不要求现在重跑全部基线或自动扩充种子。
+

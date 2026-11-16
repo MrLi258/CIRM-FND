@@ -1,5 +1,14 @@
 # CIRM-FND 科研代码入口
 
+## 方法历史与当前入口
+
+- [方法版本规则与历史索引](variants/README.md) · [登记表](variants/registry.yaml) · [默认推荐记录](champion.yaml)。
+- [协作规范](../docs/research_handoff/COLLABORATION.md)规定：一次 Issue 可完成实现、训练、分析和归档，旧方法及失败结果持续保存。
+
+本次协作制度落地仅登记现有 `proposed_v1`，未移动 `model.py` / `loss.py`、改变训练入口或接入新 loader。`champion.yaml` 当前为元数据，表示沿用原入口，未进行最优模型评选。历史冻结和微调运行的实际代码身份以各自 manifest 与封存源码为准。
+
+下面保留原有实现与早期 smoke 交付说明；其中“本次验收”“正式尚未运行”等文字属于当时记录。最新已保存进度与结果请从[研究档案](../docs/research_handoff/README.md)读取，不把旧文字当作实时状态。
+
 实现：`proposed_v1`；协议：`weibo21_lodo_v1`。
 
 - [新版交互图册与自动追踪说明](../docs/architecture/INTERACTIVE_GUIDE.md)：运行根目录 `START_MODEL_ATLAS.cmd`
@@ -71,3 +80,4 @@ D:\course_files\mentor_group\graduate_paper\experiments\.venv\Scripts\python.exe
 ```
 
 正式结果尚未运行；本次 smoke 不属于原论文结果复现。
+

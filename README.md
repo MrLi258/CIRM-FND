@@ -1,5 +1,13 @@
 # 科研代码与实验文档入口
 
+## 当前协作入口（v0.2）
+
+- [正式协作规范](docs/research_handoff/COLLABORATION.md)：一个 Issue 承载一次完整、有限预算的研究尝试，已授权阶段连续执行。
+- [任务契约模板](docs/research_handoff/TASK_TEMPLATE.md) · [结果与评审模板](docs/research_handoff/RESULT_TEMPLATE.md)：记录允许动作、预算、执行版本与真实证据。
+- [方法版本与架构历史](CIRM-FND/variants/README.md) · [默认推荐项记录](CIRM-FND/champion.yaml)：保留所有尝试，归档与晋升分开。当前只登记原 `proposed_v1`，未接入新的运行时选择器，也未宣称最优。
+
+当前事实、运行授权与协议以研究档案和具体 Issue 为准；本页后面的既有命令和 smoke 说明是历史交付记录，不是新任务的自动执行清单。日常交付遵循 [任务分支与 PR 流程](GIT_BACKUP.md)。
+
 - [CIRM-FND 研究档案与 GitHub 协作](docs/research_handoff/README.md)：固定背景、当前状态、待解决问题；后续与网页版 ChatGPT 通过本仓库交接。
 - [2026-11-17 已完成微调全文实验记录](reports/finetune_fulltext_20261113/completed_records_20261117/README.md)：实际配置、逐项指标和可核对的元数据快照。
 
@@ -55,3 +63,4 @@ Verified phase continuation: `scripts/verify_phase_resume.py` ran DEAR and MERMA
 Historical successful checkpoints retain their original code identity. Current-code compatibility verification is explicit: `.venv/Scripts/python.exe scripts/recheck_saved_runs.py`; a single checkpoint uses `scripts/evaluate_run.py --run-dir "<run directory>" --reload-check --allow-code-change`. This compares the original saved source predictions and reloads the exact real encoder. It does not permit cross-version training continuation. Exact source snapshots are in `reports/code/`.
 
 Formal target aggregation: `.venv/Scripts/python.exe scripts/collect_results.py`. It currently reports zero formal target evaluations, as intended. A synthetic engineering test verifies source-selection gating and equal-domain averaging within seed before statistics across seeds; it does not read real target scores.
+
