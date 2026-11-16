@@ -1,0 +1,45 @@
+dataset: weibo21
+protocol: weibo21_lodo_v1
+target_domain: society
+profile: finetune_fulltext_v1
+run_stage: formal
+hardware_profile: local_rtx5060ti_16gb
+seed: 2023
+split_seed: 2021
+device: auto
+max_length: null
+num_domains: 8
+h: 768
+batch_size: 32
+compute_dtype: encoder_bfloat16_head_float32
+cache_storage_dtype: null
+cache_mode: online
+num_workers: 0
+gradient_accumulation_steps: 1
+steps: null
+max_train_samples: null
+max_val_samples: null
+lr: 0.0003
+weight_decay: 0.01
+grad_clip: 1.0
+alpha_max: 0.2
+loss:
+  domain_specific: 0.1
+  domain_adv: 0.1
+  route: 1.0
+  prediction: 1.0
+  specialization: 0.01
+warmup_steps: 0
+ramp_steps: 0
+paper_result_reproduced: false
+model_id: vrex
+implementation_variant: source_only_text_adaptation
+epochs: 20
+patience: 5
+warmup_epochs: 1
+ramp_epochs: 2
+campaign_id: finetune_fulltext_20261113
+campaign_job_id: 212_weibo21_vrex_society_2023
+encoder_lr: 2.0e-05
+encoder_token_budget: 2048
+encoder_windowing: nonoverlap_full_document_v1

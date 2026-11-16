@@ -1,0 +1,8745 @@
+{
+  "passed": true,
+  "device": "cpu",
+  "threads": 2,
+  "synthetic": true,
+  "purpose": "module dimension/branch validation only; no real-data training or target-score access",
+  "models": {
+    "erm": {
+      "config": "ERM\\configs\\formal.yaml",
+      "cfg_dimensions": {
+        "h": 768,
+        "num_domains": 8,
+        "max_length": 128,
+        "batch_size": 32
+      },
+      "total_head_parameters": 769,
+      "input": {
+        "H": [
+          2,
+          17,
+          768
+        ],
+        "a": [
+          2,
+          17
+        ]
+      },
+      "output": [
+        2
+      ],
+      "aux": {
+        "z": [
+          2,
+          768
+        ]
+      },
+      "leaf_module_calls": [
+        {
+          "module": "classifier",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              768
+            ],
+            "bias": [
+              1
+            ]
+          }
+        }
+      ],
+      "phases": null
+    },
+    "textcnn": {
+      "config": "TextCNN\\configs\\formal.yaml",
+      "cfg_dimensions": {
+        "h": 768,
+        "num_domains": 8,
+        "max_length": 128,
+        "batch_size": 32
+      },
+      "total_head_parameters": 1032833,
+      "input": {
+        "H": [
+          2,
+          17,
+          768
+        ],
+        "a": [
+          2,
+          17
+        ]
+      },
+      "output": [
+        2
+      ],
+      "aux": {
+        "z": [
+          2,
+          320
+        ]
+      },
+      "leaf_module_calls": [
+        {
+          "module": "features.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "features.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "features.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "features.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "features.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "classifier",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              320
+            ],
+            "bias": [
+              1
+            ]
+          }
+        }
+      ],
+      "phases": null
+    },
+    "bigru": {
+      "config": "BiGRU\\configs\\formal.yaml",
+      "cfg_dimensions": {
+        "h": 768,
+        "num_domains": 8,
+        "max_length": 128,
+        "batch_size": 32
+      },
+      "total_head_parameters": 1576449,
+      "input": {
+        "H": [
+          2,
+          17,
+          768
+        ],
+        "a": [
+          2,
+          17
+        ]
+      },
+      "output": [
+        2
+      ],
+      "aux": {
+        "z": [
+          2,
+          512
+        ]
+      },
+      "leaf_module_calls": [
+        {
+          "module": "gru",
+          "type": "GRU",
+          "input": [
+            {
+              "packed_data": [
+                28,
+                768
+              ],
+              "batch_sizes": [
+                17
+              ]
+            }
+          ],
+          "output": [
+            {
+              "packed_data": [
+                28,
+                512
+              ],
+              "batch_sizes": [
+                17
+              ]
+            },
+            [
+              2,
+              2,
+              256
+            ]
+          ],
+          "parameters": {
+            "weight_ih_l0": [
+              768,
+              768
+            ],
+            "weight_hh_l0": [
+              768,
+              256
+            ],
+            "bias_ih_l0": [
+              768
+            ],
+            "bias_hh_l0": [
+              768
+            ],
+            "weight_ih_l0_reverse": [
+              768,
+              768
+            ],
+            "weight_hh_l0_reverse": [
+              768,
+              256
+            ],
+            "bias_ih_l0_reverse": [
+              768
+            ],
+            "bias_hh_l0_reverse": [
+              768
+            ]
+          }
+        },
+        {
+          "module": "classifier",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              512
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              512
+            ],
+            "bias": [
+              1
+            ]
+          }
+        }
+      ],
+      "phases": null
+    },
+    "plain_moe": {
+      "config": "PlainMoE\\configs\\formal.yaml",
+      "cfg_dimensions": {
+        "h": 768,
+        "num_domains": 8,
+        "max_length": 128,
+        "batch_size": 32
+      },
+      "total_head_parameters": 5261958,
+      "input": {
+        "H": [
+          2,
+          17,
+          768
+        ],
+        "a": [
+          2,
+          17
+        ]
+      },
+      "output": [
+        2
+      ],
+      "aux": {
+        "g": [
+          2,
+          5
+        ],
+        "e": [
+          2,
+          5,
+          320
+        ],
+        "z": [
+          2,
+          320
+        ]
+      },
+      "leaf_module_calls": [
+        {
+          "module": "router.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              768
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "router.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "router.2",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            5
+          ],
+          "parameters": {
+            "weight": [
+              5,
+              128
+            ],
+            "bias": [
+              5
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "classifier",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              320
+            ],
+            "bias": [
+              1
+            ]
+          }
+        }
+      ],
+      "phases": null
+    },
+    "eann_text": {
+      "config": "EANN-Text\\configs\\formal.yaml",
+      "cfg_dimensions": {
+        "h": 768,
+        "num_domains": 8,
+        "max_length": 128,
+        "batch_size": 32
+      },
+      "total_head_parameters": 1282505,
+      "input": {
+        "H": [
+          2,
+          17,
+          768
+        ],
+        "a": [
+          2,
+          17
+        ]
+      },
+      "output": [
+        2
+      ],
+      "aux": {
+        "z": [
+          2,
+          320
+        ]
+      },
+      "leaf_module_calls": [
+        {
+          "module": "features.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "features.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "features.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "features.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "features.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "classifier.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {
+            "weight": [
+              384,
+              320
+            ],
+            "bias": [
+              384
+            ]
+          }
+        },
+        {
+          "module": "classifier.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "classifier.2",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              384
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "domain_head.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {
+            "weight": [
+              384,
+              320
+            ],
+            "bias": [
+              384
+            ]
+          }
+        },
+        {
+          "module": "domain_head.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "domain_head.2",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              8,
+              384
+            ],
+            "bias": [
+              8
+            ]
+          }
+        }
+      ],
+      "phases": null
+    },
+    "vrex": {
+      "config": "VREx\\configs\\formal.yaml",
+      "cfg_dimensions": {
+        "h": 768,
+        "num_domains": 8,
+        "max_length": 128,
+        "batch_size": 32
+      },
+      "total_head_parameters": 769,
+      "input": {
+        "H": [
+          2,
+          17,
+          768
+        ],
+        "a": [
+          2,
+          17
+        ]
+      },
+      "output": [
+        2
+      ],
+      "aux": {
+        "z": [
+          2,
+          768
+        ]
+      },
+      "leaf_module_calls": [
+        {
+          "module": "classifier",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              768
+            ],
+            "bias": [
+              1
+            ]
+          }
+        }
+      ],
+      "phases": null,
+      "alternate_backbone_check": {
+        "backbone": "plain_moe",
+        "aux": {
+          "g": [
+            2,
+            5
+          ],
+          "e": [
+            2,
+            5,
+            320
+          ],
+          "z": [
+            2,
+            320
+          ]
+        },
+        "log_q": null
+      }
+    },
+    "groupdro": {
+      "config": "GroupDRO\\configs\\formal.yaml",
+      "cfg_dimensions": {
+        "h": 768,
+        "num_domains": 8,
+        "max_length": 128,
+        "batch_size": 32
+      },
+      "total_head_parameters": 769,
+      "input": {
+        "H": [
+          2,
+          17,
+          768
+        ],
+        "a": [
+          2,
+          17
+        ]
+      },
+      "output": [
+        2
+      ],
+      "aux": {
+        "z": [
+          2,
+          768
+        ]
+      },
+      "leaf_module_calls": [
+        {
+          "module": "classifier",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              768
+            ],
+            "bias": [
+              1
+            ]
+          }
+        }
+      ],
+      "phases": null,
+      "alternate_backbone_check": {
+        "backbone": "plain_moe",
+        "aux": {
+          "g": [
+            2,
+            5
+          ],
+          "e": [
+            2,
+            5,
+            320
+          ],
+          "z": [
+            2,
+            320
+          ]
+        },
+        "log_q": [
+          8
+        ]
+      }
+    },
+    "cirm_fnd": {
+      "config": "CIRM-FND\\configs\\formal.yaml",
+      "cfg_dimensions": {
+        "h": 768,
+        "num_domains": 8,
+        "max_length": 128,
+        "batch_size": 32
+      },
+      "total_head_parameters": 5559447,
+      "input": {
+        "H": [
+          2,
+          17,
+          768
+        ],
+        "a": [
+          2,
+          17
+        ]
+      },
+      "output": [
+        2
+      ],
+      "aux": {
+        "mask": [
+          2,
+          17,
+          1
+        ],
+        "hc": [
+          2,
+          17,
+          768
+        ],
+        "hs": [
+          2,
+          17,
+          768
+        ],
+        "c": [
+          2,
+          768
+        ],
+        "u": [
+          2,
+          768
+        ],
+        "g": [
+          2,
+          5
+        ],
+        "e": [
+          2,
+          5,
+          320
+        ],
+        "z": [
+          2,
+          320
+        ]
+      },
+      "leaf_module_calls": [
+        {
+          "module": "mask_net.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              17,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            17,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              768
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "mask_net.1",
+          "type": "Tanh",
+          "input": [
+            [
+              2,
+              17,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            17,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "mask_net.2",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              17,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            17,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              128
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "router.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              768
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "router.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "router.2",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            5
+          ],
+          "parameters": {
+            "weight": [
+              5,
+              128
+            ],
+            "bias": [
+              5
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "classifier",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              320
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "specific.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              768
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "specific.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "specific.2",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              8,
+              128
+            ],
+            "bias": [
+              8
+            ]
+          }
+        },
+        {
+          "module": "invariant.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              768
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "invariant.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "invariant.2",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              8,
+              128
+            ],
+            "bias": [
+              8
+            ]
+          }
+        },
+        {
+          "module": "mask_net.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              17,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            17,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              768
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "mask_net.1",
+          "type": "Tanh",
+          "input": [
+            [
+              2,
+              17,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            17,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "mask_net.2",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              17,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            17,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              128
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "router.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              768
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "router.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "router.2",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            5
+          ],
+          "parameters": {
+            "weight": [
+              5,
+              128
+            ],
+            "bias": [
+              5
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "classifier",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              320
+            ],
+            "bias": [
+              1
+            ]
+          }
+        }
+      ],
+      "phases": null
+    },
+    "mdfend": {
+      "config": "MDFEND\\configs\\formal.yaml",
+      "cfg_dimensions": {
+        "h": 768,
+        "num_domains": 9,
+        "max_length": 170,
+        "batch_size": 32
+      },
+      "total_head_parameters": 5886791,
+      "input": {
+        "H": [
+          2,
+          17,
+          768
+        ],
+        "a": [
+          2,
+          17
+        ]
+      },
+      "output": [
+        2
+      ],
+      "aux": {
+        "g": [
+          2,
+          5
+        ],
+        "e": [
+          2,
+          5,
+          320
+        ],
+        "z": [
+          2,
+          320
+        ]
+      },
+      "leaf_module_calls": [
+        {
+          "module": "attention",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              17,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            17,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              768
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "domain_embedder",
+          "type": "Embedding",
+          "input": [
+            [
+              2
+            ]
+          ],
+          "output": [
+            2,
+            768
+          ],
+          "parameters": {
+            "weight": [
+              9,
+              768
+            ]
+          }
+        },
+        {
+          "module": "router.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              1536
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {
+            "weight": [
+              384,
+              1536
+            ],
+            "bias": [
+              384
+            ]
+          }
+        },
+        {
+          "module": "router.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "router.2",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            5
+          ],
+          "parameters": {
+            "weight": [
+              5,
+              384
+            ],
+            "bias": [
+              5
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.0.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.1.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.2.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.3.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "experts.4.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "classifier.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {
+            "weight": [
+              384,
+              320
+            ],
+            "bias": [
+              384
+            ]
+          }
+        },
+        {
+          "module": "classifier.1",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {
+            "weight": [
+              384
+            ],
+            "bias": [
+              384
+            ]
+          }
+        },
+        {
+          "module": "classifier.2",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "classifier.3",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "classifier.4",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              384
+            ],
+            "bias": [
+              1
+            ]
+          }
+        }
+      ],
+      "phases": null
+    },
+    "m3fend": {
+      "config": "M3FEND\\configs\\formal.yaml",
+      "cfg_dimensions": {
+        "h": 768,
+        "num_domains": 3,
+        "max_length": 170,
+        "batch_size": 32
+      },
+      "total_head_parameters": 11035228,
+      "input": {
+        "H": [
+          2,
+          17,
+          768
+        ],
+        "a": [
+          2,
+          17
+        ]
+      },
+      "output": [
+        2
+      ],
+      "aux": {
+        "memory_feature": [
+          2,
+          990
+        ],
+        "z": [
+          2,
+          320
+        ]
+      },
+      "leaf_module_calls": [
+        {
+          "module": "attention",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              17,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            17,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              768
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "topic_fc",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              990
+            ]
+          ],
+          "output": [
+            2,
+            990
+          ],
+          "parameters": {
+            "weight": [
+              990,
+              990
+            ]
+          }
+        },
+        {
+          "module": "domain_fc",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              990
+            ]
+          ],
+          "output": [
+            2,
+            990
+          ],
+          "parameters": {
+            "weight": [
+              990,
+              990
+            ]
+          }
+        },
+        {
+          "module": "domain_embedder",
+          "type": "Embedding",
+          "input": [
+            [
+              2
+            ]
+          ],
+          "output": [
+            2,
+            768
+          ],
+          "parameters": {
+            "weight": [
+              3,
+              768
+            ]
+          }
+        },
+        {
+          "module": "router.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              1536
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {
+            "weight": [
+              384,
+              1536
+            ],
+            "bias": [
+              384
+            ]
+          }
+        },
+        {
+          "module": "router.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "router.2",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            50
+          ],
+          "parameters": {
+            "weight": [
+              50,
+              384
+            ],
+            "bias": [
+              50
+            ]
+          }
+        },
+        {
+          "module": "content_experts.0.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.0.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.0.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.0.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.0.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.1.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.1.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.1.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.1.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.1.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.2.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.2.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.2.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.2.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.2.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.3.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.3.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.3.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.3.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.3.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.4.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.4.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.4.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.4.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.4.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.5.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.5.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.5.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.5.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.5.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.6.convs.0",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            17
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              1
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.6.convs.1",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            16
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              2
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.6.convs.2",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            15
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              3
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.6.convs.3",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            13
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              5
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_experts.6.convs.4",
+          "type": "Conv1d",
+          "input": [
+            [
+              2,
+              768,
+              17
+            ]
+          ],
+          "output": [
+            2,
+            64,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              768,
+              10
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.0.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              190
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              190
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.0.1",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.0.2",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.0.3",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.0.4",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320,
+              256
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.0.5",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.0.6",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.0.7",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.1.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              190
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              190
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.1.1",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.1.2",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.1.3",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.1.4",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320,
+              256
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.1.5",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.1.6",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.1.7",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.2.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              190
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              190
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.2.1",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.2.2",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.2.3",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.2.4",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320,
+              256
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.2.5",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.2.6",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.2.7",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.3.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              190
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              190
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.3.1",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.3.2",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.3.3",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.3.4",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320,
+              256
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.3.5",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.3.6",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.3.7",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.4.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              190
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              190
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.4.1",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.4.2",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.4.3",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.4.4",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320,
+              256
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.4.5",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.4.6",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.4.7",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.5.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              190
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              190
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.5.1",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.5.2",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.5.3",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.5.4",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320,
+              256
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.5.5",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.5.6",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.5.7",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.6.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              190
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              190
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.6.1",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.6.2",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.6.3",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.6.4",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320,
+              256
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.6.5",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "emotion_experts.6.6",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "emotion_experts.6.7",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "style_experts.0.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              32
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              32
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "style_experts.0.1",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "style_experts.0.2",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "style_experts.0.3",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "style_experts.0.4",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320,
+              256
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "style_experts.0.5",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "style_experts.0.6",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "style_experts.0.7",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "style_experts.1.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              32
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              32
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "style_experts.1.1",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "style_experts.1.2",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "style_experts.1.3",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "style_experts.1.4",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320,
+              256
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "style_experts.1.5",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {
+            "weight": [
+              320
+            ],
+            "bias": [
+              320
+            ]
+          }
+        },
+        {
+          "module": "style_experts.1.6",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "style_experts.1.7",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            320
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "classifier.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              320
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {
+            "weight": [
+              384,
+              320
+            ],
+            "bias": [
+              384
+            ]
+          }
+        },
+        {
+          "module": "classifier.1",
+          "type": "BatchNorm1d",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {
+            "weight": [
+              384
+            ],
+            "bias": [
+              384
+            ]
+          }
+        },
+        {
+          "module": "classifier.2",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "classifier.3",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            384
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "classifier.4",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              384
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              384
+            ],
+            "bias": [
+              1
+            ]
+          }
+        }
+      ],
+      "phases": null
+    },
+    "dear": {
+      "config": "DEAR\\configs\\formal.yaml",
+      "cfg_dimensions": {
+        "h": 768,
+        "num_domains": 8,
+        "max_length": 128,
+        "batch_size": 32
+      },
+      "total_head_parameters": 263562,
+      "input": {
+        "H": [
+          2,
+          17,
+          768
+        ],
+        "a": [
+          2,
+          17
+        ]
+      },
+      "output": [
+        2
+      ],
+      "aux": {
+        "c": [
+          2,
+          128
+        ],
+        "e": [
+          2,
+          128
+        ],
+        "z": [
+          2,
+          128
+        ]
+      },
+      "leaf_module_calls": [
+        {
+          "module": "pooler",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              768
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "global_projection",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              128
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "local",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              17,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            17,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              768
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "content_generator",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              128
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "event_generator",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              128
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "content_discriminator.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            64
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              128
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "content_discriminator.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              64
+            ]
+          ],
+          "output": [
+            2,
+            64
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "content_discriminator.2",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              64
+            ]
+          ],
+          "output": [
+            2,
+            64
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "content_discriminator.3",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              64
+            ]
+          ],
+          "output": [
+            2,
+            2
+          ],
+          "parameters": {
+            "weight": [
+              2,
+              64
+            ],
+            "bias": [
+              2
+            ]
+          }
+        },
+        {
+          "module": "event_discriminator.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            64
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              128
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "event_discriminator.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              64
+            ]
+          ],
+          "output": [
+            2,
+            64
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "event_discriminator.2",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              64
+            ]
+          ],
+          "output": [
+            2,
+            64
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "event_discriminator.3",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              64
+            ]
+          ],
+          "output": [
+            2,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              8,
+              64
+            ],
+            "bias": [
+              8
+            ]
+          }
+        }
+      ],
+      "phases": {
+        "representation_cp": [
+          "pooler.weight",
+          "pooler.bias",
+          "local.weight",
+          "local.bias",
+          "global_projection.weight",
+          "global_projection.bias",
+          "content_generator.weight",
+          "content_generator.bias",
+          "event_generator.weight",
+          "event_generator.bias",
+          "content_discriminator.0.weight",
+          "content_discriminator.0.bias",
+          "content_discriminator.3.weight",
+          "content_discriminator.3.bias",
+          "event_discriminator.0.weight",
+          "event_discriminator.0.bias",
+          "event_discriminator.3.weight",
+          "event_discriminator.3.bias"
+        ],
+        "refinement": [
+          "content_generator.weight",
+          "content_generator.bias",
+          "event_generator.weight",
+          "event_generator.bias"
+        ]
+      }
+    },
+    "mermaid": {
+      "config": "MERMAID\\configs\\formal.yaml",
+      "cfg_dimensions": {
+        "h": 768,
+        "num_domains": 8,
+        "max_length": 128,
+        "batch_size": 32
+      },
+      "total_head_parameters": 3742808,
+      "input": {
+        "H": [
+          2,
+          17,
+          768
+        ],
+        "a": [
+          2,
+          17
+        ]
+      },
+      "output": [
+        2
+      ],
+      "aux": {
+        "g": [
+          2,
+          8
+        ],
+        "expert_prob": [
+          2,
+          8
+        ],
+        "domain_logits": [
+          2,
+          8
+        ],
+        "z": [
+          2,
+          768
+        ]
+      },
+      "leaf_module_calls": [
+        {
+          "module": "pre_gate.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            1024
+          ],
+          "parameters": {
+            "weight": [
+              1024,
+              768
+            ],
+            "bias": [
+              1024
+            ]
+          }
+        },
+        {
+          "module": "pre_gate.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              1024
+            ]
+          ],
+          "output": [
+            2,
+            1024
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "pre_gate.2",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              1024
+            ]
+          ],
+          "output": [
+            2,
+            1024
+          ],
+          "parameters": {
+            "weight": [
+              1024,
+              1024
+            ],
+            "bias": [
+              1024
+            ]
+          }
+        },
+        {
+          "module": "pre_gate.3",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              1024
+            ]
+          ],
+          "output": [
+            2,
+            1024
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "pre_gate.4",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              1024
+            ]
+          ],
+          "output": [
+            2,
+            64
+          ],
+          "parameters": {
+            "weight": [
+              64,
+              1024
+            ],
+            "bias": [
+              64
+            ]
+          }
+        },
+        {
+          "module": "pre_gate.5",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              64
+            ]
+          ],
+          "output": [
+            2,
+            64
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "domain_detector",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              64
+            ]
+          ],
+          "output": [
+            2,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              8,
+              64
+            ],
+            "bias": [
+              8
+            ]
+          }
+        },
+        {
+          "module": "gate",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              64
+            ]
+          ],
+          "output": [
+            2,
+            8
+          ],
+          "parameters": {
+            "weight": [
+              8,
+              64
+            ],
+            "bias": [
+              8
+            ]
+          }
+        },
+        {
+          "module": "experts.0.net.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              768
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "experts.0.net.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.0.net.2",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.0.net.3",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              256
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "experts.0.net.4",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.0.net.5",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              128
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "experts.1.net.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              768
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "experts.1.net.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.1.net.2",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.1.net.3",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              256
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "experts.1.net.4",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.1.net.5",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              128
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "experts.2.net.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              768
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "experts.2.net.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.2.net.2",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.2.net.3",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              256
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "experts.2.net.4",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.2.net.5",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              128
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "experts.3.net.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              768
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "experts.3.net.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.3.net.2",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.3.net.3",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              256
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "experts.3.net.4",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.3.net.5",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              128
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "experts.4.net.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              768
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "experts.4.net.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.4.net.2",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.4.net.3",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              256
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "experts.4.net.4",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.4.net.5",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              128
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "experts.5.net.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              768
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "experts.5.net.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.5.net.2",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.5.net.3",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              256
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "experts.5.net.4",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.5.net.5",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              128
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "experts.6.net.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              768
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "experts.6.net.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.6.net.2",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.6.net.3",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              256
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "experts.6.net.4",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.6.net.5",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              128
+            ],
+            "bias": [
+              1
+            ]
+          }
+        },
+        {
+          "module": "experts.7.net.0",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              768
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {
+            "weight": [
+              256,
+              768
+            ],
+            "bias": [
+              256
+            ]
+          }
+        },
+        {
+          "module": "experts.7.net.1",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.7.net.2",
+          "type": "Dropout",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            256
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.7.net.3",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              256
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {
+            "weight": [
+              128,
+              256
+            ],
+            "bias": [
+              128
+            ]
+          }
+        },
+        {
+          "module": "experts.7.net.4",
+          "type": "ReLU",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            128
+          ],
+          "parameters": {}
+        },
+        {
+          "module": "experts.7.net.5",
+          "type": "Linear",
+          "input": [
+            [
+              2,
+              128
+            ]
+          ],
+          "output": [
+            2,
+            1
+          ],
+          "parameters": {
+            "weight": [
+              1,
+              128
+            ],
+            "bias": [
+              1
+            ]
+          }
+        }
+      ],
+      "phases": {
+        "ordered_stages": [
+          [
+            "base",
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            "base",
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "base",
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            "base",
+            [
+              3,
+              3
+            ]
+          ],
+          [
+            "base",
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            "base",
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            "base",
+            [
+              6,
+              6
+            ]
+          ],
+          [
+            "base",
+            [
+              7,
+              7
+            ]
+          ],
+          [
+            "adapt",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "adapt",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "adapt",
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            "adapt",
+            [
+              0,
+              4
+            ]
+          ],
+          [
+            "adapt",
+            [
+              0,
+              5
+            ]
+          ],
+          [
+            "adapt",
+            [
+              0,
+              6
+            ]
+          ],
+          [
+            "adapt",
+            [
+              0,
+              7
+            ]
+          ],
+          [
+            "adapt",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "adapt",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "adapt",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "adapt",
+            [
+              1,
+              4
+            ]
+          ],
+          [
+            "adapt",
+            [
+              1,
+              5
+            ]
+          ],
+          [
+            "adapt",
+            [
+              1,
+              6
+            ]
+          ],
+          [
+            "adapt",
+            [
+              1,
+              7
+            ]
+          ],
+          [
+            "adapt",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "adapt",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "adapt",
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            "adapt",
+            [
+              2,
+              4
+            ]
+          ],
+          [
+            "adapt",
+            [
+              2,
+              5
+            ]
+          ],
+          [
+            "adapt",
+            [
+              2,
+              6
+            ]
+          ],
+          [
+            "adapt",
+            [
+              2,
+              7
+            ]
+          ],
+          [
+            "adapt",
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            "adapt",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "adapt",
+            [
+              3,
+              2
+            ]
+          ],
+          [
+            "adapt",
+            [
+              3,
+              4
+            ]
+          ],
+          [
+            "adapt",
+            [
+              3,
+              5
+            ]
+          ],
+          [
+            "adapt",
+            [
+              3,
+              6
+            ]
+          ],
+          [
+            "adapt",
+            [
+              3,
+              7
+            ]
+          ],
+          [
+            "adapt",
+            [
+              4,
+              0
+            ]
+          ],
+          [
+            "adapt",
+            [
+              4,
+              1
+            ]
+          ],
+          [
+            "adapt",
+            [
+              4,
+              2
+            ]
+          ],
+          [
+            "adapt",
+            [
+              4,
+              3
+            ]
+          ],
+          [
+            "adapt",
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            "adapt",
+            [
+              4,
+              6
+            ]
+          ],
+          [
+            "adapt",
+            [
+              4,
+              7
+            ]
+          ],
+          [
+            "adapt",
+            [
+              5,
+              0
+            ]
+          ],
+          [
+            "adapt",
+            [
+              5,
+              1
+            ]
+          ],
+          [
+            "adapt",
+            [
+              5,
+              2
+            ]
+          ],
+          [
+            "adapt",
+            [
+              5,
+              3
+            ]
+          ],
+          [
+            "adapt",
+            [
+              5,
+              4
+            ]
+          ],
+          [
+            "adapt",
+            [
+              5,
+              6
+            ]
+          ],
+          [
+            "adapt",
+            [
+              5,
+              7
+            ]
+          ],
+          [
+            "adapt",
+            [
+              6,
+              0
+            ]
+          ],
+          [
+            "adapt",
+            [
+              6,
+              1
+            ]
+          ],
+          [
+            "adapt",
+            [
+              6,
+              2
+            ]
+          ],
+          [
+            "adapt",
+            [
+              6,
+              3
+            ]
+          ],
+          [
+            "adapt",
+            [
+              6,
+              4
+            ]
+          ],
+          [
+            "adapt",
+            [
+              6,
+              5
+            ]
+          ],
+          [
+            "adapt",
+            [
+              6,
+              7
+            ]
+          ],
+          [
+            "adapt",
+            [
+              7,
+              0
+            ]
+          ],
+          [
+            "adapt",
+            [
+              7,
+              1
+            ]
+          ],
+          [
+            "adapt",
+            [
+              7,
+              2
+            ]
+          ],
+          [
+            "adapt",
+            [
+              7,
+              3
+            ]
+          ],
+          [
+            "adapt",
+            [
+              7,
+              4
+            ]
+          ],
+          [
+            "adapt",
+            [
+              7,
+              5
+            ]
+          ],
+          [
+            "adapt",
+            [
+              7,
+              6
+            ]
+          ],
+          [
+            "merge",
+            null
+          ],
+          [
+            "gate_domain",
+            null
+          ],
+          [
+            "gate_joint",
+            null
+          ]
+        ],
+        "expert_parameter_count": 229889,
+        "gate_domain": [
+          "pre_gate.0.weight",
+          "pre_gate.0.bias",
+          "pre_gate.2.weight",
+          "pre_gate.2.bias",
+          "pre_gate.4.weight",
+          "pre_gate.4.bias",
+          "domain_detector.weight",
+          "domain_detector.bias"
+        ],
+        "gate_joint": [
+          "pre_gate.0.weight",
+          "pre_gate.0.bias",
+          "pre_gate.2.weight",
+          "pre_gate.2.bias",
+          "pre_gate.4.weight",
+          "pre_gate.4.bias",
+          "domain_detector.weight",
+          "domain_detector.bias",
+          "gate.weight",
+          "gate.bias"
+        ]
+      }
+    }
+  }
+}

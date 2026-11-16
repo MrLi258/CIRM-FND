@@ -1,0 +1,100 @@
+{
+  "job": "seen_en3_cirm_fnd_seen_2021",
+  "profile": "finetune_fulltext_v1",
+  "dataset": "en3",
+  "protocol": "upstream_seen_domain",
+  "target": "seen",
+  "seed": 2021,
+  "model": "cirm_fnd",
+  "ablation": null,
+  "training": {
+    "identity": {
+      "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+      "config_sha256": "5166ee259c6fc97f249aa3d1ec4f325c5acbbd08fadb3e4bec8eff0c30ed9f7a",
+      "split": {
+        "manifest.json": "4d2d67b03d490bfcb3da5ff4650bd7c3bf3a856077f93f31ace07ed3ca5c7375",
+        "source_domain_mapping.json": "8b15c68d226a302212dea5308b42788c6332ef1fe8550f204c5c974195a47e08",
+        "source_train.ids": "a2f430fd5271609f7ba3e9de18cc040c0288557a007cd4b8546db9de66f9a846",
+        "source_train.jsonl": "e5270c6437fb67eca7b698048542011614ec3ab19d52d726c64d5d1dc462091c",
+        "source_val.ids": "39afd3207c6a3502b0afc0a86a06594085073225d26a87d621761c132bf88e08",
+        "source_val.jsonl": "ea8ab608a40472c8346d1b93e64f985abda7b31c9c303ce5f310334216e81020",
+        "target_test.ids": "081afe8d1b880c3aaa468cb02ef96a868649b30fbab12c9f5279fbf30e9b3810",
+        "target_test.jsonl": "f1316c061587ddbdb5bd63f8d9fd67b8dec1b51ce589a11a5def38df731041d6"
+      },
+      "encoder": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      },
+      "run_id": "seen_en3_cirm_fnd_seen_2021"
+    },
+    "stages": [
+      "joint"
+    ],
+    "steps": 8344,
+    "encoder_max_abs_update": 0.011836804449558258,
+    "selected_encoder_max_abs_update": 0.008855178952217102,
+    "selected_step": 5364,
+    "elapsed_seconds": 16634.7691989,
+    "peak_allocated_gib": 3.6154565811157227,
+    "peak_reserved_gib": 4.2578125,
+    "lineage": []
+  },
+  "reload_delta": 0.0,
+  "best_sha256": "6372a87db04d9d2044fa2d76d3da653e5755921786f682b15f93ed484756e953",
+  "retain_best": true,
+  "target_metrics": {
+    "n": 5674,
+    "accuracy": 0.8991892844554107,
+    "macro_f1": 0.8514742614048753,
+    "domain_macro_f1": 0.8862706552636196,
+    "per_domain_macro_f1": {
+      "covid": 0.9442867263929575,
+      "gossipcop": 0.8206018112278981,
+      "politifact": 0.8939234281700035
+    },
+    "precision": [
+      0.9197257850508624,
+      0.8185763888888888
+    ],
+    "recall": [
+      0.9521520146520146,
+      0.722052067381317
+    ],
+    "f1": [
+      0.9356580427446569,
+      0.7672904800650936
+    ],
+    "bce": 0.31383048993773677,
+    "auroc": 0.909118821135475
+  },
+  "target_token_coverage": {
+    "n": 5674,
+    "tokens": 4405217,
+    "longest": 43413,
+    "over_window": 2359,
+    "truncated": 0
+  },
+  "paired_frozen_runs": [
+    {
+      "campaign": "cirm_seen_20261113",
+      "job": "seen_en3_cirm_fnd_seen_2021",
+      "variant": "cirm_fnd",
+      "config": "reports/cirm_seen_20261113/configs/seen_en3_cirm_fnd_seen_2021.yaml",
+      "config_sha256": "f6ab8e5c50e9ac7897721f06980bbd2c4e7698b7f147ecf109bf4b55ad3450e7",
+      "archived_config_sha256": "f6ab8e5c50e9ac7897721f06980bbd2c4e7698b7f147ecf109bf4b55ad3450e7",
+      "profile": "upstream_compat_v1",
+      "max_length": 170,
+      "accuracy": 0.8771589707437434,
+      "macro_f1": 0.8194942295843702
+    }
+  ]
+}

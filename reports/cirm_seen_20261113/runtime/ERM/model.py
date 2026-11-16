@@ -1,0 +1,19 @@
+"""ERM-1/2：有效 Token 均值 → 线性 logit；研究基线，编码器由公共层提供。
+
+输入 H[B,L,h]、a[B,L]；完整公式和维度见 docs/FORMULAS.md。
+保留原模块参数名称以兼容既有 checkpoint。
+"""
+
+from torch import nn
+from common.modules import HeadBase, ModelOutput, mean_pool
+
+
+class Model(HeadBase):
+    def __init__(self, h=768, num_domains=8, **kwargs):
+        super().__init__()
+        self.classifier = nn.Linear(h, 1)
+
+    def forward_from_hidden(self, h, a, return_aux=False, **kwargs):
+        # ERM-1：z=Pool(H,a)[B,h]；ERM-2：logit=wᵀz+b，BCE 在 loss.py。
+        z = mean_pool(h, a)
+        return ModelOutput(self.classifier(z).squeeze(-1), {"z": z})

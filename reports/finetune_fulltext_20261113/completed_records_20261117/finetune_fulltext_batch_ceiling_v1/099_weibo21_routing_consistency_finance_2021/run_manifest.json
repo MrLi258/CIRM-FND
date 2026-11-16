@@ -1,0 +1,107 @@
+{
+  "identity": {
+    "campaign_sha256": "31ba9e0694119d6409582b82205538025d78c04f112a4ff9acc3c0a1ff3ee4e4",
+    "config_sha256": "d753455320501725a0b23c0a0b368920b8ee7c08e306f40d010b5682f802b416",
+    "split": {
+      "manifest.json": "ce700b4e5d7fca5fd050cc4bcb87c1488d3beebc2229100fbfbcc69e54a5a4a7",
+      "source_domain_mapping.json": "36d1a8cfa0338a49b2f13e8befdf144b54d5ae9f47fc9e33c450076dd5f392f0",
+      "source_train.ids": "22d8bdef364800f1b4e6ae5e880ebf41a1c8fe8e4eb2b816575d746f48549f87",
+      "source_train.jsonl": "d3a01cb733e985969209774ee02813e8142b6cb2f35a05c981c3682eba858422",
+      "source_val.ids": "1048bb6c8bc614266a99ba085584f9494dfa6515744a4484aa7248b021e5abb9",
+      "source_val.jsonl": "2b22f92753fda2706c873063ff2918e4adbc5ab4805b92f5b2fe9bc4cc1a9d28",
+      "target_test.ids": "d9f23c73eaef4795367b869be4f52c45a1959e9a601fa42d8131a1d055fbd796",
+      "target_test.jsonl": "48d9cb578148015f916bdf32faf58bdea7eff84868b5fb8aaf6552b80ed6d30c"
+    },
+    "encoder": {
+      "repo": "hfl/chinese-roberta-wwm-ext",
+      "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+      "path": "pretrained\\zh",
+      "assets": {
+        "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+        "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+        "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+        "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+      }
+    },
+    "run_id": "099_weibo21_routing_consistency_finance_2021",
+    "source_campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+    "batch_size": 256
+  },
+  "cfg": {
+    "dataset": "weibo21",
+    "protocol": "weibo21_lodo_v1",
+    "target_domain": "finance",
+    "profile": "finetune_fulltext_batch_ceiling_v1",
+    "run_stage": "formal",
+    "hardware_profile": "local_rtx5060ti_16gb",
+    "seed": 2021,
+    "split_seed": 2021,
+    "device": "auto",
+    "max_length": null,
+    "num_domains": 8,
+    "h": 768,
+    "batch_size": 256,
+    "compute_dtype": "encoder_bfloat16_head_float32",
+    "cache_storage_dtype": null,
+    "cache_mode": "online",
+    "num_workers": 0,
+    "gradient_accumulation_steps": 1,
+    "steps": null,
+    "max_train_samples": null,
+    "max_val_samples": null,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "alpha_max": 0.2,
+    "loss": {
+      "domain_specific": 0.1,
+      "domain_adv": 0.1,
+      "route": 1.0,
+      "prediction": 1.0,
+      "specialization": 0.0
+    },
+    "warmup_steps": 0,
+    "ramp_steps": 0,
+    "paper_result_reproduced": false,
+    "model_id": "cirm_fnd",
+    "implementation_variant": "proposed_v1",
+    "ablation": "routing_consistency",
+    "epochs": 20,
+    "patience": 5,
+    "warmup_epochs": 1,
+    "ramp_epochs": 2,
+    "campaign_id": "batch_ceiling_track_20261114",
+    "campaign_job_id": "099_weibo21_routing_consistency_finance_2021",
+    "encoder_lr": 2e-05,
+    "encoder_token_budget": 8192,
+    "encoder_windowing": "nonoverlap_full_document_v1"
+  },
+  "pair": [
+    {
+      "campaign": "cirm_full_20261109",
+      "job": "099_weibo21_routing_consistency_finance_2021",
+      "variant": "routing_consistency",
+      "config": "reports/cirm_full_20261109/configs/099_weibo21_routing_consistency_finance_2021.yaml",
+      "config_sha256": "05105f24995e8b3bd64fda43edaf52a68a1900f28aa0c6603b139afb302bf45f",
+      "archived_config_sha256": "05105f24995e8b3bd64fda43edaf52a68a1900f28aa0c6603b139afb302bf45f",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.8511811023622047,
+      "macro_f1": 0.8184862282295772
+    },
+    {
+      "campaign": "cirm_full_20261109",
+      "job": "207_weibo21_no_specialization_finance_2021",
+      "variant": "no_specialization",
+      "config": "reports/cirm_full_20261109/configs/207_weibo21_no_specialization_finance_2021.yaml",
+      "config_sha256": "2187adac2e5e3743602d0147c9ba2076060fdedcbed923de3067deae6c3adf49",
+      "archived_config_sha256": "2187adac2e5e3743602d0147c9ba2076060fdedcbed923de3067deae6c3adf49",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.8511811023622047,
+      "macro_f1": 0.8184862282295772
+    }
+  ]
+}

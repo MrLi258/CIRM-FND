@@ -1,0 +1,102 @@
+{
+  "job": "146_weibo21_bigru_politics_2021",
+  "profile": "finetune_fulltext_baseline_autotuned_v1",
+  "dataset": "weibo21",
+  "protocol": "weibo21_lodo_v1",
+  "target": "politics",
+  "seed": 2021,
+  "model": "bigru",
+  "ablation": null,
+  "training": {
+    "identity": {
+      "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+      "config_sha256": "01c7dd86755a70969ea595f7821447863550e94246551dc72439e2161a20688a",
+      "split": {
+        "manifest.json": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+        "source_domain_mapping.json": "9a84dbad5d95c2c431d3e062cc5460c9e283495831bd9e2470a7191f74d43b4e",
+        "source_train.ids": "52eb3c1e085ac1aa3355a60ab083215edfc283f36fb62c1e38d5075c7abc347d",
+        "source_train.jsonl": "72614d5154890aafd86259566f0efca2861f953aa38f147af8a49f9c858848e8",
+        "source_val.ids": "0a8782cfa259dbaf36a5211bfbca1bc3efd04545f7f34e7266ffbb4e55032134",
+        "source_val.jsonl": "1cd04710aa2d0e9c52c6eca85f8abcec32afb1e247b91f905dddc195bebb8990",
+        "target_test.ids": "b32c3c83b7f22e5909619cb58edae22122849101ba3eb76f695a0fa94e45d3ee",
+        "target_test.jsonl": "d71d7a3fd141329688519dbff689821bee4c3ed689879a1e6afcdb5f5e64aceb"
+      },
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "run_id": "146_weibo21_bigru_politics_2021",
+      "execution_profile": "finetune_fulltext_baseline_autotuned_v1",
+      "effective_config_sha256": "3794a7b20992fa2509b39b64400f9d3f5b190d0c72ea2b4e0353dc406f73f5a9"
+    },
+    "stages": [
+      "joint"
+    ],
+    "steps": 550,
+    "encoder_max_abs_update": 0.0026092547923326492,
+    "selected_encoder_max_abs_update": 0.002189377322793007,
+    "selected_step": 300,
+    "elapsed_seconds": 481.82726510002976,
+    "peak_allocated_gib": 8.33270263671875,
+    "peak_reserved_gib": 9.57421875,
+    "lineage": []
+  },
+  "reload_delta": 0.0,
+  "best_sha256": "fa6d4a6446d5362a5e21a4be58db32408156e32c899ac12a4e041b50af8345fb",
+  "retain_best": false,
+  "target_metrics": {
+    "n": 796,
+    "accuracy": 0.8618090452261307,
+    "macro_f1": 0.8524972372712325,
+    "domain_macro_f1": 0.8524972372712325,
+    "per_domain_macro_f1": {
+      "politics": 0.8524972372712325
+    },
+    "precision": [
+      0.8181818181818182,
+      0.8877755511022044
+    ],
+    "recall": [
+      0.8127090301003345,
+      0.8913480885311871
+    ],
+    "f1": [
+      0.8154362416107382,
+      0.8895582329317269
+    ],
+    "bce": 0.7658955457279399,
+    "auroc": 0.924234369427266
+  },
+  "target_token_coverage": {
+    "n": 796,
+    "tokens": 100032,
+    "longest": 1322,
+    "over_window": 10,
+    "truncated": 0
+  },
+  "paired_frozen_runs": [
+    {
+      "campaign": "baselines_full_20261110",
+      "job": "146_weibo21_bigru_politics_2021",
+      "variant": "bigru",
+      "config": "reports/baselines_full_20261110/configs/146_weibo21_bigru_politics_2021.yaml",
+      "config_sha256": "8e8676d8d6c46d084eb5adb1456b473041667843073cc7c6b792ac45f6fc4ff9",
+      "archived_config_sha256": "8e8676d8d6c46d084eb5adb1456b473041667843073cc7c6b792ac45f6fc4ff9",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.8203517587939698,
+      "macro_f1": 0.8134600225825006
+    }
+  ],
+  "batch_size": 128,
+  "execution_profile": "finetune_fulltext_baseline_autotuned_v1"
+}

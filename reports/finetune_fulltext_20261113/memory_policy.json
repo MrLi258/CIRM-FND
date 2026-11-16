@@ -1,0 +1,19 @@
+{
+  "version": "activation_retention_v1",
+  "models": [
+    "cirm_fnd"
+  ],
+  "datasets": {
+    "weibo21": {
+      "retain_limit": 8192,
+      "reserve_gib": 4.5,
+      "evidence": "reports/finetune_fulltext_20261113/memory_tuning_20261114/weibo21/summary.json",
+      "ordinary_speedup": 1.1082211635684056,
+      "extreme_speedup": 1.220130013153304
+    }
+  },
+  "code_sha256": {
+    "fulltext_memory_policy.py": "c4db8ea42a537f1105cd11d16e514b49aaf7c17af1351fdfd91ca01a17759556",
+    "run_fulltext_memory_worker.py": "7f3ca10ac0ff9d1b2183b4570291325593811fc94722954a2afb72e9b0dc5606"
+  }
+}

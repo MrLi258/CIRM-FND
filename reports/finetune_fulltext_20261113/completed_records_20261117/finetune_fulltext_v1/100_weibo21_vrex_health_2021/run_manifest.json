@@ -1,0 +1,94 @@
+{
+  "identity": {
+    "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+    "config_sha256": "ddd0cb33fbdc709889413bf28a11d4d9a15efccadf3e15400123a33049670774",
+    "split": {
+      "manifest.json": "b9a8546adff20b220cad4c64bdc11a7e1069ea22c13fa344dd575578ea602f89",
+      "source_domain_mapping.json": "ec199e1aa7e8621b90731fcacf56b2abbf8c6f6427ef1e3d68b138477f7011f8",
+      "source_train.ids": "419c63fcc09d3cf7f25cfc65ddca633cd16849b61a8051d2f42550a3a31a70dc",
+      "source_train.jsonl": "b96f5d7d3deae20ee499dee0802ac26e076e70caf17e4e4e1380a58bbbf15bf9",
+      "source_val.ids": "dd7d90e99070ea4976f894cbe62cf23e52ab87e6c8b29e30d248b12c71df1b4f",
+      "source_val.jsonl": "8d67d6e6675b2581a55e7790a88222c6ba849577ee278a30a03e8f764f546c28",
+      "target_test.ids": "4584d1a2a27fd16b320098b2b65d2039324bfaefa978caf6551baa3a9fcaf071",
+      "target_test.jsonl": "fe3fff8d77d35f6739e941ae00e5e87ecc9828e43cff8afed3a522bc1e77ba79"
+    },
+    "encoder": {
+      "repo": "hfl/chinese-roberta-wwm-ext",
+      "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+      "path": "pretrained\\zh",
+      "assets": {
+        "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+        "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+        "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+        "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+      }
+    },
+    "run_id": "100_weibo21_vrex_health_2021",
+    "execution_profile": "finetune_fulltext_baseline_autotuned_v1",
+    "effective_config_sha256": "6fcd1157c50f8aaafffa229b94f8425343a66791a729836b280ae62b92e78635"
+  },
+  "cfg": {
+    "dataset": "weibo21",
+    "protocol": "weibo21_lodo_v1",
+    "target_domain": "health",
+    "profile": "finetune_fulltext_baseline_autotuned_v1",
+    "run_stage": "formal",
+    "hardware_profile": "local_rtx5060ti_16gb",
+    "seed": 2021,
+    "split_seed": 2021,
+    "device": "auto",
+    "max_length": null,
+    "num_domains": 8,
+    "h": 768,
+    "batch_size": 128,
+    "compute_dtype": "encoder_bfloat16_head_float32",
+    "cache_storage_dtype": null,
+    "cache_mode": "online",
+    "num_workers": 0,
+    "gradient_accumulation_steps": 1,
+    "steps": null,
+    "max_train_samples": null,
+    "max_val_samples": null,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "alpha_max": 0.2,
+    "loss": {
+      "domain_specific": 0.1,
+      "domain_adv": 0.1,
+      "route": 1.0,
+      "prediction": 1.0,
+      "specialization": 0.01
+    },
+    "warmup_steps": 0,
+    "ramp_steps": 0,
+    "paper_result_reproduced": false,
+    "model_id": "vrex",
+    "implementation_variant": "source_only_text_adaptation",
+    "epochs": 20,
+    "patience": 5,
+    "warmup_epochs": 1,
+    "ramp_epochs": 2,
+    "campaign_id": "finetune_fulltext_20261113",
+    "campaign_job_id": "100_weibo21_vrex_health_2021",
+    "encoder_lr": 2e-05,
+    "encoder_token_budget": 2048,
+    "encoder_windowing": "nonoverlap_full_document_v1"
+  },
+  "pair": [
+    {
+      "campaign": "baselines_full_20261110",
+      "job": "100_weibo21_vrex_health_2021",
+      "variant": "vrex",
+      "config": "reports/baselines_full_20261110/configs/100_weibo21_vrex_health_2021.yaml",
+      "config_sha256": "714a12b8227300bc665a6d42f2eed920154fd646544ebe15d85cdd100509fca3",
+      "archived_config_sha256": "714a12b8227300bc665a6d42f2eed920154fd646544ebe15d85cdd100509fca3",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.7916230366492146,
+      "macro_f1": 0.7911797637373927
+    }
+  ]
+}

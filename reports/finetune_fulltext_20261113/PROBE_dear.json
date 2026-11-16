@@ -1,0 +1,45 @@
+{
+  "model": "dear",
+  "parity": {
+    "cirm_fnd": 0.0,
+    "mdfend": 0.0,
+    "m3fend": 0.0,
+    "dear": 1.4901161193847656e-07
+  },
+  "data": {
+    "n": 19068,
+    "tokens": 16677733,
+    "longest": 27002,
+    "over_window": 8065,
+    "truncated": 0
+  },
+  "logical_batch": 32,
+  "longest_training_token_count": 27002,
+  "encoder_max_abs_update": 4.017353057861328e-05,
+  "steps": [
+    {
+      "authenticity": 5.819916725158691,
+      "event": 8.242799758911133,
+      "lambda1": 0.4,
+      "cp_delta": 1692.928955078125,
+      "total": 9.117036819458008,
+      "gradient_norm": 1221.14990234375,
+      "tokens": 12768,
+      "longest": 1431,
+      "seconds": 0.9144305999943754
+    },
+    {
+      "authenticity": 1.3767402172088623,
+      "event": 2.227144241333008,
+      "lambda1": 0.4,
+      "cp_delta": 16.456314086914062,
+      "total": 2.2675979137420654,
+      "gradient_norm": 3.6042251586914062,
+      "tokens": 39709,
+      "longest": 27002,
+      "seconds": 1.648811899998691
+    }
+  ],
+  "peak_allocated_gib": 3.1211142539978027,
+  "peak_reserved_gib": 3.38671875
+}

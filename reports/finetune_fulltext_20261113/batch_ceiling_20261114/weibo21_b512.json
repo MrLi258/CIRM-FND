@@ -1,0 +1,52 @@
+{
+  "dataset": "weibo21",
+  "batch": 512,
+  "job": "000_weibo21_cirm_fnd_disasters_2021",
+  "checkpoint_sha256": "827b54836098d6a56bb485ea9c6270a513be4338c10495264a5d2ab55199402a",
+  "checkpoint_step": 400,
+  "epoch_steps": 13,
+  "estimated_train_seconds": 46.68817021807085,
+  "estimated_val_seconds": 2.9381885667753522,
+  "estimated_epoch_seconds": 49.626358784846204,
+  "train_token_rate": 17468.26877412172,
+  "ordinary_docs_per_second": 141.02751740186727,
+  "stress_tokens_per_second": 17776.458500130208,
+  "peak_allocated_gib": 8.54471731185913,
+  "peak_reserved_gib": 10.708984375,
+  "stress": {
+    "kind": "stress",
+    "seconds": 4.291237199999159,
+    "tokens": 76283,
+    "documents": 512,
+    "longest": 3037,
+    "loss": 0.27749791741371155
+  },
+  "encoder_max_abs_update": 8.022785186767578e-05,
+  "times": [
+    {
+      "kind": "ordinary",
+      "seconds": 3.547892000002321,
+      "tokens": 62093,
+      "documents": 512,
+      "longest": 1322,
+      "loss": 0.40545985102653503
+    },
+    {
+      "kind": "ordinary",
+      "seconds": 3.713102300011087,
+      "tokens": 64744,
+      "documents": 512,
+      "longest": 1327,
+      "loss": 0.3496517539024353
+    },
+    {
+      "kind": "stress",
+      "seconds": 4.291237199999159,
+      "tokens": 76283,
+      "documents": 512,
+      "longest": 3037,
+      "loss": 0.27749791741371155
+    }
+  ],
+  "encoder_token_budget": 16384
+}

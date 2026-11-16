@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1720" viewBox="0 0 1360 1720">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#66768a"/></marker></defs>
+<rect width="1360" height="1720" fill="#ffffff"/>
+<rect x="0" y="0" width="1360" height="8" fill="#177b66"/>
+<text x="60" y="53" font-family="Helvetica" font-size="13" fill="#167b64" font-weight="bold">CODE ARCHITECTURE ATLAS     /     12</text>
+<text x="60" y="91" font-family="Helvetica" font-size="27" fill="#24344b" font-weight="bold">MDFEND / Known-domain reference</text>
+<text x="60" y="120" font-family="Helvetica" font-size="15" fill="#58677c">author_core_compat_v1 | Weibo21 reference | D=9, L=170</text>
+<rect x="60" y="164" width="12" height="12" rx="3" fill="#eaf1fc" stroke="#265ca4"/>
+<text x="79" y="175" font-family="Helvetica" font-size="11" fill="#58677c">Input / frozen encoder</text>
+<rect x="307" y="164" width="12" height="12" rx="3" fill="#e7f4ef" stroke="#167b64"/>
+<text x="326" y="175" font-family="Helvetica" font-size="11" fill="#58677c">Learned computation</text>
+<rect x="554" y="164" width="12" height="12" rx="3" fill="#fff2dc" stroke="#a76810"/>
+<text x="573" y="175" font-family="Helvetica" font-size="11" fill="#58677c">Training only</text>
+<rect x="801" y="164" width="12" height="12" rx="3" fill="#f1ebfa" stroke="#7354a4"/>
+<text x="820" y="175" font-family="Helvetica" font-size="11" fill="#58677c">Required reference input</text>
+<rect x="1048" y="164" width="12" height="12" rx="3" fill="#edf0f4" stroke="#536277"/>
+<text x="1067" y="175" font-family="Helvetica" font-size="11" fill="#58677c">Persistent state</text>
+<polyline points="230,420 230,480 240,480 240,500" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="240,500 236.0,490.0 244.0,490.0" fill="#738396"/>
+<rect x="216.44200003147125" y="436.0" width="27.115999937057495" height="17" rx="3" fill="white" opacity=".94"/>
+<text x="221.44200003147125" y="448.0" font-family="Helvetica" font-size="11" fill="#738396">H,a</text>
+<polyline points="250,420 250,480 440,480 440,760 240,760 240,780" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="240,780 236.0,770.0 244.0,770.0" fill="#738396"/>
+<rect x="426.44200003147125" y="606.0" width="27.115999937057495" height="17" rx="3" fill="white" opacity=".94"/>
+<text x="431.44200003147125" y="618.0" font-family="Helvetica" font-size="11" fill="#738396">H,a</text>
+<polyline points="1120,420 1120,480 1110,480 1110,500" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="1110,500 1106.0,490.0 1114.0,490.0" fill="#738396"/>
+<rect x="1087.7915001809597" y="436.0" width="64.4169996380806" height="17" rx="3" fill="white" opacity=".94"/>
+<text x="1092.7915001809597" y="448.0" font-family="Helvetica" font-size="11" fill="#738396">embedding</text>
+<polyline points="420,600 920,600 920,610 940,610" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="940,610 930.0,614.0 930.0,606.0" fill="#738396"/>
+<rect x="648.4890001416206" y="586.0" width="43.02199971675873" height="17" rx="3" fill="white" opacity=".94"/>
+<text x="653.4890001416206" y="598.0" font-family="Helvetica" font-size="11" fill="#738396">pooled</text>
+<polyline points="240,980 240,1040 670,1040 670,1060" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="670,1060 666.0,1050.0 674.0,1050.0" fill="#738396"/>
+<rect x="446.33150002360344" y="1026.0" width="17.33699995279312" height="17" rx="3" fill="white" opacity=".94"/>
+<text x="451.33150002360344" y="1038.0" font-family="Helvetica" font-size="11" fill="#738396">E</text>
+<polyline points="1120,700 1120,1040 690,1040 690,1060" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="690,1060 686.0,1050.0 694.0,1050.0" fill="#738396"/>
+<rect x="896.9420000314713" y="1026.0" width="16.115999937057495" height="17" rx="3" fill="white" opacity=".94"/>
+<text x="901.9420000314713" y="1038.0" font-family="Helvetica" font-size="11" fill="#738396">g</text>
+<polyline points="680,1260 680,1340" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="680,1340 676.0,1330.0 684.0,1330.0" fill="#738396"/>
+<rect x="672.25" y="1286.0" width="15.5" height="17" rx="3" fill="white" opacity=".94"/>
+<text x="677.25" y="1298.0" font-family="Helvetica" font-size="11" fill="#738396">z</text>
+<g id="H"><title>common/data.py:52: DG L=128; reference L=170
+FP32 compute; FP16 cache -&gt; FP32</title><rect x="60" y="220" width="360" height="200" rx="10" fill="#eaf1fc" stroke="#265ca4" stroke-width="1.2"/>
+<text x="76" y="246" font-family="Helvetica" font-size="16" fill="#265ca4" font-weight="bold">Frozen text encoder / shared</text>
+<text x="76" y="274" font-family="Courier" font-size="12.4" fill="#24344b">IN texts[B] -&gt; ids,a [B,L]</text>
+<text x="76" y="293" font-family="Courier" font-size="12.4" fill="#24344b">OUT H [B,L,768]; a [B,L]</text>
+<text x="76" y="312" font-family="Courier" font-size="12.4" fill="#24344b">DG L=128; reference L=170</text>
+<text x="76" y="331" font-family="Courier" font-size="12.4" fill="#24344b">FP32 compute; FP16 cache -&gt; FP32</text>
+<text x="76" y="408" font-family="Helvetica" font-size="10" fill="#67758a">common/data.py:52</text>
+</g>
+<g id="domain"><title>MDFEND/model.py:12: Embedding table [9,768]</title><rect x="940" y="220" width="360" height="200" rx="10" fill="#f1ebfa" stroke="#7354a4" stroke-width="1.2"/>
+<text x="956" y="246" font-family="Helvetica" font-size="16" fill="#7354a4" font-weight="bold">Known domain ID</text>
+<text x="956" y="274" font-family="Courier" font-size="12.4" fill="#24344b">IN domain [B] int64</text>
+<text x="956" y="293" font-family="Courier" font-size="12.4" fill="#24344b">OUT embedding [B,768]</text>
+<text x="956" y="312" font-family="Courier" font-size="12.4" fill="#24344b">Embedding table [9,768]</text>
+<text x="956" y="408" font-family="Helvetica" font-size="10" fill="#67758a">MDFEND/model.py:12</text>
+</g>
+<g id="pool"><title>MDFEND/model.py:27: Linear 768-&gt;1: [B,L,1]
+masked token softmax [B,L]</title><rect x="60" y="500" width="360" height="200" rx="10" fill="#e7f4ef" stroke="#167b64" stroke-width="1.2"/>
+<text x="76" y="526" font-family="Helvetica" font-size="16" fill="#167b64" font-weight="bold">Learned attention pooling</text>
+<text x="76" y="554" font-family="Courier" font-size="12.4" fill="#24344b">IN H [B,L,768]; a [B,L]</text>
+<text x="76" y="573" font-family="Courier" font-size="12.4" fill="#24344b">OUT pooled [B,768]</text>
+<text x="76" y="592" font-family="Courier" font-size="12.4" fill="#24344b">Linear 768-&gt;1: [B,L,1]</text>
+<text x="76" y="611" font-family="Courier" font-size="12.4" fill="#24344b">masked token softmax [B,L]</text>
+<text x="76" y="688" font-family="Helvetica" font-size="10" fill="#67758a">MDFEND/model.py:27</text>
+</g>
+<g id="gate"><title>MDFEND/model.py:12: 1536-&gt;384(ReLU)-&gt;5; softmax</title><rect x="940" y="500" width="360" height="200" rx="10" fill="#f1ebfa" stroke="#7354a4" stroke-width="1.2"/>
+<text x="956" y="526" font-family="Helvetica" font-size="16" fill="#7354a4" font-weight="bold">Known-domain content router</text>
+<text x="956" y="554" font-family="Courier" font-size="12.4" fill="#24344b">IN concat(embed,pooled) [B,1536]</text>
+<text x="956" y="573" font-family="Courier" font-size="12.4" fill="#24344b">OUT g [B,5]</text>
+<text x="956" y="592" font-family="Courier" font-size="12.4" fill="#24344b">1536-&gt;384(ReLU)-&gt;5; softmax</text>
+<text x="956" y="688" font-family="Helvetica" font-size="10" fill="#67758a">MDFEND/model.py:12</text>
+</g>
+<g id="experts"><title>MDFEND/model.py:12: 5 kernels x 64 per expert
+No Conv ReLU; valid-window max</title><rect x="60" y="780" width="360" height="200" rx="10" fill="#e7f4ef" stroke="#167b64" stroke-width="1.2"/>
+<text x="76" y="806" font-family="Helvetica" font-size="16" fill="#167b64" font-weight="bold">Five linear-convolution CNN experts</text>
+<text x="76" y="834" font-family="Courier" font-size="12.4" fill="#24344b">IN H [B,L,768]; a [B,L]</text>
+<text x="76" y="853" font-family="Courier" font-size="12.4" fill="#24344b">OUT E [B,5,320]</text>
+<text x="76" y="872" font-family="Courier" font-size="12.4" fill="#24344b">5 kernels x 64 per expert</text>
+<text x="76" y="891" font-family="Courier" font-size="12.4" fill="#24344b">No Conv ReLU; valid-window max</text>
+<text x="76" y="968" font-family="Helvetica" font-size="10" fill="#67758a">MDFEND/model.py:12</text>
+</g>
+<g id="mix"><title>MDFEND/model.py:27: sum(g[:,:,None] * E, dim=1)</title><rect x="500" y="1060" width="360" height="200" rx="10" fill="#e7f4ef" stroke="#167b64" stroke-width="1.2"/>
+<text x="516" y="1086" font-family="Helvetica" font-size="16" fill="#167b64" font-weight="bold">Feature mixture</text>
+<text x="516" y="1114" font-family="Courier" font-size="12.4" fill="#24344b">IN E [B,5,320]; g [B,5]</text>
+<text x="516" y="1133" font-family="Courier" font-size="12.4" fill="#24344b">OUT z [B,320]</text>
+<text x="516" y="1152" font-family="Courier" font-size="12.4" fill="#24344b">sum(g[:,:,None] * E, dim=1)</text>
+<text x="516" y="1248" font-family="Helvetica" font-size="10" fill="#67758a">MDFEND/model.py:27</text>
+</g>
+<g id="classifier"><title>MDFEND/model.py:12: 320-&gt;384; BatchNorm384; ReLU
+Dropout .2; 384-&gt;1; squeeze</title><rect x="500" y="1340" width="360" height="200" rx="10" fill="#e7f4ef" stroke="#167b64" stroke-width="1.2"/>
+<text x="516" y="1366" font-family="Helvetica" font-size="16" fill="#167b64" font-weight="bold">BN classifier / reference head</text>
+<text x="516" y="1394" font-family="Courier" font-size="12.4" fill="#24344b">IN z [B,320]</text>
+<text x="516" y="1413" font-family="Courier" font-size="12.4" fill="#24344b">OUT logits [B]; p_fake [B]</text>
+<text x="516" y="1432" font-family="Courier" font-size="12.4" fill="#24344b">320-&gt;384; BatchNorm384; ReLU</text>
+<text x="516" y="1451" font-family="Courier" font-size="12.4" fill="#24344b">Dropout .2; 384-&gt;1; squeeze</text>
+<text x="516" y="1528" font-family="Helvetica" font-size="10" fill="#67758a">MDFEND/model.py:12</text>
+</g>
+<text x="60" y="1632" font-family="Helvetica" font-size="13" fill="#58677c">Known domain is a required inference input. This architecture must not be presented as domain-blind DG. All five CNN experts use linear convolution (no ReLU).</text>
+<text x="60" y="1696" font-family="Helvetica" font-size="11" fill="#64748b">B=batch, L=token length, Ds=source domains. Node brackets are tensor shapes; [] is a scalar.</text>
+<text x="1100" y="1696" font-family="Helvetica" font-size="11" fill="#64748b">Sheet 12 / code-grounded</text>
+</svg>

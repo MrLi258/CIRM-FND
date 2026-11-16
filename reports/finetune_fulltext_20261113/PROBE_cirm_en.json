@@ -1,0 +1,95 @@
+{
+  "model": "cirm_en",
+  "parity": {
+    "cirm_fnd": 0.0,
+    "mdfend": 0.0,
+    "m3fend": 0.0,
+    "dear": 1.4901161193847656e-07
+  },
+  "data": {
+    "n": 19068,
+    "tokens": 16677733,
+    "longest": 27002,
+    "over_window": 8065,
+    "truncated": 0
+  },
+  "logical_batch": 32,
+  "longest_training_token_count": 27002,
+  "encoder_max_abs_update": 4.011392593383789e-05,
+  "steps": [
+    {
+      "cls": 0.6870710849761963,
+      "domain_specific": 1.102752447128296,
+      "domain_adv": 1.096703290939331,
+      "prediction_delta": 0.0007613226771354675,
+      "route": 4.7504705946721515e-08,
+      "prediction": 4.3416736161816516e-07,
+      "specialization": -4.7326087951660156e-05,
+      "donor_ratio": 1.0,
+      "perturb_relative": 0.03897815942764282,
+      "mask_mean": 0.5673969388008118,
+      "mask_quantiles": [
+        0.5350852608680725,
+        0.5661771297454834,
+        0.5999408960342407
+      ],
+      "expert_mean": [
+        0.20384512841701508,
+        0.19043517112731934,
+        0.2026398479938507,
+        0.1880517154932022,
+        0.21502815186977386
+      ],
+      "sample_entropy": 1.6081888675689697,
+      "batch_entropy": 1.6082361936569214,
+      "weighted_domain_specific": 0.11027524620294571,
+      "weighted_domain_adv": 0.10967033356428146,
+      "weighted_route": 4.7504705946721515e-08,
+      "weighted_prediction": 4.3416736161816516e-07,
+      "weighted_specialization": -4.732608829272067e-07,
+      "total": 0.9070166945457458,
+      "gradient_norm": 1.2493906021118164,
+      "tokens": 12768,
+      "longest": 1431,
+      "seconds": 1.3362058000057004
+    },
+    {
+      "cls": 0.644763708114624,
+      "domain_specific": 1.098117709159851,
+      "domain_adv": 1.0923957824707031,
+      "prediction_delta": 0.0031126774847507477,
+      "route": 7.365584053786733e-08,
+      "prediction": 6.998016942816321e-06,
+      "specialization": -5.2094459533691406e-05,
+      "donor_ratio": 1.0,
+      "perturb_relative": 0.03279036656022072,
+      "mask_mean": 0.5906727313995361,
+      "mask_quantiles": [
+        0.5550307631492615,
+        0.5900545716285706,
+        0.6268277168273926
+      ],
+      "expert_mean": [
+        0.20255544781684875,
+        0.18817126750946045,
+        0.2014600783586502,
+        0.18912076950073242,
+        0.21869242191314697
+      ],
+      "sample_entropy": 1.607858419418335,
+      "batch_entropy": 1.6079105138778687,
+      "weighted_domain_specific": 0.10981177538633347,
+      "weighted_domain_adv": 0.10923957824707031,
+      "weighted_route": 7.365584053786733e-08,
+      "weighted_prediction": 6.998016942816321e-06,
+      "weighted_specialization": -5.209445816944935e-07,
+      "total": 0.8638215661048889,
+      "gradient_norm": 2.967586040496826,
+      "tokens": 39709,
+      "longest": 27002,
+      "seconds": 2.2428522999980487
+    }
+  ],
+  "peak_allocated_gib": 3.1964001655578613,
+  "peak_reserved_gib": 3.77734375
+}

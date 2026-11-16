@@ -1,0 +1,34 @@
+{
+  "identity": {
+    "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+    "config_sha256": "5166ee259c6fc97f249aa3d1ec4f325c5acbbd08fadb3e4bec8eff0c30ed9f7a",
+    "split": {
+      "manifest.json": "4d2d67b03d490bfcb3da5ff4650bd7c3bf3a856077f93f31ace07ed3ca5c7375",
+      "source_domain_mapping.json": "8b15c68d226a302212dea5308b42788c6332ef1fe8550f204c5c974195a47e08",
+      "source_train.ids": "a2f430fd5271609f7ba3e9de18cc040c0288557a007cd4b8546db9de66f9a846",
+      "source_train.jsonl": "e5270c6437fb67eca7b698048542011614ec3ab19d52d726c64d5d1dc462091c",
+      "source_val.ids": "39afd3207c6a3502b0afc0a86a06594085073225d26a87d621761c132bf88e08",
+      "source_val.jsonl": "ea8ab608a40472c8346d1b93e64f985abda7b31c9c303ce5f310334216e81020",
+      "target_test.ids": "081afe8d1b880c3aaa468cb02ef96a868649b30fbab12c9f5279fbf30e9b3810",
+      "target_test.jsonl": "f1316c061587ddbdb5bd63f8d9fd67b8dec1b51ce589a11a5def38df731041d6"
+    },
+    "encoder": {
+      "repo": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "path": "pretrained\\en",
+      "assets": {
+        "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+        "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+      }
+    },
+    "run_id": "seen_en3_cirm_fnd_seen_2021"
+  },
+  "best_sha256": "6372a87db04d9d2044fa2d76d3da653e5755921786f682b15f93ed484756e953",
+  "reload_delta": 0.0,
+  "selected_on": "source_val",
+  "threshold": 0.5
+}

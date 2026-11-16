@@ -1,0 +1,101 @@
+{
+  "job": "066_weibo21_prediction_consistency_education_2021",
+  "profile": "finetune_fulltext_batch_ceiling_v1",
+  "dataset": "weibo21",
+  "protocol": "weibo21_lodo_v1",
+  "target": "education",
+  "seed": 2021,
+  "model": "cirm_fnd",
+  "ablation": "prediction_consistency",
+  "training": {
+    "identity": {
+      "campaign_sha256": "31ba9e0694119d6409582b82205538025d78c04f112a4ff9acc3c0a1ff3ee4e4",
+      "config_sha256": "10cfc9b281dca43276f4427fb92c124342128ef699e3bc52a74927559fe0ee26",
+      "split": {
+        "manifest.json": "5a3c9aa87b86fe3af6630e9bac31bff93cab4fa41a6b958c413d392998dab518",
+        "source_domain_mapping.json": "7c8a911d3d7872a257caff855ab7c95867e468e685b153d163057d131d61e6cd",
+        "source_train.ids": "27d57cbfc2c4566b95df92ba278ecbb478fbabb6eb9eb835a059252a12dc5d62",
+        "source_train.jsonl": "066dfd108e112e0df48af8a4255e35637ecb1376f9c1085fb4d4bd9f8de4424c",
+        "source_val.ids": "69e1d3387923ab53c26f23a400fb46c7d1757c3b888a806b42182b634c8c5e4f",
+        "source_val.jsonl": "6220426062931b0436179fe9b8c0319e0e69a60afb028c869bff4caa0a193c60",
+        "target_test.ids": "124296b48e6a5e4d69a021e4845e35e55b8254bd8d3073023d3ee6ce243bf26a",
+        "target_test.jsonl": "58b984e444109c5da57264b54493afabf256a62ec749f5583c3497800ee4a2be"
+      },
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "run_id": "066_weibo21_prediction_consistency_education_2021",
+      "source_campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+      "batch_size": 256
+    },
+    "stages": [
+      "joint"
+    ],
+    "steps": 260,
+    "encoder_max_abs_update": 0.002174265682697296,
+    "selected_encoder_max_abs_update": 0.0016468241810798645,
+    "selected_step": 130,
+    "elapsed_seconds": 490.6815971999895,
+    "peak_allocated_gib": 8.426382064819336,
+    "peak_reserved_gib": 9.25,
+    "lineage": []
+  },
+  "reload_delta": 0.0,
+  "best_sha256": "0559e0fb3ea9b04135e8231e01b95c67363791e79d4737dc56d67349a282f91f",
+  "retain_best": false,
+  "target_metrics": {
+    "n": 473,
+    "accuracy": 0.8266384778012685,
+    "macro_f1": 0.8253260556276121,
+    "domain_macro_f1": 0.8253260556276121,
+    "per_domain_macro_f1": {
+      "education": 0.8253260556276121
+    },
+    "precision": [
+      0.7912087912087912,
+      0.875
+    ],
+    "recall": [
+      0.8962655601659751,
+      0.7543103448275862
+    ],
+    "f1": [
+      0.8404669260700389,
+      0.8101851851851852
+    ],
+    "bce": 0.5518912407317978,
+    "auroc": 0.9286199742452426
+  },
+  "target_token_coverage": {
+    "n": 473,
+    "tokens": 59228,
+    "longest": 1327,
+    "over_window": 5,
+    "truncated": 0
+  },
+  "paired_frozen_runs": [
+    {
+      "campaign": "cirm_full_20261109",
+      "job": "066_weibo21_prediction_consistency_education_2021",
+      "variant": "prediction_consistency",
+      "config": "reports/cirm_full_20261109/configs/066_weibo21_prediction_consistency_education_2021.yaml",
+      "config_sha256": "8a9450b45c9b2ba17caeae6fbb83a7725086c5edbe70e676510cbe4d275e1052",
+      "archived_config_sha256": "8a9450b45c9b2ba17caeae6fbb83a7725086c5edbe70e676510cbe4d275e1052",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.8604651162790697,
+      "macro_f1": 0.8604595029501163
+    }
+  ],
+  "batch_size": 256
+}

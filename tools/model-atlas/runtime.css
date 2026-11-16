@@ -1,0 +1,181 @@
+.runtime-context {
+  padding: 12px 25px;
+  color: #607086;
+  font-size: 12px;
+}
+.runtime-work {
+  display: grid;
+  grid-template-columns: 220px minmax(400px, 1fr) 340px;
+  min-height: calc(100vh - 112px);
+}
+.runtime-nav {
+  padding: 18px;
+  background: #fafcff;
+  border-right: 1px solid #d8e1ed;
+}
+.runtime-nav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 7px 0;
+  color: #172a45;
+}
+.runtime-nav .active {
+  background: #e8f1ff;
+  border-color: #8aaee0;
+}
+.runtime-nav select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #bccce0;
+  border-radius: 6px;
+}
+.runtime-nav p,
+.runtime-detail p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #52667e;
+}
+.runtime-main {
+  min-width: 0;
+}
+.runtime-toolbar {
+  padding: 15px 22px;
+}
+.runtime-toolbar h2 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+.runtime-toolbar p {
+  font-size: 13px;
+  color: #607086;
+}
+.runtime-toolbar span {
+  font-size: 12px;
+}
+.runtime-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.runtime-crumb button {
+  font-size: 12px;
+  padding: 5px 8px;
+}
+.runtime-canvas {
+  height: 620px;
+  min-height: 500px;
+  background: #f8faff;
+  border-block: 1px solid #d8e1ed;
+}
+.runtime-stale {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.runtime-node b {
+  font-size: 16px;
+  display: block;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.runtime-node span,
+.runtime-node small {
+  display: block;
+  font-size: 11px;
+  color: #607086;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+.runtime-detail {
+  padding: 22px;
+  background: white;
+  border-left: 1px solid #d8e1ed;
+  max-height: calc(100vh - 112px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.runtime-detail h2 {
+  font-size: 20px;
+}
+.runtime-detail h3 {
+  font-size: 14px;
+  margin-top: 22px;
+}
+.runtime-detail code {
+  font-size: 11px;
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tensor-card {
+  padding: 12px;
+  border: 1px solid #d8e1ed;
+  border-radius: 8px;
+  margin: 10px 0;
+  background: #f8faff;
+}
+.tensor-card b {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.tensor-card p {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+.tensor-card button {
+  font-size: 12px;
+}
+.tensor-card small {
+  font-size: 11px;
+  color: #607086;
+}
+.runtime-foot {
+  padding: 14px 22px;
+  font-size: 12px;
+  color: #607086;
+}
+.runtime-foot details {
+  margin-top: 10px;
+}
+.runtime-source {
+  border-top: 1px solid #d8e1ed;
+  padding-top: 15px;
+}
+@media (max-width: 1100px) {
+  .runtime-work {
+    grid-template-columns: 180px minmax(300px, 1fr);
+  }
+  .runtime-detail {
+    grid-column: 1/-1;
+    max-height: none;
+  }
+}
+@media (max-width: 650px) {
+  .runtime-work {
+    display: block;
+  }
+  .runtime-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .runtime-nav button {
+    width: auto;
+  }
+  .runtime-nav p {
+    display: none;
+  }
+  .runtime-canvas {
+    height: 520px;
+  }
+  .runtime-toolbar {
+    padding: 14px;
+  }
+  .runtime-context {
+    line-height: 1.8;
+  }
+  .runtime-detail {
+    max-height: none;
+  }
+}

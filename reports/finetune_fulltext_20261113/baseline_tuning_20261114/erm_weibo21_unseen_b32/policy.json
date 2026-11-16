@@ -1,0 +1,314 @@
+{
+  "scope": "erm_weibo21_unseen_b32",
+  "source_job": "024_weibo21_erm_education_2021",
+  "identity": {
+    "tuner": "991c5515700010c796c2bda601d751ff8f0eff5fca349792989d109c85d636a2",
+    "retention": "c4db8ea42a537f1105cd11d16e514b49aaf7c17af1351fdfd91ca01a17759556",
+    "campaign": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0"
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "memory": 17102864384,
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8"
+  },
+  "stages": {
+    "joint": {
+      "candidate": "batch128",
+      "budget": 8192,
+      "retain": 8192,
+      "batch_size": 128,
+      "normal_speedup": 1.4257848936591393,
+      "stress_speedup": 1.0587244755428586,
+      "peak_reserved": 8.654296875
+    }
+  },
+  "measurements": {
+    "joint": {
+      "original": {
+        "budget": 2048,
+        "retain": 0,
+        "timings": [
+          {
+            "kind": "normal",
+            "seconds": 0.22003399999812245,
+            "tokens": 3430,
+            "loss": 0.6914857625961304,
+            "gradient": 1.127549171447754
+          },
+          {
+            "kind": "normal",
+            "seconds": 0.2013677000068128,
+            "tokens": 3531,
+            "loss": 0.6205320358276367,
+            "gradient": 1.362009882926941
+          },
+          {
+            "kind": "stress",
+            "seconds": 0.581235799996648,
+            "tokens": 15106,
+            "loss": 0.6331225037574768,
+            "gradient": 1.6319330930709839
+          },
+          {
+            "kind": "normal",
+            "seconds": 0.2069859000039287,
+            "tokens": 3799,
+            "loss": 0.6528924703598022,
+            "gradient": 1.1036311388015747
+          },
+          {
+            "kind": "stress",
+            "seconds": 0.5845762999961153,
+            "tokens": 15106,
+            "loss": 0.5888530015945435,
+            "gradient": 1.0231904983520508
+          }
+        ],
+        "batch_size": 32,
+        "peak_reserved": 2.759765625,
+        "peak_allocated": 2.655989170074463
+      },
+      "parallel": {
+        "budget": 4096,
+        "retain": 0,
+        "timings": [
+          {
+            "kind": "normal",
+            "seconds": 0.2373719000024721,
+            "tokens": 3430,
+            "loss": 0.6896799206733704,
+            "gradient": 1.1049373149871826
+          },
+          {
+            "kind": "normal",
+            "seconds": 0.20734199997968972,
+            "tokens": 3531,
+            "loss": 0.616927981376648,
+            "gradient": 1.4407986402511597
+          },
+          {
+            "kind": "stress",
+            "seconds": 0.5620483999955468,
+            "tokens": 15106,
+            "loss": 0.629683256149292,
+            "gradient": 1.6025344133377075
+          },
+          {
+            "kind": "normal",
+            "seconds": 0.24208170000929385,
+            "tokens": 3799,
+            "loss": 0.6485850811004639,
+            "gradient": 1.124682068824768
+          },
+          {
+            "kind": "stress",
+            "seconds": 0.5756877000094391,
+            "tokens": 15106,
+            "loss": 0.5874724984169006,
+            "gradient": 0.9819173812866211
+          }
+        ],
+        "batch_size": 32,
+        "peak_reserved": 3.576171875,
+        "peak_allocated": 3.458062171936035,
+        "normal_speedup": 0.9149557743478288,
+        "stress_speedup": 1.0246770758066428,
+        "max_loss_delta": 0.004307389259338379,
+        "max_relative_gradient_delta": 0.05784741969338928
+      },
+      "retain": {
+        "budget": 2048,
+        "retain": 8192,
+        "timings": [
+          {
+            "kind": "normal",
+            "seconds": 0.15756059999694116,
+            "tokens": 3430,
+            "loss": 0.6914857625961304,
+            "gradient": 1.127549171447754
+          },
+          {
+            "kind": "normal",
+            "seconds": 0.14317850000225008,
+            "tokens": 3531,
+            "loss": 0.6205320358276367,
+            "gradient": 1.362009882926941
+          },
+          {
+            "kind": "stress",
+            "seconds": 0.5922859999991488,
+            "tokens": 15106,
+            "loss": 0.6331225037574768,
+            "gradient": 1.6319314241409302
+          },
+          {
+            "kind": "normal",
+            "seconds": 0.1758916999970097,
+            "tokens": 3799,
+            "loss": 0.6528913378715515,
+            "gradient": 1.103299617767334
+          },
+          {
+            "kind": "stress",
+            "seconds": 0.5321989999793004,
+            "tokens": 15106,
+            "loss": 0.5888264179229736,
+            "gradient": 1.0229220390319824
+          }
+        ],
+        "batch_size": 32,
+        "peak_reserved": 6.587890625,
+        "peak_allocated": 6.428028583526611,
+        "normal_speedup": 1.3183948666638259,
+        "stress_speedup": 1.0367520242734283,
+        "max_loss_delta": 2.658367156982422e-05,
+        "max_relative_gradient_delta": 0.0003003911565966859
+      },
+      "combined": {
+        "budget": 8192,
+        "retain": 8192,
+        "timings": [
+          {
+            "kind": "normal",
+            "seconds": 0.2764597000204958,
+            "tokens": 3430,
+            "loss": 0.6888298988342285,
+            "gradient": 1.1345304250717163
+          },
+          {
+            "kind": "normal",
+            "seconds": 0.26081010000780225,
+            "tokens": 3531,
+            "loss": 0.6262933015823364,
+            "gradient": 1.4708770513534546
+          },
+          {
+            "kind": "stress",
+            "seconds": 0.546384199988097,
+            "tokens": 15106,
+            "loss": 0.629416823387146,
+            "gradient": 1.5939831733703613
+          },
+          {
+            "kind": "normal",
+            "seconds": 0.30047539999941364,
+            "tokens": 3799,
+            "loss": 0.6431699991226196,
+            "gradient": 1.1660643815994263
+          },
+          {
+            "kind": "stress",
+            "seconds": 0.5609276999894064,
+            "tokens": 15106,
+            "loss": 0.5888314843177795,
+            "gradient": 0.981872022151947
+          }
+        ],
+        "batch_size": 32,
+        "peak_reserved": 8.462890625,
+        "peak_allocated": 8.238902568817139,
+        "normal_speedup": 0.7500939426308592,
+        "stress_speedup": 1.0528308239227344,
+        "max_loss_delta": 0.009722471237182617,
+        "max_relative_gradient_delta": 0.07993126172664738
+      },
+      "batch64": {
+        "budget": 8192,
+        "retain": 8192,
+        "timings": [
+          {
+            "kind": "normal",
+            "seconds": 0.3624515999981668,
+            "tokens": 7002,
+            "loss": 0.6833746433258057,
+            "gradient": 0.871200442314148
+          },
+          {
+            "kind": "normal",
+            "seconds": 0.37376550000044517,
+            "tokens": 7557,
+            "loss": 0.6317858695983887,
+            "gradient": 0.9264376163482666
+          },
+          {
+            "kind": "stress",
+            "seconds": 0.7334310000005644,
+            "tokens": 18731,
+            "loss": 0.7022593021392822,
+            "gradient": 2.473477363586426
+          },
+          {
+            "kind": "normal",
+            "seconds": 0.3964865000161808,
+            "tokens": 7929,
+            "loss": 0.7674089670181274,
+            "gradient": 4.281261444091797
+          },
+          {
+            "kind": "stress",
+            "seconds": 0.6837496999942232,
+            "tokens": 18731,
+            "loss": 0.6374157667160034,
+            "gradient": 1.560309886932373
+          }
+        ],
+        "batch_size": 64,
+        "peak_reserved": 8.8515625,
+        "peak_allocated": 8.280404567718506,
+        "normal_speedup": 1.1594442922822397,
+        "stress_speedup": 1.0200343871501767,
+        "max_loss_delta": 0.1145164966583252,
+        "max_relative_gradient_delta": 2.8792503161344185
+      },
+      "batch128": {
+        "budget": 8192,
+        "retain": 8192,
+        "timings": [
+          {
+            "kind": "normal",
+            "seconds": 0.5756981000013184,
+            "tokens": 14186,
+            "loss": 0.6923717260360718,
+            "gradient": 0.8205924034118652
+          },
+          {
+            "kind": "normal",
+            "seconds": 0.6211136000056285,
+            "tokens": 14640,
+            "loss": 0.6632238030433655,
+            "gradient": 1.1807150840759277
+          },
+          {
+            "kind": "stress",
+            "seconds": 1.0104098000156227,
+            "tokens": 27755,
+            "loss": 0.6585294008255005,
+            "gradient": 0.6438972353935242
+          },
+          {
+            "kind": "normal",
+            "seconds": 0.6245623999857344,
+            "tokens": 15641,
+            "loss": 0.6567644476890564,
+            "gradient": 1.1106737852096558
+          },
+          {
+            "kind": "stress",
+            "seconds": 1.0127834000159055,
+            "tokens": 27755,
+            "loss": 0.6261402368545532,
+            "gradient": 1.1895556449890137
+          }
+        ],
+        "batch_size": 128,
+        "peak_reserved": 8.654296875,
+        "peak_allocated": 8.285078525543213,
+        "normal_speedup": 1.4257848936591393,
+        "stress_speedup": 1.0587244755428586,
+        "max_loss_delta": 0.04269176721572876,
+        "max_relative_gradient_delta": 0.6054389495945367
+      }
+    }
+  }
+}

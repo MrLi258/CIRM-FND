@@ -8,6 +8,10 @@
 
 Git 跟踪代码、模型配置、脚本、测试、依赖清单、论文文件、项目文档和 `reports/` 中的实验报告与代码快照。
 
+自 2026-11-17 起，Codex 与网页版 ChatGPT 的研究交接只通过本仓库，入口为 [研究档案](docs/research_handoff/README.md)。旧会话与 Page 的回执保留为历史，不再通过旧渠道发送、拉取评审或更新 Page。此规则不建立后台自动同步；每次需要同步时提交、推送并核验远程提交。
+
+已完成的微调全文作业可用 `scripts/export_finetune_records.py --snapshot <新日期或名称>` 从本地 `outputs/` 导出轻量元数据到 `reports/`。它保留实际运行配置和指标，附逐文件哈希，不复制 checkpoint 或原始新闻；已发布的日期快照保持原样。首次归档见 [2026-11-17 记录](reports/finetune_fulltext_20261113/completed_records_20261117/README.md)。
+
 沿用项目原有 `.gitignore`，以下内容仅保留在本地，不属于本仓库的远程备份：
 
 - `.venv/`：Python 虚拟环境。
@@ -17,6 +21,7 @@ Git 跟踪代码、模型配置、脚本、测试、依赖清单、论文文件�
 - `third_party/`：第三方源码及下载包。
 - 各模型的 `outputs/`：训练 checkpoint 和运行产物。
 - Python 缓存，以及 `.env` 等本机凭据文件（允许提交 `.env.example`、`.env.template`）。
+- 临时测试工作区、运行锁和仅反映本机进程的状态文件；实验进度、日志与正式结果仍可按快照保存。
 
 **这是一份代码、配置与报告备份，不是完整训练资产备份。** 报告引用的本地数据或 checkpoint 不会随报告一起上传；需要续训时，应另行保存对应资产。克隆仓库后仍需恢复这些资产并安装环境。
 

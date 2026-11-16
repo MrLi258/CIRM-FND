@@ -1,0 +1,102 @@
+{
+  "job": "168_weibo21_erm_science_2021",
+  "profile": "finetune_fulltext_baseline_autotuned_v1",
+  "dataset": "weibo21",
+  "protocol": "weibo21_lodo_v1",
+  "target": "science",
+  "seed": 2021,
+  "model": "erm",
+  "ablation": null,
+  "training": {
+    "identity": {
+      "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+      "config_sha256": "85bee27d9501f530c07e35b9ab3593257d99054a29db359dd24fd56acfe7746d",
+      "split": {
+        "manifest.json": "06fc87e4a670c345ad5f084863e40e4df1e1a8e6187035172e15ef177465ab77",
+        "source_domain_mapping.json": "7d0dcb4d067f014da8fab71b8d78bc9dd2125695c7cdf11eec4c145b22c6186f",
+        "source_train.ids": "0d368fdcf848366efaeb641f4223d882c85a572be71d44689d1feb1eec9b1760",
+        "source_train.jsonl": "80b706e4b503954865cab4f6b7b4f129f7579aeae908fe795ab7fd1007cc227a",
+        "source_val.ids": "b415788ae8f77ebbba5bd8b4823b7b5b742ec432bd8961c62b027fa267fc9128",
+        "source_val.jsonl": "4b04aa6b42a2d42e0ab1ab97319d2055983fc405fe7fc7f258a582f60e114c67",
+        "target_test.ids": "e66ffd9c1fb9b2920234115a643b5a4b3d799bbbafa8182e85cea38ffb6c092e",
+        "target_test.jsonl": "1fd3a01975f7ee6cd5a71933f0762b892928cd2e34bd364512151aed037c2c49"
+      },
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "run_id": "168_weibo21_erm_science_2021",
+      "execution_profile": "finetune_fulltext_baseline_autotuned_v1",
+      "effective_config_sha256": "8a61c267da9751014fb394a528ad16126590ff0e6131c837523fce5c4ffbfcb2"
+    },
+    "stages": [
+      "joint"
+    ],
+    "steps": 594,
+    "encoder_max_abs_update": 0.0028521940112113953,
+    "selected_encoder_max_abs_update": 0.0022857803851366043,
+    "selected_step": 324,
+    "elapsed_seconds": 386.76062080002157,
+    "peak_allocated_gib": 8.174159526824951,
+    "peak_reserved_gib": 9.951171875,
+    "lineage": []
+  },
+  "reload_delta": 0.0,
+  "best_sha256": "464c4665c95c289918c6d1c82d416472caf85c1967558fc5dad1cef91f817b56",
+  "retain_best": false,
+  "target_metrics": {
+    "n": 225,
+    "accuracy": 0.8622222222222222,
+    "macro_f1": 0.847457627118644,
+    "domain_macro_f1": 0.847457627118644,
+    "per_domain_macro_f1": {
+      "science": 0.847457627118644
+    },
+    "precision": [
+      0.8516129032258064,
+      0.8857142857142857
+    ],
+    "recall": [
+      0.9428571428571428,
+      0.7294117647058823
+    ],
+    "f1": [
+      0.8949152542372881,
+      0.8
+    ],
+    "bce": 0.5266437435873526,
+    "auroc": 0.9499159663865546
+  },
+  "target_token_coverage": {
+    "n": 225,
+    "tokens": 28345,
+    "longest": 865,
+    "over_window": 3,
+    "truncated": 0
+  },
+  "paired_frozen_runs": [
+    {
+      "campaign": "baselines_full_20261110",
+      "job": "168_weibo21_erm_science_2021",
+      "variant": "erm",
+      "config": "reports/baselines_full_20261110/configs/168_weibo21_erm_science_2021.yaml",
+      "config_sha256": "e8e18de7034d5e1f53464e7c06c6ac970d83ee36d33a32da0ef8d4ecbb1dddbf",
+      "archived_config_sha256": "e8e18de7034d5e1f53464e7c06c6ac970d83ee36d33a32da0ef8d4ecbb1dddbf",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.7911111111111111,
+      "macro_f1": 0.7625782986461911
+    }
+  ],
+  "batch_size": 128,
+  "execution_profile": "finetune_fulltext_baseline_autotuned_v1"
+}

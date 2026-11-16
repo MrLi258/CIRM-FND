@@ -1,0 +1,17 @@
+Some weights of RobertaModel were not initialized from the model checkpoint at D:\course_files\mentor_group\graduate_paper\experiments\pretrained\en and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+ENCODE 0 / 5968
+ENCODE 512 / 5968
+ENCODE 1024 / 5968
+ENCODE 1536 / 5968
+ENCODE 2048 / 5968
+ENCODE 2560 / 5968
+ENCODE 3072 / 5968
+ENCODE 3584 / 5968
+ENCODE 4096 / 5968
+ENCODE 4608 / 5968
+ENCODE 5120 / 5968
+ENCODE 5632 / 5968
+Some weights of RobertaModel were not initialized from the model checkpoint at D:\course_files\mentor_group\graduate_paper\experiments\pretrained\en and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+{'n': 5968, 'accuracy': 0.8488605898123325, 'macro_f1': 0.751463387968454, 'domain_macro_f1': 0.751463387968454, 'per_domain_macro_f1': {'covid': 0.751463387968454}, 'precision': [0.8835575185705682, 0.6737588652482269], 'recall': [0.9318229938598348, 0.5341365461847389], 'f1': [0.9070486397361912, 0.5958781362007168], 'bce': 0.4200237506290421, 'auroc': 0.8025208604904479}

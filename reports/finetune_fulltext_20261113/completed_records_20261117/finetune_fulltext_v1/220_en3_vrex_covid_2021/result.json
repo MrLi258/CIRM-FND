@@ -1,0 +1,102 @@
+{
+  "job": "220_en3_vrex_covid_2021",
+  "profile": "finetune_fulltext_baseline_autotuned_v1",
+  "dataset": "en3",
+  "protocol": "en3_m3fend_lodo_v1",
+  "target": "covid",
+  "seed": 2021,
+  "model": "vrex",
+  "ablation": null,
+  "training": {
+    "identity": {
+      "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+      "config_sha256": "65de98f741f7952d372e4bc02f8b18b69973001bd8bc550c5d03b67ee7af2dfe",
+      "split": {
+        "manifest.json": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8",
+        "source_domain_mapping.json": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+        "source_train.ids": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+        "source_train.jsonl": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+        "source_val.ids": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+        "source_val.jsonl": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+        "target_test.ids": "561c256f00e41be59881a97c7133ab0eaa9cc79f9d63c8f49cf33aeaa87c4e5a",
+        "target_test.jsonl": "bc52fee5cb62e7e3aa8e1f4e57383336ac0619cb788436800e0e81c5a7d5c71c"
+      },
+      "encoder": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      },
+      "run_id": "220_en3_vrex_covid_2021",
+      "execution_profile": "finetune_fulltext_baseline_autotuned_v1",
+      "effective_config_sha256": "1d647baca425ac38ebe32de199e1ce34b8d4714d61dda154f18cca5d5e5358b7"
+    },
+    "stages": [
+      "joint"
+    ],
+    "steps": 4080,
+    "encoder_max_abs_update": 0.00744299590587616,
+    "selected_encoder_max_abs_update": 0.007107794284820557,
+    "selected_step": 2805,
+    "elapsed_seconds": 12824.773153099999,
+    "peak_allocated_gib": 9.860791683197021,
+    "peak_reserved_gib": 10.71484375,
+    "lineage": []
+  },
+  "reload_delta": 0.0,
+  "best_sha256": "e3af8c5cc5e9e872fa5734b7e4ee6dbeb8a826d28e37f9ae05101057b1507ab7",
+  "retain_best": true,
+  "target_metrics": {
+    "n": 5968,
+    "accuracy": 0.8136729222520107,
+    "macro_f1": 0.7059692128833769,
+    "domain_macro_f1": 0.7059692128833769,
+    "per_domain_macro_f1": {
+      "covid": 0.7059692128833769
+    },
+    "precision": [
+      0.8717315215153387,
+      0.5598559855985599
+    ],
+    "recall": [
+      0.8964641117933517,
+      0.4995983935742972
+    ],
+    "f1": [
+      0.8839248434237996,
+      0.5280135823429541
+    ],
+    "bce": 1.429640077172169,
+    "auroc": 0.80644253915939
+  },
+  "target_token_coverage": {
+    "n": 5968,
+    "tokens": 2271957,
+    "longest": 27002,
+    "over_window": 1218,
+    "truncated": 0
+  },
+  "paired_frozen_runs": [
+    {
+      "campaign": "baselines_full_20261110",
+      "job": "220_en3_vrex_covid_2021",
+      "variant": "vrex",
+      "config": "reports/baselines_full_20261110/configs/220_en3_vrex_covid_2021.yaml",
+      "config_sha256": "bda58b9b817d08238e3eefd7f09ef62d52d536445303a9dddfb29c37743f03f3",
+      "archived_config_sha256": "bda58b9b817d08238e3eefd7f09ef62d52d536445303a9dddfb29c37743f03f3",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.7742962466487936,
+      "macro_f1": 0.6988597240929011
+    }
+  ],
+  "batch_size": 64,
+  "execution_profile": "finetune_fulltext_baseline_autotuned_v1"
+}

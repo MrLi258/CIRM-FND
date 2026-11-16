@@ -1,0 +1,39 @@
+{
+  "model": "bigru",
+  "parity": {
+    "cirm_fnd": 0.0,
+    "mdfend": 0.0,
+    "m3fend": 0.0,
+    "dear": 1.4901161193847656e-07
+  },
+  "data": {
+    "n": 19068,
+    "tokens": 16677733,
+    "longest": 27002,
+    "over_window": 8065,
+    "truncated": 0
+  },
+  "logical_batch": 32,
+  "longest_training_token_count": 27002,
+  "encoder_max_abs_update": 4.017353057861328e-05,
+  "steps": [
+    {
+      "cls": 0.7002220749855042,
+      "total": 0.7002220749855042,
+      "gradient_norm": 2.264573812484741,
+      "tokens": 12768,
+      "longest": 1431,
+      "seconds": 1.3285504000086803
+    },
+    {
+      "cls": 0.6377935409545898,
+      "total": 0.6377935409545898,
+      "gradient_norm": 0.8271211385726929,
+      "tokens": 39709,
+      "longest": 27002,
+      "seconds": 4.565782399993623
+    }
+  ],
+  "peak_allocated_gib": 3.1399636268615723,
+  "peak_reserved_gib": 3.349609375
+}

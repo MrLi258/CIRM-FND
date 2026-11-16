@@ -1,0 +1,3 @@
+Some weights of RobertaModel were not initialized from the model checkpoint at C:\Users\ljt\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\FNDDualDomain\20261112\pretrained\en and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+{'n': 5968, 'accuracy': 0.848357908847185, 'macro_f1': 0.6863781285524266, 'domain_macro_f1': 0.6863781285524266, 'per_domain_macro_f1': {'covid': 0.6863781285524266}, 'precision': [0.8449584387423202, 0.8917050691244239], 'recall': [0.9900486978615287, 0.3108433734939759], 'f1': [0.9117675733645315, 0.46098868374032165], 'bce': 0.4144251282501476, 'auroc': 0.7767751930865533}

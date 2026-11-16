@@ -1,8 +1,14 @@
 # 科研代码与实验文档入口
 
+- [CIRM-FND 研究档案与 GitHub 协作](docs/research_handoff/README.md)：固定背景、当前状态、待解决问题；后续与网页版 ChatGPT 通过本仓库交接。
+- [2026-11-17 已完成微调全文实验记录](reports/finetune_fulltext_20261113/completed_records_20261117/README.md)：实际配置、逐项指标和可核对的元数据快照。
+
 当前已补充逐模型公式、详细参数、生效范围及本机资源耗时预算：
 
 - [完整代码调用链与命令入口](docs/RESEARCH_CODE_GUIDE.md)
+- [CIRM交互图册与自动源码追踪（启动及维护说明）](docs/architecture/INTERACTIVE_GUIDE.md)；双击根目录 `START_MODEL_ATLAS.cmd`
+- [12模型真实代码框架图册（缩放浏览／SVG／PNG）](docs/architecture/index.html)
+- [19页矢量框架图PDF](output/pdf/model_architecture_atlas.pdf)
 - [12模型公式／参数／资源索引](docs/EXPERIMENT_PARAMETERS.md)
 - [逐模型资源和时间汇总](reports/MODEL_RESOURCE_ESTIMATES.md)
 - [本次重构核对记录](reports/refactor/REFACTOR_REPORT.md)

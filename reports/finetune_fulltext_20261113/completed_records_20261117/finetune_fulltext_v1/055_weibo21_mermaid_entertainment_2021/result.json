@@ -1,0 +1,709 @@
+{
+  "job": "055_weibo21_mermaid_entertainment_2021",
+  "profile": "finetune_fulltext_v1",
+  "dataset": "weibo21",
+  "protocol": "weibo21_lodo_v1",
+  "target": "entertainment",
+  "seed": 2021,
+  "model": "mermaid",
+  "ablation": null,
+  "training": {
+    "identity": {
+      "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+      "config_sha256": "b861a6d5ac0a53dfc22a2467cea82b0f6c441ecd52a27b48cd4811ccb1f2060e",
+      "split": {
+        "manifest.json": "69b5ec4bd054fada4a714a0182e30e9887694d368b4653c12308e2d571137f39",
+        "source_domain_mapping.json": "2de20a2b5dc34a422f6269baa8b344bb1df52ea33048c157fa22510506e3b712",
+        "source_train.ids": "691d4de60fdfc0ea4c77c44942ea528f9fb5d8e8857402126afc0a2881a04348",
+        "source_train.jsonl": "6bf4c360afce3823c4010b9225a73415e7a2868ef3b2fc0a84f59df45aee3b9f",
+        "source_val.ids": "87af5b5af4f0e73ad82ad0f53ebef92f3e6bc512e4b0899470b07fc8488956d8",
+        "source_val.jsonl": "251797362da22af6a2b3f36dd12e39f2e27e6f363a934d04ab270f777c566e8e",
+        "target_test.ids": "87cd446e93c36d5cd8bff4499edf4c9ea7731487a6f5054afbed7aa70d12af4d",
+        "target_test.jsonl": "e69d6e4b18372cd3b1ce498c58c7d724e8ede9c6590fc43581b8ced841eb4733"
+      },
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "run_id": "055_weibo21_mermaid_entertainment_2021"
+    },
+    "stages": [
+      "base_0",
+      "base_1",
+      "base_2",
+      "base_3",
+      "base_4",
+      "base_5",
+      "base_6",
+      "base_7",
+      "adapt_0_1",
+      "adapt_0_2",
+      "adapt_0_3",
+      "adapt_0_4",
+      "adapt_0_5",
+      "adapt_0_6",
+      "adapt_0_7",
+      "adapt_1_0",
+      "adapt_1_2",
+      "adapt_1_3",
+      "adapt_1_4",
+      "adapt_1_5",
+      "adapt_1_6",
+      "adapt_1_7",
+      "adapt_2_0",
+      "adapt_2_1",
+      "adapt_2_3",
+      "adapt_2_4",
+      "adapt_2_5",
+      "adapt_2_6",
+      "adapt_2_7",
+      "adapt_3_0",
+      "adapt_3_1",
+      "adapt_3_2",
+      "adapt_3_4",
+      "adapt_3_5",
+      "adapt_3_6",
+      "adapt_3_7",
+      "adapt_4_0",
+      "adapt_4_1",
+      "adapt_4_2",
+      "adapt_4_3",
+      "adapt_4_5",
+      "adapt_4_6",
+      "adapt_4_7",
+      "adapt_5_0",
+      "adapt_5_1",
+      "adapt_5_2",
+      "adapt_5_3",
+      "adapt_5_4",
+      "adapt_5_6",
+      "adapt_5_7",
+      "adapt_6_0",
+      "adapt_6_1",
+      "adapt_6_2",
+      "adapt_6_3",
+      "adapt_6_4",
+      "adapt_6_5",
+      "adapt_6_7",
+      "adapt_7_0",
+      "adapt_7_1",
+      "adapt_7_2",
+      "adapt_7_3",
+      "adapt_7_4",
+      "adapt_7_5",
+      "adapt_7_6",
+      "merge",
+      "gate_domain",
+      "gate_joint"
+    ],
+    "steps": 32728,
+    "encoder_max_abs_update": 0.005183756351470947,
+    "selected_encoder_max_abs_update": 0.004999399185180664,
+    "selected_step": 32268,
+    "elapsed_seconds": 1765.2826552999904,
+    "peak_allocated_gib": 5.552114486694336,
+    "peak_reserved_gib": 5.8671875,
+    "lineage": [
+      {
+        "stage": "merge",
+        "domain": "disasters",
+        "parents": [
+          {
+            "stage": "base",
+            "train_domain": "disasters",
+            "adapt_domain": null,
+            "parent": null
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "education",
+            "adapt_domain": "disasters",
+            "parent": "base_1"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "finance",
+            "adapt_domain": "disasters",
+            "parent": "base_2"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "health",
+            "adapt_domain": "disasters",
+            "parent": "base_3"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "military",
+            "adapt_domain": "disasters",
+            "parent": "base_4"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "politics",
+            "adapt_domain": "disasters",
+            "parent": "base_5"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "science",
+            "adapt_domain": "disasters",
+            "parent": "base_6"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "society",
+            "adapt_domain": "disasters",
+            "parent": "base_7"
+          }
+        ],
+        "merge": "TIES task-vectors against destination base",
+        "K": 35,
+        "lambda": 1,
+        "source_domains": [
+          "disasters",
+          "education",
+          "finance",
+          "health",
+          "military",
+          "politics",
+          "science",
+          "society"
+        ],
+        "target_domain_excluded": "entertainment"
+      },
+      {
+        "stage": "merge",
+        "domain": "education",
+        "parents": [
+          {
+            "stage": "base",
+            "train_domain": "education",
+            "adapt_domain": null,
+            "parent": null
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "disasters",
+            "adapt_domain": "education",
+            "parent": "base_0"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "finance",
+            "adapt_domain": "education",
+            "parent": "base_2"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "health",
+            "adapt_domain": "education",
+            "parent": "base_3"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "military",
+            "adapt_domain": "education",
+            "parent": "base_4"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "politics",
+            "adapt_domain": "education",
+            "parent": "base_5"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "science",
+            "adapt_domain": "education",
+            "parent": "base_6"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "society",
+            "adapt_domain": "education",
+            "parent": "base_7"
+          }
+        ],
+        "merge": "TIES task-vectors against destination base",
+        "K": 35,
+        "lambda": 1,
+        "source_domains": [
+          "disasters",
+          "education",
+          "finance",
+          "health",
+          "military",
+          "politics",
+          "science",
+          "society"
+        ],
+        "target_domain_excluded": "entertainment"
+      },
+      {
+        "stage": "merge",
+        "domain": "finance",
+        "parents": [
+          {
+            "stage": "base",
+            "train_domain": "finance",
+            "adapt_domain": null,
+            "parent": null
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "disasters",
+            "adapt_domain": "finance",
+            "parent": "base_0"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "education",
+            "adapt_domain": "finance",
+            "parent": "base_1"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "health",
+            "adapt_domain": "finance",
+            "parent": "base_3"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "military",
+            "adapt_domain": "finance",
+            "parent": "base_4"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "politics",
+            "adapt_domain": "finance",
+            "parent": "base_5"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "science",
+            "adapt_domain": "finance",
+            "parent": "base_6"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "society",
+            "adapt_domain": "finance",
+            "parent": "base_7"
+          }
+        ],
+        "merge": "TIES task-vectors against destination base",
+        "K": 35,
+        "lambda": 1,
+        "source_domains": [
+          "disasters",
+          "education",
+          "finance",
+          "health",
+          "military",
+          "politics",
+          "science",
+          "society"
+        ],
+        "target_domain_excluded": "entertainment"
+      },
+      {
+        "stage": "merge",
+        "domain": "health",
+        "parents": [
+          {
+            "stage": "base",
+            "train_domain": "health",
+            "adapt_domain": null,
+            "parent": null
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "disasters",
+            "adapt_domain": "health",
+            "parent": "base_0"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "education",
+            "adapt_domain": "health",
+            "parent": "base_1"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "finance",
+            "adapt_domain": "health",
+            "parent": "base_2"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "military",
+            "adapt_domain": "health",
+            "parent": "base_4"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "politics",
+            "adapt_domain": "health",
+            "parent": "base_5"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "science",
+            "adapt_domain": "health",
+            "parent": "base_6"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "society",
+            "adapt_domain": "health",
+            "parent": "base_7"
+          }
+        ],
+        "merge": "TIES task-vectors against destination base",
+        "K": 35,
+        "lambda": 1,
+        "source_domains": [
+          "disasters",
+          "education",
+          "finance",
+          "health",
+          "military",
+          "politics",
+          "science",
+          "society"
+        ],
+        "target_domain_excluded": "entertainment"
+      },
+      {
+        "stage": "merge",
+        "domain": "military",
+        "parents": [
+          {
+            "stage": "base",
+            "train_domain": "military",
+            "adapt_domain": null,
+            "parent": null
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "disasters",
+            "adapt_domain": "military",
+            "parent": "base_0"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "education",
+            "adapt_domain": "military",
+            "parent": "base_1"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "finance",
+            "adapt_domain": "military",
+            "parent": "base_2"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "health",
+            "adapt_domain": "military",
+            "parent": "base_3"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "politics",
+            "adapt_domain": "military",
+            "parent": "base_5"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "science",
+            "adapt_domain": "military",
+            "parent": "base_6"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "society",
+            "adapt_domain": "military",
+            "parent": "base_7"
+          }
+        ],
+        "merge": "TIES task-vectors against destination base",
+        "K": 35,
+        "lambda": 1,
+        "source_domains": [
+          "disasters",
+          "education",
+          "finance",
+          "health",
+          "military",
+          "politics",
+          "science",
+          "society"
+        ],
+        "target_domain_excluded": "entertainment"
+      },
+      {
+        "stage": "merge",
+        "domain": "politics",
+        "parents": [
+          {
+            "stage": "base",
+            "train_domain": "politics",
+            "adapt_domain": null,
+            "parent": null
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "disasters",
+            "adapt_domain": "politics",
+            "parent": "base_0"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "education",
+            "adapt_domain": "politics",
+            "parent": "base_1"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "finance",
+            "adapt_domain": "politics",
+            "parent": "base_2"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "health",
+            "adapt_domain": "politics",
+            "parent": "base_3"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "military",
+            "adapt_domain": "politics",
+            "parent": "base_4"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "science",
+            "adapt_domain": "politics",
+            "parent": "base_6"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "society",
+            "adapt_domain": "politics",
+            "parent": "base_7"
+          }
+        ],
+        "merge": "TIES task-vectors against destination base",
+        "K": 35,
+        "lambda": 1,
+        "source_domains": [
+          "disasters",
+          "education",
+          "finance",
+          "health",
+          "military",
+          "politics",
+          "science",
+          "society"
+        ],
+        "target_domain_excluded": "entertainment"
+      },
+      {
+        "stage": "merge",
+        "domain": "science",
+        "parents": [
+          {
+            "stage": "base",
+            "train_domain": "science",
+            "adapt_domain": null,
+            "parent": null
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "disasters",
+            "adapt_domain": "science",
+            "parent": "base_0"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "education",
+            "adapt_domain": "science",
+            "parent": "base_1"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "finance",
+            "adapt_domain": "science",
+            "parent": "base_2"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "health",
+            "adapt_domain": "science",
+            "parent": "base_3"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "military",
+            "adapt_domain": "science",
+            "parent": "base_4"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "politics",
+            "adapt_domain": "science",
+            "parent": "base_5"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "society",
+            "adapt_domain": "science",
+            "parent": "base_7"
+          }
+        ],
+        "merge": "TIES task-vectors against destination base",
+        "K": 35,
+        "lambda": 1,
+        "source_domains": [
+          "disasters",
+          "education",
+          "finance",
+          "health",
+          "military",
+          "politics",
+          "science",
+          "society"
+        ],
+        "target_domain_excluded": "entertainment"
+      },
+      {
+        "stage": "merge",
+        "domain": "society",
+        "parents": [
+          {
+            "stage": "base",
+            "train_domain": "society",
+            "adapt_domain": null,
+            "parent": null
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "disasters",
+            "adapt_domain": "society",
+            "parent": "base_0"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "education",
+            "adapt_domain": "society",
+            "parent": "base_1"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "finance",
+            "adapt_domain": "society",
+            "parent": "base_2"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "health",
+            "adapt_domain": "society",
+            "parent": "base_3"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "military",
+            "adapt_domain": "society",
+            "parent": "base_4"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "politics",
+            "adapt_domain": "society",
+            "parent": "base_5"
+          },
+          {
+            "stage": "adapt",
+            "train_domain": "science",
+            "adapt_domain": "society",
+            "parent": "base_6"
+          }
+        ],
+        "merge": "TIES task-vectors against destination base",
+        "K": 35,
+        "lambda": 1,
+        "source_domains": [
+          "disasters",
+          "education",
+          "finance",
+          "health",
+          "military",
+          "politics",
+          "science",
+          "society"
+        ],
+        "target_domain_excluded": "entertainment"
+      }
+    ]
+  },
+  "reload_delta": 0.0,
+  "best_sha256": "916a201813e62184117f211522667eb93df14a30dcdedfe0ce31d92de531343f",
+  "retain_best": false,
+  "target_metrics": {
+    "n": 1386,
+    "accuracy": 0.834054834054834,
+    "macro_f1": 0.8075929502655721,
+    "domain_macro_f1": 0.8075929502655721,
+    "per_domain_macro_f1": {
+      "entertainment": 0.8075929502655721
+    },
+    "precision": [
+      0.9145673603504929,
+      0.678646934460888
+    ],
+    "recall": [
+      0.8459979736575481,
+      0.8045112781954887
+    ],
+    "f1": [
+      0.8789473684210526,
+      0.7362385321100917
+    ],
+    "bce": 0.7630380583505353,
+    "auroc": 0.8866721007178534
+  },
+  "target_token_coverage": {
+    "n": 1386,
+    "tokens": 123529,
+    "longest": 1955,
+    "over_window": 3,
+    "truncated": 0
+  },
+  "paired_frozen_runs": [
+    {
+      "campaign": "baselines_full_20261110",
+      "job": "055_weibo21_mermaid_entertainment_2021",
+      "variant": "mermaid",
+      "config": "reports/baselines_full_20261110/configs/055_weibo21_mermaid_entertainment_2021.yaml",
+      "config_sha256": "18f3e52d0d429bf3dc9e1c88200f2df618dae91447a5572b5b107459f6491a35",
+      "archived_config_sha256": "18f3e52d0d429bf3dc9e1c88200f2df618dae91447a5572b5b107459f6491a35",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.784992784992785,
+      "macro_f1": 0.7401064673235926
+    }
+  ]
+}

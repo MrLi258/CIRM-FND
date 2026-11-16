@@ -1,0 +1,4596 @@
+{
+  "scope": "Read-only sample inference of two retained full-text CIRM-FND best checkpoints, source validation only, no optimizer or fitting.",
+  "limits": "CPU FP32 differs from formal GPU encoder BF16 autocast. Results describe the small domain-balanced sample, not a full-fold estimate. Domain heads are the original jointly trained heads, not independent probes. Expert correlations use counterfactual standalone scores from the shared final linear classifier, not a deployed decision.",
+  "rng_seed": 20261116,
+  "sampling": "Per run fresh Python Random; within source domains in mapping order, sort by sample_id and take random sample without replacement.",
+  "encoder_documents_per_call": 8,
+  "token_measure": "All body tokens plus two document boundary tokens. Temporary internal chunk boundaries discarded.",
+  "process_priority": "16384",
+  "torch": "2.7.1+cu128",
+  "num_threads": 2,
+  "num_interop_threads": 1,
+  "runs": [
+    {
+      "job": "000_weibo21_cirm_fnd_disasters_2021",
+      "profile": "finetune_fulltext_v1",
+      "dataset": "weibo21",
+      "target": "disasters",
+      "training_seed": 2021,
+      "logical_training_batch": 32,
+      "checkpoint": "outputs/finetune_fulltext_v1/000_weibo21_cirm_fnd_disasters_2021/best.pt",
+      "checkpoint_sha256": "827b54836098d6a56bb485ea9c6270a513be4338c10495264a5d2ab55199402a",
+      "selected_step": 400,
+      "source_val_predictions_sha256": "a6bf56a5f342035ccd85442a171365dfb3bb6772c7fcfb8dd8537d19c3f77dce",
+      "split_manifest": "data/splits/weibo21/weibo21_lodo_v1/disasters/manifest.json",
+      "split_manifest_sha256": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792",
+      "sample_n": 64,
+      "examples_per_source_domain": 8,
+      "selected_ids_and_stats_in_order": [
+        {
+          "sample_id": "weibo21:released_v1:train:373",
+          "source_domain": "education",
+          "label": 0,
+          "body_tokens": 35,
+          "token_count": 37,
+          "mask_sum": 12.554824829101562,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9813152551651001,
+          "specific_prediction": "education",
+          "invariant_prediction": "education",
+          "gate": [
+            0.06100704148411751,
+            0.07100848853588104,
+            0.10034170746803284,
+            0.11976637691259384,
+            0.6478764414787292
+          ],
+          "expert_standalone_logits": [
+            -5.740285396575928,
+            -5.945415496826172,
+            -6.387516498565674,
+            -6.759268760681152,
+            -7.379726409912109
+          ],
+          "cpu_logit": -7.00399112701416,
+          "saved_gpu_logit": -7.008126258850098,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:380",
+          "source_domain": "education",
+          "label": 1,
+          "body_tokens": 122,
+          "token_count": 124,
+          "mask_sum": 35.80040740966797,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9744365215301514,
+          "specific_prediction": "education",
+          "invariant_prediction": "education",
+          "gate": [
+            0.14363953471183777,
+            0.099337637424469,
+            0.44092342257499695,
+            0.2161829024553299,
+            0.099916473031044
+          ],
+          "expert_standalone_logits": [
+            7.197050094604492,
+            6.338940620422363,
+            7.51613187789917,
+            7.213959693908691,
+            4.968348979949951
+          ],
+          "cpu_logit": 7.0334696769714355,
+          "saved_gpu_logit": 7.066237926483154,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:133",
+          "source_domain": "education",
+          "label": 1,
+          "body_tokens": 90,
+          "token_count": 92,
+          "mask_sum": 15.853212356567383,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9903483986854553,
+          "specific_prediction": "education",
+          "invariant_prediction": "education",
+          "gate": [
+            0.16367729008197784,
+            0.12300652265548706,
+            0.3713171184062958,
+            0.21545454859733582,
+            0.12654443085193634
+          ],
+          "expert_standalone_logits": [
+            5.23682165145874,
+            4.6206955909729,
+            5.441884994506836,
+            5.284056186676025,
+            3.8975584506988525
+          ],
+          "cpu_logit": 5.077877998352051,
+          "saved_gpu_logit": 5.098819255828857,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:506",
+          "source_domain": "education",
+          "label": 1,
+          "body_tokens": 19,
+          "token_count": 21,
+          "mask_sum": 15.506340026855469,
+          "mask_over_095_count": 1,
+          "c_u_cosine": 0.9701997637748718,
+          "specific_prediction": "education",
+          "invariant_prediction": "education",
+          "gate": [
+            0.029977478086948395,
+            0.012808590196073055,
+            0.8391679525375366,
+            0.1093827337026596,
+            0.00866327527910471
+          ],
+          "expert_standalone_logits": [
+            12.699990272521973,
+            11.360657691955566,
+            13.414435386657715,
+            13.601505279541016,
+            9.371637344360352
+          ],
+          "cpu_logit": 13.352150917053223,
+          "saved_gpu_logit": 13.350749015808105,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:457",
+          "source_domain": "education",
+          "label": 1,
+          "body_tokens": 6,
+          "token_count": 8,
+          "mask_sum": 4.204732894897461,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9906644821166992,
+          "specific_prediction": "education",
+          "invariant_prediction": "education",
+          "gate": [
+            0.10662828385829926,
+            0.06880073994398117,
+            0.5310177803039551,
+            0.21544060111045837,
+            0.07811255007982254
+          ],
+          "expert_standalone_logits": [
+            3.9497323036193848,
+            3.351316452026367,
+            4.291609764099121,
+            4.173100471496582,
+            2.503319501876831
+          ],
+          "cpu_logit": 4.025243282318115,
+          "saved_gpu_logit": 4.036893844604492,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:572",
+          "source_domain": "education",
+          "label": 0,
+          "body_tokens": 102,
+          "token_count": 104,
+          "mask_sum": 20.495588302612305,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9588103294372559,
+          "specific_prediction": "education",
+          "invariant_prediction": "education",
+          "gate": [
+            0.12490461766719818,
+            0.131900817155838,
+            0.1685572862625122,
+            0.1786002367734909,
+            0.3960370421409607
+          ],
+          "expert_standalone_logits": [
+            -5.649744510650635,
+            -6.015319347381592,
+            -6.211305141448975,
+            -6.622896671295166,
+            -7.766906261444092
+          ],
+          "cpu_logit": -6.804898738861084,
+          "saved_gpu_logit": -6.797844886779785,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:147",
+          "source_domain": "education",
+          "label": 1,
+          "body_tokens": 44,
+          "token_count": 46,
+          "mask_sum": 16.068544387817383,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9897308945655823,
+          "specific_prediction": "education",
+          "invariant_prediction": "education",
+          "gate": [
+            0.11239013075828552,
+            0.07261189818382263,
+            0.5105358362197876,
+            0.21929728984832764,
+            0.08516484498977661
+          ],
+          "expert_standalone_logits": [
+            6.733875751495361,
+            5.674427509307861,
+            6.474262714385986,
+            6.526107311248779,
+            4.320481300354004
+          ],
+          "cpu_logit": 6.273306369781494,
+          "saved_gpu_logit": 6.294570446014404,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:450",
+          "source_domain": "education",
+          "label": 0,
+          "body_tokens": 140,
+          "token_count": 142,
+          "mask_sum": 32.43929672241211,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9678415060043335,
+          "specific_prediction": "education",
+          "invariant_prediction": "education",
+          "gate": [
+            0.09915591776371002,
+            0.1112704649567604,
+            0.13718856871128082,
+            0.15597712993621826,
+            0.49640798568725586
+          ],
+          "expert_standalone_logits": [
+            -9.6946439743042,
+            -9.999204635620117,
+            -10.9380464553833,
+            -11.0198392868042,
+            -12.498024940490723
+          ],
+          "cpu_logit": -11.497435569763184,
+          "saved_gpu_logit": -11.502237319946289,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:1037",
+          "source_domain": "entertainment",
+          "label": 0,
+          "body_tokens": 29,
+          "token_count": 31,
+          "mask_sum": 9.964280128479004,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9827603101730347,
+          "specific_prediction": "entertainment",
+          "invariant_prediction": "entertainment",
+          "gate": [
+            0.10511132329702377,
+            0.10541098564863205,
+            0.1704077273607254,
+            0.1727711409330368,
+            0.4462987780570984
+          ],
+          "expert_standalone_logits": [
+            -2.527499198913574,
+            -2.729386568069458,
+            -2.39854097366333,
+            -2.9564313888549805,
+            -3.990731716156006
+          ],
+          "cpu_logit": -3.253950595855713,
+          "saved_gpu_logit": -3.258096218109131,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:1152",
+          "source_domain": "entertainment",
+          "label": 1,
+          "body_tokens": 35,
+          "token_count": 37,
+          "mask_sum": 24.746231079101562,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9697546362876892,
+          "specific_prediction": "society",
+          "invariant_prediction": "society",
+          "gate": [
+            0.02511252649128437,
+            0.010322127491235733,
+            0.8777955174446106,
+            0.0816502720117569,
+            0.0051196180284023285
+          ],
+          "expert_standalone_logits": [
+            16.942272186279297,
+            15.185847282409668,
+            17.206010818481445,
+            17.180395126342773,
+            13.209441184997559
+          ],
+          "cpu_logit": 17.15598487854004,
+          "saved_gpu_logit": 17.180898666381836,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:3169",
+          "source_domain": "entertainment",
+          "label": 0,
+          "body_tokens": 10,
+          "token_count": 12,
+          "mask_sum": 6.993249893188477,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9813562631607056,
+          "specific_prediction": "entertainment",
+          "invariant_prediction": "entertainment",
+          "gate": [
+            0.06486981362104416,
+            0.06743239611387253,
+            0.165030375123024,
+            0.18440738320350647,
+            0.5182600021362305
+          ],
+          "expert_standalone_logits": [
+            -3.506711721420288,
+            -3.991413116455078,
+            -3.9248459339141846,
+            -4.111666202545166,
+            -5.637559413909912
+          ],
+          "cpu_logit": -4.824292182922363,
+          "saved_gpu_logit": -4.836135387420654,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:1024",
+          "source_domain": "entertainment",
+          "label": 0,
+          "body_tokens": 113,
+          "token_count": 115,
+          "mask_sum": 18.561185836791992,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.984694242477417,
+          "specific_prediction": "entertainment",
+          "invariant_prediction": "entertainment",
+          "gate": [
+            0.14349164068698883,
+            0.14690589904785156,
+            0.19305820763111115,
+            0.18956473469734192,
+            0.32697951793670654
+          ],
+          "expert_standalone_logits": [
+            -2.8331687450408936,
+            -3.1175050735473633,
+            -3.2930781841278076,
+            -3.5926570892333984,
+            -4.503159523010254
+          ],
+          "cpu_logit": -3.6537535190582275,
+          "saved_gpu_logit": -3.651381492614746,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:1216",
+          "source_domain": "entertainment",
+          "label": 0,
+          "body_tokens": 79,
+          "token_count": 81,
+          "mask_sum": 24.28509521484375,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9477475881576538,
+          "specific_prediction": "entertainment",
+          "invariant_prediction": "entertainment",
+          "gate": [
+            0.07646088302135468,
+            0.09427271783351898,
+            0.10911466181278229,
+            0.13126513361930847,
+            0.588886559009552
+          ],
+          "expert_standalone_logits": [
+            -12.174742698669434,
+            -13.337410926818848,
+            -13.883272171020508,
+            -14.036381721496582,
+            -16.93829917907715
+          ],
+          "cpu_logit": -15.52033805847168,
+          "saved_gpu_logit": -15.536654472351074,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:1144",
+          "source_domain": "entertainment",
+          "label": 0,
+          "body_tokens": 125,
+          "token_count": 127,
+          "mask_sum": 30.130935668945312,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9720690846443176,
+          "specific_prediction": "entertainment",
+          "invariant_prediction": "finance",
+          "gate": [
+            0.13365185260772705,
+            0.12743650376796722,
+            0.19888213276863098,
+            0.2006903737783432,
+            0.33933910727500916
+          ],
+          "expert_standalone_logits": [
+            -2.5525333881378174,
+            -2.8773460388183594,
+            -2.808009386062622,
+            -3.1884336471557617,
+            -4.706594944000244
+          ],
+          "cpu_logit": -3.503312110900879,
+          "saved_gpu_logit": -3.5101571083068848,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:3614",
+          "source_domain": "entertainment",
+          "label": 0,
+          "body_tokens": 39,
+          "token_count": 41,
+          "mask_sum": 17.350738525390625,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9909982681274414,
+          "specific_prediction": "entertainment",
+          "invariant_prediction": "entertainment",
+          "gate": [
+            0.04041934385895729,
+            0.055772509425878525,
+            0.06624142825603485,
+            0.08612337708473206,
+            0.7514433264732361
+          ],
+          "expert_standalone_logits": [
+            -7.563300609588623,
+            -8.071422576904297,
+            -8.449246406555176,
+            -9.056763648986816,
+            -10.0345458984375
+          ],
+          "cpu_logit": -9.63594913482666,
+          "saved_gpu_logit": -9.650851249694824,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:3280",
+          "source_domain": "entertainment",
+          "label": 0,
+          "body_tokens": 40,
+          "token_count": 42,
+          "mask_sum": 12.38217544555664,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9709500074386597,
+          "specific_prediction": "entertainment",
+          "invariant_prediction": "entertainment",
+          "gate": [
+            0.07770366221666336,
+            0.09254170209169388,
+            0.1080315113067627,
+            0.131284698843956,
+            0.5904384255409241
+          ],
+          "expert_standalone_logits": [
+            -6.809370040893555,
+            -7.241296768188477,
+            -7.2873854637146,
+            -7.831643581390381,
+            -8.940865516662598
+          ],
+          "cpu_logit": -8.293707847595215,
+          "saved_gpu_logit": -8.318296432495117,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2669",
+          "source_domain": "finance",
+          "label": 1,
+          "body_tokens": 25,
+          "token_count": 27,
+          "mask_sum": 20.039352416992188,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9856761693954468,
+          "specific_prediction": "society",
+          "invariant_prediction": "society",
+          "gate": [
+            0.04779377952218056,
+            0.02423221990466118,
+            0.765849769115448,
+            0.1480470448732376,
+            0.014077188447117805
+          ],
+          "expert_standalone_logits": [
+            10.802925109863281,
+            9.4126615524292,
+            10.968945503234863,
+            10.749833106994629,
+            7.679925441741943
+          ],
+          "cpu_logit": 10.844559669494629,
+          "saved_gpu_logit": 10.84421157836914,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2596",
+          "source_domain": "finance",
+          "label": 1,
+          "body_tokens": 125,
+          "token_count": 127,
+          "mask_sum": 27.437990188598633,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9721016883850098,
+          "specific_prediction": "society",
+          "invariant_prediction": "health",
+          "gate": [
+            0.1597515046596527,
+            0.13295461237430573,
+            0.2626155614852905,
+            0.20693343877792358,
+            0.23774486780166626
+          ],
+          "expert_standalone_logits": [
+            3.218989849090576,
+            2.171502113342285,
+            3.1287245750427246,
+            2.9856886863708496,
+            0.5550526976585388
+          ],
+          "cpu_logit": 2.374401092529297,
+          "saved_gpu_logit": 2.37803316116333,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2465",
+          "source_domain": "finance",
+          "label": 0,
+          "body_tokens": 100,
+          "token_count": 102,
+          "mask_sum": 23.781349182128906,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9320612549781799,
+          "specific_prediction": "finance",
+          "invariant_prediction": "finance",
+          "gate": [
+            0.14546076953411102,
+            0.12854628264904022,
+            0.25594061613082886,
+            0.21886944770812988,
+            0.2511829137802124
+          ],
+          "expert_standalone_logits": [
+            2.0767903327941895,
+            1.3341162204742432,
+            2.0605692863464355,
+            1.7626354694366455,
+            -0.3274514377117157
+          ],
+          "cpu_logit": 1.3045073747634888,
+          "saved_gpu_logit": 1.3011690378189087,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2654",
+          "source_domain": "finance",
+          "label": 0,
+          "body_tokens": 138,
+          "token_count": 140,
+          "mask_sum": 22.32834815979004,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9675557613372803,
+          "specific_prediction": "finance",
+          "invariant_prediction": "finance",
+          "gate": [
+            0.13256078958511353,
+            0.13673320412635803,
+            0.16459417343139648,
+            0.17355813086032867,
+            0.39255374670028687
+          ],
+          "expert_standalone_logits": [
+            -10.560275077819824,
+            -11.387561798095703,
+            -12.373330116271973,
+            -12.781649589538574,
+            -13.698936462402344
+          ],
+          "cpu_logit": -12.589442253112793,
+          "saved_gpu_logit": -12.591487884521484,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2364",
+          "source_domain": "finance",
+          "label": 0,
+          "body_tokens": 108,
+          "token_count": 110,
+          "mask_sum": 19.410688400268555,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9662574529647827,
+          "specific_prediction": "finance",
+          "invariant_prediction": "finance",
+          "gate": [
+            0.12027309834957123,
+            0.12873072922229767,
+            0.1513831466436386,
+            0.16500984132289886,
+            0.4346032738685608
+          ],
+          "expert_standalone_logits": [
+            -6.771035671234131,
+            -7.107368469238281,
+            -7.313896179199219,
+            -7.744645118713379,
+            -8.576241493225098
+          ],
+          "cpu_logit": -7.841716289520264,
+          "saved_gpu_logit": -7.85618782043457,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2649",
+          "source_domain": "finance",
+          "label": 0,
+          "body_tokens": 74,
+          "token_count": 76,
+          "mask_sum": 14.598349571228027,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9954725503921509,
+          "specific_prediction": "finance",
+          "invariant_prediction": "finance",
+          "gate": [
+            0.11850100755691528,
+            0.12770536541938782,
+            0.15315663814544678,
+            0.1633511632680893,
+            0.437285840511322
+          ],
+          "expert_standalone_logits": [
+            -3.5389089584350586,
+            -3.797062397003174,
+            -3.895338773727417,
+            -4.193840503692627,
+            -4.61383581161499
+          ],
+          "cpu_logit": -4.203500270843506,
+          "saved_gpu_logit": -4.209726333618164,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2257",
+          "source_domain": "finance",
+          "label": 0,
+          "body_tokens": 90,
+          "token_count": 92,
+          "mask_sum": 16.457847595214844,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9729584455490112,
+          "specific_prediction": "finance",
+          "invariant_prediction": "finance",
+          "gate": [
+            0.1452503800392151,
+            0.14053556323051453,
+            0.19594494998455048,
+            0.18650348484516144,
+            0.33176568150520325
+          ],
+          "expert_standalone_logits": [
+            -1.4698598384857178,
+            -1.807319164276123,
+            -1.3230016231536865,
+            -1.643750548362732,
+            -2.754457950592041
+          ],
+          "cpu_logit": -1.9471255540847778,
+          "saved_gpu_logit": -1.970841407775879,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:787",
+          "source_domain": "finance",
+          "label": 0,
+          "body_tokens": 59,
+          "token_count": 61,
+          "mask_sum": 6.432786464691162,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9637089967727661,
+          "specific_prediction": "politics",
+          "invariant_prediction": "society",
+          "gate": [
+            0.16405418515205383,
+            0.1589047759771347,
+            0.20463743805885315,
+            0.1943964660167694,
+            0.2780071496963501
+          ],
+          "expert_standalone_logits": [
+            -1.2402230501174927,
+            -1.2521932125091553,
+            -1.2013237476348877,
+            -1.5158097743988037,
+            -2.112842559814453
+          ],
+          "cpu_logit": -1.5303325653076172,
+          "saved_gpu_logit": -1.5402015447616577,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:650",
+          "source_domain": "health",
+          "label": 0,
+          "body_tokens": 144,
+          "token_count": 146,
+          "mask_sum": 21.717283248901367,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9430725574493408,
+          "specific_prediction": "health",
+          "invariant_prediction": "health",
+          "gate": [
+            0.14125078916549683,
+            0.14575238525867462,
+            0.17650900781154633,
+            0.17897231876850128,
+            0.35751545429229736
+          ],
+          "expert_standalone_logits": [
+            -11.205779075622559,
+            -12.00487995147705,
+            -12.786556243896484,
+            -13.26252269744873,
+            -14.860211372375488
+          ],
+          "cpu_logit": -13.275887489318848,
+          "saved_gpu_logit": -13.275736808776855,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:583",
+          "source_domain": "health",
+          "label": 1,
+          "body_tokens": 104,
+          "token_count": 106,
+          "mask_sum": 49.18425750732422,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9606719017028809,
+          "specific_prediction": "health",
+          "invariant_prediction": "health",
+          "gate": [
+            0.09827125817537308,
+            0.058942120522260666,
+            0.5946304798126221,
+            0.19061526656150818,
+            0.057540830224752426
+          ],
+          "expert_standalone_logits": [
+            10.549675941467285,
+            9.167244911193848,
+            10.232975959777832,
+            10.150163650512695,
+            7.0090155601501465
+          ],
+          "cpu_logit": 9.999987602233887,
+          "saved_gpu_logit": 10.025065422058105,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:1687",
+          "source_domain": "health",
+          "label": 1,
+          "body_tokens": 136,
+          "token_count": 138,
+          "mask_sum": 21.361379623413086,
+          "mask_over_095_count": 1,
+          "c_u_cosine": 0.955459475517273,
+          "specific_prediction": "health",
+          "invariant_prediction": "health",
+          "gate": [
+            0.15586791932582855,
+            0.1504327654838562,
+            0.21473923325538635,
+            0.20134325325489044,
+            0.27761685848236084
+          ],
+          "expert_standalone_logits": [
+            -5.771799087524414,
+            -6.33368444442749,
+            -6.251094341278076,
+            -6.372985363006592,
+            -8.588717460632324
+          ],
+          "cpu_logit": -6.862317085266113,
+          "saved_gpu_logit": -6.867193698883057,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2164",
+          "source_domain": "health",
+          "label": 1,
+          "body_tokens": 29,
+          "token_count": 31,
+          "mask_sum": 19.340993881225586,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9359132051467896,
+          "specific_prediction": "entertainment",
+          "invariant_prediction": "entertainment",
+          "gate": [
+            0.07536420226097107,
+            0.04266871139407158,
+            0.6357718110084534,
+            0.19895263016223907,
+            0.047242652624845505
+          ],
+          "expert_standalone_logits": [
+            9.433371543884277,
+            8.261338233947754,
+            8.876463890075684,
+            8.870125770568848,
+            5.666429042816162
+          ],
+          "cpu_logit": 8.739275932312012,
+          "saved_gpu_logit": 8.765948295593262,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:1979",
+          "source_domain": "health",
+          "label": 1,
+          "body_tokens": 48,
+          "token_count": 50,
+          "mask_sum": 19.82401466369629,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9773560166358948,
+          "specific_prediction": "health",
+          "invariant_prediction": "health",
+          "gate": [
+            0.10170292854309082,
+            0.06744709610939026,
+            0.5775003433227539,
+            0.19777578115463257,
+            0.055573757737874985
+          ],
+          "expert_standalone_logits": [
+            8.884804725646973,
+            7.762386798858643,
+            8.957901000976562,
+            8.931597709655762,
+            6.630187511444092
+          ],
+          "cpu_logit": 8.735270500183105,
+          "saved_gpu_logit": 8.740283966064453,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:1915",
+          "source_domain": "health",
+          "label": 1,
+          "body_tokens": 22,
+          "token_count": 24,
+          "mask_sum": 12.0875244140625,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.963628888130188,
+          "specific_prediction": "health",
+          "invariant_prediction": "health",
+          "gate": [
+            0.10891632735729218,
+            0.0809551253914833,
+            0.3740624785423279,
+            0.24019549787044525,
+            0.19587047398090363
+          ],
+          "expert_standalone_logits": [
+            1.8932186365127563,
+            0.9650213718414307,
+            2.450965404510498,
+            1.4746534824371338,
+            -1.2518914937973022
+          ],
+          "cpu_logit": 1.3101365566253662,
+          "saved_gpu_logit": 1.305180549621582,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2002",
+          "source_domain": "health",
+          "label": 0,
+          "body_tokens": 147,
+          "token_count": 149,
+          "mask_sum": 24.85806655883789,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.8836339712142944,
+          "specific_prediction": "health",
+          "invariant_prediction": "health",
+          "gate": [
+            0.13741083443164825,
+            0.1445007026195526,
+            0.17789888381958008,
+            0.18019486963748932,
+            0.35999470949172974
+          ],
+          "expert_standalone_logits": [
+            -10.77542495727539,
+            -11.732684135437012,
+            -12.32979965209961,
+            -12.773699760437012,
+            -15.038042068481445
+          ],
+          "cpu_logit": -13.084870338439941,
+          "saved_gpu_logit": -13.09417724609375,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:595",
+          "source_domain": "health",
+          "label": 0,
+          "body_tokens": 104,
+          "token_count": 106,
+          "mask_sum": 15.142505645751953,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9262217879295349,
+          "specific_prediction": "health",
+          "invariant_prediction": "health",
+          "gate": [
+            0.1449931412935257,
+            0.1468420773744583,
+            0.17646531760692596,
+            0.18395167589187622,
+            0.3477478623390198
+          ],
+          "expert_standalone_logits": [
+            -4.343862056732178,
+            -4.6928791999816895,
+            -4.857508659362793,
+            -4.801960468292236,
+            -5.8665056228637695
+          ],
+          "cpu_logit": -5.099517822265625,
+          "saved_gpu_logit": -5.106780529022217,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:166",
+          "source_domain": "military",
+          "label": 0,
+          "body_tokens": 138,
+          "token_count": 140,
+          "mask_sum": 28.830631256103516,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9325582385063171,
+          "specific_prediction": "military",
+          "invariant_prediction": "military",
+          "gate": [
+            0.10863618552684784,
+            0.11889863759279251,
+            0.14125996828079224,
+            0.15452861785888672,
+            0.4766765832901001
+          ],
+          "expert_standalone_logits": [
+            -12.953164100646973,
+            -13.822713851928711,
+            -14.56623363494873,
+            -14.668581008911133,
+            -17.508155822753906
+          ],
+          "cpu_logit": -15.720752716064453,
+          "saved_gpu_logit": -15.739334106445312,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:108",
+          "source_domain": "military",
+          "label": 0,
+          "body_tokens": 131,
+          "token_count": 133,
+          "mask_sum": 38.06813049316406,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9509088397026062,
+          "specific_prediction": "society",
+          "invariant_prediction": "military",
+          "gate": [
+            0.14179407060146332,
+            0.0995904728770256,
+            0.42922452092170715,
+            0.21258658170700073,
+            0.11680436134338379
+          ],
+          "expert_standalone_logits": [
+            9.292940139770508,
+            7.862561225891113,
+            9.207392692565918,
+            9.125990867614746,
+            6.1576385498046875
+          ],
+          "cpu_logit": 8.712060928344727,
+          "saved_gpu_logit": 8.682597160339355,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:211",
+          "source_domain": "military",
+          "label": 0,
+          "body_tokens": 111,
+          "token_count": 113,
+          "mask_sum": 21.476892471313477,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9920728206634521,
+          "specific_prediction": "military",
+          "invariant_prediction": "military",
+          "gate": [
+            0.12351107597351074,
+            0.1308593451976776,
+            0.15357773005962372,
+            0.16543710231781006,
+            0.4266146719455719
+          ],
+          "expert_standalone_logits": [
+            -5.044514179229736,
+            -5.188364028930664,
+            -5.464263439178467,
+            -6.014405250549316,
+            -6.466384410858154
+          ],
+          "cpu_logit": -5.894848823547363,
+          "saved_gpu_logit": -5.9014105796813965,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:69",
+          "source_domain": "military",
+          "label": 1,
+          "body_tokens": 143,
+          "token_count": 145,
+          "mask_sum": 30.11519432067871,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.8454265594482422,
+          "specific_prediction": "military",
+          "invariant_prediction": "military",
+          "gate": [
+            0.12341158092021942,
+            0.12944303452968597,
+            0.15878498554229736,
+            0.16706477105617523,
+            0.4212956130504608
+          ],
+          "expert_standalone_logits": [
+            -11.666605949401855,
+            -12.796028137207031,
+            -13.183855056762695,
+            -13.44646167755127,
+            -16.270082473754883
+          ],
+          "cpu_logit": -14.290493965148926,
+          "saved_gpu_logit": -14.298619270324707,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:153",
+          "source_domain": "military",
+          "label": 0,
+          "body_tokens": 440,
+          "token_count": 442,
+          "mask_sum": 53.502262115478516,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9412959814071655,
+          "specific_prediction": "military",
+          "invariant_prediction": "military",
+          "gate": [
+            0.15132585167884827,
+            0.1557757556438446,
+            0.1822579801082611,
+            0.18180066347122192,
+            0.3288397789001465
+          ],
+          "expert_standalone_logits": [
+            -11.047530174255371,
+            -12.087586402893066,
+            -12.595447540283203,
+            -12.730822563171387,
+            -15.927567481994629
+          ],
+          "cpu_logit": -13.402440071105957,
+          "saved_gpu_logit": -13.412803649902344,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:145",
+          "source_domain": "military",
+          "label": 0,
+          "body_tokens": 146,
+          "token_count": 148,
+          "mask_sum": 21.462486267089844,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.8917982578277588,
+          "specific_prediction": "military",
+          "invariant_prediction": "military",
+          "gate": [
+            0.12932845950126648,
+            0.13746297359466553,
+            0.1576225757598877,
+            0.16610711812973022,
+            0.40947890281677246
+          ],
+          "expert_standalone_logits": [
+            -12.605561256408691,
+            -13.333961486816406,
+            -13.912347793579102,
+            -14.304722785949707,
+            -16.593673706054688
+          ],
+          "cpu_logit": -14.826958656311035,
+          "saved_gpu_logit": -14.83852481842041,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:159",
+          "source_domain": "military",
+          "label": 1,
+          "body_tokens": 140,
+          "token_count": 142,
+          "mask_sum": 65.879638671875,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9861531853675842,
+          "specific_prediction": "military",
+          "invariant_prediction": "military",
+          "gate": [
+            0.07312946766614914,
+            0.04547281935811043,
+            0.6990888714790344,
+            0.1547410786151886,
+            0.02756764180958271
+          ],
+          "expert_standalone_logits": [
+            13.018324851989746,
+            11.39977741241455,
+            13.140743255615234,
+            12.885146141052246,
+            9.403817176818848
+          ],
+          "cpu_logit": 12.910052299499512,
+          "saved_gpu_logit": 12.925305366516113,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:59",
+          "source_domain": "military",
+          "label": 0,
+          "body_tokens": 74,
+          "token_count": 76,
+          "mask_sum": 9.932193756103516,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9293656349182129,
+          "specific_prediction": "politics",
+          "invariant_prediction": "politics",
+          "gate": [
+            0.13939940929412842,
+            0.14289090037345886,
+            0.16896985471248627,
+            0.1766095906496048,
+            0.3721301853656769
+          ],
+          "expert_standalone_logits": [
+            -8.179935455322266,
+            -8.670233726501465,
+            -9.113848686218262,
+            -9.455092430114746,
+            -10.973089218139648
+          ],
+          "cpu_logit": -9.672419548034668,
+          "saved_gpu_logit": -9.672493934631348,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:482",
+          "source_domain": "politics",
+          "label": 0,
+          "body_tokens": 147,
+          "token_count": 149,
+          "mask_sum": 28.292375564575195,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9793217182159424,
+          "specific_prediction": "health",
+          "invariant_prediction": "health",
+          "gate": [
+            0.1059204712510109,
+            0.1184001937508583,
+            0.13599297404289246,
+            0.15452392399311066,
+            0.4851623773574829
+          ],
+          "expert_standalone_logits": [
+            -12.019688606262207,
+            -12.764069557189941,
+            -13.431464195251465,
+            -13.974678039550781,
+            -15.483680725097656
+          ],
+          "cpu_logit": -14.28250503540039,
+          "saved_gpu_logit": -14.298654556274414,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:377",
+          "source_domain": "politics",
+          "label": 1,
+          "body_tokens": 106,
+          "token_count": 108,
+          "mask_sum": 35.821075439453125,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9733040928840637,
+          "specific_prediction": "health",
+          "invariant_prediction": "health",
+          "gate": [
+            0.15057457983493805,
+            0.1124984547495842,
+            0.36581429839134216,
+            0.22111980617046356,
+            0.149992898106575
+          ],
+          "expert_standalone_logits": [
+            5.158555507659912,
+            4.139994144439697,
+            5.050572872161865,
+            5.0488152503967285,
+            2.179901361465454
+          ],
+          "cpu_logit": 4.533425331115723,
+          "saved_gpu_logit": 4.533811092376709,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:1231",
+          "source_domain": "politics",
+          "label": 0,
+          "body_tokens": 427,
+          "token_count": 429,
+          "mask_sum": 67.47879791259766,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9832606315612793,
+          "specific_prediction": "health",
+          "invariant_prediction": "health",
+          "gate": [
+            0.1458650678396225,
+            0.143651083111763,
+            0.18443968892097473,
+            0.18405622243881226,
+            0.3419879078865051
+          ],
+          "expert_standalone_logits": [
+            -3.207000732421875,
+            -3.6586050987243652,
+            -3.3645975589752197,
+            -3.8040621280670166,
+            -5.078704833984375
+          ],
+          "cpu_logit": -4.050933837890625,
+          "saved_gpu_logit": -4.0605950355529785,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:1482",
+          "source_domain": "politics",
+          "label": 1,
+          "body_tokens": 71,
+          "token_count": 73,
+          "mask_sum": 47.8873291015625,
+          "mask_over_095_count": 1,
+          "c_u_cosine": 0.9862971305847168,
+          "specific_prediction": "politics",
+          "invariant_prediction": "politics",
+          "gate": [
+            0.0451790951192379,
+            0.019024915993213654,
+            0.8021767139434814,
+            0.11908295750617981,
+            0.014536351896822453
+          ],
+          "expert_standalone_logits": [
+            13.666281700134277,
+            11.614583015441895,
+            13.869604110717773,
+            13.507822036743164,
+            9.767165184020996
+          ],
+          "cpu_logit": 13.714800834655762,
+          "saved_gpu_logit": 13.725456237792969,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:370",
+          "source_domain": "politics",
+          "label": 0,
+          "body_tokens": 142,
+          "token_count": 144,
+          "mask_sum": 22.836280822753906,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9656521677970886,
+          "specific_prediction": "society",
+          "invariant_prediction": "finance",
+          "gate": [
+            0.13402175903320312,
+            0.1375441700220108,
+            0.16694442927837372,
+            0.1736644208431244,
+            0.38782525062561035
+          ],
+          "expert_standalone_logits": [
+            -8.9163236618042,
+            -9.593680381774902,
+            -9.880940437316895,
+            -9.989200592041016,
+            -12.129109382629395
+          ],
+          "cpu_logit": -10.602848052978516,
+          "saved_gpu_logit": -10.612215995788574,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:1159",
+          "source_domain": "politics",
+          "label": 1,
+          "body_tokens": 108,
+          "token_count": 110,
+          "mask_sum": 32.79060745239258,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9718652367591858,
+          "specific_prediction": "politics",
+          "invariant_prediction": "military",
+          "gate": [
+            0.1330949068069458,
+            0.09333910048007965,
+            0.48280036449432373,
+            0.210208460688591,
+            0.08055715262889862
+          ],
+          "expert_standalone_logits": [
+            6.626089572906494,
+            5.360739231109619,
+            6.466846942901611,
+            6.863917827606201,
+            2.8562889099121094
+          ],
+          "cpu_logit": 6.177409648895264,
+          "saved_gpu_logit": 6.1631293296813965,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:1209",
+          "source_domain": "politics",
+          "label": 1,
+          "body_tokens": 139,
+          "token_count": 141,
+          "mask_sum": 32.10797119140625,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9563507437705994,
+          "specific_prediction": "politics",
+          "invariant_prediction": "politics",
+          "gate": [
+            0.16163989901542664,
+            0.12175821512937546,
+            0.3773551881313324,
+            0.20742329955101013,
+            0.13182333111763
+          ],
+          "expert_standalone_logits": [
+            8.993977546691895,
+            7.612400531768799,
+            9.08608341217041,
+            8.552700996398926,
+            5.857308864593506
+          ],
+          "cpu_logit": 8.355498313903809,
+          "saved_gpu_logit": 8.371838569641113,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:1118",
+          "source_domain": "politics",
+          "label": 1,
+          "body_tokens": 20,
+          "token_count": 22,
+          "mask_sum": 5.981612205505371,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9785681962966919,
+          "specific_prediction": "society",
+          "invariant_prediction": "politics",
+          "gate": [
+            0.15023888647556305,
+            0.11309023946523666,
+            0.39858898520469666,
+            0.21761390566825867,
+            0.12046796083450317
+          ],
+          "expert_standalone_logits": [
+            4.23202657699585,
+            3.4462928771972656,
+            4.293292045593262,
+            4.1495842933654785,
+            2.7929294109344482
+          ],
+          "cpu_logit": 3.9762818813323975,
+          "saved_gpu_logit": 3.9983890056610107,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:27",
+          "source_domain": "science",
+          "label": 0,
+          "body_tokens": 139,
+          "token_count": 141,
+          "mask_sum": 26.949766159057617,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.8932883739471436,
+          "specific_prediction": "science",
+          "invariant_prediction": "science",
+          "gate": [
+            0.11737322062253952,
+            0.1259843111038208,
+            0.15004746615886688,
+            0.16134288907051086,
+            0.44525212049484253
+          ],
+          "expert_standalone_logits": [
+            -13.298129081726074,
+            -14.286957740783691,
+            -14.972756385803223,
+            -15.019906044006348,
+            -17.940797805786133
+          ],
+          "cpu_logit": -16.01893424987793,
+          "saved_gpu_logit": -16.030380249023438,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:11",
+          "source_domain": "science",
+          "label": 0,
+          "body_tokens": 47,
+          "token_count": 49,
+          "mask_sum": 13.729105949401855,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9175766706466675,
+          "specific_prediction": "science",
+          "invariant_prediction": "science",
+          "gate": [
+            0.1072506234049797,
+            0.11499028652906418,
+            0.1723010241985321,
+            0.17847348749637604,
+            0.426984578371048
+          ],
+          "expert_standalone_logits": [
+            -6.766077518463135,
+            -7.614984512329102,
+            -8.190893173217773,
+            -8.5139741897583,
+            -9.698905944824219
+          ],
+          "cpu_logit": -8.673417091369629,
+          "saved_gpu_logit": -8.692688941955566,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:12",
+          "source_domain": "science",
+          "label": 0,
+          "body_tokens": 136,
+          "token_count": 138,
+          "mask_sum": 15.473772048950195,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9501495361328125,
+          "specific_prediction": "science",
+          "invariant_prediction": "science",
+          "gate": [
+            0.1456766426563263,
+            0.15164026618003845,
+            0.17470432817935944,
+            0.1791401356458664,
+            0.3488386571407318
+          ],
+          "expert_standalone_logits": [
+            -7.290672779083252,
+            -7.594085693359375,
+            -8.207489967346191,
+            -8.84343433380127,
+            -9.639248847961426
+          ],
+          "cpu_logit": -8.594290733337402,
+          "saved_gpu_logit": -8.598576545715332,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:4",
+          "source_domain": "science",
+          "label": 0,
+          "body_tokens": 130,
+          "token_count": 132,
+          "mask_sum": 60.053985595703125,
+          "mask_over_095_count": 3,
+          "c_u_cosine": 0.9339976906776428,
+          "specific_prediction": "science",
+          "invariant_prediction": "science",
+          "gate": [
+            0.09487992525100708,
+            0.08459767699241638,
+            0.26695874333381653,
+            0.2189052402973175,
+            0.33465835452079773
+          ],
+          "expert_standalone_logits": [
+            -5.716054916381836,
+            -8.512604713439941,
+            -8.14283275604248,
+            -7.558467388153076,
+            -13.37177562713623
+          ],
+          "cpu_logit": -9.565850257873535,
+          "saved_gpu_logit": -9.592204093933105,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:67",
+          "source_domain": "science",
+          "label": 1,
+          "body_tokens": 140,
+          "token_count": 142,
+          "mask_sum": 17.414730072021484,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9864256978034973,
+          "specific_prediction": "finance",
+          "invariant_prediction": "finance",
+          "gate": [
+            0.15104714035987854,
+            0.15142102539539337,
+            0.18241246044635773,
+            0.18215203285217285,
+            0.3329673111438751
+          ],
+          "expert_standalone_logits": [
+            -3.8444719314575195,
+            -4.070779800415039,
+            -4.000791549682617,
+            -4.3705620765686035,
+            -5.204902648925781
+          ],
+          "cpu_logit": -4.456060886383057,
+          "saved_gpu_logit": -4.454892158508301,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:103",
+          "source_domain": "science",
+          "label": 0,
+          "body_tokens": 56,
+          "token_count": 58,
+          "mask_sum": 28.203020095825195,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9894299507141113,
+          "specific_prediction": "science",
+          "invariant_prediction": "science",
+          "gate": [
+            0.028421148657798767,
+            0.03683876991271973,
+            0.054242685437202454,
+            0.07407666742801666,
+            0.8064207434654236
+          ],
+          "expert_standalone_logits": [
+            -9.141427993774414,
+            -9.707503318786621,
+            -9.983330726623535,
+            -10.576217651367188,
+            -12.123533248901367
+          ],
+          "cpu_logit": -11.719063758850098,
+          "saved_gpu_logit": -11.718779563903809,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:128",
+          "source_domain": "science",
+          "label": 1,
+          "body_tokens": 140,
+          "token_count": 142,
+          "mask_sum": 41.55762481689453,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.97426438331604,
+          "specific_prediction": "science",
+          "invariant_prediction": "science",
+          "gate": [
+            0.13778240978717804,
+            0.10431855916976929,
+            0.4567757844924927,
+            0.20033681392669678,
+            0.10078641772270203
+          ],
+          "expert_standalone_logits": [
+            9.327038764953613,
+            8.316057205200195,
+            9.400550842285156,
+            9.225390434265137,
+            6.801610946655273
+          ],
+          "cpu_logit": 8.980259895324707,
+          "saved_gpu_logit": 8.978214263916016,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:18",
+          "source_domain": "science",
+          "label": 0,
+          "body_tokens": 119,
+          "token_count": 121,
+          "mask_sum": 7.584132671356201,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9514079093933105,
+          "specific_prediction": "science",
+          "invariant_prediction": "science",
+          "gate": [
+            0.16823768615722656,
+            0.16712640225887299,
+            0.18627354502677917,
+            0.18621952831745148,
+            0.2921428680419922
+          ],
+          "expert_standalone_logits": [
+            -4.325667858123779,
+            -4.566198348999023,
+            -4.652519226074219,
+            -5.213801383972168,
+            -5.476354122161865
+          ],
+          "cpu_logit": -4.928303241729736,
+          "saved_gpu_logit": -4.9471049308776855,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:1533",
+          "source_domain": "society",
+          "label": 0,
+          "body_tokens": 144,
+          "token_count": 146,
+          "mask_sum": 28.27783966064453,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9098351001739502,
+          "specific_prediction": "entertainment",
+          "invariant_prediction": "entertainment",
+          "gate": [
+            0.101866714656353,
+            0.11677292734384537,
+            0.1345842480659485,
+            0.14838770031929016,
+            0.49838849902153015
+          ],
+          "expert_standalone_logits": [
+            -12.86620807647705,
+            -13.798495292663574,
+            -14.56313705444336,
+            -14.97017765045166,
+            -16.96516227722168
+          ],
+          "cpu_logit": -15.5585298538208,
+          "saved_gpu_logit": -15.583828926086426,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:1788",
+          "source_domain": "society",
+          "label": 0,
+          "body_tokens": 112,
+          "token_count": 114,
+          "mask_sum": 24.04513168334961,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9848666191101074,
+          "specific_prediction": "entertainment",
+          "invariant_prediction": "entertainment",
+          "gate": [
+            0.10868709534406662,
+            0.12127069383859634,
+            0.14782370626926422,
+            0.16199688613414764,
+            0.46022164821624756
+          ],
+          "expert_standalone_logits": [
+            -6.355540752410889,
+            -6.725596904754639,
+            -6.628125190734863,
+            -6.933608531951904,
+            -8.068574905395508
+          ],
+          "cpu_logit": -7.322732925415039,
+          "saved_gpu_logit": -7.321309566497803,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:4460",
+          "source_domain": "society",
+          "label": 1,
+          "body_tokens": 140,
+          "token_count": 142,
+          "mask_sum": 73.78390502929688,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9913513660430908,
+          "specific_prediction": "society",
+          "invariant_prediction": "society",
+          "gate": [
+            0.07016459852457047,
+            0.036652032285928726,
+            0.7080317139625549,
+            0.15844208002090454,
+            0.0267096646130085
+          ],
+          "expert_standalone_logits": [
+            12.369290351867676,
+            11.012771606445312,
+            12.550771713256836,
+            12.531102180480957,
+            9.117260932922363
+          ],
+          "cpu_logit": 12.38684368133545,
+          "saved_gpu_logit": 12.436524391174316,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:1811",
+          "source_domain": "society",
+          "label": 0,
+          "body_tokens": 63,
+          "token_count": 65,
+          "mask_sum": 15.900092124938965,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.979193925857544,
+          "specific_prediction": "science",
+          "invariant_prediction": "science",
+          "gate": [
+            0.11786291003227234,
+            0.11812521517276764,
+            0.18029636144638062,
+            0.18776778876781464,
+            0.39594772458076477
+          ],
+          "expert_standalone_logits": [
+            -2.6973137855529785,
+            -3.0025172233581543,
+            -2.8610682487487793,
+            -3.293717622756958,
+            -4.138221740722656
+          ],
+          "cpu_logit": -3.4453999996185303,
+          "saved_gpu_logit": -3.4417037963867188,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:4549",
+          "source_domain": "society",
+          "label": 0,
+          "body_tokens": 48,
+          "token_count": 50,
+          "mask_sum": 33.3023567199707,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9289155006408691,
+          "specific_prediction": "military",
+          "invariant_prediction": "military",
+          "gate": [
+            0.04455764591693878,
+            0.0474257692694664,
+            0.11052042990922928,
+            0.12149481475353241,
+            0.676001250743866
+          ],
+          "expert_standalone_logits": [
+            -8.045090675354004,
+            -9.722228050231934,
+            -9.332968711853027,
+            -9.38080883026123,
+            -13.843304634094238
+          ],
+          "cpu_logit": -12.348849296569824,
+          "saved_gpu_logit": -12.34810733795166,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:4921",
+          "source_domain": "society",
+          "label": 0,
+          "body_tokens": 128,
+          "token_count": 130,
+          "mask_sum": 23.752227783203125,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.937423825263977,
+          "specific_prediction": "education",
+          "invariant_prediction": "education",
+          "gate": [
+            0.13745009899139404,
+            0.13208286464214325,
+            0.1846940517425537,
+            0.1887056529521942,
+            0.35706737637519836
+          ],
+          "expert_standalone_logits": [
+            -5.644001483917236,
+            -6.226261138916016,
+            -6.522989749908447,
+            -6.923050403594971,
+            -8.892868995666504
+          ],
+          "cpu_logit": -7.284680366516113,
+          "saved_gpu_logit": -7.302051067352295,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:1299",
+          "source_domain": "society",
+          "label": 0,
+          "body_tokens": 26,
+          "token_count": 28,
+          "mask_sum": 16.195707321166992,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9835382103919983,
+          "specific_prediction": "entertainment",
+          "invariant_prediction": "entertainment",
+          "gate": [
+            0.04807082191109657,
+            0.05609854310750961,
+            0.09409681707620621,
+            0.11692158132791519,
+            0.6848122477531433
+          ],
+          "expert_standalone_logits": [
+            -5.260390758514404,
+            -5.744426250457764,
+            -5.382776737213135,
+            -6.373778343200684,
+            -7.80487060546875
+          ],
+          "cpu_logit": -7.171730041503906,
+          "saved_gpu_logit": -7.171492099761963,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:4362",
+          "source_domain": "society",
+          "label": 1,
+          "body_tokens": 146,
+          "token_count": 148,
+          "mask_sum": 45.40262222290039,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9846829771995544,
+          "specific_prediction": "society",
+          "invariant_prediction": "military",
+          "gate": [
+            0.14010313153266907,
+            0.09561969339847565,
+            0.4540976285934448,
+            0.21870681643486023,
+            0.09147273004055023
+          ],
+          "expert_standalone_logits": [
+            4.691690921783447,
+            3.047255039215088,
+            4.297788143157959,
+            4.5850348472595215,
+            0.3755231499671936
+          ],
+          "cpu_logit": 3.9374423027038574,
+          "saved_gpu_logit": 3.911586284637451,
+          "saved_gpu_decision": 1
+        }
+      ],
+      "stats": {
+        "per_domain": {
+          "education": {
+            "n": 8,
+            "domain_head_recall": {
+              "specific": 1,
+              "invariant": 1
+            },
+            "mask_mean": 0.2664162838500551,
+            "mask_over_095_fraction": 0.0017421602787456446,
+            "c_u_cosine": {
+              "mean": 0.9779183939099312,
+              "median": 0.9778758883476257,
+              "min": 0.9588103294372559,
+              "max": 0.9906644821166992
+            },
+            "router": {
+              "gate_mean": [
+                0.10517253680154681,
+                0.08634314488153905,
+                0.38738120906054974,
+                0.1787627274170518,
+                0.24234038044232875
+              ],
+              "top1_share": [
+                0.0,
+                0.0,
+                0.625,
+                0.0,
+                0.375
+              ],
+              "largest_top1_share": 0.625,
+              "sample_entropy_nats": 1.269521747860029,
+              "aggregate_entropy_nats": 1.466998437658256,
+              "effective_experts": 4.336200213008905
+            }
+          },
+          "entertainment": {
+            "n": 8,
+            "domain_head_recall": {
+              "specific": 0.875,
+              "invariant": 0.75
+            },
+            "mask_mean": 0.29714792549855423,
+            "mask_over_095_fraction": 0.0,
+            "c_u_cosine": {
+              "mean": 0.9750413000583649,
+              "median": 0.9767126739025116,
+              "min": 0.9477475881576538,
+              "max": 0.9909982681274414
+            },
+            "router": {
+              "gate_mean": [
+                0.08335263072513044,
+                0.08751185517758131,
+                0.23607019521296024,
+                0.14721963927149773,
+                0.4458456668071449
+              ],
+              "top1_share": [
+                0.0,
+                0.0,
+                0.125,
+                0.0,
+                0.875
+              ],
+              "largest_top1_share": 0.875,
+              "sample_entropy_nats": 1.2133206980387323,
+              "aggregate_entropy_nats": 1.4032725604858316,
+              "effective_experts": 4.068492592615961
+            }
+          },
+          "finance": {
+            "n": 8,
+            "domain_head_recall": {
+              "specific": 0.625,
+              "invariant": 0.625
+            },
+            "mask_mean": 0.20474382582164946,
+            "mask_over_095_fraction": 0.0,
+            "c_u_cosine": {
+              "mean": 0.9694740399718285,
+              "median": 0.969828724861145,
+              "min": 0.9320612549781799,
+              "max": 0.9954725503921509
+            },
+            "router": {
+              "gate_mean": [
+                0.12920568929985166,
+                0.12229284411296248,
+                0.2692652866244316,
+                0.18208362720906734,
+                0.29715258278883994
+              ],
+              "top1_share": [
+                0.0,
+                0.0,
+                0.375,
+                0.0,
+                0.625
+              ],
+              "largest_top1_share": 0.625,
+              "sample_entropy_nats": 1.4387308813311792,
+              "aggregate_entropy_nats": 1.5454087562945362,
+              "effective_experts": 4.689888256623687
+            }
+          },
+          "health": {
+            "n": 8,
+            "domain_head_recall": {
+              "specific": 0.875,
+              "invariant": 0.875
+            },
+            "mask_mean": 0.2446880340576172,
+            "mask_over_095_fraction": 0.0013333333333333333,
+            "c_u_cosine": {
+              "mean": 0.9432447254657745,
+              "median": 0.9492660164833069,
+              "min": 0.8836339712142944,
+              "max": 0.9773560166358948
+            },
+            "router": {
+              "gate_mean": [
+                0.12047217506915331,
+                0.10469262301921844,
+                0.3659471943974495,
+                0.1965001616626978,
+                0.21238782489672303
+              ],
+              "top1_share": [
+                0.0,
+                0.0,
+                0.5,
+                0.0,
+                0.5
+              ],
+              "largest_top1_share": 0.5,
+              "sample_entropy_nats": 1.3949155421251414,
+              "aggregate_entropy_nats": 1.507881721803451,
+              "effective_experts": 4.517152067956334
+            }
+          },
+          "military": {
+            "n": 8,
+            "domain_head_recall": {
+              "specific": 0.75,
+              "invariant": 0.875
+            },
+            "mask_mean": 0.20109591437774954,
+            "mask_over_095_fraction": 0.0,
+            "c_u_cosine": {
+              "mean": 0.9336974397301674,
+              "median": 0.9369271099567413,
+              "min": 0.8454265594482422,
+              "max": 0.9920728206634521
+            },
+            "router": {
+              "gate_mean": [
+                0.1238170126453042,
+                0.12004924239590764,
+                0.26134831085801125,
+                0.17235944047570229,
+                0.3224259673152119
+              ],
+              "top1_share": [
+                0.0,
+                0.0,
+                0.25,
+                0.0,
+                0.75
+              ],
+              "largest_top1_share": 0.75,
+              "sample_entropy_nats": 1.4205395376212602,
+              "aggregate_entropy_nats": 1.5318238239043238,
+              "effective_experts": 4.626607249052736
+            }
+          },
+          "politics": {
+            "n": 8,
+            "domain_head_recall": {
+              "specific": 0.375,
+              "invariant": 0.375
+            },
+            "mask_mean": 0.23230956606313485,
+            "mask_over_095_fraction": 0.0008503401360544217,
+            "c_u_cosine": {
+              "mean": 0.974327489733696,
+              "median": 0.9759361445903778,
+              "min": 0.9563507437705994,
+              "max": 0.9862971305847168
+            },
+            "router": {
+              "gate_mean": [
+                0.1283168331719935,
+                0.10741329658776522,
+                0.36426408030092716,
+                0.1859616246074438,
+                0.21404415380675346
+              ],
+              "top1_share": [
+                0.0,
+                0.0,
+                0.625,
+                0.0,
+                0.375
+              ],
+              "largest_top1_share": 0.625,
+              "sample_entropy_nats": 1.3820441882354433,
+              "aggregate_entropy_nats": 1.5137673435177335,
+              "effective_experts": 4.543816708274152
+            }
+          },
+          "science": {
+            "n": 8,
+            "domain_head_recall": {
+              "specific": 0.875,
+              "invariant": 0.875
+            },
+            "mask_mean": 0.22856569600131116,
+            "mask_over_095_fraction": 0.0032502708559046588,
+            "c_u_cosine": {
+              "mean": 0.9495675265789032,
+              "median": 0.9507787227630615,
+              "min": 0.8932883739471436,
+              "max": 0.9894299507141113
+            },
+            "router": {
+              "gate_mean": [
+                0.11883359961211681,
+                0.1171146621927619,
+                0.20546450465917587,
+                0.17258084937930107,
+                0.3860063813626766
+              ],
+              "top1_share": [
+                0.0,
+                0.0,
+                0.125,
+                0.0,
+                0.875
+              ],
+              "largest_top1_share": 0.875,
+              "sample_entropy_nats": 1.406782104000656,
+              "aggregate_entropy_nats": 1.5000729363627396,
+              "effective_experts": 4.482015960358725
+            }
+          },
+          "society": {
+            "n": 8,
+            "domain_head_recall": {
+              "specific": 0.25,
+              "invariant": 0.125
+            },
+            "mask_mean": 0.3167191768474741,
+            "mask_over_095_fraction": 0.0,
+            "c_u_cosine": {
+              "mean": 0.9624759405851364,
+              "median": 0.9813660681247711,
+              "min": 0.9098351001739502,
+              "max": 0.9913513660430908
+            },
+            "router": {
+              "gate_mean": [
+                0.09609537711367011,
+                0.09050596738234162,
+                0.2517681196331978,
+                0.16280291508883238,
+                0.3988276426680386
+              ],
+              "top1_share": [
+                0.0,
+                0.0,
+                0.25,
+                0.0,
+                0.75
+              ],
+              "largest_top1_share": 0.75,
+              "sample_entropy_nats": 1.2851984246358892,
+              "aggregate_entropy_nats": 1.451906580841562,
+              "effective_experts": 4.271250240873723
+            }
+          }
+        },
+        "domain_head_macro_accuracy": {
+          "specific": 0.703125,
+          "invariant": 0.6875
+        },
+        "domain_head_uniform_reference": 0.125,
+        "mask_mean": 0.24176154499575211,
+        "mask_over_095_fraction": 0.000881575080811049,
+        "c_u_cosine": {
+          "mean": 0.9607183570042253,
+          "median": 0.9705748856067657,
+          "min": 0.8454265594482422,
+          "max": 0.9954725503921509
+        },
+        "router": {
+          "gate_mean": [
+            0.11315823180484585,
+            0.10449045446875971,
+            0.2926886125933379,
+            0.17478387313894928,
+            0.31487882501096465
+          ],
+          "top1_share": [
+            0.0,
+            0.0,
+            0.359375,
+            0.0,
+            0.640625
+          ],
+          "largest_top1_share": 0.640625,
+          "sample_entropy_nats": 1.3513816404810413,
+          "aggregate_entropy_nats": 1.5109098612359826,
+          "effective_experts": 4.530851365479447
+        },
+        "shared_classifier_on_individual_expert_outputs": {
+          "0-1": {
+            "logit_pearson": 0.9982754783320035,
+            "decision_agreement": 1
+          },
+          "0-2": {
+            "logit_pearson": 0.9988093550341963,
+            "decision_agreement": 1
+          },
+          "0-3": {
+            "logit_pearson": 0.9991961633433266,
+            "decision_agreement": 1
+          },
+          "0-4": {
+            "logit_pearson": 0.9890586595408777,
+            "decision_agreement": 0.96875
+          },
+          "1-2": {
+            "logit_pearson": 0.9994240718303083,
+            "decision_agreement": 1
+          },
+          "1-3": {
+            "logit_pearson": 0.9989501668647883,
+            "decision_agreement": 1
+          },
+          "1-4": {
+            "logit_pearson": 0.9956531286324277,
+            "decision_agreement": 0.96875
+          },
+          "2-3": {
+            "logit_pearson": 0.9995656781907635,
+            "decision_agreement": 1
+          },
+          "2-4": {
+            "logit_pearson": 0.9936784094428208,
+            "decision_agreement": 0.96875
+          },
+          "3-4": {
+            "logit_pearson": 0.9919216683909534,
+            "decision_agreement": 0.96875
+          }
+        },
+        "max_absolute_mixture_logit_reconstruction_error": 9.6959040973843e-07,
+        "saved_gpu_vs_cpu": {
+          "absolute_logit_difference": {
+            "mean": 0.011934489011764526,
+            "median": 0.009765088558197021,
+            "min": 7.43865966796875e-05,
+            "max": 0.04968070983886719
+          },
+          "decision_agreement": 1,
+          "decision_flips": []
+        }
+      },
+      "counterfactual_replay": {
+        "alpha_max": 0.2,
+        "donor_seed": 20261116,
+        "alpha_seed": 20261117,
+        "reduction": "arithmetic mean over two source-domain-balanced batches of 32 documents",
+        "means": {
+          "perturb_relative": 0.09671984240412712,
+          "route": 0.00012948281437275,
+          "prediction": 0.00020957019660272636,
+          "prediction_delta": 0.0029998153913766146,
+          "donor_ratio": 1.0,
+          "cls": 0.574992410838604
+        },
+        "batches": [
+          {
+            "ids": [
+              "weibo21:released_v1:train:373",
+              "weibo21:released_v1:test:1037",
+              "weibo21:released_v1:train:2669",
+              "weibo21:released_v1:val:650",
+              "weibo21:released_v1:train:166",
+              "weibo21:released_v1:val:482",
+              "weibo21:released_v1:train:27",
+              "weibo21:released_v1:test:1533",
+              "weibo21:released_v1:train:380",
+              "weibo21:released_v1:val:1152",
+              "weibo21:released_v1:train:2596",
+              "weibo21:released_v1:test:583",
+              "weibo21:released_v1:val:108",
+              "weibo21:released_v1:test:377",
+              "weibo21:released_v1:val:11",
+              "weibo21:released_v1:test:1788",
+              "weibo21:released_v1:val:133",
+              "weibo21:released_v1:train:3169",
+              "weibo21:released_v1:train:2465",
+              "weibo21:released_v1:train:1687",
+              "weibo21:released_v1:train:211",
+              "weibo21:released_v1:train:1231",
+              "weibo21:released_v1:val:12",
+              "weibo21:released_v1:train:4460",
+              "weibo21:released_v1:train:506",
+              "weibo21:released_v1:test:1024",
+              "weibo21:released_v1:train:2654",
+              "weibo21:released_v1:train:2164",
+              "weibo21:released_v1:val:69",
+              "weibo21:released_v1:train:1482",
+              "weibo21:released_v1:val:4",
+              "weibo21:released_v1:test:1811"
+            ],
+            "stat": {
+              "cls": 0.9888280630111694,
+              "domain_specific": 1.0759721994400024,
+              "domain_adv": 1.4191477298736572,
+              "prediction_delta": 0.0017703468911349773,
+              "route": 7.804757478879765e-05,
+              "prediction": 4.928556882077828e-05,
+              "specialization": -0.17376792430877686,
+              "donor_ratio": 1.0,
+              "perturb_relative": 0.09597708284854889,
+              "mask_mean": 0.2573093771934509,
+              "mask_quantiles": [
+                0.0510920025408268,
+                0.16778293251991272,
+                0.6619709134101868
+              ],
+              "expert_mean": [
+                0.10943317413330078,
+                0.09996545314788818,
+                0.32920974493026733,
+                0.17435398697853088,
+                0.2870376706123352
+              ],
+              "sample_entropy": 1.3271340131759644,
+              "batch_entropy": 1.5009019374847412,
+              "weighted_domain_specific": 0.1075972244143486,
+              "weighted_domain_adv": 0.14191477000713348,
+              "weighted_route": 7.804757478879765e-05,
+              "weighted_prediction": 4.928556882077828e-05,
+              "weighted_specialization": -0.0017376792384311557,
+              "total": 1.236729621887207
+            }
+          },
+          {
+            "ids": [
+              "weibo21:released_v1:train:457",
+              "weibo21:released_v1:val:1216",
+              "weibo21:released_v1:train:2364",
+              "weibo21:released_v1:train:1979",
+              "weibo21:released_v1:train:153",
+              "weibo21:released_v1:val:370",
+              "weibo21:released_v1:train:67",
+              "weibo21:released_v1:train:4549",
+              "weibo21:released_v1:train:572",
+              "weibo21:released_v1:val:1144",
+              "weibo21:released_v1:train:2649",
+              "weibo21:released_v1:train:1915",
+              "weibo21:released_v1:train:145",
+              "weibo21:released_v1:train:1159",
+              "weibo21:released_v1:train:103",
+              "weibo21:released_v1:train:4921",
+              "weibo21:released_v1:val:147",
+              "weibo21:released_v1:train:3614",
+              "weibo21:released_v1:train:2257",
+              "weibo21:released_v1:train:2002",
+              "weibo21:released_v1:train:159",
+              "weibo21:released_v1:train:1209",
+              "weibo21:released_v1:train:128",
+              "weibo21:released_v1:test:1299",
+              "weibo21:released_v1:train:450",
+              "weibo21:released_v1:train:3280",
+              "weibo21:released_v1:val:787",
+              "weibo21:released_v1:val:595",
+              "weibo21:released_v1:val:59",
+              "weibo21:released_v1:train:1118",
+              "weibo21:released_v1:val:18",
+              "weibo21:released_v1:train:4362"
+            ],
+            "stat": {
+              "cls": 0.1611567586660385,
+              "domain_specific": 0.6588054895401001,
+              "domain_adv": 1.225007176399231,
+              "prediction_delta": 0.004229283891618252,
+              "route": 0.00018091805395670235,
+              "prediction": 0.00036985482438467443,
+              "specialization": -0.13793516159057617,
+              "donor_ratio": 1.0,
+              "perturb_relative": 0.09746260195970535,
+              "mask_mean": 0.2252722829580307,
+              "mask_quantiles": [
+                0.03682143986225128,
+                0.14449939131736755,
+                0.5644924640655518
+              ],
+              "expert_mean": [
+                0.116883285343647,
+                0.10901544988155365,
+                0.2561675012111664,
+                0.1752137541770935,
+                0.34272000193595886
+              ],
+              "sample_entropy": 1.3756290674209595,
+              "batch_entropy": 1.5135642290115356,
+              "weighted_domain_specific": 0.06588055193424225,
+              "weighted_domain_adv": 0.1225007176399231,
+              "weighted_route": 0.00018091805395670235,
+              "weighted_prediction": 0.00036985482438467443,
+              "weighted_specialization": -0.0013793515972793102,
+              "total": 0.34870946407318115
+            }
+          }
+        ]
+      }
+    },
+    {
+      "job": "027_en3_cirm_fnd_covid_2021",
+      "profile": "finetune_fulltext_v1",
+      "dataset": "en3",
+      "target": "covid",
+      "training_seed": 2021,
+      "logical_training_batch": 32,
+      "checkpoint": "outputs/finetune_fulltext_v1/027_en3_cirm_fnd_covid_2021/best.pt",
+      "checkpoint_sha256": "261e26a4b2cccd8e82af1bb65020030181a94e8870f479a3b33cbd58334f0cf6",
+      "selected_step": 3060,
+      "source_val_predictions_sha256": "168267f302046c434e775196acf956a5a366c3a61141cee827239a05dcea5b62",
+      "split_manifest": "data/splits/en3/en3_m3fend_lodo_v1/covid/manifest.json",
+      "split_manifest_sha256": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8",
+      "sample_n": 64,
+      "examples_per_source_domain": 32,
+      "selected_ids_and_stats_in_order": [
+        {
+          "sample_id": "en3:released_v1:train:10165",
+          "source_domain": "gossipcop",
+          "label": 1,
+          "body_tokens": 210,
+          "token_count": 212,
+          "mask_sum": 104.03205108642578,
+          "mask_over_095_count": 103,
+          "c_u_cosine": 0.275839239358902,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            1.1297441525033938e-13,
+            4.24617548695945e-14,
+            1.534083732442071e-14,
+            8.662271373555564e-16,
+            1.0
+          ],
+          "expert_standalone_logits": [
+            2.9359281063079834,
+            1.9368674755096436,
+            -1.015643835067749,
+            0.45567962527275085,
+            3.191751718521118
+          ],
+          "cpu_logit": 3.191751718521118,
+          "saved_gpu_logit": 3.161928415298462,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:val:677",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 793,
+          "token_count": 795,
+          "mask_sum": 496.234375,
+          "mask_over_095_count": 32,
+          "c_u_cosine": 0.7663001418113708,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.3988511860370636,
+            0.04176859185099602,
+            0.2155274748802185,
+            0.30960893630981445,
+            0.03424378111958504
+          ],
+          "expert_standalone_logits": [
+            -2.4509494304656982,
+            -2.887483835220337,
+            -0.05898471549153328,
+            -1.8172509670257568,
+            1.077646017074585
+          ],
+          "cpu_logit": -1.6366175413131714,
+          "saved_gpu_logit": -1.6468305587768555,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:10224",
+          "source_domain": "gossipcop",
+          "label": 1,
+          "body_tokens": 2910,
+          "token_count": 2912,
+          "mask_sum": 589.5210571289062,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.8817404508590698,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            0.2543712258338928,
+            0.06505849212408066,
+            0.29247647523880005,
+            0.2585524022579193,
+            0.12954138219356537
+          ],
+          "expert_standalone_logits": [
+            -2.207815408706665,
+            -2.0188815593719482,
+            -0.073720283806324,
+            -1.7093429565429688,
+            1.4050743579864502
+          ],
+          "cpu_logit": -0.9744510650634766,
+          "saved_gpu_logit": -0.9834660291671753,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:6717",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 592,
+          "token_count": 594,
+          "mask_sum": 417.8029479980469,
+          "mask_over_095_count": 340,
+          "c_u_cosine": 0.6357313394546509,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.621720016002655,
+            0.09003935009241104,
+            0.04160602390766144,
+            0.2414504736661911,
+            0.005184071604162455
+          ],
+          "expert_standalone_logits": [
+            -3.0167858600616455,
+            -3.3775365352630615,
+            -0.2894224226474762,
+            -2.3002076148986816,
+            0.8632569313049316
+          ],
+          "cpu_logit": -2.7426600456237793,
+          "saved_gpu_logit": -2.7465012073516846,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:2261",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 407,
+          "token_count": 409,
+          "mask_sum": 148.69692993164062,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.8616548776626587,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            0.49979671835899353,
+            0.07581454515457153,
+            0.11721254885196686,
+            0.2832585871219635,
+            0.023917606100440025
+          ],
+          "expert_standalone_logits": [
+            -2.224128484725952,
+            -2.2923319339752197,
+            -0.08303818106651306,
+            -1.5821094512939453,
+            0.4257662892341614
+          ],
+          "cpu_logit": -1.7331000566482544,
+          "saved_gpu_logit": -1.7381420135498047,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:val:2558",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 512,
+          "token_count": 514,
+          "mask_sum": 283.9013671875,
+          "mask_over_095_count": 171,
+          "c_u_cosine": 0.8078667521476746,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.5168191194534302,
+            0.014584029093384743,
+            0.1492615044116974,
+            0.3095161020755768,
+            0.00981930922716856
+          ],
+          "expert_standalone_logits": [
+            -2.8886680603027344,
+            -2.893514394760132,
+            -0.274644672870636,
+            -2.195911169052124,
+            1.8639615774154663
+          ],
+          "cpu_logit": -2.2374789714813232,
+          "saved_gpu_logit": -2.2409372329711914,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:val:4183",
+          "source_domain": "gossipcop",
+          "label": 1,
+          "body_tokens": 165,
+          "token_count": 167,
+          "mask_sum": 148.22068786621094,
+          "mask_over_095_count": 149,
+          "c_u_cosine": 0.328361451625824,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            2.4576309865187587e-20,
+            3.0239051417716017e-21,
+            2.535614327340119e-21,
+            1.2608095635439657e-23,
+            1.0
+          ],
+          "expert_standalone_logits": [
+            2.8196399211883545,
+            2.185645818710327,
+            -1.5920164585113525,
+            -0.09164183586835861,
+            3.646904468536377
+          ],
+          "cpu_logit": 3.646904945373535,
+          "saved_gpu_logit": 3.654813528060913,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:train:12832",
+          "source_domain": "gossipcop",
+          "label": 1,
+          "body_tokens": 529,
+          "token_count": 531,
+          "mask_sum": 368.2657470703125,
+          "mask_over_095_count": 370,
+          "c_u_cosine": 0.28743621706962585,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            2.65211127761507e-17,
+            5.5829078926873196e-18,
+            3.077252499401397e-18,
+            4.71559026669002e-20,
+            1.0
+          ],
+          "expert_standalone_logits": [
+            3.007052421569824,
+            2.326272487640381,
+            -1.5291279554367065,
+            0.0017744984943419695,
+            3.692683458328247
+          ],
+          "cpu_logit": 3.6926839351654053,
+          "saved_gpu_logit": 3.6416714191436768,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:train:410",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 4602,
+          "token_count": 4604,
+          "mask_sum": 2035.71826171875,
+          "mask_over_095_count": 935,
+          "c_u_cosine": 0.8330866098403931,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            0.5053271651268005,
+            0.03474685177206993,
+            0.14200085401535034,
+            0.3019654452800751,
+            0.015959670767188072
+          ],
+          "expert_standalone_logits": [
+            -3.1222023963928223,
+            -3.343914031982422,
+            -0.30686649680137634,
+            -2.378615140914917,
+            1.293485403060913
+          ],
+          "cpu_logit": -2.4351155757904053,
+          "saved_gpu_logit": -2.434492349624634,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:6995",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 573,
+          "token_count": 575,
+          "mask_sum": 458.532470703125,
+          "mask_over_095_count": 411,
+          "c_u_cosine": 0.384524405002594,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.014099030755460262,
+            0.984887957572937,
+            1.2176450582046527e-05,
+            0.0009426733013242483,
+            5.807652632938698e-05
+          ],
+          "expert_standalone_logits": [
+            -2.506887674331665,
+            -4.996175289154053,
+            -0.16670970618724823,
+            -2.1829006671905518,
+            -1.0658247470855713
+          ],
+          "cpu_logit": -4.958138942718506,
+          "saved_gpu_logit": -4.963415622711182,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:125",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 2715,
+          "token_count": 2717,
+          "mask_sum": 400.0004577636719,
+          "mask_over_095_count": 57,
+          "c_u_cosine": 0.8679432272911072,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            0.33318889141082764,
+            0.10267482697963715,
+            0.21248474717140198,
+            0.26266372203826904,
+            0.08898782730102539
+          ],
+          "expert_standalone_logits": [
+            -3.356154203414917,
+            -3.3236427307128906,
+            -0.3137388825416565,
+            -2.5315608978271484,
+            0.889970600605011
+          ],
+          "cpu_logit": -2.111905097961426,
+          "saved_gpu_logit": -2.1181108951568604,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:5475",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 430,
+          "token_count": 432,
+          "mask_sum": 88.37560272216797,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.754167914390564,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            0.36211198568344116,
+            0.10595916956663132,
+            0.18730513751506805,
+            0.2796986997127533,
+            0.06492498517036438
+          ],
+          "expert_standalone_logits": [
+            -2.2814886569976807,
+            -2.692822217941284,
+            -0.11430295556783676,
+            -1.7800920009613037,
+            0.30737435817718506
+          ],
+          "cpu_logit": -1.6108264923095703,
+          "saved_gpu_logit": -1.6098600625991821,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:test:1221",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 530,
+          "token_count": 532,
+          "mask_sum": 298.4817810058594,
+          "mask_over_095_count": 287,
+          "c_u_cosine": 0.33683282136917114,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.28304046392440796,
+            0.6108479499816895,
+            0.011342029087245464,
+            0.08598248660564423,
+            0.008787037804722786
+          ],
+          "expert_standalone_logits": [
+            -2.38785719871521,
+            -3.7046074867248535,
+            -0.22218117117881775,
+            -2.127126455307007,
+            -0.1373586803674698
+          ],
+          "cpu_logit": -3.125434637069702,
+          "saved_gpu_logit": -3.1505374908447266,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:4145",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 139,
+          "token_count": 141,
+          "mask_sum": 86.3250961303711,
+          "mask_over_095_count": 64,
+          "c_u_cosine": 0.7507917284965515,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.5995422601699829,
+            0.04609791561961174,
+            0.07033411413431168,
+            0.27622994780540466,
+            0.007795688696205616
+          ],
+          "expert_standalone_logits": [
+            -2.634226083755493,
+            -3.1403377056121826,
+            -0.14140765368938446,
+            -1.9954376220703125,
+            0.8317049741744995
+          ],
+          "cpu_logit": -2.278754472732544,
+          "saved_gpu_logit": -2.2736759185791016,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:test:72",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 1286,
+          "token_count": 1288,
+          "mask_sum": 420.5556335449219,
+          "mask_over_095_count": 397,
+          "c_u_cosine": 0.42231521010398865,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            0.22573527693748474,
+            0.07420653849840164,
+            0.2465282827615738,
+            0.21710413694381714,
+            0.23642577230930328
+          ],
+          "expert_standalone_logits": [
+            -1.305652379989624,
+            -2.397616386413574,
+            -0.5021194815635681,
+            -1.8299481868743896,
+            1.2832705974578857
+          ],
+          "cpu_logit": -0.6903282999992371,
+          "saved_gpu_logit": -0.6767926812171936,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:784",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 1388,
+          "token_count": 1390,
+          "mask_sum": 301.47857666015625,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9113141298294067,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            0.3419894278049469,
+            0.04796619713306427,
+            0.2576031982898712,
+            0.292972207069397,
+            0.05946892127394676
+          ],
+          "expert_standalone_logits": [
+            -2.7357890605926514,
+            -2.4816370010375977,
+            -0.1613057255744934,
+            -2.2158172130584717,
+            0.7155917286872864
+          ],
+          "cpu_logit": -1.7028158903121948,
+          "saved_gpu_logit": -1.7084864377975464,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:test:1102",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 306,
+          "token_count": 308,
+          "mask_sum": 235.19717407226562,
+          "mask_over_095_count": 199,
+          "c_u_cosine": 0.575377881526947,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.5168768167495728,
+            0.32610610127449036,
+            0.012796279974281788,
+            0.14138804376125336,
+            0.0028327452018857002
+          ],
+          "expert_standalone_logits": [
+            -2.725097417831421,
+            -4.062042236328125,
+            -0.2610023617744446,
+            -2.2411673069000244,
+            0.24157601594924927
+          ],
+          "cpu_logit": -3.0527262687683105,
+          "saved_gpu_logit": -3.033717393875122,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:9536",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 816,
+          "token_count": 818,
+          "mask_sum": 588.390869140625,
+          "mask_over_095_count": 438,
+          "c_u_cosine": 0.6354778409004211,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.39147114753723145,
+            0.5227205753326416,
+            0.005437559448182583,
+            0.07786044478416443,
+            0.002510232385247946
+          ],
+          "expert_standalone_logits": [
+            -3.012583017349243,
+            -4.978088855743408,
+            -0.2355843484401703,
+            -2.3981878757476807,
+            1.1631990671157837
+          ],
+          "cpu_logit": -3.96657395362854,
+          "saved_gpu_logit": -3.9490058422088623,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:4399",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 345,
+          "token_count": 347,
+          "mask_sum": 305.2464904785156,
+          "mask_over_095_count": 291,
+          "c_u_cosine": 0.45964911580085754,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.12807489931583405,
+            0.8516690731048584,
+            0.0007627143058925867,
+            0.01855543442070484,
+            0.000937878736294806
+          ],
+          "expert_standalone_logits": [
+            -2.399566411972046,
+            -4.063833236694336,
+            -0.2552890479564667,
+            -1.984726071357727,
+            -0.10820715874433517
+          ],
+          "cpu_logit": -3.8054890632629395,
+          "saved_gpu_logit": -3.7947847843170166,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:4075",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 2293,
+          "token_count": 2295,
+          "mask_sum": 1719.3140869140625,
+          "mask_over_095_count": 1631,
+          "c_u_cosine": 0.47825145721435547,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.4789227545261383,
+            0.3649861514568329,
+            0.015729090198874474,
+            0.13414116203784943,
+            0.006220826413482428
+          ],
+          "expert_standalone_logits": [
+            -2.7505180835723877,
+            -3.911717176437378,
+            -0.32832807302474976,
+            -2.2993557453155518,
+            0.39621660113334656
+          ],
+          "cpu_logit": -3.0561461448669434,
+          "saved_gpu_logit": -3.0483157634735107,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:6562",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 584,
+          "token_count": 586,
+          "mask_sum": 328.2695007324219,
+          "mask_over_095_count": 319,
+          "c_u_cosine": 0.3766767382621765,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.3257732093334198,
+            0.5460187196731567,
+            0.015248208306729794,
+            0.10253753513097763,
+            0.010422340594232082
+          ],
+          "expert_standalone_logits": [
+            -2.620753526687622,
+            -3.7275962829589844,
+            -0.3092268109321594,
+            -2.224397659301758,
+            -0.13789360225200653
+          ],
+          "cpu_logit": -3.123345136642456,
+          "saved_gpu_logit": -3.1229300498962402,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:5472",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 474,
+          "token_count": 476,
+          "mask_sum": 449.93817138671875,
+          "mask_over_095_count": 449,
+          "c_u_cosine": 0.31475046277046204,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.01939893513917923,
+            0.9789913892745972,
+            2.4663799194968306e-05,
+            0.0014813748421147466,
+            0.00010375720012234524
+          ],
+          "expert_standalone_logits": [
+            -2.2321579456329346,
+            -4.171950817108154,
+            -0.2550262212753296,
+            -1.9414225816726685,
+            -0.892455518245697
+          ],
+          "cpu_logit": -4.130580902099609,
+          "saved_gpu_logit": -4.138865947723389,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:1420",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 455,
+          "token_count": 457,
+          "mask_sum": 268.6203308105469,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.5516016483306885,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.1396520584821701,
+            0.827983558177948,
+            0.0017048708396032453,
+            0.02888430282473564,
+            0.0017750385450199246
+          ],
+          "expert_standalone_logits": [
+            -2.202155590057373,
+            -3.963932514190674,
+            -0.09364937990903854,
+            -2.023045301437378,
+            -0.7390264868736267
+          ],
+          "cpu_logit": -3.649512529373169,
+          "saved_gpu_logit": -3.621619701385498,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:4082",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 295,
+          "token_count": 297,
+          "mask_sum": 130.0123748779297,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9579542875289917,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            0.48138946294784546,
+            0.014647002331912518,
+            0.17741462588310242,
+            0.31330788135528564,
+            0.013241025619208813
+          ],
+          "expert_standalone_logits": [
+            -2.3445839881896973,
+            -2.293290376663208,
+            -0.14736628532409668,
+            -1.6167173385620117,
+            1.282496690750122
+          ],
+          "cpu_logit": -1.6779414415359497,
+          "saved_gpu_logit": -1.6892390251159668,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:val:532",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 54,
+          "token_count": 56,
+          "mask_sum": 29.980913162231445,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9893210530281067,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            0.5845242738723755,
+            0.006448305677622557,
+            0.11719142645597458,
+            0.28692543506622314,
+            0.004910620395094156
+          ],
+          "expert_standalone_logits": [
+            -2.519852638244629,
+            -2.1213414669036865,
+            -0.15090571343898773,
+            -1.5658856630325317,
+            1.4733242988586426
+          ],
+          "cpu_logit": -1.9463363885879517,
+          "saved_gpu_logit": -1.9647666215896606,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:10832",
+          "source_domain": "gossipcop",
+          "label": 1,
+          "body_tokens": 930,
+          "token_count": 932,
+          "mask_sum": 420.5224914550781,
+          "mask_over_095_count": 406,
+          "c_u_cosine": 0.32618290185928345,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            2.9151177999287015e-11,
+            8.589831103356094e-12,
+            6.219548747549153e-12,
+            5.675796204557271e-13,
+            1.0
+          ],
+          "expert_standalone_logits": [
+            2.915367364883423,
+            2.374897003173828,
+            -1.0188713073730469,
+            0.29867517948150635,
+            3.278350830078125
+          ],
+          "cpu_logit": 3.278350353240967,
+          "saved_gpu_logit": 3.290315866470337,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:train:5221",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 647,
+          "token_count": 649,
+          "mask_sum": 342.48773193359375,
+          "mask_over_095_count": 97,
+          "c_u_cosine": 0.38906651735305786,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.12235438823699951,
+            0.8482866883277893,
+            0.0018433593213558197,
+            0.024969080463051796,
+            0.002546516712754965
+          ],
+          "expert_standalone_logits": [
+            -2.9101028442382812,
+            -4.453181266784668,
+            -0.23350991308689117,
+            -2.350600004196167,
+            -0.0800061821937561
+          ],
+          "cpu_logit": -4.192965030670166,
+          "saved_gpu_logit": -4.183610439300537,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:4398",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 819,
+          "token_count": 821,
+          "mask_sum": 605.431396484375,
+          "mask_over_095_count": 5,
+          "c_u_cosine": 0.9354299902915955,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.5250646471977234,
+            0.03581538423895836,
+            0.0958375632762909,
+            0.33845582604408264,
+            0.00482662720605731
+          ],
+          "expert_standalone_logits": [
+            -2.147247076034546,
+            -3.120853900909424,
+            0.07031174749135971,
+            -1.5976831912994385,
+            0.663072943687439
+          ],
+          "cpu_logit": -1.770024299621582,
+          "saved_gpu_logit": -1.7716970443725586,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:2845",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 650,
+          "token_count": 652,
+          "mask_sum": 259.78997802734375,
+          "mask_over_095_count": 210,
+          "c_u_cosine": 0.26263102889060974,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.10313311964273453,
+            0.860941469669342,
+            0.0030295932665467262,
+            0.026959894225001335,
+            0.005935979075729847
+          ],
+          "expert_standalone_logits": [
+            -2.073918581008911,
+            -4.288974285125732,
+            -0.11375904083251953,
+            -2.0180108547210693,
+            -1.6091443300247192
+          ],
+          "cpu_logit": -3.970747470855713,
+          "saved_gpu_logit": -3.968902349472046,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:5181",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 611,
+          "token_count": 613,
+          "mask_sum": 405.24761962890625,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.713731586933136,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.006489880848675966,
+            0.002149238483980298,
+            0.005118377506732941,
+            0.003033963032066822,
+            0.9832084774971008
+          ],
+          "expert_standalone_logits": [
+            0.0961703509092331,
+            0.5371732115745544,
+            -0.06856177002191544,
+            -0.19488701224327087,
+            2.4235384464263916
+          ],
+          "cpu_logit": 2.3836803436279297,
+          "saved_gpu_logit": 2.391672134399414,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:train:1322",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 2634,
+          "token_count": 2636,
+          "mask_sum": 370.80438232421875,
+          "mask_over_095_count": 278,
+          "c_u_cosine": 0.5768778324127197,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            0.2848800718784332,
+            0.1587354987859726,
+            0.19695723056793213,
+            0.2389874905347824,
+            0.12043976783752441
+          ],
+          "expert_standalone_logits": [
+            -2.11590838432312,
+            -2.94043231010437,
+            -0.19201906025409698,
+            -1.9832454919815063,
+            0.6837045550346375
+          ],
+          "cpu_logit": -1.498976230621338,
+          "saved_gpu_logit": -1.5757460594177246,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:5103",
+          "source_domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 58,
+          "token_count": 60,
+          "mask_sum": 9.08587646484375,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.7483900785446167,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            0.34707218408584595,
+            0.1536603718996048,
+            0.17027145624160767,
+            0.25667521357536316,
+            0.0723208412528038
+          ],
+          "expert_standalone_logits": [
+            -2.2027008533477783,
+            -3.1686360836029053,
+            -0.05946483090519905,
+            -1.7545440196990967,
+            -0.3782987892627716
+          ],
+          "cpu_logit": -1.7392220497131348,
+          "saved_gpu_logit": -1.730534315109253,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:13273",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 1343,
+          "token_count": 1345,
+          "mask_sum": 1197.8602294921875,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9999783635139465,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0008538081892766058,
+            0.999116837978363,
+            5.141385983620239e-08,
+            2.790591497614514e-05,
+            1.4058838360142545e-06
+          ],
+          "expert_standalone_logits": [
+            -0.99843430519104,
+            -5.720703125,
+            0.4751375913619995,
+            -1.066109299659729,
+            -2.1975607872009277
+          ],
+          "cpu_logit": -5.716536045074463,
+          "saved_gpu_logit": -5.7180495262146,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:val:4341",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 1417,
+          "token_count": 1419,
+          "mask_sum": 1250.2862548828125,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9992117285728455,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0017443930264562368,
+            0.9981741905212402,
+            2.1085133994347416e-07,
+            7.772541721351445e-05,
+            3.4171928291470977e-06
+          ],
+          "expert_standalone_logits": [
+            -1.4011461734771729,
+            -5.540555477142334,
+            0.4018494188785553,
+            -1.5293309688568115,
+            -1.0925133228302002
+          ],
+          "cpu_logit": -5.533006191253662,
+          "saved_gpu_logit": -5.538910388946533,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:val:4362",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 450,
+          "token_count": 452,
+          "mask_sum": 67.03913116455078,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.5639527440071106,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "gossipcop",
+          "gate": [
+            0.17777566611766815,
+            0.06714536994695663,
+            0.24379009008407593,
+            0.18359054625034332,
+            0.327698290348053
+          ],
+          "expert_standalone_logits": [
+            -0.2476917952299118,
+            0.3515077829360962,
+            0.08217672258615494,
+            -0.2505979537963867,
+            0.8164598941802979
+          ],
+          "cpu_logit": 0.22114744782447815,
+          "saved_gpu_logit": 0.1860024482011795,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:train:13696",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 278,
+          "token_count": 280,
+          "mask_sum": 224.3024444580078,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 1.0,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0010002467315644026,
+            0.0003444200265221298,
+            0.0006099953316152096,
+            0.0003146196249872446,
+            0.9977307915687561
+          ],
+          "expert_standalone_logits": [
+            0.18994243443012238,
+            0.5053889155387878,
+            -0.11124511808156967,
+            -0.13163530826568604,
+            2.835753917694092
+          ],
+          "cpu_logit": 2.829573631286621,
+          "saved_gpu_logit": 2.830383777618408,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:test:4368",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 415,
+          "token_count": 417,
+          "mask_sum": 406.5782470703125,
+          "mask_over_095_count": 417,
+          "c_u_cosine": 0.9999990463256836,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.005825807806104422,
+            0.993644118309021,
+            3.7540557968895882e-06,
+            0.0004907894763164222,
+            3.5541041143005714e-05
+          ],
+          "expert_standalone_logits": [
+            -1.0497053861618042,
+            -4.451514720916748,
+            0.37727147340774536,
+            -1.0703989267349243,
+            -1.2945934534072876
+          ],
+          "cpu_logit": -4.429906845092773,
+          "saved_gpu_logit": -4.493699550628662,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:13254",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 81,
+          "token_count": 83,
+          "mask_sum": 72.50674438476562,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9996156096458435,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.009613355621695518,
+            0.9896960258483887,
+            3.3671983601379907e-06,
+            0.0006704902625642717,
+            1.6705227608326823e-05
+          ],
+          "expert_standalone_logits": [
+            -1.6754591464996338,
+            -5.068885803222656,
+            0.3834606111049652,
+            -1.4511089324951172,
+            -1.3157978057861328
+          ],
+          "cpu_logit": -5.033756256103516,
+          "saved_gpu_logit": -5.030825138092041,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:13612",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 340,
+          "token_count": 342,
+          "mask_sum": 298.3906555175781,
+          "mask_over_095_count": 7,
+          "c_u_cosine": 0.875877857208252,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.03666917607188225,
+            0.003136000130325556,
+            0.05604158341884613,
+            0.032252416014671326,
+            0.8719007968902588
+          ],
+          "expert_standalone_logits": [
+            -0.4042667746543884,
+            -0.02026243880391121,
+            0.0651639997959137,
+            -0.4872264266014099,
+            1.6699973344802856
+          ],
+          "cpu_logit": 1.4291218519210815,
+          "saved_gpu_logit": 1.3945202827453613,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:train:13460",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 1697,
+          "token_count": 1699,
+          "mask_sum": 1426.8599853515625,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9900226593017578,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.00117684924043715,
+            0.9987851977348328,
+            7.899536313971112e-08,
+            3.6240242479834706e-05,
+            1.6591222902206937e-06
+          ],
+          "expert_standalone_logits": [
+            -1.9790503978729248,
+            -5.1653056144714355,
+            0.35284388065338135,
+            -1.770357608795166,
+            -0.9459075331687927
+          ],
+          "cpu_logit": -5.161425590515137,
+          "saved_gpu_logit": -5.132431507110596,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:13439",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 53,
+          "token_count": 55,
+          "mask_sum": 47.746395111083984,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9999935030937195,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.5805834531784058,
+            0.0023911537136882544,
+            0.09142047166824341,
+            0.32533764839172363,
+            0.0002672915579751134
+          ],
+          "expert_standalone_logits": [
+            -2.258713722229004,
+            -3.2697620391845703,
+            -0.13130314648151398,
+            -1.6889214515686035,
+            1.0807528495788574
+          ],
+          "cpu_logit": -1.8803750276565552,
+          "saved_gpu_logit": -1.8874248266220093,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:13485",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 20610,
+          "token_count": 20612,
+          "mask_sum": 17931.330078125,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9999978542327881,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0004958580830134451,
+            0.9994919300079346,
+            1.6899372567991122e-08,
+            1.1550146155059338e-05,
+            6.316732310551743e-07
+          ],
+          "expert_standalone_logits": [
+            -1.5731288194656372,
+            -5.472997188568115,
+            0.37268638610839844,
+            -1.5629801750183105,
+            -1.034400224685669
+          ],
+          "cpu_logit": -5.471015453338623,
+          "saved_gpu_logit": -5.446618556976318,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:13646",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 61,
+          "token_count": 63,
+          "mask_sum": 62.05063247680664,
+          "mask_over_095_count": 63,
+          "c_u_cosine": 0.9999999403953552,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.02177690714597702,
+            0.9747536182403564,
+            6.205276440596208e-05,
+            0.003187020542100072,
+            0.00022040840121917427
+          ],
+          "expert_standalone_logits": [
+            -0.869486391544342,
+            -3.617375612258911,
+            0.3333371877670288,
+            -0.8185913562774658,
+            -0.7513725161552429
+          ],
+          "cpu_logit": -3.547738790512085,
+          "saved_gpu_logit": -3.4037864208221436,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:test:4472",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 85,
+          "token_count": 87,
+          "mask_sum": 65.05426025390625,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.991592526435852,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.5800912976264954,
+            0.0108781848102808,
+            0.07631062716245651,
+            0.3311222493648529,
+            0.0015976412687450647
+          ],
+          "expert_standalone_logits": [
+            -2.1576147079467773,
+            -3.0237762928009033,
+            0.0236528217792511,
+            -1.5117099285125732,
+            0.9384464025497437
+          ],
+          "cpu_logit": -1.7817631959915161,
+          "saved_gpu_logit": -1.7864177227020264,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:val:4312",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 11454,
+          "token_count": 11456,
+          "mask_sum": 9941.34765625,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9998363852500916,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0005655923159793019,
+            0.9994196891784668,
+            2.2099074570292032e-08,
+            1.4080444998398889e-05,
+            7.629061542502313e-07
+          ],
+          "expert_standalone_logits": [
+            -1.5503811836242676,
+            -4.346899509429932,
+            0.33991947770118713,
+            -1.579118013381958,
+            -1.7970620393753052
+          ],
+          "cpu_logit": -4.345277786254883,
+          "saved_gpu_logit": -4.341886520385742,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:13487",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 41,
+          "token_count": 43,
+          "mask_sum": 39.10243606567383,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9999998807907104,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0009884544415399432,
+            0.9989808201789856,
+            6.47041034085305e-08,
+            2.9020582587691024e-05,
+            1.5988881614248385e-06
+          ],
+          "expert_standalone_logits": [
+            -1.1960742473602295,
+            -5.756889820098877,
+            0.3046550452709198,
+            -1.2278146743774414,
+            -2.256854295730591
+          ],
+          "cpu_logit": -5.752243518829346,
+          "saved_gpu_logit": -5.753802299499512,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:13249",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 1403,
+          "token_count": 1405,
+          "mask_sum": 1224.8885498046875,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 1.0000001192092896,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0005005905404686928,
+            0.9994869232177734,
+            1.728744258855386e-08,
+            1.1915897630387917e-05,
+            6.401151040336117e-07
+          ],
+          "expert_standalone_logits": [
+            -0.9701541662216187,
+            -5.751560688018799,
+            0.4623301327228546,
+            -1.0337573289871216,
+            -2.259305000305176
+          ],
+          "cpu_logit": -5.74910831451416,
+          "saved_gpu_logit": -5.749522686004639,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:test:4509",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 415,
+          "token_count": 417,
+          "mask_sum": 317.94854736328125,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 1.0,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.00023456165217794478,
+            5.827602944918908e-05,
+            0.00018005351012106985,
+            7.547270797658712e-05,
+            0.9994515776634216
+          ],
+          "expert_standalone_logits": [
+            0.20604552328586578,
+            0.5885697603225708,
+            -0.1209648922085762,
+            -0.12673045694828033,
+            2.7646615505218506
+          ],
+          "cpu_logit": 2.7631967067718506,
+          "saved_gpu_logit": 2.762209892272949,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:train:13258",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 423,
+          "token_count": 425,
+          "mask_sum": 363.8965759277344,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9999977350234985,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.000982588971965015,
+            0.9989848732948303,
+            5.967283556174152e-08,
+            3.107329393969849e-05,
+            1.3430646959022852e-06
+          ],
+          "expert_standalone_logits": [
+            -1.1560285091400146,
+            -5.543539524078369,
+            0.42182648181915283,
+            -1.2279555797576904,
+            -2.0834686756134033
+          ],
+          "cpu_logit": -5.539089202880859,
+          "saved_gpu_logit": -5.539495468139648,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:val:4331",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 950,
+          "token_count": 952,
+          "mask_sum": 829.3428955078125,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 1.0,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0004664402222260833,
+            0.9995222091674805,
+            1.4844084184062467e-08,
+            1.07312916952651e-05,
+            5.729173153667944e-07
+          ],
+          "expert_standalone_logits": [
+            -0.9694273471832275,
+            -5.780384063720703,
+            0.4725513458251953,
+            -1.0237458944320679,
+            -2.2756450176239014
+          ],
+          "cpu_logit": -5.7780866622924805,
+          "saved_gpu_logit": -5.777182102203369,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:13617",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 595,
+          "token_count": 597,
+          "mask_sum": 465.20947265625,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9999980926513672,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0024990432430058718,
+            0.000795128638856113,
+            0.0016922898357734084,
+            0.0009352175984531641,
+            0.9940782785415649
+          ],
+          "expert_standalone_logits": [
+            0.1419057548046112,
+            0.47720056772232056,
+            -0.0960303470492363,
+            -0.14304856956005096,
+            2.814793109893799
+          ],
+          "cpu_logit": 2.798562526702881,
+          "saved_gpu_logit": 2.79866623878479,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:test:4343",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 76,
+          "token_count": 78,
+          "mask_sum": 73.13066864013672,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9999999403953552,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0010666507296264172,
+            0.9988986253738403,
+            7.550791991661754e-08,
+            3.2739986636443064e-05,
+            1.7306870176980738e-06
+          ],
+          "expert_standalone_logits": [
+            -1.3128490447998047,
+            -5.906498432159424,
+            0.23099403083324432,
+            -1.3349688053131104,
+            -2.3225772380828857
+          ],
+          "cpu_logit": -5.9014410972595215,
+          "saved_gpu_logit": -5.901885032653809,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:val:4424",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 1280,
+          "token_count": 1282,
+          "mask_sum": 1023.0304565429688,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 1.0,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0007576061761938035,
+            0.00025702256243675947,
+            0.00046794855734333396,
+            0.00023327946837525815,
+            0.9982841610908508
+          ],
+          "expert_standalone_logits": [
+            0.19720244407653809,
+            0.5231800675392151,
+            -0.11479083448648453,
+            -0.13212080299854279,
+            2.8572604656219482
+          ],
+          "cpu_logit": 2.8525571823120117,
+          "saved_gpu_logit": 2.857611894607544,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:train:13251",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 4384,
+          "token_count": 4386,
+          "mask_sum": 3744.294677734375,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9956409931182861,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0009323240374214947,
+            0.9990394711494446,
+            5.666888469590958e-08,
+            2.6761123081087135e-05,
+            1.4411940583158867e-06
+          ],
+          "expert_standalone_logits": [
+            -1.7004151344299316,
+            -4.879147052764893,
+            0.3414754867553711,
+            -1.5949687957763672,
+            -0.7436654567718506
+          ],
+          "cpu_logit": -4.876089572906494,
+          "saved_gpu_logit": -4.8557448387146,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:13432",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 1621,
+          "token_count": 1623,
+          "mask_sum": 1332.5919189453125,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9999304413795471,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.008725035935640335,
+            0.0022992086596786976,
+            0.006030882243067026,
+            0.003817994147539139,
+            0.9791268706321716
+          ],
+          "expert_standalone_logits": [
+            -1.465956211090088,
+            -2.1363584995269775,
+            -0.13093672692775726,
+            -1.5361716747283936,
+            1.7721211910247803
+          ],
+          "cpu_logit": 1.7107741832733154,
+          "saved_gpu_logit": 1.7276391983032227,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:train:13520",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 1758,
+          "token_count": 1760,
+          "mask_sum": 1453.4248046875,
+          "mask_over_095_count": 498,
+          "c_u_cosine": 0.6068236827850342,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.3643670380115509,
+            0.15402740240097046,
+            0.15874183177947998,
+            0.2416626662015915,
+            0.08120106905698776
+          ],
+          "expert_standalone_logits": [
+            -1.7406933307647705,
+            -1.5714788436889648,
+            -0.06842508167028427,
+            -1.6651111841201782,
+            1.3406659364700317
+          ],
+          "cpu_logit": -1.18069589138031,
+          "saved_gpu_logit": -1.2070066928863525,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:13701",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 300,
+          "token_count": 302,
+          "mask_sum": 250.44921875,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 1.0,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.002524005016312003,
+            0.0008739414624869823,
+            0.0013689420884475112,
+            0.0008037094958126545,
+            0.9944294691085815
+          ],
+          "expert_standalone_logits": [
+            0.16470111906528473,
+            0.4759264588356018,
+            -0.09868685156106949,
+            -0.13979549705982208,
+            2.867631673812866
+          ],
+          "cpu_logit": 2.8522415161132812,
+          "saved_gpu_logit": 2.8566715717315674,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:test:4501",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 288,
+          "token_count": 290,
+          "mask_sum": 222.3923797607422,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 1.0,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0004765880003105849,
+            0.0001417512248735875,
+            0.0003376889508217573,
+            0.00015549230738542974,
+            0.9988885521888733
+          ],
+          "expert_standalone_logits": [
+            0.18892277777194977,
+            0.5312677621841431,
+            -0.1105348989367485,
+            -0.12252817302942276,
+            2.746513605117798
+          ],
+          "cpu_logit": 2.743569850921631,
+          "saved_gpu_logit": 2.744274377822876,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:test:4514",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 835,
+          "token_count": 837,
+          "mask_sum": 661.5121459960938,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9999998211860657,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0007294565439224243,
+            0.0002415842463960871,
+            0.00046206137631088495,
+            0.00022813786927144974,
+            0.9983386993408203
+          ],
+          "expert_standalone_logits": [
+            0.19594772160053253,
+            0.5216714143753052,
+            -0.11211729794740677,
+            -0.12992306053638458,
+            2.8325209617614746
+          ],
+          "cpu_logit": 2.8280029296875,
+          "saved_gpu_logit": 2.8252272605895996,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:train:13704",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 567,
+          "token_count": 569,
+          "mask_sum": 433.87457275390625,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.9918797612190247,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0026084051933139563,
+            0.0008321315399371088,
+            0.0018919819267466664,
+            0.0010496791219338775,
+            0.9936177730560303
+          ],
+          "expert_standalone_logits": [
+            0.10468295961618423,
+            0.3809020519256592,
+            -0.07393407076597214,
+            -0.22669972479343414,
+            2.481686592102051
+          ],
+          "cpu_logit": 2.466060161590576,
+          "saved_gpu_logit": 2.4573702812194824,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:test:4483",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 389,
+          "token_count": 391,
+          "mask_sum": 317.1435852050781,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 1.0,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.0011953806970268488,
+            0.0004105484113097191,
+            0.0007105498807504773,
+            0.000377976568415761,
+            0.9973055124282837
+          ],
+          "expert_standalone_logits": [
+            0.18623755872249603,
+            0.49923864006996155,
+            -0.10734190791845322,
+            -0.13303138315677643,
+            2.8525640964508057
+          ],
+          "cpu_logit": 2.8451788425445557,
+          "saved_gpu_logit": 2.8512041568756104,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:train:13268",
+          "source_domain": "politifact",
+          "label": 0,
+          "body_tokens": 7069,
+          "token_count": 7071,
+          "mask_sum": 5183.05908203125,
+          "mask_over_095_count": 1541,
+          "c_u_cosine": 0.7892748117446899,
+          "specific_prediction": "gossipcop",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.29681071639060974,
+            0.038754332810640335,
+            0.3108574151992798,
+            0.3036717176437378,
+            0.049905821681022644
+          ],
+          "expert_standalone_logits": [
+            -1.2113641500473022,
+            -1.2823314666748047,
+            0.10672583431005478,
+            -1.3735368251800537,
+            0.9103986620903015
+          ],
+          "cpu_logit": -0.7477352619171143,
+          "saved_gpu_logit": -0.7648178935050964,
+          "saved_gpu_decision": 0
+        },
+        {
+          "sample_id": "en3:released_v1:train:13707",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 1231,
+          "token_count": 1233,
+          "mask_sum": 1032.8585205078125,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.996527373790741,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.017009267583489418,
+            0.003926723729819059,
+            0.012574044987559319,
+            0.00863396655768156,
+            0.9578559994697571
+          ],
+          "expert_standalone_logits": [
+            -0.5317656993865967,
+            -0.3573787808418274,
+            -0.054195404052734375,
+            -0.7234616279602051,
+            2.003263473510742
+          ],
+          "cpu_logit": 1.9014619588851929,
+          "saved_gpu_logit": 1.920709490776062,
+          "saved_gpu_decision": 1
+        },
+        {
+          "sample_id": "en3:released_v1:train:13573",
+          "source_domain": "politifact",
+          "label": 1,
+          "body_tokens": 380,
+          "token_count": 382,
+          "mask_sum": 254.54669189453125,
+          "mask_over_095_count": 0,
+          "c_u_cosine": 0.8627849221229553,
+          "specific_prediction": "politifact",
+          "invariant_prediction": "politifact",
+          "gate": [
+            0.004793861415237188,
+            0.0016404121415689588,
+            0.00368889351375401,
+            0.00213330308906734,
+            0.9877434968948364
+          ],
+          "expert_standalone_logits": [
+            0.12880943715572357,
+            0.5233038663864136,
+            -0.09147883206605911,
+            -0.15676812827587128,
+            2.4139883518218994
+          ],
+          "cpu_logit": 2.3852055072784424,
+          "saved_gpu_logit": 2.3860208988189697,
+          "saved_gpu_decision": 1
+        }
+      ],
+      "stats": {
+        "per_domain": {
+          "gossipcop": {
+            "n": 32,
+            "domain_head_recall": {
+              "specific": 1,
+              "invariant": 0.40625
+            },
+            "mask_mean": 0.43984714352735926,
+            "mask_over_095_fraction": 0.2562047222967534,
+            "c_u_cosine": {
+              "mean": 0.6061649043112993,
+              "median": 0.6061778366565704,
+              "min": 0.26263102889060974,
+              "max": 0.9893210530281067
+            },
+            "router": {
+              "gate_mean": [
+                0.29411470679133844,
+                0.2748066232236821,
+                0.08634567456607145,
+                0.15981590319644923,
+                0.1849170876489552
+              ],
+              "top1_share": [
+                0.5,
+                0.28125,
+                0.0625,
+                0.0,
+                0.15625
+              ],
+              "largest_top1_share": 0.5,
+              "sample_entropy_nats": 0.8736176832341721,
+              "aggregate_entropy_nats": 1.5315639428248466,
+              "effective_experts": 4.625405037589307
+            }
+          },
+          "politifact": {
+            "n": 32,
+            "domain_head_recall": {
+              "specific": 0.84375,
+              "invariant": 0.96875
+            },
+            "mask_mean": 0.8373943501565878,
+            "mask_over_095_fraction": 0.04051128253652591,
+            "c_u_cosine": {
+              "mean": 0.9582167435437441,
+              "median": 0.999995619058609,
+              "min": 0.5639527440071106,
+              "max": 1.0000001192092896
+            },
+            "router": {
+              "gate_mean": [
+                0.06643251331115607,
+                0.4448796288339736,
+                0.030226474827422994,
+                0.04503294178269357,
+                0.4134284359719267
+              ],
+              "top1_share": [
+                0.09375,
+                0.4375,
+                0.03125,
+                0.0,
+                0.4375
+              ],
+              "largest_top1_share": 0.4375,
+              "sample_entropy_nats": 0.24119551140264145,
+              "aggregate_entropy_nats": 1.1510184780334163,
+              "effective_experts": 3.161411098342618
+            }
+          }
+        },
+        "domain_head_macro_accuracy": {
+          "specific": 0.921875,
+          "invariant": 0.6875
+        },
+        "domain_head_uniform_reference": 0.5,
+        "mask_mean": 0.7087907251540698,
+        "mask_over_095_fraction": 0.11028653885796742,
+        "c_u_cosine": {
+          "mean": 0.7821908239275217,
+          "median": 0.8788091540336609,
+          "min": 0.26263102889060974,
+          "max": 1.0000001192092896
+        },
+        "router": {
+          "gate_mean": [
+            0.18027361005124726,
+            0.35984312602882784,
+            0.05828607469674722,
+            0.1024244224895714,
+            0.29917276181044095
+          ],
+          "top1_share": [
+            0.296875,
+            0.359375,
+            0.046875,
+            0.0,
+            0.296875
+          ],
+          "largest_top1_share": 0.359375,
+          "sample_entropy_nats": 0.5574065973184068,
+          "aggregate_entropy_nats": 1.4367313172270115,
+          "effective_experts": 4.2069222243055036
+        },
+        "shared_classifier_on_individual_expert_outputs": {
+          "0-1": {
+            "logit_pearson": 0.7343009514486017,
+            "decision_agreement": 0.984375
+          },
+          "0-2": {
+            "logit_pearson": -0.435281392277359,
+            "decision_agreement": 0.46875
+          },
+          "0-3": {
+            "logit_pearson": 0.9283955771754199,
+            "decision_agreement": 0.8125
+          },
+          "0-4": {
+            "logit_pearson": 0.5307222857729481,
+            "decision_agreement": 0.59375
+          },
+          "1-2": {
+            "logit_pearson": -0.6167591057942591,
+            "decision_agreement": 0.484375
+          },
+          "1-3": {
+            "logit_pearson": 0.7479703655702301,
+            "decision_agreement": 0.796875
+          },
+          "1-4": {
+            "logit_pearson": 0.9207968225945551,
+            "decision_agreement": 0.609375
+          },
+          "2-3": {
+            "logit_pearson": -0.19548081068109838,
+            "decision_agreement": 0.65625
+          },
+          "2-4": {
+            "logit_pearson": -0.6682082361163953,
+            "decision_agreement": 0.21875
+          },
+          "3-4": {
+            "logit_pearson": 0.5396277210568649,
+            "decision_agreement": 0.40625
+          }
+        },
+        "max_absolute_mixture_logit_reconstruction_error": 7.876217127389396e-07,
+        "saved_gpu_vs_cpu": {
+          "absolute_logit_difference": {
+            "mean": 0.01426242315210402,
+            "median": 0.007440090179443359,
+            "min": 0.00010371208190917969,
+            "max": 0.1439523696899414
+          },
+          "decision_agreement": 1,
+          "decision_flips": []
+        }
+      },
+      "counterfactual_replay": {
+        "alpha_max": 0.2,
+        "donor_seed": 20261116,
+        "alpha_seed": 20261117,
+        "reduction": "arithmetic mean over two source-domain-balanced batches of 32 documents",
+        "means": {
+          "perturb_relative": 0.0452357679605484,
+          "route": 6.702423161186744e-05,
+          "prediction": 4.0818956222210545e-05,
+          "prediction_delta": 0.0030991408275440335,
+          "donor_ratio": 1.0,
+          "cls": 0.2564823031425476
+        },
+        "batches": [
+          {
+            "ids": [
+              "en3:released_v1:train:10165",
+              "en3:released_v1:train:13273",
+              "en3:released_v1:val:677",
+              "en3:released_v1:val:4341",
+              "en3:released_v1:train:10224",
+              "en3:released_v1:val:4362",
+              "en3:released_v1:train:6717",
+              "en3:released_v1:train:13696",
+              "en3:released_v1:train:2261",
+              "en3:released_v1:test:4368",
+              "en3:released_v1:val:2558",
+              "en3:released_v1:train:13254",
+              "en3:released_v1:val:4183",
+              "en3:released_v1:train:13612",
+              "en3:released_v1:train:12832",
+              "en3:released_v1:train:13460",
+              "en3:released_v1:train:410",
+              "en3:released_v1:train:13439",
+              "en3:released_v1:train:6995",
+              "en3:released_v1:train:13485",
+              "en3:released_v1:train:125",
+              "en3:released_v1:train:13646",
+              "en3:released_v1:train:5475",
+              "en3:released_v1:test:4472",
+              "en3:released_v1:test:1221",
+              "en3:released_v1:val:4312",
+              "en3:released_v1:train:4145",
+              "en3:released_v1:train:13487",
+              "en3:released_v1:test:72",
+              "en3:released_v1:train:13249",
+              "en3:released_v1:train:784",
+              "en3:released_v1:test:4509"
+            ],
+            "stat": {
+              "cls": 0.3007274568080902,
+              "domain_specific": 2.031499147415161,
+              "domain_adv": 0.588159441947937,
+              "prediction_delta": 0.0021553265396505594,
+              "route": 2.7694350137608126e-05,
+              "prediction": 1.6578074792050757e-05,
+              "specialization": -0.8653072714805603,
+              "donor_ratio": 1.0,
+              "perturb_relative": 0.04910759627819061,
+              "mask_mean": 0.7108270525932312,
+              "mask_quantiles": [
+                0.027880996465682983,
+                0.8702889680862427,
+                0.8926569819450378
+              ],
+              "expert_mean": [
+                0.1992652714252472,
+                0.385317325592041,
+                0.0753786563873291,
+                0.12491235136985779,
+                0.21512636542320251
+              ],
+              "sample_entropy": 0.6088584065437317,
+              "batch_entropy": 1.474165678024292,
+              "weighted_domain_specific": 0.2031499147415161,
+              "weighted_domain_adv": 0.05881594493985176,
+              "weighted_route": 2.7694350137608126e-05,
+              "weighted_prediction": 1.6578074792050757e-05,
+              "weighted_specialization": -0.008653072640299797,
+              "total": 0.5540845990180969
+            }
+          },
+          {
+            "ids": [
+              "en3:released_v1:test:1102",
+              "en3:released_v1:train:13258",
+              "en3:released_v1:train:9536",
+              "en3:released_v1:val:4331",
+              "en3:released_v1:train:4399",
+              "en3:released_v1:train:13617",
+              "en3:released_v1:train:4075",
+              "en3:released_v1:test:4343",
+              "en3:released_v1:train:6562",
+              "en3:released_v1:val:4424",
+              "en3:released_v1:train:5472",
+              "en3:released_v1:train:13251",
+              "en3:released_v1:train:1420",
+              "en3:released_v1:train:13432",
+              "en3:released_v1:train:4082",
+              "en3:released_v1:train:13520",
+              "en3:released_v1:val:532",
+              "en3:released_v1:train:13701",
+              "en3:released_v1:train:10832",
+              "en3:released_v1:test:4501",
+              "en3:released_v1:train:5221",
+              "en3:released_v1:test:4514",
+              "en3:released_v1:train:4398",
+              "en3:released_v1:train:13704",
+              "en3:released_v1:train:2845",
+              "en3:released_v1:test:4483",
+              "en3:released_v1:train:5181",
+              "en3:released_v1:train:13268",
+              "en3:released_v1:train:1322",
+              "en3:released_v1:train:13707",
+              "en3:released_v1:train:5103",
+              "en3:released_v1:train:13573"
+            ],
+            "stat": {
+              "cls": 0.212237149477005,
+              "domain_specific": 0.38404813408851624,
+              "domain_adv": 0.6163133978843689,
+              "prediction_delta": 0.004042955115437508,
+              "route": 0.00010635411308612674,
+              "prediction": 6.505983765237033e-05,
+              "specialization": -0.8555361032485962,
+              "donor_ratio": 1.0,
+              "perturb_relative": 0.04136393964290619,
+              "mask_mean": 0.7053362131118774,
+              "mask_quantiles": [
+                0.03163360431790352,
+                0.8314176201820374,
+                0.9910433292388916
+              ],
+              "expert_mean": [
+                0.16128194332122803,
+                0.33436888456344604,
+                0.04119349271059036,
+                0.07993648201227188,
+                0.3832191824913025
+              ],
+              "sample_entropy": 0.5059547424316406,
+              "batch_entropy": 1.3614908456802368,
+              "weighted_domain_specific": 0.03840481489896774,
+              "weighted_domain_adv": 0.06163134053349495,
+              "weighted_route": 0.00010635411308612674,
+              "weighted_prediction": 6.505983765237033e-05,
+              "weighted_specialization": -0.008555361069738865,
+              "total": 0.3038893938064575
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

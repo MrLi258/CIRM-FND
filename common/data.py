@@ -1,6 +1,7 @@
 import torch, random, hashlib, json, time, numpy as np, psutil
 import shutil
 from common.io import ROOT, sha, read_json, write_json, rows
+from common.runtime_locks import serialized
 
 
 def split_path(cfg):
@@ -49,6 +50,7 @@ def encoder_identity(cfg):
     return lock
 
 
+@serialized("feature_cache")
 def get_features(cfg, rr, device):
     """式 (2)：frozen eval encoder → Token H；按文本/encoder/长度寻址共享 FP16 缓存。"""
     from transformers import AutoTokenizer, AutoModel

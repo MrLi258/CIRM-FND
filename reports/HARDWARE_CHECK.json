@@ -5,7 +5,7 @@
   "torch_cuda": "12.8",
   "cudnn": 90701,
   "ram_total_gib": 31.114261627197266,
-  "disk_free_gib": 86.82673645019531,
+  "disk_free_gib": 83.45682525634766,
   "driver": "610.88",
   "device": "cuda:0",
   "gpu": "NVIDIA GeForce RTX 5060 Ti",
@@ -30,17 +30,17 @@
   "probes": {
     "fp32": {
       "losses": [
-        8.712430000305176,
-        9.444103240966797
+        9.8861083984375,
+        9.812821388244629
       ],
-      "parameter_max_delta": 0.002004072070121765,
+      "parameter_max_delta": 0.0020040571689605713,
       "passed": true,
       "grad_scaler_initial_scale": null
     },
     "bf16": {
       "losses": [
-        9.55846118927002,
-        8.684186935424805
+        8.64148998260498,
+        9.617469787597656
       ],
       "parameter_max_delta": 0.002004072070121765,
       "passed": true,
@@ -48,10 +48,10 @@
     },
     "fp16": {
       "losses": [
-        9.11563491821289,
-        7.353752136230469
+        10.397663116455078,
+        8.467246055603027
       ],
-      "parameter_max_delta": 0.002004086971282959,
+      "parameter_max_delta": 0.0020042210817337036,
       "passed": true,
       "grad_scaler_initial_scale": 256
     }

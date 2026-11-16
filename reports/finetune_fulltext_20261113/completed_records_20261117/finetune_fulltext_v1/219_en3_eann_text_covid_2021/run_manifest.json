@@ -1,0 +1,94 @@
+{
+  "identity": {
+    "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+    "config_sha256": "833259d1b03dfd32e4558ab379321d0fe57b1a9a8edeb894b3ef66ffc6338900",
+    "split": {
+      "manifest.json": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8",
+      "source_domain_mapping.json": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+      "source_train.ids": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+      "source_train.jsonl": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+      "source_val.ids": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+      "source_val.jsonl": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+      "target_test.ids": "561c256f00e41be59881a97c7133ab0eaa9cc79f9d63c8f49cf33aeaa87c4e5a",
+      "target_test.jsonl": "bc52fee5cb62e7e3aa8e1f4e57383336ac0619cb788436800e0e81c5a7d5c71c"
+    },
+    "encoder": {
+      "repo": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "path": "pretrained\\en",
+      "assets": {
+        "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+        "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+      }
+    },
+    "run_id": "219_en3_eann_text_covid_2021",
+    "execution_profile": "finetune_fulltext_baseline_autotuned_v1",
+    "effective_config_sha256": "5e65232f030157472a5a9461ddee1c92718390f5d13684944a7ccf92ec383a5b"
+  },
+  "cfg": {
+    "dataset": "en3",
+    "protocol": "en3_m3fend_lodo_v1",
+    "target_domain": "covid",
+    "profile": "finetune_fulltext_baseline_autotuned_v1",
+    "run_stage": "formal",
+    "hardware_profile": "local_rtx5060ti_16gb",
+    "seed": 2021,
+    "split_seed": 2021,
+    "device": "auto",
+    "max_length": null,
+    "num_domains": 2,
+    "h": 768,
+    "batch_size": 64,
+    "compute_dtype": "encoder_bfloat16_head_float32",
+    "cache_storage_dtype": null,
+    "cache_mode": "online",
+    "num_workers": 0,
+    "gradient_accumulation_steps": 1,
+    "steps": null,
+    "max_train_samples": null,
+    "max_val_samples": null,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "alpha_max": 0.2,
+    "loss": {
+      "domain_specific": 0.1,
+      "domain_adv": 0.1,
+      "route": 1.0,
+      "prediction": 1.0,
+      "specialization": 0.01
+    },
+    "warmup_steps": 0,
+    "ramp_steps": 0,
+    "paper_result_reproduced": false,
+    "model_id": "eann_text",
+    "implementation_variant": "source_only_text_adaptation",
+    "epochs": 20,
+    "patience": 5,
+    "warmup_epochs": 1,
+    "ramp_epochs": 2,
+    "campaign_id": "finetune_fulltext_20261113",
+    "campaign_job_id": "219_en3_eann_text_covid_2021",
+    "encoder_lr": 2e-05,
+    "encoder_token_budget": 2048,
+    "encoder_windowing": "nonoverlap_full_document_v1"
+  },
+  "pair": [
+    {
+      "campaign": "baselines_full_20261110",
+      "job": "219_en3_eann_text_covid_2021",
+      "variant": "eann_text",
+      "config": "reports/baselines_full_20261110/configs/219_en3_eann_text_covid_2021.yaml",
+      "config_sha256": "98d54269827a2bdf80b111620ce1f70de456f016e16a67aace17e4acec6411cd",
+      "archived_config_sha256": "98d54269827a2bdf80b111620ce1f70de456f016e16a67aace17e4acec6411cd",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.7473190348525469,
+      "macro_f1": 0.6641400823492234
+    }
+  ]
+}

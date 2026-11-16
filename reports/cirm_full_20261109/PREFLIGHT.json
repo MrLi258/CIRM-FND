@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "environment_report": "reports\\cirm_full_20261109\\environment.json",
+  "cuda_update_probes_passed": true,
+  "protocol_manifests_checked": 14,
+  "existing_relevant_tests": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_protocol.py tests/test_cirm_mechanisms.py tests/test_checkpoint_contract.py tests/test_formal_queue.py -q",
+    "passed": 13,
+    "seconds": 6.6
+  },
+  "campaign_tests": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_cirm_campaign.py -q",
+    "passed": 5,
+    "seconds": 2.99,
+    "log": "reports/cirm_full_20261109/campaign_tests_lzma.log"
+  },
+  "training_code_unchanged": true,
+  "original_files_preserved": true,
+  "source_hash": "6cd2899567ab780fb4d3534790ab5999babaf87077403879cf00ded55827456f",
+  "visible_powershell_pid": 41576,
+  "chat_independent_launch": true,
+  "support_script_hashes": {
+    "scripts\\run_cirm_campaign.py": "76b120d868c26dd026358bb8803d0447fb27b7570ff8695881136c41ac190983",
+    "scripts\\report_cirm_campaign.py": "eac7b0da4ca41b6febb30ac5572243766bb2f7044966a0f15aeb34d2f940f7bb",
+    "scripts\\start_cirm_full.ps1": "9d56fd363fc2da8bda8ab0c42698ead3a7383f203e31456ff9da497e1a341ea1",
+    "START_CIRM_FULL.cmd": "41fe82113222860902ade8aac86649e13184a62e4feca5322cd7860f13edc219"
+  },
+  "total_relevant_tests": 18,
+  "initial_support_script_hashes": {
+    "scripts\\run_cirm_campaign.py": "ee1f393e48842a082a144d383bbcc55574d4a68ab5d4fd923c360ae800107280",
+    "scripts\\report_cirm_campaign.py": "d99c090cf1a4f876ddd6efe81de13c5d24c35aed48f314b66b39902ac5e50e84",
+    "scripts\\start_cirm_full.ps1": "9d56fd363fc2da8bda8ab0c42698ead3a7383f203e31456ff9da497e1a341ea1",
+    "START_CIRM_FULL.cmd": "41fe82113222860902ade8aac86649e13184a62e4feca5322cd7860f13edc219"
+  },
+  "training_source_still_unchanged": true,
+  "completed_run_boundary_restart": true
+}

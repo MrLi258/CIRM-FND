@@ -1,0 +1,98 @@
+{
+  "job": "001_weibo21_cirm_fnd_disasters_2022",
+  "profile": "finetune_fulltext_v1",
+  "dataset": "weibo21",
+  "protocol": "weibo21_lodo_v1",
+  "target": "disasters",
+  "seed": 2022,
+  "model": "cirm_fnd",
+  "ablation": null,
+  "training": {
+    "identity": {
+      "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+      "config_sha256": "9dcc1cf096858c3739512199f73b84e5e34061486172b9cccc99937d5d41dc25",
+      "split": {
+        "manifest.json": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792",
+        "source_domain_mapping.json": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+        "source_train.ids": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+        "source_train.jsonl": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+        "source_val.ids": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+        "source_val.jsonl": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+        "target_test.ids": "ad978f999757da2cac5e8439739b18927ff8936bb97585c8937385149bdbf15d",
+        "target_test.jsonl": "b977143a89b65ed89a84a76224a84a58ea83a7b3df7e88a33450e147f2b567b2"
+      },
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "run_id": "001_weibo21_cirm_fnd_disasters_2022"
+    },
+    "stages": [
+      "joint"
+    ],
+    "steps": 2600,
+    "encoder_max_abs_update": 0.00573374330997467,
+    "selected_encoder_max_abs_update": 0.004297944251447916,
+    "selected_step": 1600,
+    "elapsed_seconds": 898.3780342999962,
+    "peak_allocated_gib": 2.7000012397766113,
+    "peak_reserved_gib": 2.86328125,
+    "lineage": []
+  },
+  "reload_delta": 0.0,
+  "best_sha256": "d169143db96c4782dc81b95b479f1d48eec1cddf3504bff744a5a3f53d71cb98",
+  "retain_best": false,
+  "target_metrics": {
+    "n": 749,
+    "accuracy": 0.842456608811749,
+    "macro_f1": 0.7947849911767437,
+    "domain_macro_f1": 0.7947849911767437,
+    "per_domain_macro_f1": {
+      "disasters": 0.7947849911767437
+    },
+    "precision": [
+      0.6490384615384616,
+      0.9168207024029574
+    ],
+    "recall": [
+      0.75,
+      0.8717047451669596
+    ],
+    "f1": [
+      0.6958762886597938,
+      0.8936936936936937
+    ],
+    "bce": 0.9545867434846489,
+    "auroc": 0.8998242530755711
+  },
+  "target_token_coverage": {
+    "n": 749,
+    "tokens": 68910,
+    "longest": 443,
+    "over_window": 0,
+    "truncated": 0
+  },
+  "paired_frozen_runs": [
+    {
+      "campaign": "cirm_full_20261109",
+      "job": "001_weibo21_cirm_fnd_disasters_2022",
+      "variant": "cirm_fnd",
+      "config": "reports/cirm_full_20261109/configs/001_weibo21_cirm_fnd_disasters_2022.yaml",
+      "config_sha256": "8cbe6085cd58768c19d435b3c532b4e3291d99f16d837b10940e2bbab1c3f055",
+      "archived_config_sha256": "8cbe6085cd58768c19d435b3c532b4e3291d99f16d837b10940e2bbab1c3f055",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.8277703604806409,
+      "macro_f1": 0.7869047697814595
+    }
+  ]
+}

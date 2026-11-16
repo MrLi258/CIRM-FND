@@ -14,6 +14,7 @@ from common.data import (
 from common.objectives import objective
 from common.metrics import metrics
 from common.checkpoint import save, restore_rng
+from common.runtime_locks import serialized
 
 
 def seed_all(seed):
@@ -161,6 +162,7 @@ def train_step(model, opt, data, indices, device, cfg, donor, alpha, scale=1.0):
     return stats
 
 
+@serialized("resource_calibration")
 def calibrate(cfg, data, device):
     """真实源特征上临时模型完整运行 3 步；记录身份/显存/内存/时间，不改变正式初始化。"""
     keycfg = {

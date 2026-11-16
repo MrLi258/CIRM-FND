@@ -1,0 +1,16 @@
+Some weights of RobertaModel were not initialized from the model checkpoint at C:\Users\ljt\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\FNDReference\20261112\pretrained\en and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+ENCODE 0 / 5140
+ENCODE 512 / 5140
+ENCODE 1024 / 5140
+ENCODE 1536 / 5140
+ENCODE 2048 / 5140
+ENCODE 2560 / 5140
+ENCODE 3072 / 5140
+ENCODE 3584 / 5140
+ENCODE 4096 / 5140
+ENCODE 4608 / 5140
+ENCODE 5120 / 5140
+Some weights of RobertaModel were not initialized from the model checkpoint at C:\Users\ljt\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\FNDReference\20261112\pretrained\en and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+{'n': 5674, 'accuracy': 0.8766302432146634, 'macro_f1': 0.8307579290408793, 'domain_macro_f1': 0.8678926366953995, 'per_domain_macro_f1': {'covid': 0.9457607581967213, 'gossipcop': 0.7969899995715964, 'politifact': 0.8609271523178808}, 'precision': [0.9305164319248826, 0.7142857142857143], 'recall': [0.9075091575091575, 0.7733537519142419], 'f1': [0.9188687992582291, 0.7426470588235294], 'bce': 0.4629301878293797, 'auroc': 0.9260036798321638}

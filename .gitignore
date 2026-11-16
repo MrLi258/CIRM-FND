@@ -7,9 +7,20 @@ third_party/
 __pycache__/
 .pytest_cache/
 *.pyc
+tools/model-atlas/node_modules/
+tools/model-atlas/test-results/
 
 # Local credentials (keep shareable templates)
 .env
 .env.*
 !.env.example
 !.env.template
+
+# Ephemeral test workspaces and process coordination (retain experiment reports)
+reports/**/pytest_tmp*/
+reports/**/runner.lock.json
+reports/**/active_process.json
+reports/**/launcher.json
+reports/**/resources_latest.json
+reports/**/supervisor.json
+reports/**/visible_console*.json

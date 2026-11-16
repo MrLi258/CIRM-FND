@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "method": "same-batch same-precision feature check",
+  "real_pretrained_loaded": true,
+  "encoder_eval": true,
+  "encoder_frozen": true,
+  "cache_dtype": "float16",
+  "extraction_batch_size": 16,
+  "exact_features": true,
+  "exact_mask": true,
+  "max_feature_delta": 0.0,
+  "max_logit_delta": 0.0,
+  "tolerance": 1e-06,
+  "sample_ids": [
+    "weibo21:released_v1:test:100",
+    "weibo21:released_v1:test:101",
+    "weibo21:released_v1:test:102",
+    "weibo21:released_v1:test:103",
+    "weibo21:released_v1:test:105",
+    "weibo21:released_v1:test:106",
+    "weibo21:released_v1:test:107",
+    "weibo21:released_v1:test:108"
+  ]
+}

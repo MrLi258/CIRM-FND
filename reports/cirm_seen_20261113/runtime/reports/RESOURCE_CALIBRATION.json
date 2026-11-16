@@ -1,0 +1,308 @@
+{
+  "3c5e8fc105f43dfbd697059112890060d57f6d41bc5dc5fd1618956bdd7147a1": {
+    "key": "3c5e8fc105f43dfbd697059112890060d57f6d41bc5dc5fd1618956bdd7147a1",
+    "config": {
+      "model_id": "cirm_fnd",
+      "implementation_variant": "proposed_v1",
+      "dataset": "weibo21",
+      "num_domains": 9,
+      "profile": "upstream_compat_v1",
+      "run_stage": "formal",
+      "batch_size": 32,
+      "max_length": 170,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_specific": 0.1,
+        "domain_adv": 0.1,
+        "route": 1.0,
+        "prediction": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "37646a63e11553a167f38acc9fcb67fdd7257d838b12f869e3e9eefebc6e18f2",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "split_manifest_hash": "67807dd8ef9a5cefa5b8d9622807e49f18d3e3546ca01ae828aa031bc2afe6ae",
+      "source_ids_hash": "5bfddfac09ced52a473fb386a052d45d3ca8a0cba2f234ed00d1b334c2b43bbb"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.4298230000034285,
+    "peak_allocated_gib": 0.5345292091369629,
+    "peak_reserved_gib": 0.580078125,
+    "free_vram_gib": 14.189453125,
+    "ram_gib": 1.8910484313964844,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6859942674636841,
+        "domain_specific": 2.1947619915008545,
+        "domain_adv": 2.2018134593963623,
+        "prediction_delta": 0.001066376455128193,
+        "route": 1.0616955705700093e-06,
+        "prediction": 8.478751283291786e-07,
+        "specialization": -0.00037980079650878906,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04574134200811386,
+        "mask_mean": 0.5685879588127136,
+        "mask_quantiles": [
+          0.5016683340072632,
+          0.5696182250976562,
+          0.6335790157318115
+        ],
+        "expert_mean": [
+          0.18004101514816284,
+          0.19303610920906067,
+          0.22646558284759521,
+          0.17437900602817535,
+          0.22607830166816711
+        ],
+        "sample_entropy": 1.602879285812378,
+        "batch_entropy": 1.6032590866088867,
+        "weighted_domain_specific": 0.21947620809078217,
+        "weighted_domain_adv": 0.22018134593963623,
+        "weighted_route": 1.0616955705700093e-06,
+        "weighted_prediction": 8.478751283291786e-07,
+        "weighted_specialization": -3.7980078104737913e-06,
+        "total": 1.1256499290466309,
+        "gradient_norm": 1.1262035369873047
+      },
+      {
+        "cls": 0.7690412402153015,
+        "domain_specific": 2.196603536605835,
+        "domain_adv": 2.2018301486968994,
+        "prediction_delta": 0.004620170220732689,
+        "route": 1.6478327324875863e-06,
+        "prediction": 1.5001123756519519e-05,
+        "specialization": -0.00035691261291503906,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04350714758038521,
+        "mask_mean": 0.5905447602272034,
+        "mask_quantiles": [
+          0.5188602805137634,
+          0.5936952829360962,
+          0.6569314002990723
+        ],
+        "expert_mean": [
+          0.17659848928451538,
+          0.20033353567123413,
+          0.22667482495307922,
+          0.16526132822036743,
+          0.23113179206848145
+        ],
+        "sample_entropy": 1.600435495376587,
+        "batch_entropy": 1.600792407989502,
+        "weighted_domain_specific": 0.21966035664081573,
+        "weighted_domain_adv": 0.22018301486968994,
+        "weighted_route": 1.6478327324875863e-06,
+        "weighted_prediction": 1.5001123756519519e-05,
+        "weighted_specialization": -3.5691259654413443e-06,
+        "total": 1.2088977098464966,
+        "gradient_norm": 2.0727550983428955
+      },
+      {
+        "cls": 0.6668804883956909,
+        "domain_specific": 2.192976713180542,
+        "domain_adv": 2.1843369007110596,
+        "prediction_delta": 0.004567621275782585,
+        "route": 1.3618399634651723e-06,
+        "prediction": 1.4504275895887986e-05,
+        "specialization": -0.0003020763397216797,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.04552886635065079,
+        "mask_mean": 0.5676052570343018,
+        "mask_quantiles": [
+          0.49206867814064026,
+          0.571099042892456,
+          0.6380762457847595
+        ],
+        "expert_mean": [
+          0.17935678362846375,
+          0.1984620839357376,
+          0.2313944548368454,
+          0.16607317328453064,
+          0.2247135192155838
+        ],
+        "sample_entropy": 1.6011583805084229,
+        "batch_entropy": 1.6014604568481445,
+        "weighted_domain_specific": 0.21929767727851868,
+        "weighted_domain_adv": 0.2184336930513382,
+        "weighted_route": 1.3618399634651723e-06,
+        "weighted_prediction": 1.4504275895887986e-05,
+        "weighted_specialization": -3.020763415406691e-06,
+        "total": 1.1046247482299805,
+        "gradient_norm": 0.914642333984375
+      }
+    ]
+  },
+  "02a0a52cf6256d9517c9070fc13d56672474238d53c8f31e585dba059b5f29fb": {
+    "key": "02a0a52cf6256d9517c9070fc13d56672474238d53c8f31e585dba059b5f29fb",
+    "config": {
+      "model_id": "cirm_fnd",
+      "implementation_variant": "proposed_v1",
+      "dataset": "en3",
+      "num_domains": 3,
+      "profile": "upstream_compat_v1",
+      "run_stage": "formal",
+      "batch_size": 32,
+      "max_length": 170,
+      "compute_dtype": "float32",
+      "cache_mode": "frozen_token",
+      "h": 768,
+      "loss": {
+        "domain_specific": 0.1,
+        "domain_adv": 0.1,
+        "route": 1.0,
+        "prediction": 1.0,
+        "specialization": 0.01
+      },
+      "ablation": null,
+      "torch": "2.7.1+cu128",
+      "gpu": "cuda:0",
+      "code_hash": "37646a63e11553a167f38acc9fcb67fdd7257d838b12f869e3e9eefebc6e18f2",
+      "encoder": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      },
+      "split_manifest_hash": "4d2d67b03d490bfcb3da5ff4650bd7c3bf3a856077f93f31ace07ed3ca5c7375",
+      "source_ids_hash": "f12663b72da42598e911bcafb8254b41cbf9b229576aab66098327e40b5415c7"
+    },
+    "steps": 3,
+    "seconds_per_step": 0.42877523333299905,
+    "peak_allocated_gib": 0.5345101356506348,
+    "peak_reserved_gib": 0.580078125,
+    "free_vram_gib": 14.189453125,
+    "ram_gib": 2.2380027770996094,
+    "passed": true,
+    "batch_size": 32,
+    "compute_dtype": "float32",
+    "cache_mode": "frozen_token",
+    "logs": [
+      {
+        "cls": 0.6874229311943054,
+        "domain_specific": 1.1043165922164917,
+        "domain_adv": 1.0965722799301147,
+        "prediction_delta": 0.0005483804270625114,
+        "route": 4.1097493408415176e-08,
+        "prediction": 2.2463497373337304e-07,
+        "specialization": -3.731250762939453e-05,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.034151341766119,
+        "mask_mean": 0.5713591575622559,
+        "mask_quantiles": [
+          0.5435765385627747,
+          0.5714510679244995,
+          0.5981972813606262
+        ],
+        "expert_mean": [
+          0.20383834838867188,
+          0.19141897559165955,
+          0.20099705457687378,
+          0.18858346343040466,
+          0.21516218781471252
+        ],
+        "sample_entropy": 1.6082818508148193,
+        "batch_entropy": 1.6083191633224487,
+        "weighted_domain_specific": 0.11043166369199753,
+        "weighted_domain_adv": 0.10965722799301147,
+        "weighted_route": 4.1097493408415176e-08,
+        "weighted_prediction": 2.2463497373337304e-07,
+        "weighted_specialization": -3.731250615146564e-07,
+        "total": 0.9075117707252502,
+        "gradient_norm": 0.7926447987556458
+      },
+      {
+        "cls": 0.6254109144210815,
+        "domain_specific": 1.0966731309890747,
+        "domain_adv": 1.0950669050216675,
+        "prediction_delta": 0.0026163430884480476,
+        "route": 7.709434157732176e-08,
+        "prediction": 4.543484010355314e-06,
+        "specialization": -4.100799560546875e-05,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.03622063249349594,
+        "mask_mean": 0.5865075588226318,
+        "mask_quantiles": [
+          0.5573233366012573,
+          0.5864129066467285,
+          0.615519642829895
+        ],
+        "expert_mean": [
+          0.202866330742836,
+          0.18853887915611267,
+          0.20127080380916595,
+          0.1893787682056427,
+          0.21794521808624268
+        ],
+        "sample_entropy": 1.6079683303833008,
+        "batch_entropy": 1.6080093383789062,
+        "weighted_domain_specific": 0.10966731607913971,
+        "weighted_domain_adv": 0.10950668901205063,
+        "weighted_route": 7.709434157732176e-08,
+        "weighted_prediction": 4.543484010355314e-06,
+        "weighted_specialization": -4.1007993445418833e-07,
+        "total": 0.8445890545845032,
+        "gradient_norm": 1.0765036344528198
+      },
+      {
+        "cls": 0.541016697883606,
+        "domain_specific": 1.0969829559326172,
+        "domain_adv": 1.093989610671997,
+        "prediction_delta": 0.004511907696723938,
+        "route": 1.1400253185911424e-07,
+        "prediction": 1.3727355508308392e-05,
+        "specialization": -3.5762786865234375e-05,
+        "donor_ratio": 1.0,
+        "perturb_relative": 0.033441588282585144,
+        "mask_mean": 0.6039475202560425,
+        "mask_quantiles": [
+          0.5721051692962646,
+          0.6038234233856201,
+          0.6362251043319702
+        ],
+        "expert_mean": [
+          0.20174549520015717,
+          0.18483051657676697,
+          0.20156842470169067,
+          0.1898985207080841,
+          0.22195707261562347
+        ],
+        "sample_entropy": 1.607375144958496,
+        "batch_entropy": 1.6074109077453613,
+        "weighted_domain_specific": 0.10969829559326172,
+        "weighted_domain_adv": 0.10939896106719971,
+        "weighted_route": 1.1400253185911424e-07,
+        "weighted_prediction": 1.3727355508308392e-05,
+        "weighted_specialization": -3.5762786865234375e-07,
+        "total": 0.7601274251937866,
+        "gradient_norm": 1.2209606170654297
+      }
+    ]
+  }
+}

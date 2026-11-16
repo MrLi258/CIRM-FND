@@ -1,0 +1,60 @@
+{
+  "dataset": "en3",
+  "batch": 256,
+  "job": "028_en3_cirm_fnd_covid_2022",
+  "checkpoint_sha256": "5a27627fa3cb6817792f52a1a1ad373c241224fac44927ca1ddb1dffccefa1d3",
+  "checkpoint_step": 1020,
+  "epoch_steps": 64,
+  "estimated_train_seconds": 1267.3931471442706,
+  "estimated_val_seconds": 35.17457226563844,
+  "estimated_epoch_seconds": 1302.5677194099092,
+  "train_token_rate": 19405.01208739939,
+  "ordinary_docs_per_second": 12.49225620408902,
+  "stress_tokens_per_second": 19555.12442004242,
+  "peak_allocated_gib": 9.595662593841553,
+  "peak_reserved_gib": 9.625,
+  "stress": {
+    "kind": "stress",
+    "seconds": 28.566629799985094,
+    "tokens": 558624,
+    "documents": 256,
+    "longest": 43413,
+    "loss": 0.15805092453956604
+  },
+  "encoder_max_abs_update": 0.00010865926742553711,
+  "times": [
+    {
+      "kind": "ordinary",
+      "seconds": 18.64340070000617,
+      "tokens": 361522,
+      "documents": 256,
+      "longest": 20933,
+      "loss": 0.20670637488365173
+    },
+    {
+      "kind": "ordinary",
+      "seconds": 20.17153479999979,
+      "tokens": 388654,
+      "documents": 256,
+      "longest": 43413,
+      "loss": 0.17018161714076996
+    },
+    {
+      "kind": "ordinary",
+      "seconds": 22.663150400010636,
+      "tokens": 442807,
+      "documents": 256,
+      "longest": 25052,
+      "loss": 0.13515569269657135
+    },
+    {
+      "kind": "stress",
+      "seconds": 28.566629799985094,
+      "tokens": 558624,
+      "documents": 256,
+      "longest": 43413,
+      "loss": 0.15805092453956604
+    }
+  ],
+  "encoder_token_budget": 8192
+}

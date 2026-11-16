@@ -1,0 +1,94 @@
+{
+  "identity": {
+    "campaign_sha256": "31ba9e0694119d6409582b82205538025d78c04f112a4ff9acc3c0a1ff3ee4e4",
+    "config_sha256": "cdacb418bf4694e6287ac3105eada01077c046a644174b202f5f014cfe13dfae",
+    "split": {
+      "manifest.json": "908d20b7c63921233efe9d4cc1478b2196a2b38c27653607ef29e9140bbeb81f",
+      "source_domain_mapping.json": "d461a18619808e941cd19bdc53dde144b6fc803be1881580ba808aa6642b6c63",
+      "source_train.ids": "68ee2f9de98f28b57a924554b69859a2780f3733267cebe2766414c7430f9501",
+      "source_train.jsonl": "a5043081ff7cdfa9c5d4dd45400fe7738d67b76fe71d57f9ce8b1356b33eafe0",
+      "source_val.ids": "a5f5e197d8f7953f1f506ee6e02114bdacd95a57f9a6504fb27fd2605c7048f5",
+      "source_val.jsonl": "fbe1bd07924a427835c87a85b854a602ba8e99800c1e331e9ab7c240b9653a9e",
+      "target_test.ids": "28ac315f4b242c611210f364dd5036baa913049823f2017d8a16d5b0a4bac669",
+      "target_test.jsonl": "ffe1773281e65c8cb75bde16e289627932503fd802c9444c68ff7bdc0dd78985"
+    },
+    "encoder": {
+      "repo": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "path": "pretrained\\en",
+      "assets": {
+        "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+        "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+      }
+    },
+    "run_id": "033_en3_cirm_fnd_politifact_2021",
+    "source_campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+    "batch_size": 192
+  },
+  "cfg": {
+    "dataset": "en3",
+    "protocol": "en3_m3fend_lodo_v1",
+    "target_domain": "politifact",
+    "profile": "finetune_fulltext_batch_ceiling_v1",
+    "run_stage": "formal",
+    "hardware_profile": "local_rtx5060ti_16gb",
+    "seed": 2021,
+    "split_seed": 2021,
+    "device": "auto",
+    "max_length": null,
+    "num_domains": 2,
+    "h": 768,
+    "batch_size": 192,
+    "compute_dtype": "encoder_bfloat16_head_float32",
+    "cache_storage_dtype": null,
+    "cache_mode": "online",
+    "num_workers": 0,
+    "gradient_accumulation_steps": 1,
+    "steps": null,
+    "max_train_samples": null,
+    "max_val_samples": null,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "alpha_max": 0.2,
+    "loss": {
+      "domain_specific": 0.1,
+      "domain_adv": 0.1,
+      "route": 1.0,
+      "prediction": 1.0,
+      "specialization": 0.01
+    },
+    "warmup_steps": 0,
+    "ramp_steps": 0,
+    "paper_result_reproduced": false,
+    "model_id": "cirm_fnd",
+    "implementation_variant": "proposed_v1",
+    "epochs": 20,
+    "patience": 5,
+    "warmup_epochs": 1,
+    "ramp_epochs": 2,
+    "campaign_id": "batch_ceiling_track_20261114",
+    "campaign_job_id": "033_en3_cirm_fnd_politifact_2021",
+    "encoder_lr": 2e-05,
+    "encoder_token_budget": 8192,
+    "encoder_windowing": "nonoverlap_full_document_v1"
+  },
+  "pair": [
+    {
+      "campaign": "cirm_full_20261109",
+      "job": "033_en3_cirm_fnd_politifact_2021",
+      "variant": "cirm_fnd",
+      "config": "reports/cirm_full_20261109/configs/033_en3_cirm_fnd_politifact_2021.yaml",
+      "config_sha256": "3f33ac225418999dabd504020d1d7fe24597d3ad25fba553d06f3097bb311c77",
+      "archived_config_sha256": "3f33ac225418999dabd504020d1d7fe24597d3ad25fba553d06f3097bb311c77",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.5478119935170178,
+      "macro_f1": 0.5247202458357837
+    }
+  ]
+}

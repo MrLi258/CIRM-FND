@@ -1,0 +1,26 @@
+{
+  "scope": "textcnn_weibo21_unseen_b32",
+  "source_job": "025_weibo21_textcnn_education_2021",
+  "identity": {
+    "tuner": "991c5515700010c796c2bda601d751ff8f0eff5fca349792989d109c85d636a2",
+    "retention": "c4db8ea42a537f1105cd11d16e514b49aaf7c17af1351fdfd91ca01a17759556",
+    "campaign": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0"
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "memory": 17102864384,
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8"
+  },
+  "stages": {
+    "joint": {
+      "candidate": "batch128",
+      "budget": 8192,
+      "retain": 8192,
+      "batch_size": 128,
+      "normal_speedup": 1.3605676377995675,
+      "stress_speedup": 1.0428972902313371,
+      "peak_reserved": 8.708984375
+    }
+  }
+}

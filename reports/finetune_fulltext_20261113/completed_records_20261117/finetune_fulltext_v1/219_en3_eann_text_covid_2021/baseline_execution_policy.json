@@ -1,0 +1,26 @@
+{
+  "scope": "eann_text_en3_unseen_b32",
+  "source_job": "219_en3_eann_text_covid_2021",
+  "identity": {
+    "tuner": "991c5515700010c796c2bda601d751ff8f0eff5fca349792989d109c85d636a2",
+    "retention": "c4db8ea42a537f1105cd11d16e514b49aaf7c17af1351fdfd91ca01a17759556",
+    "campaign": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0"
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "memory": 17102864384,
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8"
+  },
+  "stages": {
+    "joint": {
+      "candidate": "batch64",
+      "budget": 8192,
+      "retain": 8192,
+      "batch_size": 64,
+      "normal_speedup": 1.0867217387148063,
+      "stress_speedup": 1.0463610147431597,
+      "peak_reserved": 10.767578125
+    }
+  }
+}

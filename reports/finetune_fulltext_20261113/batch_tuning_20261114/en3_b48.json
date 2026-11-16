@@ -1,0 +1,91 @@
+{
+  "dataset": "en3",
+  "batch": 48,
+  "job": "028_en3_cirm_fnd_covid_2022",
+  "checkpoint_sha256": "5a27627fa3cb6817792f52a1a1ad373c241224fac44927ca1ddb1dffccefa1d3",
+  "checkpoint_step": 1020,
+  "epoch_steps": 340,
+  "estimated_train_seconds": 775.6293257182588,
+  "estimated_val_seconds": 36.780449114576186,
+  "estimated_epoch_seconds": 812.409774832835,
+  "train_token_rate": 17973.265065853273,
+  "ordinary_docs_per_second": 11.610122949156494,
+  "stress_tokens_per_second": 18400.298333858354,
+  "peak_allocated_gib": 4.535363674163818,
+  "peak_reserved_gib": 6.22265625,
+  "stress": {
+    "kind": "stress",
+    "seconds": 9.337457300018286,
+    "tokens": 171812,
+    "documents": 48,
+    "longest": 43413,
+    "loss": 0.2480802834033966
+  },
+  "encoder_max_abs_update": 0.0001851096749305725,
+  "times": [
+    {
+      "kind": "ordinary",
+      "seconds": 2.7102739999827463,
+      "tokens": 46695,
+      "documents": 48,
+      "longest": 10261,
+      "loss": 0.21139121055603027
+    },
+    {
+      "kind": "ordinary",
+      "seconds": 3.2001283999998122,
+      "tokens": 54042,
+      "documents": 48,
+      "longest": 10551,
+      "loss": 0.30415526032447815
+    },
+    {
+      "kind": "ordinary",
+      "seconds": 3.339866099995561,
+      "tokens": 61513,
+      "documents": 48,
+      "longest": 24597,
+      "loss": 0.12145009636878967
+    },
+    {
+      "kind": "ordinary",
+      "seconds": 3.888650599983521,
+      "tokens": 69399,
+      "documents": 48,
+      "longest": 12032,
+      "loss": 0.21127019822597504
+    },
+    {
+      "kind": "ordinary",
+      "seconds": 4.791403799987165,
+      "tokens": 86026,
+      "documents": 48,
+      "longest": 23209,
+      "loss": 0.13340654969215393
+    },
+    {
+      "kind": "ordinary",
+      "seconds": 5.050297999987379,
+      "tokens": 93729,
+      "documents": 48,
+      "longest": 20933,
+      "loss": 0.12917599081993103
+    },
+    {
+      "kind": "ordinary",
+      "seconds": 5.959641099994769,
+      "tokens": 108747,
+      "documents": 48,
+      "longest": 43413,
+      "loss": 0.25495994091033936
+    },
+    {
+      "kind": "stress",
+      "seconds": 9.337457300018286,
+      "tokens": 171812,
+      "documents": 48,
+      "longest": 43413,
+      "loss": 0.2480802834033966
+    }
+  ]
+}

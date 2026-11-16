@@ -1,0 +1,1966 @@
+{
+  "job_id": "214_weibo21_dear_society_2023",
+  "split": "source_val",
+  "run_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\DEAR\\outputs\\weibo21\\weibo21_lodo_v1\\society\\matched_frozen_v1\\formal\\2023\\20261110T195421968984",
+  "original_gap": 0.011147499084472656,
+  "measured_gap": 0.011147499084472656,
+  "quant_gap": 0.011148452758789062,
+  "cache_residual": 0.0001354217529296875,
+  "cache_residual_b16": 0.0,
+  "online_batch_gap": 4.00543212890625e-05,
+  "first8_flips": 0,
+  "probe_n": 128,
+  "probe_flips": 0,
+  "probe_max_gap": 0.012709617614746094,
+  "rows": [
+    {
+      "index": 0,
+      "sample_id": "weibo21:released_v1:test:0",
+      "tokens": 128,
+      "logits": {
+        "online": -19.201786041259766,
+        "rounded": -19.19898223876953,
+        "cached": -19.198993682861328,
+        "online16": -19.201763153076172,
+        "rounded16": -19.198993682861328
+      },
+      "feature_quant_max": 0.0038661956787109375,
+      "feature_cache_max": 0.0009765625,
+      "feature_quant_rmse": 0.00015794091450516135,
+      "feature_cache_rmse": 1.682018228166271e-05,
+      "representation_quant_linf": 0.0002630949020385742,
+      "feature_batch_context_max": 2.193450927734375e-05
+    },
+    {
+      "index": 1,
+      "sample_id": "weibo21:released_v1:test:1006",
+      "tokens": 128,
+      "logits": {
+        "online": 3.7549238204956055,
+        "rounded": 3.7531681060791016,
+        "cached": 3.7531652450561523,
+        "online16": 3.7549362182617188,
+        "rounded16": 3.7531652450561523
+      },
+      "feature_quant_max": 0.0038080215454101562,
+      "feature_cache_max": 0.001953125,
+      "feature_quant_rmse": 0.0001556495117256418,
+      "feature_cache_rmse": 1.727744165691547e-05,
+      "representation_quant_linf": 0.0001596212387084961,
+      "feature_batch_context_max": 2.288818359375e-05
+    },
+    {
+      "index": 2,
+      "sample_id": "weibo21:released_v1:test:1011",
+      "tokens": 128,
+      "logits": {
+        "online": -12.223724365234375,
+        "rounded": -12.218280792236328,
+        "cached": -12.2183198928833,
+        "online16": -12.223762512207031,
+        "rounded16": -12.2183198928833
+      },
+      "feature_quant_max": 0.0039033889770507812,
+      "feature_cache_max": 0.0009765625,
+      "feature_quant_rmse": 0.00016084089293144643,
+      "feature_cache_rmse": 1.5826439266675152e-05,
+      "representation_quant_linf": 0.0002334117889404297,
+      "feature_batch_context_max": 2.002716064453125e-05
+    },
+    {
+      "index": 3,
+      "sample_id": "weibo21:released_v1:test:1012",
+      "tokens": 128,
+      "logits": {
+        "online": -10.779924392700195,
+        "rounded": -10.782089233398438,
+        "cached": -10.782089233398438,
+        "online16": -10.779913902282715,
+        "rounded16": -10.782089233398438
+      },
+      "feature_quant_max": 0.003856658935546875,
+      "feature_cache_max": 0.0009765625,
+      "feature_quant_rmse": 0.0001583298871992156,
+      "feature_cache_rmse": 1.68045826285379e-05,
+      "representation_quant_linf": 0.00018514692783355713,
+      "feature_batch_context_max": 1.811981201171875e-05
+    },
+    {
+      "index": 4,
+      "sample_id": "weibo21:released_v1:test:1015",
+      "tokens": 128,
+      "logits": {
+        "online": 21.67864227294922,
+        "rounded": 21.668621063232422,
+        "cached": 21.66866683959961,
+        "online16": 21.678640365600586,
+        "rounded16": 21.66866683959961
+      },
+      "feature_quant_max": 0.0038938522338867188,
+      "feature_cache_max": 0.0009765625,
+      "feature_quant_rmse": 0.00015902733139228076,
+      "feature_cache_rmse": 1.575498936290387e-05,
+      "representation_quant_linf": 0.00027054548263549805,
+      "feature_batch_context_max": 2.86102294921875e-05
+    },
+    {
+      "index": 5,
+      "sample_id": "weibo21:released_v1:test:1018",
+      "tokens": 88,
+      "logits": {
+        "online": -11.978736877441406,
+        "rounded": -11.989885330200195,
+        "cached": -11.989884376525879,
+        "online16": -11.978696823120117,
+        "rounded16": -11.989884376525879
+      },
+      "feature_quant_max": 0.0038099288940429688,
+      "feature_cache_max": 0.00390625,
+      "feature_quant_rmse": 0.00013321141886990517,
+      "feature_cache_rmse": 1.7103955542552285e-05,
+      "representation_quant_linf": 0.0003159642219543457,
+      "feature_batch_context_max": 1.7642974853515625e-05
+    },
+    {
+      "index": 6,
+      "sample_id": "weibo21:released_v1:test:1022",
+      "tokens": 44,
+      "logits": {
+        "online": -26.370487213134766,
+        "rounded": -26.37407875061035,
+        "cached": -26.37421417236328,
+        "online16": -26.370502471923828,
+        "rounded16": -26.37421417236328
+      },
+      "feature_quant_max": 0.0037841796875,
+      "feature_cache_max": 0.00390625,
+      "feature_quant_rmse": 9.205208334606141e-05,
+      "feature_cache_rmse": 1.5744675692985766e-05,
+      "representation_quant_linf": 0.0002048015594482422,
+      "feature_batch_context_max": 1.9550323486328125e-05
+    },
+    {
+      "index": 7,
+      "sample_id": "weibo21:released_v1:test:1023",
+      "tokens": 85,
+      "logits": {
+        "online": -6.166146755218506,
+        "rounded": -6.164831161499023,
+        "cached": -6.16477108001709,
+        "online16": -6.1661376953125,
+        "rounded16": -6.16477108001709
+      },
+      "feature_quant_max": 0.0038232803344726562,
+      "feature_cache_max": 0.001953125,
+      "feature_quant_rmse": 0.00012838226393796504,
+      "feature_cache_rmse": 1.637476270843763e-05,
+      "representation_quant_linf": 0.00012803077697753906,
+      "feature_batch_context_max": 2.6702880859375e-05
+    },
+    {
+      "index": 439,
+      "sample_id": "weibo21:released_v1:train:1861",
+      "tokens": 128,
+      "logits": {
+        "online": 0.49249398708343506,
+        "rounded": 0.49611303210258484,
+        "cached": 0.49611303210258484
+      },
+      "feature_quant_max": 0.0038385391235351562,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016028698883019388,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002670884132385254
+    },
+    {
+      "index": 1042,
+      "sample_id": "weibo21:released_v1:val:1248",
+      "tokens": 128,
+      "logits": {
+        "online": -23.362781524658203,
+        "rounded": -23.354909896850586,
+        "cached": -23.354909896850586
+      },
+      "feature_quant_max": 0.0039052963256835938,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016198855882976204,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00027310848236083984
+    },
+    {
+      "index": 428,
+      "sample_id": "weibo21:released_v1:train:1818",
+      "tokens": 128,
+      "logits": {
+        "online": -19.350404739379883,
+        "rounded": -19.350053787231445,
+        "cached": -19.350053787231445
+      },
+      "feature_quant_max": 0.00386810302734375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015943819016683847,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00015795230865478516
+    },
+    {
+      "index": 791,
+      "sample_id": "weibo21:released_v1:train:3542",
+      "tokens": 74,
+      "logits": {
+        "online": -6.1241350173950195,
+        "rounded": -6.121006488800049,
+        "cached": -6.121006488800049
+      },
+      "feature_quant_max": 0.0038213729858398438,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00011934418580494821,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00022459030151367188
+    },
+    {
+      "index": 519,
+      "sample_id": "weibo21:released_v1:train:2256",
+      "tokens": 128,
+      "logits": {
+        "online": 1.5002599954605103,
+        "rounded": 1.5016989707946777,
+        "cached": 1.5016989707946777
+      },
+      "feature_quant_max": 0.003894805908203125,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016029734979383647,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00020569562911987305
+    },
+    {
+      "index": 245,
+      "sample_id": "weibo21:released_v1:train:105",
+      "tokens": 50,
+      "logits": {
+        "online": -14.886228561401367,
+        "rounded": -14.88602066040039,
+        "cached": -14.88602066040039
+      },
+      "feature_quant_max": 0.0037822723388671875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 9.788476745598018e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0001857280731201172
+    },
+    {
+      "index": 506,
+      "sample_id": "weibo21:released_v1:train:2209",
+      "tokens": 128,
+      "logits": {
+        "online": 27.50702667236328,
+        "rounded": 27.505146026611328,
+        "cached": 27.505146026611328
+      },
+      "feature_quant_max": 0.0038242340087890625,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015814272046554834,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002307295799255371
+    },
+    {
+      "index": 899,
+      "sample_id": "weibo21:released_v1:train:589",
+      "tokens": 24,
+      "logits": {
+        "online": 10.8441743850708,
+        "rounded": 10.831464767456055,
+        "cached": 10.831464767456055
+      },
+      "feature_quant_max": 0.0038127899169921875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 7.034676673356444e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003465116024017334
+    },
+    {
+      "index": 733,
+      "sample_id": "weibo21:released_v1:train:3281",
+      "tokens": 66,
+      "logits": {
+        "online": 19.651748657226562,
+        "rounded": 19.65099334716797,
+        "cached": 19.65099334716797
+      },
+      "feature_quant_max": 0.0038557052612304688,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00011461002577561885,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002511143684387207
+    },
+    {
+      "index": 368,
+      "sample_id": "weibo21:released_v1:train:1573",
+      "tokens": 128,
+      "logits": {
+        "online": 35.601566314697266,
+        "rounded": 35.60216522216797,
+        "cached": 35.60216522216797
+      },
+      "feature_quant_max": 0.0038547515869140625,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015632524446118623,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00020450353622436523
+    },
+    {
+      "index": 979,
+      "sample_id": "weibo21:released_v1:train:961",
+      "tokens": 29,
+      "logits": {
+        "online": 42.51995849609375,
+        "rounded": 42.52021789550781,
+        "cached": 42.52021789550781
+      },
+      "feature_quant_max": 0.0037164688110351562,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 7.582709804410115e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00018012523651123047
+    },
+    {
+      "index": 1119,
+      "sample_id": "weibo21:released_v1:val:468",
+      "tokens": 128,
+      "logits": {
+        "online": -2.9480443000793457,
+        "rounded": -2.9468376636505127,
+        "cached": -2.9468376636505127
+      },
+      "feature_quant_max": 0.0039005279541015625,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016105211398098618,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003292560577392578
+    },
+    {
+      "index": 432,
+      "sample_id": "weibo21:released_v1:train:1828",
+      "tokens": 67,
+      "logits": {
+        "online": 13.64562702178955,
+        "rounded": 13.64346694946289,
+        "cached": 13.64346694946289
+      },
+      "feature_quant_max": 0.0039052963256835938,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00011334430746501312,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.000249326229095459
+    },
+    {
+      "index": 482,
+      "sample_id": "weibo21:released_v1:train:2048",
+      "tokens": 128,
+      "logits": {
+        "online": 2.3110289573669434,
+        "rounded": 2.310702323913574,
+        "cached": 2.310702323913574
+      },
+      "feature_quant_max": 0.0038890838623046875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016237790987361223,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002307891845703125
+    },
+    {
+      "index": 1019,
+      "sample_id": "weibo21:released_v1:val:1129",
+      "tokens": 128,
+      "logits": {
+        "online": -2.0333189964294434,
+        "rounded": -2.0359692573547363,
+        "cached": -2.0359692573547363
+      },
+      "feature_quant_max": 0.0038900375366210938,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015994877321645617,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00016301870346069336
+    },
+    {
+      "index": 890,
+      "sample_id": "weibo21:released_v1:train:564",
+      "tokens": 128,
+      "logits": {
+        "online": 7.929194927215576,
+        "rounded": 7.936847686767578,
+        "cached": 7.936847686767578
+      },
+      "feature_quant_max": 0.0038585662841796875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001577168150106445,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002899169921875
+    },
+    {
+      "index": 903,
+      "sample_id": "weibo21:released_v1:train:60",
+      "tokens": 86,
+      "logits": {
+        "online": -31.314464569091797,
+        "rounded": -31.312725067138672,
+        "cached": -31.312725067138672
+      },
+      "feature_quant_max": 0.0038471221923828125,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00013076560571789742,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00019669532775878906
+    },
+    {
+      "index": 59,
+      "sample_id": "weibo21:released_v1:test:1276",
+      "tokens": 128,
+      "logits": {
+        "online": -10.201384544372559,
+        "rounded": -10.202062606811523,
+        "cached": -10.202062606811523
+      },
+      "feature_quant_max": 0.0053253173828125,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015900275320746005,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0001976490020751953
+    },
+    {
+      "index": 1072,
+      "sample_id": "weibo21:released_v1:val:251",
+      "tokens": 128,
+      "logits": {
+        "online": 8.962163925170898,
+        "rounded": 8.962950706481934,
+        "cached": 8.962950706481934
+      },
+      "feature_quant_max": 0.0038967132568359375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015749860904179513,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002232193946838379
+    },
+    {
+      "index": 631,
+      "sample_id": "weibo21:released_v1:train:2783",
+      "tokens": 86,
+      "logits": {
+        "online": -6.9457855224609375,
+        "rounded": -6.946550369262695,
+        "cached": -6.946550369262695
+      },
+      "feature_quant_max": 0.0038366317749023438,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001316316338488832,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00018577277660369873
+    },
+    {
+      "index": 195,
+      "sample_id": "weibo21:released_v1:test:821",
+      "tokens": 36,
+      "logits": {
+        "online": -22.78548812866211,
+        "rounded": -22.784650802612305,
+        "cached": -22.784650802612305
+      },
+      "feature_quant_max": 0.0039014816284179688,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 8.52150988066569e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.000201493501663208
+    },
+    {
+      "index": 1089,
+      "sample_id": "weibo21:released_v1:val:32",
+      "tokens": 97,
+      "logits": {
+        "online": -17.161632537841797,
+        "rounded": -17.156238555908203,
+        "cached": -17.156238555908203
+      },
+      "feature_quant_max": 0.0038433074951171875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001409178221365437,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003008842468261719
+    },
+    {
+      "index": 252,
+      "sample_id": "weibo21:released_v1:train:1082",
+      "tokens": 128,
+      "logits": {
+        "online": -13.53573226928711,
+        "rounded": -13.539101600646973,
+        "cached": -13.539101600646973
+      },
+      "feature_quant_max": 0.0038633346557617188,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015747851284686476,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00024706125259399414
+    },
+    {
+      "index": 706,
+      "sample_id": "weibo21:released_v1:train:3186",
+      "tokens": 28,
+      "logits": {
+        "online": 1.9080889225006104,
+        "rounded": 1.910937786102295,
+        "cached": 1.910937786102295
+      },
+      "feature_quant_max": 0.0036401748657226562,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 7.525321416324005e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00020051002502441406
+    },
+    {
+      "index": 1115,
+      "sample_id": "weibo21:released_v1:val:453",
+      "tokens": 128,
+      "logits": {
+        "online": -2.362898111343384,
+        "rounded": -2.3639869689941406,
+        "cached": -2.3639869689941406
+      },
+      "feature_quant_max": 0.003856658935546875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015980508760549128,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003439188003540039
+    },
+    {
+      "index": 41,
+      "sample_id": "weibo21:released_v1:test:118",
+      "tokens": 128,
+      "logits": {
+        "online": 13.477531433105469,
+        "rounded": 13.482210159301758,
+        "cached": 13.482210159301758
+      },
+      "feature_quant_max": 0.0037622451782226562,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015702485688962042,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00023221969604492188
+    },
+    {
+      "index": 231,
+      "sample_id": "weibo21:released_v1:train:100",
+      "tokens": 128,
+      "logits": {
+        "online": 14.524317741394043,
+        "rounded": 14.520872116088867,
+        "cached": 14.520872116088867
+      },
+      "feature_quant_max": 0.0038814544677734375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001620279799681157,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00015223026275634766
+    },
+    {
+      "index": 678,
+      "sample_id": "weibo21:released_v1:train:307",
+      "tokens": 128,
+      "logits": {
+        "online": 4.239489555358887,
+        "rounded": 4.241779327392578,
+        "cached": 4.241779327392578
+      },
+      "feature_quant_max": 0.0038356781005859375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015702046221122146,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00018108636140823364
+    },
+    {
+      "index": 395,
+      "sample_id": "weibo21:released_v1:train:1686",
+      "tokens": 115,
+      "logits": {
+        "online": -1.0175929069519043,
+        "rounded": -1.0170248746871948,
+        "cached": -1.0170248746871948
+      },
+      "feature_quant_max": 0.007106781005859375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001470592396799475,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00021660327911376953
+    },
+    {
+      "index": 853,
+      "sample_id": "weibo21:released_v1:train:3825",
+      "tokens": 84,
+      "logits": {
+        "online": 21.282649993896484,
+        "rounded": 21.291112899780273,
+        "cached": 21.291112899780273
+      },
+      "feature_quant_max": 0.0037899017333984375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00012974563287571073,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002139359712600708
+    },
+    {
+      "index": 778,
+      "sample_id": "weibo21:released_v1:train:3497",
+      "tokens": 128,
+      "logits": {
+        "online": -23.392860412597656,
+        "rounded": -23.39324188232422,
+        "cached": -23.39324188232422
+      },
+      "feature_quant_max": 0.0039014816284179688,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001589442981639877,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0001081228256225586
+    },
+    {
+      "index": 613,
+      "sample_id": "weibo21:released_v1:train:2683",
+      "tokens": 64,
+      "logits": {
+        "online": -19.97662353515625,
+        "rounded": -19.976228713989258,
+        "cached": -19.976228713989258
+      },
+      "feature_quant_max": 0.0038623809814453125,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00011115784582216293,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002799034118652344
+    },
+    {
+      "index": 110,
+      "sample_id": "weibo21:released_v1:test:361",
+      "tokens": 37,
+      "logits": {
+        "online": 56.970157623291016,
+        "rounded": 56.96868896484375,
+        "cached": 56.96868896484375
+      },
+      "feature_quant_max": 0.0037488937377929688,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 8.513772627338767e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003654360771179199
+    },
+    {
+      "index": 119,
+      "sample_id": "weibo21:released_v1:test:403",
+      "tokens": 128,
+      "logits": {
+        "online": 12.075631141662598,
+        "rounded": 12.079328536987305,
+        "cached": 12.079328536987305
+      },
+      "feature_quant_max": 0.0038576126098632812,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016171348397620022,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003581047058105469
+    },
+    {
+      "index": 852,
+      "sample_id": "weibo21:released_v1:train:3823",
+      "tokens": 80,
+      "logits": {
+        "online": -0.9117142558097839,
+        "rounded": -0.9150381088256836,
+        "cached": -0.9150381088256836
+      },
+      "feature_quant_max": 0.0038690567016601562,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00012604524090420455,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00021886825561523438
+    },
+    {
+      "index": 577,
+      "sample_id": "weibo21:released_v1:train:2529",
+      "tokens": 46,
+      "logits": {
+        "online": -22.55527114868164,
+        "rounded": -22.549846649169922,
+        "cached": -22.549846649169922
+      },
+      "feature_quant_max": 0.003887176513671875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 9.605604282114655e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002665519714355469
+    },
+    {
+      "index": 358,
+      "sample_id": "weibo21:released_v1:train:1521",
+      "tokens": 93,
+      "logits": {
+        "online": 2.0212159156799316,
+        "rounded": 2.0217666625976562,
+        "cached": 2.0217666625976562
+      },
+      "feature_quant_max": 0.006137847900390625,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00013859491446055472,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00015604496002197266
+    },
+    {
+      "index": 146,
+      "sample_id": "weibo21:released_v1:test:555",
+      "tokens": 128,
+      "logits": {
+        "online": -21.372425079345703,
+        "rounded": -21.37531089782715,
+        "cached": -21.37531089782715
+      },
+      "feature_quant_max": 0.0038900375366210938,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001592344924574718,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002460479736328125
+    },
+    {
+      "index": 423,
+      "sample_id": "weibo21:released_v1:train:1794",
+      "tokens": 128,
+      "logits": {
+        "online": -22.116870880126953,
+        "rounded": -22.116230010986328,
+        "cached": -22.116230010986328
+      },
+      "feature_quant_max": 0.0039014816284179688,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015716101916041225,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00026488304138183594
+    },
+    {
+      "index": 1154,
+      "sample_id": "weibo21:released_v1:val:638",
+      "tokens": 95,
+      "logits": {
+        "online": 22.57328987121582,
+        "rounded": 22.566020965576172,
+        "cached": 22.566020965576172
+      },
+      "feature_quant_max": 0.0038461685180664062,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00014074503269512206,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00029981136322021484
+    },
+    {
+      "index": 167,
+      "sample_id": "weibo21:released_v1:test:634",
+      "tokens": 101,
+      "logits": {
+        "online": -13.371927261352539,
+        "rounded": -13.37169075012207,
+        "cached": -13.37169075012207
+      },
+      "feature_quant_max": 0.0038995742797851562,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00014461377577390522,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0001862049102783203
+    },
+    {
+      "index": 697,
+      "sample_id": "weibo21:released_v1:train:3145",
+      "tokens": 57,
+      "logits": {
+        "online": 24.313243865966797,
+        "rounded": 24.31020164489746,
+        "cached": 24.31020164489746
+      },
+      "feature_quant_max": 0.003841400146484375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00010558991925790906,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00016689300537109375
+    },
+    {
+      "index": 855,
+      "sample_id": "weibo21:released_v1:train:383",
+      "tokens": 128,
+      "logits": {
+        "online": -5.629166603088379,
+        "rounded": -5.629060745239258,
+        "cached": -5.629060745239258
+      },
+      "feature_quant_max": 0.0038976669311523438,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015700211224611849,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00015497207641601562
+    },
+    {
+      "index": 546,
+      "sample_id": "weibo21:released_v1:train:2366",
+      "tokens": 69,
+      "logits": {
+        "online": 3.1062614917755127,
+        "rounded": 3.106855869293213,
+        "cached": 3.106855869293213
+      },
+      "feature_quant_max": 0.00379180908203125,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00011959596304222941,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0001634359359741211
+    },
+    {
+      "index": 478,
+      "sample_id": "weibo21:released_v1:train:2040",
+      "tokens": 128,
+      "logits": {
+        "online": -1.055733323097229,
+        "rounded": -1.060908555984497,
+        "cached": -1.060908555984497
+      },
+      "feature_quant_max": 0.0039005279541015625,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016131588199641556,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003447532653808594
+    },
+    {
+      "index": 584,
+      "sample_id": "weibo21:released_v1:train:2550",
+      "tokens": 128,
+      "logits": {
+        "online": -9.487625122070312,
+        "rounded": -9.487482070922852,
+        "cached": -9.487482070922852
+      },
+      "feature_quant_max": 0.0038900375366210938,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001568080042488873,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.000232696533203125
+    },
+    {
+      "index": 458,
+      "sample_id": "weibo21:released_v1:train:1954",
+      "tokens": 128,
+      "logits": {
+        "online": 32.60198211669922,
+        "rounded": 32.60462188720703,
+        "cached": 32.60462188720703
+      },
+      "feature_quant_max": 0.0038547515869140625,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015621009515598416,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00031435489654541016
+    },
+    {
+      "index": 272,
+      "sample_id": "weibo21:released_v1:train:1168",
+      "tokens": 59,
+      "logits": {
+        "online": 8.680398941040039,
+        "rounded": 8.683123588562012,
+        "cached": 8.683123588562012
+      },
+      "feature_quant_max": 0.0038967132568359375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00010800489690154791,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00019943714141845703
+    },
+    {
+      "index": 15,
+      "sample_id": "weibo21:released_v1:test:1057",
+      "tokens": 58,
+      "logits": {
+        "online": -16.490604400634766,
+        "rounded": -16.491191864013672,
+        "cached": -16.491191864013672
+      },
+      "feature_quant_max": 0.003871917724609375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00010617442603688687,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00017261505126953125
+    },
+    {
+      "index": 263,
+      "sample_id": "weibo21:released_v1:train:1124",
+      "tokens": 128,
+      "logits": {
+        "online": -0.09952284395694733,
+        "rounded": -0.09891317784786224,
+        "cached": -0.09891317784786224
+      },
+      "feature_quant_max": 0.0038747787475585938,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001588029699632898,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0001558065414428711
+    },
+    {
+      "index": 1146,
+      "sample_id": "weibo21:released_v1:val:595",
+      "tokens": 106,
+      "logits": {
+        "online": -19.570755004882812,
+        "rounded": -19.567493438720703,
+        "cached": -19.567493438720703
+      },
+      "feature_quant_max": 0.0070095062255859375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001474466553190723,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00017121434211730957
+    },
+    {
+      "index": 1108,
+      "sample_id": "weibo21:released_v1:val:408",
+      "tokens": 56,
+      "logits": {
+        "online": -4.969156265258789,
+        "rounded": -4.967652797698975,
+        "cached": -4.967652797698975
+      },
+      "feature_quant_max": 0.0037088394165039062,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00010586294229142368,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00018233060836791992
+    },
+    {
+      "index": 503,
+      "sample_id": "weibo21:released_v1:train:2190",
+      "tokens": 128,
+      "logits": {
+        "online": -9.636186599731445,
+        "rounded": -9.63983154296875,
+        "cached": -9.63983154296875
+      },
+      "feature_quant_max": 0.0039052963256835938,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015959510346874595,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00020296871662139893
+    },
+    {
+      "index": 975,
+      "sample_id": "weibo21:released_v1:train:934",
+      "tokens": 33,
+      "logits": {
+        "online": 17.551658630371094,
+        "rounded": 17.55466651916504,
+        "cached": 17.55466651916504
+      },
+      "feature_quant_max": 0.0037822723388671875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 7.936482870718464e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002728700637817383
+    },
+    {
+      "index": 947,
+      "sample_id": "weibo21:released_v1:train:768",
+      "tokens": 67,
+      "logits": {
+        "online": -8.982568740844727,
+        "rounded": -8.983992576599121,
+        "cached": -8.983992576599121
+      },
+      "feature_quant_max": 0.0038137435913085938,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00011508880561450496,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0001666247844696045
+    },
+    {
+      "index": 980,
+      "sample_id": "weibo21:released_v1:train:97",
+      "tokens": 128,
+      "logits": {
+        "online": 25.13137435913086,
+        "rounded": 25.140575408935547,
+        "cached": 25.140575408935547
+      },
+      "feature_quant_max": 0.003902435302734375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015831334167160094,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00030732154846191406
+    },
+    {
+      "index": 94,
+      "sample_id": "weibo21:released_v1:test:294",
+      "tokens": 14,
+      "logits": {
+        "online": 17.148971557617188,
+        "rounded": 17.139692306518555,
+        "cached": 17.139692306518555
+      },
+      "feature_quant_max": 0.0035572052001953125,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 5.359944043448195e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003706440329551697
+    },
+    {
+      "index": 887,
+      "sample_id": "weibo21:released_v1:train:544",
+      "tokens": 89,
+      "logits": {
+        "online": 16.591190338134766,
+        "rounded": 16.587724685668945,
+        "cached": 16.587724685668945
+      },
+      "feature_quant_max": 0.0038499832153320312,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00013223091082181782,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002644062042236328
+    },
+    {
+      "index": 300,
+      "sample_id": "weibo21:released_v1:train:1293",
+      "tokens": 128,
+      "logits": {
+        "online": 12.921804428100586,
+        "rounded": 12.917757987976074,
+        "cached": 12.917757987976074
+      },
+      "feature_quant_max": 0.00388336181640625,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001592744665686041,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00028324127197265625
+    },
+    {
+      "index": 582,
+      "sample_id": "weibo21:released_v1:train:2544",
+      "tokens": 110,
+      "logits": {
+        "online": -19.082881927490234,
+        "rounded": -19.08151626586914,
+        "cached": -19.08151626586914
+      },
+      "feature_quant_max": 0.0038700103759765625,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015097625146154314,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002186298370361328
+    },
+    {
+      "index": 1155,
+      "sample_id": "weibo21:released_v1:val:64",
+      "tokens": 128,
+      "logits": {
+        "online": 23.80201530456543,
+        "rounded": 23.81139373779297,
+        "cached": 23.81139373779297
+      },
+      "feature_quant_max": 0.0038890838623046875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015804953000042588,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00030791759490966797
+    },
+    {
+      "index": 141,
+      "sample_id": "weibo21:released_v1:test:54",
+      "tokens": 128,
+      "logits": {
+        "online": 24.78199005126953,
+        "rounded": 24.786949157714844,
+        "cached": 24.786949157714844
+      },
+      "feature_quant_max": 0.0038738250732421875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015582513879053295,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003515779972076416
+    },
+    {
+      "index": 870,
+      "sample_id": "weibo21:released_v1:train:424",
+      "tokens": 128,
+      "logits": {
+        "online": -8.673907279968262,
+        "rounded": -8.684487342834473,
+        "cached": -8.684487342834473
+      },
+      "feature_quant_max": 0.0038118362426757812,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015836002421565354,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003024935722351074
+    },
+    {
+      "index": 969,
+      "sample_id": "weibo21:released_v1:train:901",
+      "tokens": 128,
+      "logits": {
+        "online": -11.561674118041992,
+        "rounded": -11.561171531677246,
+        "cached": -11.561171531677246
+      },
+      "feature_quant_max": 0.0038881301879882812,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015977885050233454,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00011557340621948242
+    },
+    {
+      "index": 273,
+      "sample_id": "weibo21:released_v1:train:1171",
+      "tokens": 126,
+      "logits": {
+        "online": -23.3361759185791,
+        "rounded": -23.335742950439453,
+        "cached": -23.335742950439453
+      },
+      "feature_quant_max": 0.0038919448852539062,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001556945644551888,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00042694807052612305
+    },
+    {
+      "index": 490,
+      "sample_id": "weibo21:released_v1:train:2094",
+      "tokens": 86,
+      "logits": {
+        "online": 0.4209592342376709,
+        "rounded": 0.4218803644180298,
+        "cached": 0.4218803644180298
+      },
+      "feature_quant_max": 0.0037775039672851562,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00012670509750023484,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00027060508728027344
+    },
+    {
+      "index": 984,
+      "sample_id": "weibo21:released_v1:train:990",
+      "tokens": 109,
+      "logits": {
+        "online": 37.25756072998047,
+        "rounded": 37.253944396972656,
+        "cached": 37.253944396972656
+      },
+      "feature_quant_max": 0.006916046142578125,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00014742296480108052,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002892911434173584
+    },
+    {
+      "index": 361,
+      "sample_id": "weibo21:released_v1:train:1533",
+      "tokens": 128,
+      "logits": {
+        "online": 35.42203903198242,
+        "rounded": 35.42490005493164,
+        "cached": 35.42490005493164
+      },
+      "feature_quant_max": 0.0037660598754882812,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015690215514041483,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00013959407806396484
+    },
+    {
+      "index": 1091,
+      "sample_id": "weibo21:released_v1:val:329",
+      "tokens": 61,
+      "logits": {
+        "online": 28.1577205657959,
+        "rounded": 28.155975341796875,
+        "cached": 28.155975341796875
+      },
+      "feature_quant_max": 0.0037145614624023438,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00010895855666603893,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00012433528900146484
+    },
+    {
+      "index": 301,
+      "sample_id": "weibo21:released_v1:train:1298",
+      "tokens": 128,
+      "logits": {
+        "online": -15.216743469238281,
+        "rounded": -15.208126068115234,
+        "cached": -15.208126068115234
+      },
+      "feature_quant_max": 0.0038661956787109375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001602551928954199,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00045049190521240234
+    },
+    {
+      "index": 213,
+      "sample_id": "weibo21:released_v1:test:913",
+      "tokens": 85,
+      "logits": {
+        "online": -22.321094512939453,
+        "rounded": -22.322505950927734,
+        "cached": -22.322505950927734
+      },
+      "feature_quant_max": 0.003887176513671875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00013175199273973703,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003306865692138672
+    },
+    {
+      "index": 1121,
+      "sample_id": "weibo21:released_v1:val:478",
+      "tokens": 128,
+      "logits": {
+        "online": 16.644636154174805,
+        "rounded": 16.6503849029541,
+        "cached": 16.6503849029541
+      },
+      "feature_quant_max": 0.0038843154907226562,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015746185090392828,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00015547871589660645
+    },
+    {
+      "index": 305,
+      "sample_id": "weibo21:released_v1:train:1308",
+      "tokens": 128,
+      "logits": {
+        "online": 3.339661121368408,
+        "rounded": 3.335418701171875,
+        "cached": 3.335418701171875
+      },
+      "feature_quant_max": 0.0038576126098632812,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016123929526656866,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002974271774291992
+    },
+    {
+      "index": 57,
+      "sample_id": "weibo21:released_v1:test:1265",
+      "tokens": 44,
+      "logits": {
+        "online": -22.65811538696289,
+        "rounded": -22.664512634277344,
+        "cached": -22.664512634277344
+      },
+      "feature_quant_max": 0.0038881301879882812,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 9.373938519274816e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00028452277183532715
+    },
+    {
+      "index": 517,
+      "sample_id": "weibo21:released_v1:train:2254",
+      "tokens": 120,
+      "logits": {
+        "online": 17.06462860107422,
+        "rounded": 17.05756187438965,
+        "cached": 17.05756187438965
+      },
+      "feature_quant_max": 0.0038747787475585938,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015131925465539098,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00033342838287353516
+    },
+    {
+      "index": 701,
+      "sample_id": "weibo21:released_v1:train:3167",
+      "tokens": 53,
+      "logits": {
+        "online": -33.05921936035156,
+        "rounded": -33.057960510253906,
+        "cached": -33.057960510253906
+      },
+      "feature_quant_max": 0.0037107467651367188,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00010074697638629004,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00016796588897705078
+    },
+    {
+      "index": 641,
+      "sample_id": "weibo21:released_v1:train:2853",
+      "tokens": 128,
+      "logits": {
+        "online": -34.523563385009766,
+        "rounded": -34.52492904663086,
+        "cached": -34.52492904663086
+      },
+      "feature_quant_max": 0.00388336181640625,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016075883468147367,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00019049644470214844
+    },
+    {
+      "index": 932,
+      "sample_id": "weibo21:released_v1:train:725",
+      "tokens": 107,
+      "logits": {
+        "online": 12.370617866516113,
+        "rounded": 12.367627143859863,
+        "cached": 12.367627143859863
+      },
+      "feature_quant_max": 0.0038938522338867188,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00014532794011756778,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002435445785522461
+    },
+    {
+      "index": 730,
+      "sample_id": "weibo21:released_v1:train:3271",
+      "tokens": 55,
+      "logits": {
+        "online": 21.324495315551758,
+        "rounded": 21.328441619873047,
+        "cached": 21.328441619873047
+      },
+      "feature_quant_max": 0.0038080215454101562,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00010742945596575737,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00016570091247558594
+    },
+    {
+      "index": 868,
+      "sample_id": "weibo21:released_v1:train:418",
+      "tokens": 65,
+      "logits": {
+        "online": 4.198357105255127,
+        "rounded": 4.197880268096924,
+        "cached": 4.197880268096924
+      },
+      "feature_quant_max": 0.0039033889770507812,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00011292017006780952,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00016576051712036133
+    },
+    {
+      "index": 74,
+      "sample_id": "weibo21:released_v1:test:179",
+      "tokens": 26,
+      "logits": {
+        "online": 14.755960464477539,
+        "rounded": 14.76130199432373,
+        "cached": 14.76130199432373
+      },
+      "feature_quant_max": 0.0036373138427734375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 7.00736854923889e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00025665760040283203
+    },
+    {
+      "index": 1023,
+      "sample_id": "weibo21:released_v1:val:1146",
+      "tokens": 59,
+      "logits": {
+        "online": -19.46438217163086,
+        "rounded": -19.45862579345703,
+        "cached": -19.45862579345703
+      },
+      "feature_quant_max": 0.003875732421875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00010601984104141593,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003267526626586914
+    },
+    {
+      "index": 467,
+      "sample_id": "weibo21:released_v1:train:1982",
+      "tokens": 128,
+      "logits": {
+        "online": 8.675751686096191,
+        "rounded": 8.671968460083008,
+        "cached": 8.671968460083008
+      },
+      "feature_quant_max": 0.00388336181640625,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015970056119840592,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00015819072723388672
+    },
+    {
+      "index": 485,
+      "sample_id": "weibo21:released_v1:train:2055",
+      "tokens": 40,
+      "logits": {
+        "online": 13.625848770141602,
+        "rounded": 13.629409790039062,
+        "cached": 13.629409790039062
+      },
+      "feature_quant_max": 0.0037899017333984375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 8.876008359948173e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00024759769439697266
+    },
+    {
+      "index": 1086,
+      "sample_id": "weibo21:released_v1:val:296",
+      "tokens": 128,
+      "logits": {
+        "online": -0.523566722869873,
+        "rounded": -0.5233301520347595,
+        "cached": -0.5233301520347595
+      },
+      "feature_quant_max": 0.0038957595825195312,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001604712597327307,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0001372694969177246
+    },
+    {
+      "index": 96,
+      "sample_id": "weibo21:released_v1:test:307",
+      "tokens": 33,
+      "logits": {
+        "online": 38.47240447998047,
+        "rounded": 38.467552185058594,
+        "cached": 38.467552185058594
+      },
+      "feature_quant_max": 0.0038881301879882812,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 7.766248018015176e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003619194030761719
+    },
+    {
+      "index": 268,
+      "sample_id": "weibo21:released_v1:train:1154",
+      "tokens": 128,
+      "logits": {
+        "online": 26.664247512817383,
+        "rounded": 26.658267974853516,
+        "cached": 26.658267974853516
+      },
+      "feature_quant_max": 0.00386810302734375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015991281543392688,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003172159194946289
+    },
+    {
+      "index": 181,
+      "sample_id": "weibo21:released_v1:test:765",
+      "tokens": 56,
+      "logits": {
+        "online": -10.022422790527344,
+        "rounded": -10.024295806884766,
+        "cached": -10.024295806884766
+      },
+      "feature_quant_max": 0.0035161972045898438,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001016650494420901,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00014919042587280273
+    },
+    {
+      "index": 709,
+      "sample_id": "weibo21:released_v1:train:3191",
+      "tokens": 102,
+      "logits": {
+        "online": -5.8110761642456055,
+        "rounded": -5.813335418701172,
+        "cached": -5.813335418701172
+      },
+      "feature_quant_max": 0.0038881301879882812,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00014122539141681045,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0001659393310546875
+    },
+    {
+      "index": 869,
+      "sample_id": "weibo21:released_v1:train:423",
+      "tokens": 39,
+      "logits": {
+        "online": 12.245462417602539,
+        "rounded": 12.248491287231445,
+        "cached": 12.248491287231445
+      },
+      "feature_quant_max": 0.0039005279541015625,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 8.956243982538581e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003325939178466797
+    },
+    {
+      "index": 911,
+      "sample_id": "weibo21:released_v1:train:637",
+      "tokens": 128,
+      "logits": {
+        "online": 9.67227554321289,
+        "rounded": 9.675267219543457,
+        "cached": 9.675267219543457
+      },
+      "feature_quant_max": 0.0038614273071289062,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015534083649981767,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00019308924674987793
+    },
+    {
+      "index": 1180,
+      "sample_id": "weibo21:released_v1:val:777",
+      "tokens": 99,
+      "logits": {
+        "online": 2.3164923191070557,
+        "rounded": 2.314296007156372,
+        "cached": 2.314296007156372
+      },
+      "feature_quant_max": 0.0038385391235351562,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00013976561604067683,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00025691092014312744
+    },
+    {
+      "index": 633,
+      "sample_id": "weibo21:released_v1:train:2812",
+      "tokens": 128,
+      "logits": {
+        "online": -10.523323059082031,
+        "rounded": -10.521867752075195,
+        "cached": -10.521867752075195
+      },
+      "feature_quant_max": 0.00386810302734375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016182503895834088,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00011515617370605469
+    },
+    {
+      "index": 710,
+      "sample_id": "weibo21:released_v1:train:3194",
+      "tokens": 36,
+      "logits": {
+        "online": -20.326332092285156,
+        "rounded": -20.332372665405273,
+        "cached": -20.332372665405273
+      },
+      "feature_quant_max": 0.0038776397705078125,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 8.571483340347186e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003091096878051758
+    },
+    {
+      "index": 1099,
+      "sample_id": "weibo21:released_v1:val:354",
+      "tokens": 41,
+      "logits": {
+        "online": 55.20813751220703,
+        "rounded": 55.2064094543457,
+        "cached": 55.2064094543457
+      },
+      "feature_quant_max": 0.00344085693359375,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 8.695040742168203e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00019837636500597
+    },
+    {
+      "index": 1173,
+      "sample_id": "weibo21:released_v1:val:742",
+      "tokens": 128,
+      "logits": {
+        "online": -31.041446685791016,
+        "rounded": -31.042591094970703,
+        "cached": -31.042591094970703
+      },
+      "feature_quant_max": 0.0038347244262695312,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.0001603744167368859,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00015819072723388672
+    },
+    {
+      "index": 930,
+      "sample_id": "weibo21:released_v1:train:710",
+      "tokens": 114,
+      "logits": {
+        "online": -18.181406021118164,
+        "rounded": -18.178951263427734,
+        "cached": -18.178951263427734
+      },
+      "feature_quant_max": 0.0038843154907226562,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015146627265494317,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0001538991928100586
+    },
+    {
+      "index": 104,
+      "sample_id": "weibo21:released_v1:test:333",
+      "tokens": 128,
+      "logits": {
+        "online": -0.6467925310134888,
+        "rounded": -0.6462923288345337,
+        "cached": -0.6462923288345337
+      },
+      "feature_quant_max": 0.00385284423828125,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00015697877097409219,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00017946958541870117
+    },
+    {
+      "index": 168,
+      "sample_id": "weibo21:released_v1:test:635",
+      "tokens": 60,
+      "logits": {
+        "online": 29.789119720458984,
+        "rounded": 29.78314208984375,
+        "cached": 29.78314208984375
+      },
+      "feature_quant_max": 0.0038251876831054688,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00010883044160436839,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00027871131896972656
+    },
+    {
+      "index": 992,
+      "sample_id": "weibo21:released_v1:val:102",
+      "tokens": 12,
+      "logits": {
+        "online": 32.105804443359375,
+        "rounded": 32.097129821777344,
+        "cached": 32.097129821777344
+      },
+      "feature_quant_max": 0.0035772323608398438,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 4.8322744987672195e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00031697750091552734
+    },
+    {
+      "index": 298,
+      "sample_id": "weibo21:released_v1:train:1282",
+      "tokens": 128,
+      "logits": {
+        "online": 11.462047576904297,
+        "rounded": 11.453230857849121,
+        "cached": 11.453230857849121
+      },
+      "feature_quant_max": 0.0070934295654296875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016066468378994614,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00029511749744415283
+    },
+    {
+      "index": 47,
+      "sample_id": "weibo21:released_v1:test:1205",
+      "tokens": 37,
+      "logits": {
+        "online": 3.3092498779296875,
+        "rounded": 3.305999279022217,
+        "cached": 3.305999279022217
+      },
+      "feature_quant_max": 0.003711700439453125,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 8.508013706887141e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00022125244140625
+    },
+    {
+      "index": 446,
+      "sample_id": "weibo21:released_v1:train:1900",
+      "tokens": 128,
+      "logits": {
+        "online": -0.27942878007888794,
+        "rounded": -0.27950507402420044,
+        "cached": -0.27950507402420044
+      },
+      "feature_quant_max": 0.00389862060546875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016342841263394803,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00026357173919677734
+    },
+    {
+      "index": 1017,
+      "sample_id": "weibo21:released_v1:val:1101",
+      "tokens": 80,
+      "logits": {
+        "online": -18.976078033447266,
+        "rounded": -18.97978973388672,
+        "cached": -18.97978973388672
+      },
+      "feature_quant_max": 0.0066165924072265625,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00012708676513284445,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0002843141555786133
+    },
+    {
+      "index": 598,
+      "sample_id": "weibo21:released_v1:train:2599",
+      "tokens": 128,
+      "logits": {
+        "online": -23.65435028076172,
+        "rounded": -23.660913467407227,
+        "cached": -23.660913467407227
+      },
+      "feature_quant_max": 0.0037832260131835938,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016039713227655739,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00027173757553100586
+    },
+    {
+      "index": 740,
+      "sample_id": "weibo21:released_v1:train:3305",
+      "tokens": 67,
+      "logits": {
+        "online": -16.839704513549805,
+        "rounded": -16.843059539794922,
+        "cached": -16.843059539794922
+      },
+      "feature_quant_max": 0.0036296844482421875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00011422794341342524,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003752708435058594
+    },
+    {
+      "index": 723,
+      "sample_id": "weibo21:released_v1:train:3254",
+      "tokens": 128,
+      "logits": {
+        "online": -21.198074340820312,
+        "rounded": -21.20396614074707,
+        "cached": -21.20396614074707
+      },
+      "feature_quant_max": 0.0037364959716796875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00016053018043749034,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00020396709442138672
+    },
+    {
+      "index": 1080,
+      "sample_id": "weibo21:released_v1:val:274",
+      "tokens": 24,
+      "logits": {
+        "online": 25.054054260253906,
+        "rounded": 25.06106185913086,
+        "cached": 25.06106185913086
+      },
+      "feature_quant_max": 0.0038919448852539062,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 7.086565892677754e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00021135807037353516
+    },
+    {
+      "index": 664,
+      "sample_id": "weibo21:released_v1:train:3001",
+      "tokens": 37,
+      "logits": {
+        "online": 2.615527868270874,
+        "rounded": 2.6158571243286133,
+        "cached": 2.6158571243286133
+      },
+      "feature_quant_max": 0.0038738250732421875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 8.739634358789772e-05,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00018137693405151367
+    },
+    {
+      "index": 310,
+      "sample_id": "weibo21:released_v1:train:1318",
+      "tokens": 64,
+      "logits": {
+        "online": -12.900503158569336,
+        "rounded": -12.896437644958496,
+        "cached": -12.896437644958496
+      },
+      "feature_quant_max": 0.0038709640502929688,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00011148729390697554,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00018042325973510742
+    },
+    {
+      "index": 95,
+      "sample_id": "weibo21:released_v1:test:300",
+      "tokens": 57,
+      "logits": {
+        "online": -17.55019760131836,
+        "rounded": -17.548425674438477,
+        "cached": -17.548425674438477
+      },
+      "feature_quant_max": 0.0038557052612304688,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00010706095054047182,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.0003000497817993164
+    },
+    {
+      "index": 1178,
+      "sample_id": "weibo21:released_v1:val:764",
+      "tokens": 70,
+      "logits": {
+        "online": 0.06778207421302795,
+        "rounded": 0.06802181899547577,
+        "cached": 0.06802181899547577
+      },
+      "feature_quant_max": 0.003612518310546875,
+      "feature_cache_max": 0.0,
+      "feature_quant_rmse": 0.00011556533718248829,
+      "feature_cache_rmse": 0.0,
+      "representation_quant_linf": 0.00024318695068359375
+    },
+    {
+      "index": 985,
+      "sample_id": "weibo21:released_v1:train:994",
+      "tokens": 123,
+      "logits": {
+        "online": 31.07876205444336,
+        "rounded": 31.079320907592773,
+        "cached": 31.07933807373047
+      },
+      "feature_quant_max": 0.0038042068481445312,
+      "feature_cache_max": 0.00390625,
+      "feature_quant_rmse": 0.00015345790598075837,
+      "feature_cache_rmse": 1.9903716747649014e-05,
+      "representation_quant_linf": 0.0003046989440917969
+    },
+    {
+      "index": 637,
+      "sample_id": "weibo21:released_v1:train:2834",
+      "tokens": 122,
+      "logits": {
+        "online": 17.384706497192383,
+        "rounded": 17.37727928161621,
+        "cached": 17.377254486083984
+      },
+      "feature_quant_max": 0.0038204193115234375,
+      "feature_cache_max": 0.0009765625,
+      "feature_quant_rmse": 0.00015643132792320102,
+      "feature_cache_rmse": 1.67522575793555e-05,
+      "representation_quant_linf": 0.0003650188446044922
+    },
+    {
+      "index": 1087,
+      "sample_id": "weibo21:released_v1:val:3",
+      "tokens": 128,
+      "logits": {
+        "online": -28.496267318725586,
+        "rounded": -28.496604919433594,
+        "cached": -28.496562957763672
+      },
+      "feature_quant_max": 0.0038976669311523438,
+      "feature_cache_max": 0.0009765625,
+      "feature_quant_rmse": 0.00015777460066601634,
+      "feature_cache_rmse": 1.559179145260714e-05,
+      "representation_quant_linf": 0.00014084577560424805
+    },
+    {
+      "index": 336,
+      "sample_id": "weibo21:released_v1:train:1429",
+      "tokens": 53,
+      "logits": {
+        "online": 9.300409317016602,
+        "rounded": 9.300426483154297,
+        "cached": 9.300176620483398
+      },
+      "feature_quant_max": 0.0038356781005859375,
+      "feature_cache_max": 0.0009765625,
+      "feature_quant_rmse": 0.00010513493907637894,
+      "feature_cache_rmse": 1.1353551599313505e-05,
+      "representation_quant_linf": 0.00027098506689071655
+    },
+    {
+      "index": 87,
+      "sample_id": "weibo21:released_v1:test:261",
+      "tokens": 52,
+      "logits": {
+        "online": 35.81966018676758,
+        "rounded": 35.82698059082031,
+        "cached": 35.827518463134766
+      },
+      "feature_quant_max": 0.0038518905639648438,
+      "feature_cache_max": 0.0009765625,
+      "feature_quant_rmse": 9.996484004659578e-05,
+      "feature_cache_rmse": 9.850751666817814e-06,
+      "representation_quant_linf": 0.0003158450126647949
+    },
+    {
+      "index": 235,
+      "sample_id": "weibo21:released_v1:train:1012",
+      "tokens": 52,
+      "logits": {
+        "online": 35.87843322753906,
+        "rounded": 35.86936569213867,
+        "cached": 35.869407653808594
+      },
+      "feature_quant_max": 0.003849029541015625,
+      "feature_cache_max": 0.0009765625,
+      "feature_quant_rmse": 0.00010174977069254965,
+      "feature_cache_rmse": 9.602273166819941e-06,
+      "representation_quant_linf": 0.0002752244472503662
+    },
+    {
+      "index": 1007,
+      "sample_id": "weibo21:released_v1:val:1069",
+      "tokens": 128,
+      "logits": {
+        "online": -8.473801612854004,
+        "rounded": -8.479682922363281,
+        "cached": -8.479742050170898
+      },
+      "feature_quant_max": 0.0038623809814453125,
+      "feature_cache_max": 0.0009765625,
+      "feature_quant_rmse": 0.00015834954683668911,
+      "feature_cache_rmse": 1.610600702406373e-05,
+      "representation_quant_linf": 0.0002957582473754883
+    },
+    {
+      "index": 767,
+      "sample_id": "weibo21:released_v1:train:3444",
+      "tokens": 67,
+      "logits": {
+        "online": 6.402310848236084,
+        "rounded": 6.401066780090332,
+        "cached": 6.400916576385498
+      },
+      "feature_quant_max": 0.0037260055541992188,
+      "feature_cache_max": 0.0009765625,
+      "feature_quant_rmse": 0.00011373449524398893,
+      "feature_cache_rmse": 1.2005731150566135e-05,
+      "representation_quant_linf": 0.00022679567337036133
+    }
+  ],
+  "source_replay": {
+    "n": 1234,
+    "max_logit_gap": 0.0,
+    "label_flips": 0
+  }
+}

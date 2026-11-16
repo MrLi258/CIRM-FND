@@ -1,0 +1,1286 @@
+CIRM-FND 实际执行代码摘录
+
+日期：2026-11-16。用途为代码审阅，不是可独立运行的训练包。
+下游取实际 archived runtime；微调入口取已通过campaign摘要核对的文件。
+每节包含完整原文件SHA256；正文为带原行号的摘录。省略处保留行号跨度。
+冻结版头部与新版封存头部的对应核对见 implementation_audit.json。
+
+========================================================================
+原文件：reports/dual_domain_20261112/runtime_source/CIRM-FND/model.py
+SHA256：9440b7ed8cb27d70bdbdf42ae6759a6b2d5fc3472da08d2e892481c94ff464e4
+
+原行号 1–70
+1: """CIRM-FND 下游检测网络：Method 草稿式 (3)–(12)、(16)–(19)。
+2: 
+3: 编码器式 (2) 位于 common.modules.TextModel / common.data.get_features。
+4: 本类接收 H[B,L,h] 和有效 Token 掩码 a[B,L]；训练目标位于本目录 loss.py。
+5: 推理只使用正文表示。specific/invariant 领域头仅在训练损失中调用。
+6: 保留已验收 checkpoint 的模块名、构造顺序和 state_dict key。
+7: """
+8: 
+9: import torch
+10: from torch import nn
+11: from common.modules import HeadBase, ModelOutput, TextCNN, mean_pool, mlp
+12: 
+13: 
+14: class Model(HeadBase):
+15:     """共享 mask → 五专家 → 内容路由 → 二分类的单路前向。
+16: 
+17:     h=768；mask/router/领域头隐藏维度 128；5 个专家各输出 320 维。
+18:     两个 unmasked_* 开关仅用于消融，默认均为 False。
+19:     """
+20: 
+21:     def __init__(
+22:         self,
+23:         h=768,
+24:         num_domains=8,
+25:         unmasked_expert_input=False,
+26:         unmasked_router_input=False,
+27:         **kwargs,
+28:     ):
+29:         super().__init__()
+30:         # 式 (3)：每个 Token 一个标量；Sigmoid 在 forward 中执行。
+31:         self.mask_net = nn.Sequential(nn.Linear(h, 128), nn.Tanh(), nn.Linear(128, 1))
+32:         # 式 (8)：只读取候选不变分支 c，不使用领域 embedding。
+33:         self.router = mlp(h, 128, 5)
+34:         # 式 (9)–(10)：参数独立的专家；窗口 [1,2,3,5,10]，各 64 通道。
+35:         self.experts = nn.ModuleList(TextCNN(h) for _ in range(5))
+36:         # 式 (12)：输出 logit，损失函数内使用稳定 BCEWithLogits。
+37:         self.classifier = nn.Linear(320, 1)
+38:         # 式 (6)–(7)：GRL 位于 loss.py 中 c → invariant 的路径。
+39:         self.specific = mlp(h, 128, num_domains)
+40:         self.invariant = mlp(h, 128, num_domains)
+41:         self.unmasked_expert_input = unmasked_expert_input
+42:         self.unmasked_router_input = unmasked_router_input
+43: 
+44:     def forward_from_hidden(self, h, a, return_aux=False, **kwargs):
+45:         """返回 logits[B] 和 aux；clean/perturbed 两路调用同一模型实例。
+46: 
+47:         return_aux 保留统一接口；当前始终提供 aux。mask[B,L,1]；
+48:         hc/hs[B,L,h]；c/u[B,h]；g[B,5]；e[B,5,320]；z[B,320]。
+49:         kwargs 中的领域元数据不参与本前向。
+50:         """
+51:         # 式 (2) padding 约定和式 (3)：无效 Token 与其 mask 均置零。
+52:         h = h * a.unsqueeze(-1)
+53:         mask = self.mask_net(h).sigmoid() * a.unsqueeze(-1)
+54:         # 式 (4)：互补分解；式 (5)：按有效 Token 长度归一化。
+55:         hc = mask * h
+56:         hs = (1 - mask) * h
+57:         c = mean_pool(hc, a)
+58:         u = mean_pool(hs, a)
+59:         # 式 (8)：内容路由。消融显式改为未分解的均值表示。
+60:         router_input = mean_pool(h, a) if self.unmasked_router_input else c
+61:         g = self.router(router_input).softmax(-1)
+62:         # 式 (9)–(11)：独立专家、门控加权融合。
+63:         expert_input = h if self.unmasked_expert_input else hc
+64:         e = torch.stack([expert(expert_input, a) for expert in self.experts], 1)
+65:         z = (g.unsqueeze(-1) * e).sum(1)
+66:         # 式 (12)；输入为扰动 H 时，同一计算顺序实现式 (16)–(19)。
+67:         return ModelOutput(
+68:             self.classifier(z).squeeze(-1),
+69:             dict(mask=mask, hc=hc, hs=hs, c=c, u=u, g=g, e=e, z=z),
+70:         )
+
+========================================================================
+原文件：reports/dual_domain_20261112/runtime_source/CIRM-FND/loss.py
+SHA256：461c719991aae521bf8cd96e510cc676860c3e5c7e6035203fa3567b68e7cc0f
+
+原行号 1–111
+1: """CIRM-FND 专属训练目标：Method 式 (6)–(7)、(13)–(23)。
+2: 
+3: 与 model.py 分离的原因：推理不需要真假标签、领域标签或 donor。
+4: 仅当前 source_train batch 可参与配对；验证集和目标域不能传入这里。
+5: """
+6: 
+7: import torch
+8: import torch.nn.functional as F
+9: from common.modules import distribution, entropy, grl, js
+10: from common.losses import scalar_statistics
+11: 
+12: 
+13: def donors(y, d, generator):
+14:     """从当前 batch 选同标签、不同源域 donor，返回索引和有效配对 mask。
+15: 
+16:     草稿 3.5.1 的同标签条件由计划固定为必选；无 donor 的 anchor 指向自身，
+17:     但会从一致性项的平均中排除。独立 CPU generator 状态随 checkpoint 保存。
+18:     """
+19:     chosen, valid = [], []
+20:     for i in range(len(y)):
+21:         candidates = torch.where((y == y[i]) & (d != d[i]))[0].cpu()
+22:         available = len(candidates) > 0
+23:         valid.append(available)
+24:         chosen.append(
+25:             int(candidates[torch.randint(len(candidates), (1,), generator=generator)])
+26:             if available
+27:             else i
+28:         )
+29:     return torch.tensor(chosen, device=y.device), torch.tensor(valid, device=y.device)
+30: 
+31: 
+32: def perturb(aux, a, index, alpha):
+33:     """式 (14)–(15)：H~=sg(Hc+(1-α)Hs+α(1-M)u_donor)。
+34: 
+35:     u[index,None,:] 将 [B,h] 广播至 [B,L,h]，α 为 [B,1,1]。
+36:     完整构造结果 detach；因此一致性不会沿构造路径改变 clean mask/donor。
+37:     末尾再次乘 a，修正草稿广播可能把 donor 信息写入 padding 的问题。
+38:     """
+39:     hidden = (
+40:         aux["hc"]
+41:         + (1 - alpha) * aux["hs"]
+42:         + alpha * (1 - aux["mask"]) * aux["u"][index, None, :]
+43:     )
+44:     return (hidden * a.unsqueeze(-1)).detach()
+45: 
+46: 
+47: def objective(model, h, a, y, d, cfg, donor_rng, alpha_rng, scale=1.0):
+48:     """式 (23) 的完整目标；scale 是公共训练器给出的辅助项预热系数。
+49: 
+50:     route 权重对应 λ_cf；prediction 权重对应 λ_cf·β；两项分别配置。
+51:     领域损失都正号相加，对抗方向仅由 GRL 的 backward=-gradient 实现。
+52:     """
+53:     output = model.forward_from_hidden(h, a, return_aux=True, domain=d)
+54:     bce = F.binary_cross_entropy_with_logits(
+55:         output.logits.float(), y.float(), reduction="none"
+56:     )
+57:     loss = bce.mean()  # 式 (13)：主分类项不乘辅助调度 scale。
+58:     stats = {"cls": loss}
+59:     aux, weights = output.aux, cfg["loss"]
+60: 
+61:     # 式 (6)–(7)：领域相关分支的监督 + 候选不变分支的 GRL 对抗。
+62:     stats["domain_specific"] = F.cross_entropy(model.specific(aux["u"]).float(), d)
+63:     stats["domain_adv"] = F.cross_entropy(model.invariant(grl(aux["c"])).float(), d)
+64:     index, valid = donors(y, d, donor_rng)
+65:     alpha = torch.rand((len(y), 1, 1), generator=alpha_rng).to(h.device) * cfg.get(
+66:         "alpha_max", 0.2
+67:     )
+68:     counterfactual = perturb(aux, a, index, alpha)
+69:     route, prediction = loss.new_zeros(()), loss.new_zeros(())
+70:     if valid.any() and (weights["route"] or weights["prediction"]):
+71:         # 式 (16)–(19)：重走共享 mask/router/专家/classifier；不重跑编码器。
+72:         perturbed = model.forward_from_hidden(counterfactual, a, True)
+73:         # 式 (20)–(21)：clean 作为停止梯度参照，只在有效 donor anchors 上平均。
+74:         route = js(aux["g"].detach(), perturbed.aux["g"])[valid].mean()
+75:         prediction = js(
+76:             distribution(output.logits).detach(), distribution(perturbed.logits)
+77:         )[valid].mean()
+78:         stats["prediction_delta"] = (
+79:             (output.logits.sigmoid() - perturbed.logits.sigmoid()).abs().mean()
+80:         )
+81: 
+82:     # 式 (22)：样本熵均值 - batch 平均门控的熵；允许为负，不取绝对值。
+83:     specialization = entropy(aux["g"]).mean() - entropy(aux["g"].mean(0))
+84:     stats.update(
+85:         route=route,
+86:         prediction=prediction,
+87:         specialization=specialization,
+88:         donor_ratio=valid.float().mean(),
+89:         perturb_relative=(counterfactual - h).norm() / h.norm().clamp_min(1e-8),
+90:         mask_mean=aux["mask"][a.bool()].mean(),
+91:         mask_quantiles=torch.quantile(
+92:             aux["mask"][a.bool()].detach(),
+93:             torch.tensor([0.1, 0.5, 0.9], device=h.device),
+94:         ).tolist(),
+95:         expert_mean=aux["g"].mean(0).tolist(),
+96:         sample_entropy=entropy(aux["g"]).mean(),
+97:         batch_entropy=entropy(aux["g"].mean(0)),
+98:     )
+99:     # 式 (23)：保留固定加法顺序，便于重构前后逐位数值核对。
+100:     for key in [
+101:         "domain_specific",
+102:         "domain_adv",
+103:         "route",
+104:         "prediction",
+105:         "specialization",
+106:     ]:
+107:         contribution = scale * weights[key] * stats[key]
+108:         stats["weighted_" + key] = contribution
+109:         loss = loss + contribution
+110:     stats["total"] = loss
+111:     return loss, scalar_statistics(stats)
+
+========================================================================
+原文件：reports/dual_domain_20261112/runtime_source/common/modules.py
+SHA256：ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419
+
+原行号 1–87
+1: """共享张量构件与完整文本模型封装。
+2: 
+3: 约定：h[B,L,h]、a[B,L]（右 padding）、logits[B]。模型目录的 Model 是
+4: 下游 head；TextModel 负责 tokenizer/真实编码器及冻结模式管理。
+5: """
+6: 
+7: import torch
+8: from torch import nn
+9: from dataclasses import dataclass
+10: import torch.nn.functional as F
+11: 
+12: 
+13: @dataclass
+14: class ModelOutput:
+15:     """统一输出：未过 Sigmoid 的 logits 和训练/诊断所需中间张量。"""
+16: 
+17:     logits: torch.Tensor
+18:     aux: dict
+19: 
+20: 
+21: def mean_pool(h, a):
+22:     """CIRM 式 (5)：sum(a*H)/max(sum(a),1)，忽略 padding。"""
+23:     return (h * a.unsqueeze(-1)).sum(1) / a.sum(1, keepdim=True).clamp_min(1)
+24: 
+25: 
+26: class GradientReverse(torch.autograd.Function):
+27:     """CIRM 式 (6) / EANN：前向恒等，反向乘 -1；系数由外部损失承担。"""
+28: 
+29:     @staticmethod
+30:     def forward(ctx, x):
+31:         return x.view_as(x)
+32: 
+33:     @staticmethod
+34:     def backward(ctx, g):
+35:         return -g
+36: 
+37: 
+38: def grl(x):
+39:     return GradientReverse.apply(x)
+40: 
+41: 
+42: def mlp(a, b, c):
+43:     return nn.Sequential(nn.Linear(a, b), nn.ReLU(), nn.Linear(b, c))
+44: 
+45: 
+46: class TextCNN(nn.Module):
+47:     """CIRM 式 (9)–(10)：多窗口卷积→可选 ReLU→有效窗口 max→拼接。
+48: 
+49:     默认窗口 1/2/3/5/10，每窗口 64 通道，输出 [B,320]。
+50:     MDFEND/M3FEND 保留作者 linear-convolution 约定，调用 relu=False。
+51:     """
+52: 
+53:     def __init__(self, h, channels=64, kernels=(1, 2, 3, 5, 10), relu=True):
+54:         super().__init__()
+55:         self.kernels = kernels
+56:         self.relu = relu
+57:         self.convs = nn.ModuleList(nn.Conv1d(h, channels, k) for k in kernels)
+58:         self.output_dim = channels * len(kernels)
+59: 
+60:     def forward(self, h, a):
+61:         assert (a[:, 1:] <= a[:, :-1]).all(), "right-padding required"
+62:         length = a.sum(1)
+63:         x = (h * a.unsqueeze(-1)).transpose(1, 2)
+64:         if x.shape[-1] < max(self.kernels):
+65:             x = F.pad(x, (0, max(self.kernels) - x.shape[-1]))
+66:         out = []
+67:         for k, conv in zip(self.kernels, self.convs):
+68:             v = conv(x)
+69:             v = F.relu(v) if self.relu else v
+70:             valid = (
+71:                 torch.arange(v.shape[-1], device=h.device)[None, :]
+72:                 < (length - k + 1).clamp_min(1)[:, None]
+73:             )
+74:             # 短于卷积核时允许一个补零窗口；其他 padding 窗口不参与 max。
+75:             out.append(v.masked_fill(~valid[:, None, :], float("-inf")).amax(-1))
+76:         return torch.cat(out, 1)
+77: 
+78: 
+79: class HeadBase(nn.Module):
+80:     """下游网络接口。Token IDs 必须先经 TextModel；H 缓存走 forward_from_hidden。"""
+81: 
+82:     def forward(self, input_ids, attention_mask, return_aux=False):
+83:         # Encoder is attached by the public text model; heads expose cached-H entry.
+84:         raise RuntimeError(
+85:             "Use TextModel for token IDs; forward_from_hidden for cached H"
+86:         )
+87: 
+
+原行号 150–168
+150: def distribution(logits):
+151:     """CIRM 式 (12)/(19)：[1-sigmoid(logit), sigmoid(logit)]。"""
+152:     p = logits.float().sigmoid()
+153:     return torch.stack((1 - p, p), -1)
+154: 
+155: 
+156: def js(p, q):
+157:     """CIRM 式 (20)：0.5 KL(p||m)+0.5 KL(q||m)，按样本返回，FP32 稳定计算。"""
+158:     p = p.float().clamp_min(1e-8)
+159:     q = q.float().clamp_min(1e-8)
+160:     p = p / p.sum(-1, keepdim=True)
+161:     q = q / q.sum(-1, keepdim=True)
+162:     b = (p + q) / 2
+163:     return 0.5 * ((p * (p.log() - b.log())).sum(-1) + (q * (q.log() - b.log())).sum(-1))
+164: 
+165: 
+166: def entropy(p):
+167:     """CIRM 式 (22)：H(p)=-sum p log p，使用自然对数。"""
+168:     return -(p.float() * p.float().clamp_min(1e-8).log()).sum(-1)
+
+========================================================================
+原文件：reports/dual_domain_20261112/runtime_source/common/objectives.py
+SHA256：df6a181f42099125ffd101ef901648acf572aeb2376c636139850a0aeacc0f26
+
+原行号 1–23
+1: """训练目标分发；具体方法的研究逻辑在 <模型目录>/loss.py。
+2: 
+3: donors/perturb 保留旧导入接口，真实实现归 CIRM-FND 所有。
+4: """
+5: 
+6: from common.registry import load_component
+7: 
+8: 
+9: def objective(model, h, a, y, d, cfg, donor_rng, alpha_rng, scale=1.0):
+10:     """统一损失接口：返回可反向 loss 和已脱离图的日志字典。"""
+11:     return load_component(cfg["model_id"], "loss").objective(
+12:         model, h, a, y, d, cfg, donor_rng, alpha_rng, scale
+13:     )
+14: 
+15: 
+16: def donors(y, d, generator):
+17:     """兼容旧机制测试入口；仅 CIRM 使用。"""
+18:     return load_component("cirm_fnd", "loss").donors(y, d, generator)
+19: 
+20: 
+21: def perturb(aux, a, index, alpha):
+22:     """兼容旧机制测试入口；仅 CIRM 使用。"""
+23:     return load_component("cirm_fnd", "loss").perturb(aux, a, index, alpha)
+
+========================================================================
+原文件：reports/dual_domain_20261112/runtime_source/common/metrics.py
+SHA256：e651a13aa05ebc15b6d0ce58c86cd8cd93c36cbde429fbafd24ab5690818a464
+
+原行号 1–38
+1: import numpy as np, torch
+2: from sklearn.metrics import (
+3:     f1_score,
+4:     accuracy_score,
+5:     precision_recall_fscore_support,
+6:     roc_auc_score,
+7: )
+8: 
+9: 
+10: def metrics(records, logits):
+11:     y = np.array([r["class_id"] for r in records])
+12:     x = np.array(logits)
+13:     p = 1 / (1 + np.exp(-x))
+14:     pred = (p >= 0.5).astype(int)
+15:     pr, re, f, _ = precision_recall_fscore_support(
+16:         y, pred, labels=[0, 1], zero_division=0
+17:     )
+18:     domains = sorted({r["domain"] for r in records})
+19:     per = {}
+20:     for d in domains:
+21:         ix = np.array([r["domain"] == d for r in records])
+22:         per[d] = float(
+23:             f1_score(y[ix], pred[ix], labels=[0, 1], average="macro", zero_division=0)
+24:         )
+25:     return {
+26:         "n": len(y),
+27:         "accuracy": float(accuracy_score(y, pred)),
+28:         "macro_f1": float(
+29:             f1_score(y, pred, labels=[0, 1], average="macro", zero_division=0)
+30:         ),
+31:         "domain_macro_f1": float(np.mean(list(per.values()))),
+32:         "per_domain_macro_f1": per,
+33:         "precision": pr.tolist(),
+34:         "recall": re.tolist(),
+35:         "f1": f.tolist(),
+36:         "bce": float(np.mean(np.logaddexp(0, x) - y * x)),
+37:         "auroc": float(roc_auc_score(y, p)) if len(set(y)) == 2 else None,
+38:     }
+
+========================================================================
+原文件：reports/dual_domain_20261112/runtime_source/common/data.py
+SHA256：76827a2ff6953a04f223fe194977d57df9b548f5075861f5c1ca98ae24850723
+
+原行号 234–267
+234: class BalancedSampler:
+235:     def __init__(self, records, batch_size, seed, domains=None):
+236:         self.rng = random.Random(seed)
+237:         self.groups = {}
+238:         for i, r in enumerate(records):
+239:             if domains is None or r["domain"] in domains:
+240:                 self.groups.setdefault(r["domain"], []).append(i)
+241:         self.batch_size = batch_size
+242:         self.queues = {d: [] for d in self.groups}
+243:         if not self.groups or batch_size < len(self.groups):
+244:             raise ValueError("logical batch must cover every source domain")
+245:         self.remainder_offset = 0
+246: 
+247:     def next(self):
+248:         result = []
+249:         n = len(self.groups)
+250:         base, remainder = divmod(self.batch_size, n)
+251:         extra = {(self.remainder_offset + j) % n for j in range(remainder)}
+252:         self.remainder_offset = (self.remainder_offset + remainder) % n
+253:         for i, (d, pool) in enumerate(sorted(self.groups.items())):
+254:             for _ in range(base + (i in extra)):
+255:                 if not self.queues[d]:
+256:                     self.queues[d] = pool.copy()
+257:                     self.rng.shuffle(self.queues[d])
+258:                 result.append(self.queues[d].pop())
+259:         return result
+260: 
+261:     def state_dict(self):
+262:         return {"random": self.rng.getstate(), "queues": self.queues, "remainder_offset": self.remainder_offset}
+263: 
+264:     def load_state_dict(self, s):
+265:         self.rng.setstate(s["random"])
+266:         self.queues = s["queues"]
+267:         self.remainder_offset = s.get("remainder_offset", 0)
+
+========================================================================
+原文件：reports/dual_domain_20261112/runtime_source/common/training.py
+SHA256：813771dce22c2eac8ebabe6854e3c4c6699f789ea8a77673982fccd499844514
+
+原行号 80–100
+80:     def state_dict(self):
+81:         return {"random": self.rng.getstate()}
+82: 
+83:     def load_state_dict(self, s):
+84:         self.rng.setstate(s["random"])
+85: 
+86: 
+87: def make_sampler(cfg, records):
+88:     return (
+89:         ReferenceSampler
+90:         if cfg["protocol"] == "upstream_seen_domain" and not cfg.get("seen_balanced")
+91:         else BalancedSampler
+92:     )(records, cfg["batch_size"], cfg["seed"])
+93: 
+94: 
+95: def optimizer(model, cfg):
+96:     """AdamW：bias/一维参数不衰减，其余用 cfg.weight_decay；固定学习率，无 LR scheduler。"""
+97:     decay = []
+98:     nodecay = []
+99:     for name, p in model.named_parameters():
+100:         if p.requires_grad:
+
+========================================================================
+原文件：finetune_fulltext/runtime.py
+SHA256：63d00f40a595b37877c35f976483733d8037c29106e7901566c5c4c10eb40c14
+
+原行号 1–22
+1: """Use the archived downstream code without altering the frozen runners."""
+2: 
+3: import sys
+4: from contextlib import contextmanager
+5: from pathlib import Path
+6: 
+7: ROOT = Path(__file__).resolve().parents[1]
+8: ARCHIVE = ROOT / "reports/dual_domain_20261112/runtime_source"
+9: PROFILE = "finetune_fulltext_v1"
+10: CAMPAIGN = ROOT / "reports/finetune_fulltext_20261113"
+11: RUNS = ROOT / "outputs" / PROFILE
+12: 
+13: 
+14: def load_archive():
+15:     if "common.io" in sys.modules and Path(sys.modules["common.io"].__file__).parent != ARCHIVE / "common":
+16:         raise RuntimeError("Fine-tuning must run in a fresh process with the archived downstream code")
+17:     sys.path.insert(0, str(ARCHIVE))
+18:     from common import io, registry
+19: 
+20:     io.ROOT = ROOT
+21:     registry.ROOT = ARCHIVE
+22: 
+
+========================================================================
+原文件：finetune_fulltext/encoding.py
+SHA256：c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351
+
+原行号 1–101
+1: """Encode every body token with the original pretrained positional window."""
+2: 
+3: from dataclasses import dataclass
+4: 
+5: import torch
+6: from torch.nn.utils.rnn import pad_sequence
+7: from torch.utils.checkpoint import checkpoint
+8: 
+9: 
+10: @dataclass
+11: class Documents:
+12:     tokens: list
+13: 
+14:     @property
+15:     def lengths(self):
+16:         return [len(t) for t in self.tokens]
+17: 
+18:     def packed(self):
+19:         return torch.cat(self.tokens)
+20: 
+21: 
+22: def buckets(lengths, token_budget=4096, max_batch=32):
+23:     """Length-aware execution only; restore the logical batch order before loss."""
+24:     current = []
+25:     for i in sorted(range(len(lengths)), key=lengths.__getitem__, reverse=True):
+26:         if current and (len(current) >= max_batch or lengths[current[0]] * (len(current) + 1) > token_budget):
+27:             yield current
+28:             current = []
+29:         current.append(i)
+30:     if current:
+31:         yield current
+32: 
+33: 
+34: class OnlineEncoder(torch.nn.Module):
+35:     def __init__(self, path, dtype="bfloat16", token_budget=2048):
+36:         super().__init__()
+37:         from transformers import AutoModel, AutoTokenizer
+38: 
+39:         self.tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
+40:         self.encoder = AutoModel.from_pretrained(
+41:             path, local_files_only=True, add_pooling_layer=False, attn_implementation="sdpa"
+42:         )
+43:         config = self.encoder.config
+44:         # RoBERTa starts valid position indices at pad_token_id + 1.
+45:         offset = config.pad_token_id + 1 if config.model_type == "roberta" else 0
+46:         if config.model_type not in {"bert", "roberta"}:
+47:             raise ValueError(f"Unsupported position convention: {config.model_type}")
+48:         self.window = config.max_position_embeddings - offset
+49:         self.special = self.tokenizer.num_special_tokens_to_add(pair=False)
+50:         self.capacity = self.window - self.special
+51:         self.token_budget = token_budget
+52:         self.dtype = dtype
+53: 
+54:     def tokenize(self, texts):
+55:         ids = []
+56:         for i in range(0, len(texts), 128):
+57:             ids.extend(self.tokenizer(
+58:                 texts[i:i + 128], add_special_tokens=False, truncation=False, verbose=False,
+59:             )["input_ids"])
+60:         return ids
+61: 
+62:     def windows(self, document):
+63:         """Preserve one document BOS/EOS; use temporary boundaries in internal chunks."""
+64:         chunks = [document[i:i + self.capacity] for i in range(0, len(document), self.capacity)] or [[]]
+65:         result = []
+66:         for i, chunk in enumerate(chunks):
+67:             ids = self.tokenizer.build_inputs_with_special_tokens(chunk)
+68:             if self.special != 2 or len(ids) != len(chunk) + 2 or ids[1:-1] != chunk:
+69:                 raise ValueError("Unexpected single-sequence tokenizer boundary format")
+70:             result.append((ids, int(i != 0), len(ids) - int(i != len(chunks) - 1)))
+71:         return result
+72: 
+73:     def _encode(self, ids, mask):
+74:         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=ids.is_cuda and self.dtype == "bfloat16"):
+75:             return self.encoder(input_ids=ids, attention_mask=mask).last_hidden_state
+76: 
+77:     def forward(self, documents):
+78:         device = next(self.encoder.parameters()).device
+79:         pieces = [piece for doc in documents for piece in self.windows(doc)]
+80:         counts = [max(1, (len(doc) + self.capacity - 1) // self.capacity) for doc in documents]
+81:         out = [None] * len(pieces)
+82:         for indices in buckets([len(p[0]) for p in pieces], self.token_budget):
+83:             seq = [torch.tensor(pieces[i][0], dtype=torch.long) for i in indices]
+84:             lengths = torch.tensor([len(ids) for ids in seq], device=device)
+85:             ids = pad_sequence(seq, batch_first=True, padding_value=self.tokenizer.pad_token_id).to(device)
+86:             mask = torch.arange(ids.shape[1], device=device)[None, :] < lengths[:, None]
+87:             # Recompute each encoder microbatch in backward. No gradient accumulation
+88:             # over losses: all tokens still belong to a single downstream logical batch.
+89:             hidden = (checkpoint(self._encode, ids, mask, use_reentrant=False)
+90:                       if self.training and torch.is_grad_enabled() else self._encode(ids, mask))
+91:             for j, i in enumerate(indices):
+92:                 _, start, end = pieces[i]
+93:                 out[i] = hidden[j, start:end]
+94:         docs = []
+95:         pos = 0
+96:         for count in counts:
+97:             docs.append(torch.cat(out[pos:pos + count]).float())
+98:             pos += count
+99:         if [len(v) for v in docs] != [len(doc) + self.special for doc in documents]:
+100:             raise RuntimeError("Full-text token coverage mismatch")
+101:         return Documents(docs)
+
+========================================================================
+原文件：finetune_fulltext/heads.py
+SHA256：128b168c1e4f37245506dee6405785b055769560fe77c5e4391158ef59209586
+
+原行号 1–27
+1: """Ragged document execution with one downstream objective per logical batch."""
+2: 
+3: import torch
+4: from torch.nn import functional as F
+5: from torch.nn.utils.rnn import pad_sequence
+6: from torch.utils.checkpoint import checkpoint
+7: 
+8: from .encoding import Documents, buckets
+9: 
+10: 
+11: def grouped(docs, fn, budget=4096):
+12:     outputs = [None] * len(docs.tokens)
+13:     lengths = docs.lengths
+14:     for ix in buckets(lengths, budget):
+15:         h = pad_sequence([docs.tokens[i] for i in ix], batch_first=True)
+16:         a = torch.arange(h.size(1), device=h.device)[None] < torch.tensor(
+17:             [lengths[i] for i in ix], device=h.device
+18:         )[:, None]
+19:         values = (checkpoint(fn, h, a, use_reentrant=False)
+20:                   if torch.is_grad_enabled() else fn(h, a))
+21:         for j, i in enumerate(ix):
+22:             outputs[i] = values, j, lengths[i]
+23:     return outputs
+24: 
+25: 
+26: class PackedHead:
+27:     def __init__(self, head):
+
+原行号 116–177
+116: 
+117: def cirm_forward(head, docs):
+118:     from common.modules import ModelOutput
+119: 
+120:     # Keep per-document masks for the CF path without retaining padded hc/hs.
+121:     def run(h, a):
+122:         o = head.forward_from_hidden(h, a, True)
+123:         return o.logits, o.aux["mask"], o.aux["c"], o.aux["u"], o.aux["g"]
+124:     rows = grouped(docs, run)
+125:     return ModelOutput(
+126:         torch.stack([o[0][i] for o, i, _ in rows]),
+127:         {"mask": [o[1][i, :n] for o, i, n in rows],
+128:          **{k: torch.stack([o[j][i] for o, i, _ in rows])
+129:             for j, k in enumerate(("c", "u", "g"), 2)}},
+130:     )
+131: 
+132: 
+133: def cirm_loss(head, docs, y, d, cfg, donor_rng, alpha_rng, scale):
+134:     from common.losses import scalar_statistics
+135:     from common.modules import distribution, entropy, grl, js
+136:     from common.objectives import donors
+137: 
+138:     clean = cirm_forward(head, docs)
+139:     aux = clean.aux
+140:     weights = cfg["loss"]
+141:     loss = F.binary_cross_entropy_with_logits(clean.logits.float(), y.float())
+142:     stats = {
+143:         "cls": loss,
+144:         "domain_specific": F.cross_entropy(head.specific(aux["u"]).float(), d),
+145:         "domain_adv": F.cross_entropy(head.invariant(grl(aux["c"])).float(), d),
+146:     }
+147:     index, valid = donors(y, d, donor_rng)
+148:     alpha = torch.rand((len(y), 1, 1), generator=alpha_rng).to(y.device) * cfg.get("alpha_max", 0.2)
+149:     with torch.no_grad():
+150:         cf = Documents([
+151:             h * m + (1 - alpha[i]) * ((1 - m) * h) + alpha[i] * (1 - m) * v
+152:             for i, (h, m, v) in enumerate(zip(docs.tokens, aux["mask"], aux["u"][index]))
+153:         ])
+154:     route = prediction = loss.new_zeros(())
+155:     if valid.any() and (weights["route"] or weights["prediction"]):
+156:         changed = cirm_forward(head, cf)
+157:         route = js(aux["g"].detach(), changed.aux["g"])[valid].mean()
+158:         prediction = js(distribution(clean.logits).detach(), distribution(changed.logits))[valid].mean()
+159:         stats["prediction_delta"] = (clean.logits.sigmoid() - changed.logits.sigmoid()).abs().mean()
+160:     mask = torch.cat(aux["mask"]).flatten()
+161:     def total_norm(xs):
+162:         return torch.stack([x.norm() for x in xs]).norm()
+163:     with torch.no_grad():
+164:         relative = total_norm([a - b for a, b in zip(cf.tokens, docs.tokens)]) / total_norm(docs.tokens).clamp_min(1e-8)
+165:     stats.update(
+166:         route=route, prediction=prediction,
+167:         specialization=entropy(aux["g"]).mean() - entropy(aux["g"].mean(0)),
+168:         donor_ratio=valid.float().mean(), perturb_relative=relative, mask_mean=mask.mean(),
+169:         mask_quantiles=torch.quantile(mask.detach(), torch.tensor([0.1, 0.5, 0.9], device=y.device)).tolist(),
+170:         expert_mean=aux["g"].mean(0).tolist(), sample_entropy=entropy(aux["g"]).mean(),
+171:         batch_entropy=entropy(aux["g"].mean(0)),
+172:     )
+173:     for k in ("domain_specific", "domain_adv", "route", "prediction", "specialization"):
+174:         stats["weighted_" + k] = scale * weights[k] * stats[k]
+175:         loss = loss + stats["weighted_" + k]
+176:     stats["total"] = loss
+177:     return loss, scalar_statistics(stats)
+
+========================================================================
+原文件：finetune_fulltext/train.py
+SHA256：eaefc650f2cded802cca5169e5b06e6673314bf2544f938a145fff694f3540bc
+
+原行号 30–101
+30:         from common.data import select_records, split_path
+31:         from common.io import read_json
+32:         from common.reference import attach_auxiliary
+33: 
+34:         self.records = select_records(cfg, part)
+35:         self.ids = encoder.tokenize([r["text"] for r in self.records])
+36:         self.mapping = read_json(split_path(cfg) / "source_domain_mapping.json")
+37:         self.y = torch.tensor([r["class_id"] for r in self.records])
+38:         self.d = torch.tensor([self.mapping.get(r["domain"], -1) for r in self.records])
+39:         if cfg["model_id"] == "m3fend":
+40:             attach_auxiliary(self, cfg)
+41: 
+42:     def batch(self, indices, device, encoder):
+43:         return encoder([self.ids[i] for i in indices]), self.y[indices].to(device), self.d[indices].to(device)
+44: 
+45:     def stats(self, encoder):
+46:         lengths = [len(ids) + encoder.special for ids in self.ids]
+47:         return dict(n=len(lengths), tokens=sum(lengths), longest=max(lengths),
+48:                     over_window=sum(n > encoder.window for n in lengths), truncated=0)
+49: 
+50: 
+51: class Model(torch.nn.Module):
+52:     def __init__(self, cfg, lock):
+53:         super().__init__()
+54:         from common.registry import build
+55: 
+56:         self.head = build(cfg)
+57:         self.encoder = OnlineEncoder(ROOT / lock["path"], token_budget=cfg["encoder_token_budget"])
+58:         self.kind = cfg["model_id"]
+59: 
+60:     def output(self, docs, d, auxiliary=None):
+61:         if self.kind in ("mdfend", "m3fend"):
+62:             return reference(self.head, docs, d, auxiliary)
+63:         if self.kind == "dear":
+64:             return dear(self.head, docs)
+65:         if self.kind == "cirm_fnd":
+66:             return cirm_forward(self.head, docs)
+67:         return PackedHead(self.head).forward_from_hidden(docs, None)
+68: 
+69: 
+70: def optimizer(model, cfg):
+71:     groups = {}
+72:     for name, p in model.named_parameters():
+73:         if p.requires_grad:
+74:             lr = cfg["encoder_lr"] if name.startswith("encoder.") else cfg["lr"]
+75:             decay = cfg["weight_decay"] if p.ndim >= 2 and not name.endswith("bias") else 0
+76:             groups.setdefault((lr, decay), []).append(p)
+77:     return torch.optim.AdamW([dict(params=p, lr=lr, weight_decay=d) for (lr, d), p in groups.items()], fused=True)
+78: 
+79: 
+80: def logits(model, data, ix, device):
+81:     docs, _, d = data.batch(ix, device, model.encoder)
+82:     aux = data.auxiliary_batch(ix, device) if model.kind == "m3fend" else None
+83:     return model.output(docs, d, aux).logits.float().cpu().tolist()
+84: 
+85: 
+86: @torch.no_grad()
+87: def evaluate(model, data, device):
+88:     from common.metrics import metrics
+89: 
+90:     model.eval()
+91:     values = []
+92:     for pos in range(0, len(data.records), 16):
+93:         values += logits(model, data, list(range(pos, min(pos + 16, len(data.records)))), device)
+94:     preds = [dict(sample_id=r["sample_id"], domain=r["domain"], label=r["class_id"], logit=x,
+95:                   prediction=int(x >= 0), p_fake=torch.tensor(x).sigmoid().item(),
+96:                   body_tokens=len(t))
+97:              for r, x, t in zip(data.records, values, data.ids, strict=True)]
+98:     return metrics(data.records, values), preds
+99: 
+100: 
+101: @torch.no_grad()
+
+原行号 122–178
+122: class Stages:
+123:     def __init__(self, model, cfg, train, device):
+124:         from common.registry import load_component
+125:         from common.training import make_sampler
+126: 
+127:         self.model, self.cfg, self.train = model, cfg, train
+128:         self.local = random.Random(cfg["seed"])
+129:         self.sampler = make_sampler(cfg, train.records)
+130:         self.donor = torch.Generator().manual_seed(cfg["seed"] + 1)
+131:         self.alpha = torch.Generator().manual_seed(cfg["seed"] + 2)
+132:         self.trainer = None
+133:         if model.kind in ("dear", "mermaid"):
+134:             cls = getattr(load_component(model.kind, "trainer"),
+135:                           "DEARTrainer" if model.kind == "dear" else "MERMAIDTrainer")
+136:             self.trainer = cls(cfg, train, device)
+137: 
+138:     def stages(self):
+139:         return self.trainer.stages() if self.trainer else [("joint", None)]
+140: 
+141:     def configure(self, stage, pair, assets):
+142:         model = self.model
+143:         model.zero_grad(set_to_none=True)
+144:         if model.kind == "mermaid":
+145:             self.trainer.setup(model.head, stage, assets, pair)
+146:         elif model.kind == "dear":
+147:             self.trainer.setup(model.head, stage, assets)
+148:         # MERMAID merges experts trained in a common pretrained space. Learn
+149:         # the shared encoder in both gate phases, after expert merge.
+150:         trainable = stage not in ("base", "adapt", "refinement")
+151:         model.encoder.requires_grad_(trainable)
+152:         return trainable
+153: 
+154:     def choose(self, stage, pair):
+155:         if self.model.kind == "mermaid":
+156:             return self.trainer.select(stage, pair, self.local)
+157:         return self.sampler.next()
+158: 
+159:     def steps_per_epoch(self, stage, pair):
+160:         n, batch = len(self.train.records), self.cfg["batch_size"]
+161:         if self.model.kind == "mermaid":
+162:             if pair:
+163:                 n = len(self.trainer.partition[self.trainer.domains[pair[1]]]["base" if stage == "base" else "adapt"])
+164:                 batch = 16
+165:             else:
+166:                 n = sum(len(v["adapt"]) for v in self.trainer.partition.values())
+167:         return max(1, math.ceil(n / batch))
+168: 
+169:     def loss(self, docs, y, d, ix, stage, pair, scale, device):
+170:         from common.objectives import objective
+171:         from common.registry import load_component
+172: 
+173:         model, head = self.model, self.model.head
+174:         if model.kind == "cirm_fnd":
+175:             loss, stats = cirm_loss(head, docs, y, d, self.cfg, self.donor, self.alpha, scale)
+176:         elif model.kind in ("mdfend", "m3fend"):
+177:             aux = self.train.auxiliary_batch(ix, device) if model.kind == "m3fend" else None
+178:             out = model.output(docs, d, aux)
+
+原行号 239–256
+239: 
+240: 
+241: def update(model, stages, train, ix, device, stage, pair, scale, opt, encoder_trainable):
+242:     model.train()
+243:     if not encoder_trainable:
+244:         model.encoder.eval()
+245:     opt.zero_grad(set_to_none=True)
+246:     docs, y, d = train.batch(ix, device, model.encoder)
+247:     loss, stats, memory = stages.loss(docs, y, d, ix, stage, pair, scale, device)
+248:     if not torch.isfinite(loss):
+249:         raise RuntimeError(f"Nonfinite {stage} loss")
+250:     loss.backward()
+251:     norm = torch.nn.utils.clip_grad_norm_(model.parameters(), stages.cfg["grad_clip"], error_if_nonfinite=True)
+252:     opt.step()
+253:     if memory is not None:
+254:         model.head.update_memory(memory, d)
+255:     return dict(stats, total=loss.item(), gradient_norm=norm.item(), tokens=sum(docs.lengths),
+256:                 longest=max(docs.lengths))
+
+原行号 260–380
+260:     from common.checkpoint import restore_rng, rng_state
+261:     from common.data import encoder_identity
+262:     from common.io import jsonl, read_json
+263:     from common.training import device_for
+264: 
+265:     cfg = job["cfg"]
+266:     identity = job_identity(plan, job)
+267:     if identity["encoder"] != encoder_identity(cfg):
+268:         raise RuntimeError("Encoder changed after plan freeze")
+269:     if cfg["model_id"] == "m3fend":
+270:         from common.io import sha
+271:         if sha(ROOT / "data/processed/en3/auxiliary_sidecar.jsonl") != plan["auxiliary_sha256"]:
+272:             raise RuntimeError("M3FEND auxiliary data changed")
+273:     device = device_for(cfg["device"])
+274:     if device.type != "cuda" or not torch.cuda.is_bf16_supported():
+275:         raise RuntimeError("This campaign requires CUDA with BF16 support")
+276:     seed(cfg)
+277:     rd.mkdir(parents=True, exist_ok=True)
+278:     write_status(rd / "run_manifest.json", dict(identity=identity, cfg=cfg, pair=job["paired_frozen_runs"]))
+279:     model = Model(cfg, identity["encoder"]).to(device)
+280:     train = Split(cfg, "source_train", model.encoder)
+281:     val = Split(cfg, "source_val", model.encoder)
+282:     write_status(rd / "source_token_coverage.json", dict(train=train.stats(model.encoder),
+283:                                                         val=val.stats(model.encoder), window=model.encoder.window))
+284:     engine = Stages(model, cfg, train, device)
+285:     # Inspect a parameter tensor used by every training forward.
+286:     witness = model.encoder.encoder.encoder.layer[0].attention.self.query.weight
+287:     original = witness.detach().cpu().clone()
+288:     completed, assets, lineage, total = [], {}, [], 0
+289:     previous = None
+290:     last = rd / "last.pt"
+291:     if last.exists():
+292:         previous = torch.load(last, map_location="cpu", weights_only=False)
+293:         if previous["identity"] != identity:
+294:             raise RuntimeError("Resume identity mismatch")
+295:         model.load_state_dict(previous["model"], strict=True)
+296:         completed, assets, lineage, total = (previous[k] for k in ("completed", "assets", "lineage", "total"))
+297:         restore_rng(previous["rng"], engine.sampler, engine.donor, engine.alpha)
+298:         engine.local.setstate(previous["local"])
+299:     elif model.kind == "m3fend":
+300:         initialize_memory(model, train, device)
+301:     torch.cuda.reset_peak_memory_stats(device)
+302:     tick = time.perf_counter()
+303:     for stage, pair in engine.stages():
+304:         label = _phase_name(stage, pair)
+305:         if label in completed:
+306:             continue
+307:         if stage == "merge":
+308:             stage_dir = rd / "stages"
+309:             stage_dir.mkdir(exist_ok=True)
+310:             lineage = engine.trainer.merge(model.head, assets, stage_dir)
+311:             completed.append(label)
+312:             continue
+313:         trainable = engine.configure(stage, pair, assets)
+314:         opt = optimizer(model, cfg)
+315:         final = stage in ("joint", "refinement", "gate_joint")
+316:         phase_start, best, stale = 0, (-1.0, float("-inf")), 0
+317:         if previous and previous["stage"] == label:
+318:             if pair and stage == "adapt":
+319:                 model.load_state_dict(previous["model"], strict=True)
+320:             opt.load_state_dict(previous["optimizer"])
+321:             phase_start, best, stale = (previous[k] for k in ("phase_step", "best", "stale"))
+322:         previous = None
+323:         steps_epoch = engine.steps_per_epoch(stage, pair)
+324:         budget = cfg["epochs"] * steps_epoch
+325:         for step in range(phase_start, budget):
+326:             ix = engine.choose(stage, pair)
+327:             warm = cfg.get("warmup_epochs", 0) * steps_epoch
+328:             ramp = cfg.get("ramp_epochs", 0) * steps_epoch
+329:             scale = min(1., max(0., (step + 1 - warm) / max(1, ramp))) if warm + ramp else 1.
+330:             stat = update(model, engine, train, ix, device, stage, pair, scale, opt, trainable)
+331:             total += 1
+332:             if total == 1 or total % 10 == 0 or (step + 1) % steps_epoch == 0:
+333:                 write_status(rd / "live.json", dict(stage=label, step=total, phase_step=step + 1,
+334:                                                   steps_per_epoch=steps_epoch, elapsed_seconds=time.perf_counter()-tick, **stat))
+335:             if (step + 1) % steps_epoch:
+336:                 continue
+337:             if final:
+338:                 mt, preds = evaluate(model, val, device)
+339:                 score = (mt["domain_macro_f1"], -mt["bce"])
+340:                 if score > best:
+341:                     best, stale = score, 0
+342:                     save(rd / "best.pt", dict(model=model.state_dict(), identity=identity, cfg=cfg,
+343:                                               step=total, validation=mt))
+344:                     jsonl(rd / "predictions_source_val.jsonl", preds)
+345:                     write_status(rd / "metrics_source_val.json", mt)
+346:                 else:
+347:                     stale += 1
+348:             done = step + 1 == budget or (final and stale >= cfg["patience"])
+349:             if done:
+350:                 if pair:
+351:                     assets[label] = {
+352:                         "state": {k: v.detach().cpu().clone() for k, v in model.head.experts[pair[0]].state_dict().items()},
+353:                         "metadata": {"stage": stage, "train_domain": engine.trainer.domains[pair[0]],
+354:                                      "adapt_domain": engine.trainer.domains[pair[1]] if stage == "adapt" else None,
+355:                                      "parent": f"base_{pair[0]}" if stage == "adapt" else None},
+356:                     }
+357:                 completed.append(label)
+358:             save(last, dict(model=model.state_dict(), optimizer=None if done else opt.state_dict(),
+359:                             identity=identity, stage=label, phase_step=step + 1, total=total, completed=completed,
+360:                             best=best, stale=stale, assets=assets, lineage=lineage, local=engine.local.getstate(),
+361:                             rng=rng_state(engine.sampler, engine.donor, engine.alpha)))
+362:             print(job["id"], label, f"epoch {(step + 1)//steps_epoch}", f"steps {total}",
+363:                   f"source domain Macro-F1 {best[0]:.4f}" if final else "", flush=True)
+364:             if done:
+365:                 break
+366:         del opt
+367:     delta = (witness.detach().cpu() - original).abs().max().item()
+368:     if not delta > 0:
+369:         raise RuntimeError("Encoder parameters did not change")
+370:     selected = torch.load(rd / "best.pt", map_location="cpu", weights_only=False)
+371:     selected_delta = (selected["model"]["encoder.encoder.encoder.layer.0.attention.self.query.weight"] - original).abs().max().item()
+372:     if not selected_delta > 0:
+373:         raise RuntimeError("Selected checkpoint has no encoder update")
+374:     write_status(rd / "training_complete.json", dict(identity=identity, stages=completed, steps=total,
+375:                 encoder_max_abs_update=delta, selected_encoder_max_abs_update=selected_delta,
+376:                 selected_step=selected["step"], elapsed_seconds=time.perf_counter()-tick,
+377:                 peak_allocated_gib=torch.cuda.max_memory_allocated(device)/2**30,
+378:                 peak_reserved_gib=torch.cuda.max_memory_reserved(device)/2**30, lineage=lineage))
+379: 
+380: 
+
+原行号 381–418
+381: def evaluate_job(plan, job, rd):
+382:     from common.data import encoder_identity
+383:     from common.io import jsonl, read_json, rows, sha
+384:     from common.training import device_for
+385: 
+386:     cfg = job["cfg"]
+387:     identity = job_identity(plan, job)
+388:     complete = read_json(rd / "training_complete.json")
+389:     if cfg["model_id"] == "m3fend" and sha(ROOT / "data/processed/en3/auxiliary_sidecar.jsonl") != plan["auxiliary_sha256"]:
+390:         raise RuntimeError("M3FEND auxiliary data changed")
+391:     ck = torch.load(rd / "best.pt", map_location="cpu", weights_only=False)
+392:     if not (identity == complete["identity"] == ck["identity"] and identity["encoder"] == encoder_identity(cfg)):
+393:         raise RuntimeError("Evaluation identity mismatch")
+394:     device = device_for(cfg["device"])
+395:     seed(cfg)
+396:     model = Model(cfg, identity["encoder"]).to(device)
+397:     model.load_state_dict(ck["model"], strict=True)
+398:     del ck
+399:     source = Split(cfg, "source_val", model.encoder)
+400:     _, reproduced = evaluate(model, source, device)
+401:     original = rows(rd / "predictions_source_val.jsonl")
+402:     if [r["sample_id"] for r in original] != [r["sample_id"] for r in reproduced]:
+403:         raise RuntimeError("Source validation prediction coverage changed")
+404:     diff = max(abs(p["logit"] - q["logit"]) for p, q in zip(original, reproduced))
+405:     if diff > 1e-5:
+406:         raise RuntimeError(f"Independent reload mismatch: {diff}")
+407:     checkpoint_hash = sha(rd / "best.pt")
+408:     write_status(rd / "protocol_frozen.json", dict(identity=identity, best_sha256=checkpoint_hash,
+409:                  reload_delta=diff, selected_on="source_val", threshold=0.5))
+410:     target = Split(dict(cfg, allow_target_evaluation=True), "target_test", model.encoder)
+411:     mt, predictions = evaluate(model, target, device)
+412:     jsonl(rd / "predictions_target_test.jsonl", predictions)
+413:     write_status(rd / "result.json", dict(job=job["id"], profile=cfg["profile"], dataset=cfg["dataset"],
+414:                  protocol=cfg["protocol"], target=cfg["target_domain"], seed=cfg["seed"],
+415:                  model=cfg["model_id"], ablation=cfg.get("ablation"), training=complete,
+416:                  reload_delta=diff, best_sha256=checkpoint_hash, retain_best=job["retain_best"],
+417:                  target_metrics=mt, target_token_coverage=target.stats(model.encoder),
+418:                  paired_frozen_runs=job["paired_frozen_runs"]))
+
+========================================================================
+实际配置：reports/cirm_full_20261109/configs/000_weibo21_cirm_fnd_disasters_2021.yaml
+SHA256：fcf28e5faf3908c92af7fd09fd2a34facaf2b2225129be237b1e08d7d3321ad0
+1: dataset: weibo21
+2: protocol: weibo21_lodo_v1
+3: target_domain: disasters
+4: profile: matched_frozen_v1
+5: run_stage: formal
+6: hardware_profile: local_rtx5060ti_16gb
+7: seed: 2021
+8: split_seed: 2021
+9: device: auto
+10: max_length: 128
+11: num_domains: 8
+12: h: 768
+13: batch_size: 32
+14: compute_dtype: float32
+15: cache_storage_dtype: float16
+16: cache_mode: frozen_token
+17: num_workers: 0
+18: gradient_accumulation_steps: 1
+19: steps: null
+20: max_train_samples: null
+21: max_val_samples: null
+22: lr: 0.0003
+23: weight_decay: 0.01
+24: grad_clip: 1.0
+25: alpha_max: 0.2
+26: loss:
+27:   domain_specific: 0.1
+28:   domain_adv: 0.1
+29:   route: 1.0
+30:   prediction: 1.0
+31:   specialization: 0.01
+32: warmup_steps: 0
+33: ramp_steps: 0
+34: paper_result_reproduced: false
+35: model_id: cirm_fnd
+36: implementation_variant: proposed_v1
+37: epochs: 20
+38: patience: 5
+39: warmup_epochs: 1
+40: ramp_epochs: 2
+41: campaign_id: cirm_full_20261109
+42: campaign_job_id: 000_weibo21_cirm_fnd_disasters_2021
+
+========================================================================
+实际配置：reports/cirm_seen_20261113/configs/seen_weibo21_cirm_fnd_seen_2021.yaml
+SHA256：50793c595a9058540e13351c2ff3701339a61a115b4cff182ff4032ed27e6f13
+1: dataset: weibo21
+2: protocol: upstream_seen_domain
+3: target_domain: seen
+4: profile: upstream_compat_v1
+5: run_stage: formal
+6: hardware_profile: local_rtx5060ti_16gb
+7: seed: 2021
+8: split_seed: 2021
+9: device: cuda:0
+10: max_length: 170
+11: num_domains: 9
+12: h: 768
+13: batch_size: 32
+14: compute_dtype: float32
+15: cache_storage_dtype: float16
+16: cache_mode: frozen_token
+17: num_workers: 0
+18: gradient_accumulation_steps: 1
+19: steps: null
+20: max_train_samples: null
+21: max_val_samples: null
+22: lr: 0.0003
+23: weight_decay: 0.01
+24: grad_clip: 1.0
+25: alpha_max: 0.2
+26: loss:
+27:   domain_specific: 0.1
+28:   domain_adv: 0.1
+29:   route: 1.0
+30:   prediction: 1.0
+31:   specialization: 0.01
+32: warmup_steps: 0
+33: ramp_steps: 0
+34: paper_result_reproduced: false
+35: model_id: cirm_fnd
+36: implementation_variant: proposed_v1
+37: epochs: 20
+38: patience: 5
+39: warmup_epochs: 1
+40: ramp_epochs: 2
+41: seen_balanced: true
+42: unseen_mean_domain: false
+43: feature_cache_read_roots:
+44: - C:\Users\ljt\AppData\Local\FNDReference\20261112\cache\tokens
+45: - D:\course_files\mentor_group\graduate_paper\experiments\cache\tokens
+46: campaign_id: cirm_seen_20261113
+47: campaign_job_id: seen_weibo21_cirm_fnd_seen_2021
+
+========================================================================
+实际配置：reports/finetune_fulltext_20261113/configs/seen_en3_cirm_fnd_seen_2021.yaml
+SHA256：5166ee259c6fc97f249aa3d1ec4f325c5acbbd08fadb3e4bec8eff0c30ed9f7a
+1: dataset: en3
+2: protocol: upstream_seen_domain
+3: target_domain: seen
+4: profile: finetune_fulltext_v1
+5: run_stage: formal
+6: hardware_profile: local_rtx5060ti_16gb
+7: seed: 2021
+8: split_seed: 2021
+9: device: cuda:0
+10: max_length: null
+11: num_domains: 3
+12: h: 768
+13: batch_size: 32
+14: compute_dtype: encoder_bfloat16_head_float32
+15: cache_storage_dtype: null
+16: cache_mode: online
+17: num_workers: 0
+18: gradient_accumulation_steps: 1
+19: steps: null
+20: max_train_samples: null
+21: max_val_samples: null
+22: lr: 0.0003
+23: weight_decay: 0.01
+24: grad_clip: 1.0
+25: alpha_max: 0.2
+26: loss:
+27:   domain_specific: 0.1
+28:   domain_adv: 0.1
+29:   route: 1.0
+30:   prediction: 1.0
+31:   specialization: 0.01
+32: warmup_steps: 0
+33: ramp_steps: 0
+34: paper_result_reproduced: false
+35: model_id: cirm_fnd
+36: implementation_variant: proposed_v1
+37: epochs: 20
+38: patience: 5
+39: warmup_epochs: 1
+40: ramp_epochs: 2
+41: seen_balanced: true
+42: unseen_mean_domain: false
+43: campaign_id: finetune_fulltext_20261113
+44: campaign_job_id: seen_en3_cirm_fnd_seen_2021
+45: encoder_lr: 2.0e-05
+46: encoder_token_budget: 2048
+47: encoder_windowing: nonoverlap_full_document_v1
+
+========================================================================
+旧LODO封存源码：reports/code/6cd2899567ab780fb4d3534790ab5999babaf87077403879cf00ded55827456f.zip::common/data.py
+成员SHA256：dfc3d88bce4f9ced05dac4b13a8c485abe2d0e8e9348ca39e8d619b87b861c0f
+75:     ap = dest / "mask.npy"
+76:     # Content-addressed per-sample storage shares H across models, folds and seeds.
+77:     paths = []
+78:     storage = ROOT / "cache/tokens"
+79:     storage.mkdir(parents=True, exist_ok=True)
+80:     for r in rr:
+81:         identity = json.dumps(
+82:             {
+83:                 "encoder": lock,
+84:                 "text": r["text"],
+85:                 "length": length,
+86:                 "dtype": "float16",
+87:                 "layer": "last",
+88:                 "special_tokens": True,
+89:                 "right_padding": True,
+90:             },
+91:             sort_keys=True,
+92:         )
+93:         digest = hashlib.sha256(identity.encode()).hexdigest()
+94:         paths.append(storage / digest[:2] / (digest + ".npz"))
+95:     missing = [i for i, p in enumerate(paths) if not p.exists()]
+96:     if missing:
+97:         used = sum(p.stat().st_size for p in storage.rglob("*.npz"))
+98:         if used + len(missing) * length * h * 2 > 12 * 2**30:
+99:             raise RuntimeError("12 GiB shared token cache budget exceeded")
+100:         if shutil.disk_usage(ROOT).free - len(missing) * length * h * 2 < 25 * 2**30:
+101:             raise RuntimeError("disk floor for token cache")
+102:         t = AutoTokenizer.from_pretrained(ROOT / lock["path"], local_files_only=True)
+103:         t.padding_side = "right"
+104:         m = (
+105:             AutoModel.from_pretrained(
+106:                 ROOT / lock["path"], local_files_only=True, attn_implementation="eager"
+107:             )
+108:             .to(device)
+109:             .eval()
+110:         )
+111:         m.requires_grad_(False)
+112:         start = time.perf_counter()
+113:         max_delta = 0.0
+114:         if device.type == "cuda":
+115:             torch.cuda.reset_peak_memory_stats(device)
+116:         for pos in range(0, len(missing), 16):
+117:             ix = missing[pos : pos + 16]
+118:             inputs = t(
+119:                 [rr[i]["text"] for i in ix],
+120:                 padding="max_length",
+121:                 truncation=True,
+122:                 max_length=length,
+123:                 return_tensors="pt",
+124:             ).to(device)
+125:             with torch.no_grad():
+126:                 out = m(**inputs).last_hidden_state * inputs.attention_mask.unsqueeze(
+127:                     -1
+128:                 )
+129:             max_delta = max(max_delta, (out - out.half().float()).abs().max().item())
+130:             hh = out.half().cpu().numpy()
+131:             aa = inputs.attention_mask.cpu().numpy()
+132:             for j, i in enumerate(ix):
+133:                 paths[i].parent.mkdir(exist_ok=True)
+134:                 temp = paths[i].with_suffix(".tmp")
+135:                 with open(temp, "wb") as f:
+136:                     np.savez(f, h=hh[j], a=aa[j])
+137:                 temp.replace(paths[i])
+138:             if pos % 512 == 0:
+139:                 print("ENCODE", pos, "/", len(missing), flush=True)
+140:         if device.type == "cuda":
+
+========================================================================
+旧LODO封存源码：reports/code/6cd2899567ab780fb4d3534790ab5999babaf87077403879cf00ded55827456f.zip::common/modules.py
+成员SHA256：cd6298f2cb5a3e7f2d089557eca72bb8cab3c436da597391a984cfaecb7bda9a
+87: 
+88: 
+89: class TextModel(nn.Module):
+90:     """纯正文的完整模型：真实 tokenizer/encoder → 下游 head。
+91: 
+92:     trainable=True 仅表示可建立编码器梯度，不代表公共训练器支持 finetune；
+93:     本项目验收与命令入口仍限定 frozen FP32 轨道。
+94:     """
+95: 
+96:     def __init__(self, head, encoder_path, trainable=False, max_length=128):
+97:         super().__init__()
+98:         from transformers import AutoModel, AutoTokenizer
+99: 
+100:         self.encoder = AutoModel.from_pretrained(
+101:             encoder_path, local_files_only=True, attn_implementation="eager"
+102:         )
+103:         self.tokenizer = AutoTokenizer.from_pretrained(
+104:             encoder_path, local_files_only=True
+105:         )
+106:         self.tokenizer.padding_side = "right"
+107:         self.head = head
+108:         self.trainable = trainable
+109:         self.max_length = max_length
+110:         self.encoder.requires_grad_(trainable)
+111:         self.encoder.eval()
+112: 
+113:     def train(self, mode=True):
+114:         """冻结编码器即使在整个模型 train() 后也保持 eval，关闭其 dropout。"""
+115:         super().train(mode)
+116:         if not self.trainable:
+117:             self.encoder.eval()
+118:         return self
+119: 
+120:     def forward(self, input_ids, attention_mask, return_aux=False):
+121:         """CIRM 式 (2)：H=Fθ(x,a)；冻结时只有 head 的参数保留训练梯度。"""
+122:         with torch.set_grad_enabled(self.trainable and self.training):
+123:             h = self.encoder(
+124:                 input_ids=input_ids, attention_mask=attention_mask
+125:             ).last_hidden_state
+126:         return self.head.forward_from_hidden(
+127:             h * attention_mask.unsqueeze(-1), attention_mask, return_aux=return_aux
+128:         )
+129: 
+130:     @torch.no_grad()
+131:     def predict_texts(self, texts):
+132:         """只接收正文列表，返回 P(fake)；max_length 从实验配置传入。"""
+133:         self.eval()
+134:         t = self.tokenizer(
+135:             texts,
+136:             padding=True,
+137:             truncation=True,
+138:             max_length=self.max_length,
+139:             return_tensors="pt",
+140:         )
+141:         d = next(self.parameters()).device
+142:         return (
+143:             self(t["input_ids"].to(d), t["attention_mask"].to(d))
+144:             .logits.sigmoid()
+145:             .cpu()

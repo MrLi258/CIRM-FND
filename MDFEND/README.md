@@ -2,6 +2,7 @@
 
 实现：`author_core_compat_v1`；协议：`upstream_seen_domain`。
 
+- [真实代码框架图、逐模块维度与前向核验](docs/ARCHITECTURE.md)
 - [逐公式说明](docs/FORMULAS.md)
 - [全部实验参数与生效范围](docs/EXPERIMENT_PARAMETERS.md)
 - [资源与时间预算](docs/RESOURCE_BUDGET.md)

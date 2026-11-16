@@ -1,0 +1,101 @@
+{
+  "job": "192_weibo21_route_only_consistency_science_2021",
+  "profile": "finetune_fulltext_batch_ceiling_v1",
+  "dataset": "weibo21",
+  "protocol": "weibo21_lodo_v1",
+  "target": "science",
+  "seed": 2021,
+  "model": "cirm_fnd",
+  "ablation": "route_only_consistency",
+  "training": {
+    "identity": {
+      "campaign_sha256": "31ba9e0694119d6409582b82205538025d78c04f112a4ff9acc3c0a1ff3ee4e4",
+      "config_sha256": "8750f56d05f1f56596540698d6dc274852108056db0f040c57e87d555c307df3",
+      "split": {
+        "manifest.json": "06fc87e4a670c345ad5f084863e40e4df1e1a8e6187035172e15ef177465ab77",
+        "source_domain_mapping.json": "7d0dcb4d067f014da8fab71b8d78bc9dd2125695c7cdf11eec4c145b22c6186f",
+        "source_train.ids": "0d368fdcf848366efaeb641f4223d882c85a572be71d44689d1feb1eec9b1760",
+        "source_train.jsonl": "80b706e4b503954865cab4f6b7b4f129f7579aeae908fe795ab7fd1007cc227a",
+        "source_val.ids": "b415788ae8f77ebbba5bd8b4823b7b5b742ec432bd8961c62b027fa267fc9128",
+        "source_val.jsonl": "4b04aa6b42a2d42e0ab1ab97319d2055983fc405fe7fc7f258a582f60e114c67",
+        "target_test.ids": "e66ffd9c1fb9b2920234115a643b5a4b3d799bbbafa8182e85cea38ffb6c092e",
+        "target_test.jsonl": "1fd3a01975f7ee6cd5a71933f0762b892928cd2e34bd364512151aed037c2c49"
+      },
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "run_id": "192_weibo21_route_only_consistency_science_2021",
+      "source_campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+      "batch_size": 256
+    },
+    "stages": [
+      "joint"
+    ],
+    "steps": 459,
+    "encoder_max_abs_update": 0.0028809048235416412,
+    "selected_encoder_max_abs_update": 0.0025607123970985413,
+    "selected_step": 324,
+    "elapsed_seconds": 869.2931892999914,
+    "peak_allocated_gib": 8.446250915527344,
+    "peak_reserved_gib": 9.638671875,
+    "lineage": []
+  },
+  "reload_delta": 0.0,
+  "best_sha256": "246d6c333b964d1030c1e47f3b3bf80e1e7bbcf34d00179b8e8af3ab78960124",
+  "retain_best": false,
+  "target_metrics": {
+    "n": 225,
+    "accuracy": 0.8488888888888889,
+    "macro_f1": 0.8369009039740747,
+    "domain_macro_f1": 0.8369009039740747,
+    "per_domain_macro_f1": {
+      "science": 0.8369009039740747
+    },
+    "precision": [
+      0.863013698630137,
+      0.8227848101265823
+    ],
+    "recall": [
+      0.9,
+      0.7647058823529411
+    ],
+    "f1": [
+      0.8811188811188811,
+      0.7926829268292683
+    ],
+    "bce": 1.0068389937006559,
+    "auroc": 0.9276470588235294
+  },
+  "target_token_coverage": {
+    "n": 225,
+    "tokens": 28345,
+    "longest": 865,
+    "over_window": 3,
+    "truncated": 0
+  },
+  "paired_frozen_runs": [
+    {
+      "campaign": "cirm_full_20261109",
+      "job": "192_weibo21_route_only_consistency_science_2021",
+      "variant": "route_only_consistency",
+      "config": "reports/cirm_full_20261109/configs/192_weibo21_route_only_consistency_science_2021.yaml",
+      "config_sha256": "80134bf88feb7bee496d6a31079f3456989a16dd597f470c5e10a3977649e3ed",
+      "archived_config_sha256": "80134bf88feb7bee496d6a31079f3456989a16dd597f470c5e10a3977649e3ed",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.8311111111111111,
+      "macro_f1": 0.8073630136986301
+    }
+  ],
+  "batch_size": 256
+}

@@ -1,0 +1,102 @@
+{
+  "job": "193_weibo21_textcnn_society_2021",
+  "profile": "finetune_fulltext_baseline_autotuned_v1",
+  "dataset": "weibo21",
+  "protocol": "weibo21_lodo_v1",
+  "target": "society",
+  "seed": 2021,
+  "model": "textcnn",
+  "ablation": null,
+  "training": {
+    "identity": {
+      "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+      "config_sha256": "2389a659676f2df6647c74002bdb9cc24ae3a000cca45fdfd362bfa862201f3e",
+      "split": {
+        "manifest.json": "f33bbea77d0fe865d702b25b56e643a4537047cde7a8224434efaba643cef96c",
+        "source_domain_mapping.json": "a16192c56392a0cc605bcf1e353d28743dbdea486a69f210f0a6914a3dd23d1b",
+        "source_train.ids": "6ad4a87d6e7324f2c39778740a9de32117cb3f597362ee64f77e590a29e39acd",
+        "source_train.jsonl": "2e5a4a65df214012241362e83b97be001817ec1ad03a05681b4d75f1d3e531ff",
+        "source_val.ids": "8da931e9b5ea18b42d9113b2a4f0790c35870a4a532cbf4800157b39689c5d98",
+        "source_val.jsonl": "962158fea0fa492d703cc23ede267551284149a9f155be45094f87140da61f17",
+        "target_test.ids": "b3d49601985eed88e7b04cabdbbdbc46ec4a5d530e0023acc0fd534b849abc11",
+        "target_test.jsonl": "aba5a8a89b969124b5d13da68d37b7ce5136ccd8e20b275064d89a78332d0e07"
+      },
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "run_id": "193_weibo21_textcnn_society_2021",
+      "execution_profile": "finetune_fulltext_baseline_autotuned_v1",
+      "effective_config_sha256": "83864bc2badd4cdf18cdaa7cb0d6cc47d3a7b187463a466ced341befbd57ef8e"
+    },
+    "stages": [
+      "joint"
+    ],
+    "steps": 351,
+    "encoder_max_abs_update": 0.002268437296152115,
+    "selected_encoder_max_abs_update": 0.001560484990477562,
+    "selected_step": 156,
+    "elapsed_seconds": 246.2600487000309,
+    "peak_allocated_gib": 8.264856338500977,
+    "peak_reserved_gib": 10.734375,
+    "lineage": []
+  },
+  "reload_delta": 0.0,
+  "best_sha256": "33828cc59c24655ae7a370d77f9fcb8f0631628cc605a4268f33792361659924",
+  "retain_best": false,
+  "target_metrics": {
+    "n": 2540,
+    "accuracy": 0.8799212598425197,
+    "macro_f1": 0.8793083920628013,
+    "domain_macro_f1": 0.8793083920628013,
+    "per_domain_macro_f1": {
+      "society": 0.8793083920628013
+    },
+    "precision": [
+      0.8725573491928632,
+      0.8862802641232576
+    ],
+    "recall": [
+      0.8688663282571912,
+      0.8895434462444771
+    ],
+    "f1": [
+      0.870707927087749,
+      0.8879088570378537
+    ],
+    "bce": 0.4484085995634545,
+    "auroc": 0.9441798803356185
+  },
+  "target_token_coverage": {
+    "n": 2540,
+    "tokens": 301521,
+    "longest": 3037,
+    "over_window": 23,
+    "truncated": 0
+  },
+  "paired_frozen_runs": [
+    {
+      "campaign": "baselines_full_20261110",
+      "job": "193_weibo21_textcnn_society_2021",
+      "variant": "textcnn",
+      "config": "reports/baselines_full_20261110/configs/193_weibo21_textcnn_society_2021.yaml",
+      "config_sha256": "6131ba64d842ef3b8184e4d978a68bc9baf84501e679d57095f777adddb41ce2",
+      "archived_config_sha256": "6131ba64d842ef3b8184e4d978a68bc9baf84501e679d57095f777adddb41ce2",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.8476377952755906,
+      "macro_f1": 0.8458039386208756
+    }
+  ],
+  "batch_size": 128,
+  "execution_profile": "finetune_fulltext_baseline_autotuned_v1"
+}

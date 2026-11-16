@@ -1,0 +1,95 @@
+{
+  "identity": {
+    "campaign_sha256": "31ba9e0694119d6409582b82205538025d78c04f112a4ff9acc3c0a1ff3ee4e4",
+    "config_sha256": "f0a983978c30bced65e6cee0d26d6ed5289d3db643b40719ca902ddc463d2f07",
+    "split": {
+      "manifest.json": "69b5ec4bd054fada4a714a0182e30e9887694d368b4653c12308e2d571137f39",
+      "source_domain_mapping.json": "2de20a2b5dc34a422f6269baa8b344bb1df52ea33048c157fa22510506e3b712",
+      "source_train.ids": "691d4de60fdfc0ea4c77c44942ea528f9fb5d8e8857402126afc0a2881a04348",
+      "source_train.jsonl": "6bf4c360afce3823c4010b9225a73415e7a2868ef3b2fc0a84f59df45aee3b9f",
+      "source_val.ids": "87af5b5af4f0e73ad82ad0f53ebef92f3e6bc512e4b0899470b07fc8488956d8",
+      "source_val.jsonl": "251797362da22af6a2b3f36dd12e39f2e27e6f363a934d04ab270f777c566e8e",
+      "target_test.ids": "87cd446e93c36d5cd8bff4499edf4c9ea7731487a6f5054afbed7aa70d12af4d",
+      "target_test.jsonl": "e69d6e4b18372cd3b1ce498c58c7d724e8ede9c6590fc43581b8ced841eb4733"
+    },
+    "encoder": {
+      "repo": "hfl/chinese-roberta-wwm-ext",
+      "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+      "path": "pretrained\\zh",
+      "assets": {
+        "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+        "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+        "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+        "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+      }
+    },
+    "run_id": "123_weibo21_no_domain_adversary_entertainment_2021",
+    "source_campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+    "batch_size": 256
+  },
+  "cfg": {
+    "dataset": "weibo21",
+    "protocol": "weibo21_lodo_v1",
+    "target_domain": "entertainment",
+    "profile": "finetune_fulltext_batch_ceiling_v1",
+    "run_stage": "formal",
+    "hardware_profile": "local_rtx5060ti_16gb",
+    "seed": 2021,
+    "split_seed": 2021,
+    "device": "auto",
+    "max_length": null,
+    "num_domains": 8,
+    "h": 768,
+    "batch_size": 256,
+    "compute_dtype": "encoder_bfloat16_head_float32",
+    "cache_storage_dtype": null,
+    "cache_mode": "online",
+    "num_workers": 0,
+    "gradient_accumulation_steps": 1,
+    "steps": null,
+    "max_train_samples": null,
+    "max_val_samples": null,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "alpha_max": 0.2,
+    "loss": {
+      "domain_specific": 0.1,
+      "domain_adv": 0.0,
+      "route": 1.0,
+      "prediction": 1.0,
+      "specialization": 0.01
+    },
+    "warmup_steps": 0,
+    "ramp_steps": 0,
+    "paper_result_reproduced": false,
+    "model_id": "cirm_fnd",
+    "implementation_variant": "proposed_v1",
+    "ablation": "no_domain_adversary",
+    "epochs": 20,
+    "patience": 5,
+    "warmup_epochs": 1,
+    "ramp_epochs": 2,
+    "campaign_id": "batch_ceiling_track_20261114",
+    "campaign_job_id": "123_weibo21_no_domain_adversary_entertainment_2021",
+    "encoder_lr": 2e-05,
+    "encoder_token_budget": 8192,
+    "encoder_windowing": "nonoverlap_full_document_v1"
+  },
+  "pair": [
+    {
+      "campaign": "cirm_full_20261109",
+      "job": "123_weibo21_no_domain_adversary_entertainment_2021",
+      "variant": "no_domain_adversary",
+      "config": "reports/cirm_full_20261109/configs/123_weibo21_no_domain_adversary_entertainment_2021.yaml",
+      "config_sha256": "19f4ca4caded7de9f367b060776a59b2b208283f834a6ebf94a9e53f5e3ba710",
+      "archived_config_sha256": "19f4ca4caded7de9f367b060776a59b2b208283f834a6ebf94a9e53f5e3ba710",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.834054834054834,
+      "macro_f1": 0.798825694372572
+    }
+  ]
+}

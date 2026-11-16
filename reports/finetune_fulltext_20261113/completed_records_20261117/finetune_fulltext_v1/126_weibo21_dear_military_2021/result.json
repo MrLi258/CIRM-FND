@@ -1,0 +1,99 @@
+{
+  "job": "126_weibo21_dear_military_2021",
+  "profile": "finetune_fulltext_v1",
+  "dataset": "weibo21",
+  "protocol": "weibo21_lodo_v1",
+  "target": "military",
+  "seed": 2021,
+  "model": "dear",
+  "ablation": null,
+  "training": {
+    "identity": {
+      "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+      "config_sha256": "486087cd6b4c15642110aaf68624d5957f3e8f19ef590a1bfa58b5d125593349",
+      "split": {
+        "manifest.json": "10a5f2f62cad080bd2e5d75f96fe677dc704bee3d083e5f3a715028bf6913b05",
+        "source_domain_mapping.json": "081efdc09b4ef67062c6259b0c4fd36d79a9e44fe00137fb395ebe3e81462f4d",
+        "source_train.ids": "ce144775d1699c8de0518ccc979068860876b2469292bc33f9fd55c9adf572ab",
+        "source_train.jsonl": "e3bc109d573770a5294363c160f339a96138dc529d5cb1d1b973f0ca7ed56de5",
+        "source_val.ids": "f8e252eb2f4753f466c61ad242ffe24010903c8e4c5130db6931d72f926134d9",
+        "source_val.jsonl": "6ff699ac3d259bbb7cd3ba19289644ed4b3c19cdb8637daccd982eaf7aca011c",
+        "target_test.ids": "de980dfa6fbc17d64f3ad7e26f0b500fecfcbdcf748b009e79077f905c92aca8",
+        "target_test.jsonl": "330f00c2f89c325dae5b32879627fe64dc7d6251cdca28e38f41c040be82f100"
+      },
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "run_id": "126_weibo21_dear_military_2021"
+    },
+    "stages": [
+      "representation_cp",
+      "refinement"
+    ],
+    "steps": 8400,
+    "encoder_max_abs_update": 0.006666690111160278,
+    "selected_encoder_max_abs_update": 0.006666690111160278,
+    "selected_step": 8190,
+    "elapsed_seconds": 970.698068000027,
+    "peak_allocated_gib": 5.458105087280273,
+    "peak_reserved_gib": 5.73828125,
+    "lineage": []
+  },
+  "reload_delta": 0.0,
+  "best_sha256": "892677288ea983d9110b474eb4599128641b7b61d295de46935be56c77aa564e",
+  "retain_best": false,
+  "target_metrics": {
+    "n": 319,
+    "accuracy": 0.8495297805642633,
+    "macro_f1": 0.8304544246611747,
+    "domain_macro_f1": 0.8304544246611747,
+    "per_domain_macro_f1": {
+      "military": 0.8304544246611747
+    },
+    "precision": [
+      0.845360824742268,
+      0.8513513513513513
+    ],
+    "recall": [
+      0.7130434782608696,
+      0.9264705882352942
+    ],
+    "f1": [
+      0.7735849056603774,
+      0.8873239436619719
+    ],
+    "bce": 3.819714626225615,
+    "auroc": 0.8769607843137255
+  },
+  "target_token_coverage": {
+    "n": 319,
+    "tokens": 38383,
+    "longest": 772,
+    "over_window": 1,
+    "truncated": 0
+  },
+  "paired_frozen_runs": [
+    {
+      "campaign": "baselines_full_20261110",
+      "job": "126_weibo21_dear_military_2021",
+      "variant": "dear",
+      "config": "reports/baselines_full_20261110/configs/126_weibo21_dear_military_2021.yaml",
+      "config_sha256": "803aacc320fdfa0951c26d96d10ecb218b49a81fd4f8c5424cc21d772422cb3b",
+      "archived_config_sha256": "803aacc320fdfa0951c26d96d10ecb218b49a81fd4f8c5424cc21d772422cb3b",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.768025078369906,
+      "macro_f1": 0.7559346567411084
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "job": "174_weibo21_route_only_consistency_education_2021",
+  "profile": "finetune_fulltext_batch_ceiling_v1",
+  "dataset": "weibo21",
+  "protocol": "weibo21_lodo_v1",
+  "target": "education",
+  "seed": 2021,
+  "model": "cirm_fnd",
+  "ablation": "route_only_consistency",
+  "training": {
+    "identity": {
+      "campaign_sha256": "31ba9e0694119d6409582b82205538025d78c04f112a4ff9acc3c0a1ff3ee4e4",
+      "config_sha256": "ff36d7a294a40ab795207690a461b5ff67f07de85372c5f4d1dcc2146209b582",
+      "split": {
+        "manifest.json": "5a3c9aa87b86fe3af6630e9bac31bff93cab4fa41a6b958c413d392998dab518",
+        "source_domain_mapping.json": "7c8a911d3d7872a257caff855ab7c95867e468e685b153d163057d131d61e6cd",
+        "source_train.ids": "27d57cbfc2c4566b95df92ba278ecbb478fbabb6eb9eb835a059252a12dc5d62",
+        "source_train.jsonl": "066dfd108e112e0df48af8a4255e35637ecb1376f9c1085fb4d4bd9f8de4424c",
+        "source_val.ids": "69e1d3387923ab53c26f23a400fb46c7d1757c3b888a806b42182b634c8c5e4f",
+        "source_val.jsonl": "6220426062931b0436179fe9b8c0319e0e69a60afb028c869bff4caa0a193c60",
+        "target_test.ids": "124296b48e6a5e4d69a021e4845e35e55b8254bd8d3073023d3ee6ce243bf26a",
+        "target_test.jsonl": "58b984e444109c5da57264b54493afabf256a62ec749f5583c3497800ee4a2be"
+      },
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "run_id": "174_weibo21_route_only_consistency_education_2021",
+      "source_campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+      "batch_size": 256
+    },
+    "stages": [
+      "joint"
+    ],
+    "steps": 286,
+    "encoder_max_abs_update": 0.0021851137280464172,
+    "selected_encoder_max_abs_update": 0.001628134399652481,
+    "selected_step": 156,
+    "elapsed_seconds": 550.0156489000074,
+    "peak_allocated_gib": 8.426382064819336,
+    "peak_reserved_gib": 9.25,
+    "lineage": []
+  },
+  "reload_delta": 0.0,
+  "best_sha256": "1487e23f8cb27d2cffcd1a64ff1608baa9d7a42733a7cc42f55f87697d192a69",
+  "retain_best": false,
+  "target_metrics": {
+    "n": 473,
+    "accuracy": 0.8350951374207188,
+    "macro_f1": 0.8346331755593803,
+    "domain_macro_f1": 0.8346331755593803,
+    "per_domain_macro_f1": {
+      "education": 0.8346331755593803
+    },
+    "precision": [
+      0.8171206225680934,
+      0.8564814814814815
+    ],
+    "recall": [
+      0.8713692946058091,
+      0.7974137931034483
+    ],
+    "f1": [
+      0.8433734939759037,
+      0.8258928571428571
+    ],
+    "bce": 0.5022792235385328,
+    "auroc": 0.930336958076978
+  },
+  "target_token_coverage": {
+    "n": 473,
+    "tokens": 59228,
+    "longest": 1327,
+    "over_window": 5,
+    "truncated": 0
+  },
+  "paired_frozen_runs": [
+    {
+      "campaign": "cirm_full_20261109",
+      "job": "174_weibo21_route_only_consistency_education_2021",
+      "variant": "route_only_consistency",
+      "config": "reports/cirm_full_20261109/configs/174_weibo21_route_only_consistency_education_2021.yaml",
+      "config_sha256": "01e89099a6ee1faf4e6cb42d8cd35c989f52a8c6909658792b8f37e12807e275",
+      "archived_config_sha256": "01e89099a6ee1faf4e6cb42d8cd35c989f52a8c6909658792b8f37e12807e275",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.8625792811839323,
+      "macro_f1": 0.862539959314153
+    }
+  ],
+  "batch_size": 256
+}

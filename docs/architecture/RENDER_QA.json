@@ -1,0 +1,4205 @@
+{
+  "passed": true,
+  "sheets": 19,
+  "pages": [
+    {
+      "key": "shared_encoder",
+      "pdf_page": 1,
+      "svg": "docs\\architecture\\shared\\shared_encoder.svg",
+      "png": "docs\\architecture\\shared\\shared_encoder.png",
+      "extracted_characters": 1545,
+      "geometry": {
+        "width": 1360,
+        "height": 1720,
+        "nodes": {
+          "text": [
+            60,
+            220,
+            360,
+            200
+          ],
+          "emb": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "qkv": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "ffn": [
+            500,
+            780,
+            360,
+            200
+          ],
+          "mask": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "cache": [
+            60,
+            1340,
+            360,
+            200
+          ],
+          "head": [
+            940,
+            1340,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "text",
+            "target": "emb",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                420,
+                320
+              ],
+              [
+                500,
+                320
+              ]
+            ]
+          },
+          {
+            "source": "emb",
+            "target": "qkv",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "qkv",
+            "target": "ffn",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                680,
+                700
+              ],
+              [
+                680,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "ffn",
+            "target": "mask",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                680,
+                980
+              ],
+              [
+                680,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "mask",
+            "target": "cache",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                670,
+                1260
+              ],
+              [
+                670,
+                1320
+              ],
+              [
+                240,
+                1320
+              ],
+              [
+                240,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "mask",
+            "target": "head",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                690,
+                1260
+              ],
+              [
+                690,
+                1320
+              ],
+              [
+                1110,
+                1320
+              ],
+              [
+                1110,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "cache",
+            "target": "head",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                420,
+                1440
+              ],
+              [
+                920,
+                1440
+              ],
+              [
+                920,
+                1450
+              ],
+              [
+                940,
+                1450
+              ]
+            ]
+          }
+        ],
+        "text_count": 52
+      }
+    },
+    {
+      "key": "shared_textcnn",
+      "pdf_page": 2,
+      "svg": "docs\\architecture\\shared\\shared_textcnn.svg",
+      "png": "docs\\architecture\\shared\\shared_textcnn.png",
+      "extracted_characters": 1162,
+      "geometry": {
+        "width": 1360,
+        "height": 1720,
+        "nodes": {
+          "in": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "conv": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "act": [
+            500,
+            780,
+            360,
+            200
+          ],
+          "pool": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "cat": [
+            500,
+            1340,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "in",
+            "target": "conv",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "conv",
+            "target": "act",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                680,
+                700
+              ],
+              [
+                680,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "act",
+            "target": "pool",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                680,
+                980
+              ],
+              [
+                680,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "pool",
+            "target": "cat",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                680,
+                1260
+              ],
+              [
+                680,
+                1340
+              ]
+            ]
+          }
+        ],
+        "text_count": 41
+      }
+    },
+    {
+      "key": "erm",
+      "pdf_page": 3,
+      "svg": "ERM\\docs\\diagrams\\erm.svg",
+      "png": "ERM\\docs\\diagrams\\erm.png",
+      "extracted_characters": 1199,
+      "geometry": {
+        "width": 1360,
+        "height": 1440,
+        "nodes": {
+          "H": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "z": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "cls": [
+            500,
+            780,
+            360,
+            200
+          ],
+          "out": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "labels": [
+            940,
+            780,
+            360,
+            200
+          ],
+          "loss": [
+            940,
+            1060,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "H",
+            "target": "z",
+            "label": "H,a",
+            "train": false,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "z",
+            "target": "cls",
+            "label": "z",
+            "train": false,
+            "points": [
+              [
+                680,
+                700
+              ],
+              [
+                680,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "cls",
+            "target": "out",
+            "label": "logits",
+            "train": false,
+            "points": [
+              [
+                670,
+                980
+              ],
+              [
+                670,
+                1040
+              ],
+              [
+                680,
+                1040
+              ],
+              [
+                680,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "cls",
+            "target": "labels",
+            "label": "logits",
+            "train": true,
+            "points": [
+              [
+                860,
+                890
+              ],
+              [
+                920,
+                890
+              ],
+              [
+                920,
+                880
+              ],
+              [
+                940,
+                880
+              ]
+            ]
+          },
+          {
+            "source": "labels",
+            "target": "loss",
+            "label": "BCE",
+            "train": true,
+            "points": [
+              [
+                1120,
+                980
+              ],
+              [
+                1120,
+                1060
+              ]
+            ]
+          }
+        ],
+        "text_count": 48
+      }
+    },
+    {
+      "key": "textcnn",
+      "pdf_page": 4,
+      "svg": "TextCNN\\docs\\diagrams\\textcnn.svg",
+      "png": "TextCNN\\docs\\diagrams\\textcnn.png",
+      "extracted_characters": 1231,
+      "geometry": {
+        "width": 1360,
+        "height": 1440,
+        "nodes": {
+          "H": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "z": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "cls": [
+            500,
+            780,
+            360,
+            200
+          ],
+          "out": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "labels": [
+            940,
+            780,
+            360,
+            200
+          ],
+          "loss": [
+            940,
+            1060,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "H",
+            "target": "z",
+            "label": "H,a",
+            "train": false,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "z",
+            "target": "cls",
+            "label": "z",
+            "train": false,
+            "points": [
+              [
+                680,
+                700
+              ],
+              [
+                680,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "cls",
+            "target": "out",
+            "label": "logits",
+            "train": false,
+            "points": [
+              [
+                670,
+                980
+              ],
+              [
+                670,
+                1040
+              ],
+              [
+                680,
+                1040
+              ],
+              [
+                680,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "cls",
+            "target": "labels",
+            "label": "logits",
+            "train": true,
+            "points": [
+              [
+                860,
+                890
+              ],
+              [
+                920,
+                890
+              ],
+              [
+                920,
+                880
+              ],
+              [
+                940,
+                880
+              ]
+            ]
+          },
+          {
+            "source": "labels",
+            "target": "loss",
+            "label": "BCE",
+            "train": true,
+            "points": [
+              [
+                1120,
+                980
+              ],
+              [
+                1120,
+                1060
+              ]
+            ]
+          }
+        ],
+        "text_count": 49
+      }
+    },
+    {
+      "key": "bigru",
+      "pdf_page": 5,
+      "svg": "BiGRU\\docs\\diagrams\\bigru.svg",
+      "png": "BiGRU\\docs\\diagrams\\bigru.png",
+      "extracted_characters": 1392,
+      "geometry": {
+        "width": 1360,
+        "height": 1720,
+        "nodes": {
+          "H": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "pack": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "z": [
+            500,
+            780,
+            360,
+            200
+          ],
+          "cls": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "out": [
+            500,
+            1340,
+            360,
+            200
+          ],
+          "labels": [
+            940,
+            1060,
+            360,
+            200
+          ],
+          "loss": [
+            940,
+            1340,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "pack",
+            "target": "z",
+            "label": "sequence",
+            "train": false,
+            "points": [
+              [
+                680,
+                700
+              ],
+              [
+                680,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "H",
+            "target": "pack",
+            "label": "H,a",
+            "train": false,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "z",
+            "target": "cls",
+            "label": "z",
+            "train": false,
+            "points": [
+              [
+                680,
+                980
+              ],
+              [
+                680,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "cls",
+            "target": "out",
+            "label": "logits",
+            "train": false,
+            "points": [
+              [
+                670,
+                1260
+              ],
+              [
+                670,
+                1320
+              ],
+              [
+                680,
+                1320
+              ],
+              [
+                680,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "cls",
+            "target": "labels",
+            "label": "logits",
+            "train": true,
+            "points": [
+              [
+                860,
+                1170
+              ],
+              [
+                920,
+                1170
+              ],
+              [
+                920,
+                1160
+              ],
+              [
+                940,
+                1160
+              ]
+            ]
+          },
+          {
+            "source": "labels",
+            "target": "loss",
+            "label": "BCE",
+            "train": true,
+            "points": [
+              [
+                1120,
+                1260
+              ],
+              [
+                1120,
+                1340
+              ]
+            ]
+          }
+        ],
+        "text_count": 55
+      }
+    },
+    {
+      "key": "vrex",
+      "pdf_page": 6,
+      "svg": "VREx\\docs\\diagrams\\vrex.svg",
+      "png": "VREx\\docs\\diagrams\\vrex.png",
+      "extracted_characters": 1404,
+      "geometry": {
+        "width": 1360,
+        "height": 1720,
+        "nodes": {
+          "H": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "z": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "cls": [
+            500,
+            780,
+            360,
+            200
+          ],
+          "out": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "labels": [
+            940,
+            780,
+            360,
+            200
+          ],
+          "risks": [
+            940,
+            1060,
+            360,
+            200
+          ],
+          "loss": [
+            940,
+            1340,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "H",
+            "target": "z",
+            "label": "H,a",
+            "train": false,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "z",
+            "target": "cls",
+            "label": "z",
+            "train": false,
+            "points": [
+              [
+                680,
+                700
+              ],
+              [
+                680,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "cls",
+            "target": "out",
+            "label": "logits",
+            "train": false,
+            "points": [
+              [
+                670,
+                980
+              ],
+              [
+                670,
+                1040
+              ],
+              [
+                680,
+                1040
+              ],
+              [
+                680,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "cls",
+            "target": "labels",
+            "label": "logits",
+            "train": true,
+            "points": [
+              [
+                860,
+                890
+              ],
+              [
+                920,
+                890
+              ],
+              [
+                920,
+                880
+              ],
+              [
+                940,
+                880
+              ]
+            ]
+          },
+          {
+            "source": "labels",
+            "target": "risks",
+            "label": "BCE,d",
+            "train": true,
+            "points": [
+              [
+                1120,
+                980
+              ],
+              [
+                1120,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "risks",
+            "target": "loss",
+            "label": "R",
+            "train": true,
+            "points": [
+              [
+                1120,
+                1260
+              ],
+              [
+                1120,
+                1340
+              ]
+            ]
+          }
+        ],
+        "text_count": 56
+      }
+    },
+    {
+      "key": "groupdro",
+      "pdf_page": 7,
+      "svg": "GroupDRO\\docs\\diagrams\\groupdro.svg",
+      "png": "GroupDRO\\docs\\diagrams\\groupdro.png",
+      "extracted_characters": 1472,
+      "geometry": {
+        "width": 1360,
+        "height": 1720,
+        "nodes": {
+          "H": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "z": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "cls": [
+            500,
+            780,
+            360,
+            200
+          ],
+          "out": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "labels": [
+            940,
+            780,
+            360,
+            200
+          ],
+          "risks": [
+            940,
+            1060,
+            360,
+            200
+          ],
+          "loss": [
+            940,
+            1340,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "H",
+            "target": "z",
+            "label": "H,a",
+            "train": false,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "z",
+            "target": "cls",
+            "label": "z",
+            "train": false,
+            "points": [
+              [
+                680,
+                700
+              ],
+              [
+                680,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "cls",
+            "target": "out",
+            "label": "logits",
+            "train": false,
+            "points": [
+              [
+                670,
+                980
+              ],
+              [
+                670,
+                1040
+              ],
+              [
+                680,
+                1040
+              ],
+              [
+                680,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "cls",
+            "target": "labels",
+            "label": "logits",
+            "train": true,
+            "points": [
+              [
+                860,
+                890
+              ],
+              [
+                920,
+                890
+              ],
+              [
+                920,
+                880
+              ],
+              [
+                940,
+                880
+              ]
+            ]
+          },
+          {
+            "source": "labels",
+            "target": "risks",
+            "label": "BCE,d",
+            "train": true,
+            "points": [
+              [
+                1120,
+                980
+              ],
+              [
+                1120,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "risks",
+            "target": "loss",
+            "label": "R",
+            "train": true,
+            "points": [
+              [
+                1120,
+                1260
+              ],
+              [
+                1120,
+                1340
+              ]
+            ]
+          }
+        ],
+        "text_count": 56
+      }
+    },
+    {
+      "key": "plain_moe",
+      "pdf_page": 8,
+      "svg": "PlainMoE\\docs\\diagrams\\plain_moe.svg",
+      "png": "PlainMoE\\docs\\diagrams\\plain_moe.png",
+      "extracted_characters": 1293,
+      "geometry": {
+        "width": 1360,
+        "height": 1720,
+        "nodes": {
+          "H": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "pool": [
+            60,
+            500,
+            360,
+            200
+          ],
+          "cnn": [
+            940,
+            500,
+            360,
+            200
+          ],
+          "gate": [
+            60,
+            780,
+            360,
+            200
+          ],
+          "mix": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "cls": [
+            500,
+            1340,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "H",
+            "target": "pool",
+            "label": "H,a",
+            "train": false,
+            "points": [
+              [
+                670,
+                420
+              ],
+              [
+                670,
+                480
+              ],
+              [
+                240,
+                480
+              ],
+              [
+                240,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "H",
+            "target": "cnn",
+            "label": "H,a",
+            "train": false,
+            "points": [
+              [
+                690,
+                420
+              ],
+              [
+                690,
+                480
+              ],
+              [
+                1120,
+                480
+              ],
+              [
+                1120,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "pool",
+            "target": "gate",
+            "label": "c",
+            "train": false,
+            "points": [
+              [
+                240,
+                700
+              ],
+              [
+                240,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "gate",
+            "target": "mix",
+            "label": "g",
+            "train": false,
+            "points": [
+              [
+                240,
+                980
+              ],
+              [
+                240,
+                1040
+              ],
+              [
+                670,
+                1040
+              ],
+              [
+                670,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "cnn",
+            "target": "mix",
+            "label": "E",
+            "train": false,
+            "points": [
+              [
+                1120,
+                700
+              ],
+              [
+                1120,
+                1040
+              ],
+              [
+                690,
+                1040
+              ],
+              [
+                690,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "mix",
+            "target": "cls",
+            "label": "z",
+            "train": false,
+            "points": [
+              [
+                680,
+                1260
+              ],
+              [
+                680,
+                1340
+              ]
+            ]
+          }
+        ],
+        "text_count": 51
+      }
+    },
+    {
+      "key": "eann_text",
+      "pdf_page": 9,
+      "svg": "EANN-Text\\docs\\diagrams\\eann_text.svg",
+      "png": "EANN-Text\\docs\\diagrams\\eann_text.png",
+      "extracted_characters": 1312,
+      "geometry": {
+        "width": 1360,
+        "height": 1720,
+        "nodes": {
+          "H": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "cnn": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "cls": [
+            60,
+            780,
+            360,
+            200
+          ],
+          "grl": [
+            940,
+            780,
+            360,
+            200
+          ],
+          "bce": [
+            60,
+            1060,
+            360,
+            200
+          ],
+          "ce": [
+            940,
+            1060,
+            360,
+            200
+          ],
+          "loss": [
+            500,
+            1340,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "H",
+            "target": "cnn",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "cnn",
+            "target": "cls",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                670,
+                700
+              ],
+              [
+                670,
+                760
+              ],
+              [
+                240,
+                760
+              ],
+              [
+                240,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "cnn",
+            "target": "grl",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                690,
+                700
+              ],
+              [
+                690,
+                760
+              ],
+              [
+                1120,
+                760
+              ],
+              [
+                1120,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "cls",
+            "target": "bce",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                240,
+                980
+              ],
+              [
+                240,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "grl",
+            "target": "ce",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                1120,
+                980
+              ],
+              [
+                1120,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "bce",
+            "target": "loss",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                240,
+                1260
+              ],
+              [
+                240,
+                1320
+              ],
+              [
+                670,
+                1320
+              ],
+              [
+                670,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "ce",
+            "target": "loss",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                1120,
+                1260
+              ],
+              [
+                1120,
+                1320
+              ],
+              [
+                690,
+                1320
+              ],
+              [
+                690,
+                1340
+              ]
+            ]
+          }
+        ],
+        "text_count": 47
+      }
+    },
+    {
+      "key": "cirm_fnd",
+      "pdf_page": 10,
+      "svg": "CIRM-FND\\docs\\diagrams\\cirm_fnd.svg",
+      "png": "CIRM-FND\\docs\\diagrams\\cirm_fnd.png",
+      "extracted_characters": 1866,
+      "geometry": {
+        "width": 1360,
+        "height": 2000,
+        "nodes": {
+          "H": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "mask": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "hc": [
+            60,
+            780,
+            360,
+            200
+          ],
+          "hs": [
+            940,
+            780,
+            360,
+            200
+          ],
+          "u": [
+            940,
+            1060,
+            360,
+            200
+          ],
+          "gate": [
+            60,
+            1060,
+            360,
+            200
+          ],
+          "experts": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "mix": [
+            500,
+            1340,
+            360,
+            200
+          ],
+          "out": [
+            500,
+            1620,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "H",
+            "target": "mask",
+            "label": "H",
+            "train": false,
+            "points": [
+              [
+                660,
+                420
+              ],
+              [
+                660,
+                480
+              ],
+              [
+                680,
+                480
+              ],
+              [
+                680,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "H",
+            "target": "hc",
+            "label": "H",
+            "train": false,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                470
+              ],
+              [
+                230,
+                470
+              ],
+              [
+                230,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "H",
+            "target": "hs",
+            "label": "H",
+            "train": false,
+            "points": [
+              [
+                700,
+                420
+              ],
+              [
+                700,
+                480
+              ],
+              [
+                1110,
+                480
+              ],
+              [
+                1110,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "mask",
+            "target": "hc",
+            "label": "M",
+            "train": false,
+            "points": [
+              [
+                670,
+                700
+              ],
+              [
+                670,
+                760
+              ],
+              [
+                250,
+                760
+              ],
+              [
+                250,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "mask",
+            "target": "hs",
+            "label": "M",
+            "train": false,
+            "points": [
+              [
+                690,
+                700
+              ],
+              [
+                690,
+                760
+              ],
+              [
+                1130,
+                760
+              ],
+              [
+                1130,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "hs",
+            "target": "u",
+            "label": "Hs,a",
+            "train": false,
+            "points": [
+              [
+                1120,
+                980
+              ],
+              [
+                1120,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "hc",
+            "target": "gate",
+            "label": "Hc,a",
+            "train": false,
+            "points": [
+              [
+                230,
+                980
+              ],
+              [
+                230,
+                1040
+              ],
+              [
+                240,
+                1040
+              ],
+              [
+                240,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "hc",
+            "target": "experts",
+            "label": "Hc,a",
+            "train": false,
+            "points": [
+              [
+                250,
+                980
+              ],
+              [
+                250,
+                1040
+              ],
+              [
+                680,
+                1040
+              ],
+              [
+                680,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "gate",
+            "target": "mix",
+            "label": "g",
+            "train": false,
+            "points": [
+              [
+                240,
+                1260
+              ],
+              [
+                240,
+                1320
+              ],
+              [
+                670,
+                1320
+              ],
+              [
+                670,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "experts",
+            "target": "mix",
+            "label": "E",
+            "train": false,
+            "points": [
+              [
+                680,
+                1260
+              ],
+              [
+                680,
+                1320
+              ],
+              [
+                690,
+                1320
+              ],
+              [
+                690,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "mix",
+            "target": "out",
+            "label": "z",
+            "train": false,
+            "points": [
+              [
+                680,
+                1540
+              ],
+              [
+                680,
+                1620
+              ]
+            ]
+          }
+        ],
+        "text_count": 74
+      }
+    },
+    {
+      "key": "cirm_training",
+      "pdf_page": 11,
+      "svg": "CIRM-FND\\docs\\diagrams\\cirm_training.svg",
+      "png": "CIRM-FND\\docs\\diagrams\\cirm_training.png",
+      "extracted_characters": 2079,
+      "geometry": {
+        "width": 1360,
+        "height": 1720,
+        "nodes": {
+          "clean": [
+            60,
+            220,
+            360,
+            200
+          ],
+          "labels": [
+            940,
+            220,
+            360,
+            200
+          ],
+          "construct": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "domains": [
+            940,
+            500,
+            360,
+            200
+          ],
+          "perturbed": [
+            500,
+            780,
+            360,
+            200
+          ],
+          "route": [
+            60,
+            1060,
+            360,
+            200
+          ],
+          "pred": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "spec": [
+            940,
+            1060,
+            360,
+            200
+          ],
+          "loss": [
+            500,
+            1340,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "labels",
+            "target": "clean",
+            "label": "y for BCE",
+            "train": true,
+            "points": [
+              [
+                940,
+                300
+              ],
+              [
+                440,
+                300
+              ],
+              [
+                440,
+                320
+              ],
+              [
+                420,
+                320
+              ]
+            ]
+          },
+          {
+            "source": "clean",
+            "target": "construct",
+            "label": "Hc,Hs,M,u",
+            "train": true,
+            "points": [
+              [
+                190,
+                420
+              ],
+              [
+                190,
+                480
+              ],
+              [
+                670,
+                480
+              ],
+              [
+                670,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "labels",
+            "target": "construct",
+            "label": "j,V",
+            "train": true,
+            "points": [
+              [
+                1120,
+                420
+              ],
+              [
+                1120,
+                480
+              ],
+              [
+                690,
+                480
+              ],
+              [
+                690,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "clean",
+            "target": "domains",
+            "label": "u,c",
+            "train": true,
+            "points": [
+              [
+                210,
+                420
+              ],
+              [
+                210,
+                470
+              ],
+              [
+                1110,
+                470
+              ],
+              [
+                1110,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "labels",
+            "target": "domains",
+            "label": "d",
+            "train": true,
+            "points": [
+              [
+                1140,
+                420
+              ],
+              [
+                1140,
+                480
+              ],
+              [
+                1130,
+                480
+              ],
+              [
+                1130,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "construct",
+            "target": "perturbed",
+            "label": "sg(Htilde)",
+            "train": true,
+            "points": [
+              [
+                680,
+                700
+              ],
+              [
+                680,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "perturbed",
+            "target": "route",
+            "label": "gtilde",
+            "train": true,
+            "points": [
+              [
+                670,
+                980
+              ],
+              [
+                670,
+                1040
+              ],
+              [
+                230,
+                1040
+              ],
+              [
+                230,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "perturbed",
+            "target": "pred",
+            "label": "Ptilde",
+            "train": true,
+            "points": [
+              [
+                690,
+                980
+              ],
+              [
+                690,
+                1040
+              ],
+              [
+                670,
+                1040
+              ],
+              [
+                670,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "clean",
+            "target": "route",
+            "label": "sg(g)",
+            "train": true,
+            "points": [
+              [
+                230,
+                420
+              ],
+              [
+                230,
+                1030
+              ],
+              [
+                250,
+                1030
+              ],
+              [
+                250,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "clean",
+            "target": "pred",
+            "label": "sg(P)",
+            "train": true,
+            "points": [
+              [
+                250,
+                420
+              ],
+              [
+                250,
+                1020
+              ],
+              [
+                690,
+                1020
+              ],
+              [
+                690,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "clean",
+            "target": "spec",
+            "label": "g",
+            "train": true,
+            "points": [
+              [
+                270,
+                420
+              ],
+              [
+                270,
+                760
+              ],
+              [
+                1120,
+                760
+              ],
+              [
+                1120,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "route",
+            "target": "loss",
+            "label": "Lroute",
+            "train": true,
+            "points": [
+              [
+                240,
+                1260
+              ],
+              [
+                240,
+                1320
+              ],
+              [
+                640,
+                1320
+              ],
+              [
+                640,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "pred",
+            "target": "loss",
+            "label": "Lpred",
+            "train": true,
+            "points": [
+              [
+                680,
+                1260
+              ],
+              [
+                680,
+                1320
+              ],
+              [
+                660,
+                1320
+              ],
+              [
+                660,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "spec",
+            "target": "loss",
+            "label": "Lspec",
+            "train": true,
+            "points": [
+              [
+                1120,
+                1260
+              ],
+              [
+                1120,
+                1320
+              ],
+              [
+                680,
+                1320
+              ],
+              [
+                680,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "domains",
+            "target": "loss",
+            "label": "Ls,La",
+            "train": true,
+            "points": [
+              [
+                1120,
+                700
+              ],
+              [
+                1120,
+                750
+              ],
+              [
+                880,
+                750
+              ],
+              [
+                880,
+                1310
+              ],
+              [
+                700,
+                1310
+              ],
+              [
+                700,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "clean",
+            "target": "loss",
+            "label": "BCE",
+            "train": true,
+            "points": [
+              [
+                290,
+                420
+              ],
+              [
+                290,
+                1030
+              ],
+              [
+                480,
+                1030
+              ],
+              [
+                480,
+                1300
+              ],
+              [
+                720,
+                1300
+              ],
+              [
+                720,
+                1340
+              ]
+            ]
+          }
+        ],
+        "text_count": 81
+      }
+    },
+    {
+      "key": "mdfend",
+      "pdf_page": 12,
+      "svg": "MDFEND\\docs\\diagrams\\mdfend.svg",
+      "png": "MDFEND\\docs\\diagrams\\mdfend.png",
+      "extracted_characters": 1440,
+      "geometry": {
+        "width": 1360,
+        "height": 1720,
+        "nodes": {
+          "H": [
+            60,
+            220,
+            360,
+            200
+          ],
+          "domain": [
+            940,
+            220,
+            360,
+            200
+          ],
+          "pool": [
+            60,
+            500,
+            360,
+            200
+          ],
+          "gate": [
+            940,
+            500,
+            360,
+            200
+          ],
+          "experts": [
+            60,
+            780,
+            360,
+            200
+          ],
+          "mix": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "classifier": [
+            500,
+            1340,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "H",
+            "target": "pool",
+            "label": "H,a",
+            "train": false,
+            "points": [
+              [
+                230,
+                420
+              ],
+              [
+                230,
+                480
+              ],
+              [
+                240,
+                480
+              ],
+              [
+                240,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "H",
+            "target": "experts",
+            "label": "H,a",
+            "train": false,
+            "points": [
+              [
+                250,
+                420
+              ],
+              [
+                250,
+                480
+              ],
+              [
+                440,
+                480
+              ],
+              [
+                440,
+                760
+              ],
+              [
+                240,
+                760
+              ],
+              [
+                240,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "domain",
+            "target": "gate",
+            "label": "embedding",
+            "train": false,
+            "points": [
+              [
+                1120,
+                420
+              ],
+              [
+                1120,
+                480
+              ],
+              [
+                1110,
+                480
+              ],
+              [
+                1110,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "pool",
+            "target": "gate",
+            "label": "pooled",
+            "train": false,
+            "points": [
+              [
+                420,
+                600
+              ],
+              [
+                920,
+                600
+              ],
+              [
+                920,
+                610
+              ],
+              [
+                940,
+                610
+              ]
+            ]
+          },
+          {
+            "source": "experts",
+            "target": "mix",
+            "label": "E",
+            "train": false,
+            "points": [
+              [
+                240,
+                980
+              ],
+              [
+                240,
+                1040
+              ],
+              [
+                670,
+                1040
+              ],
+              [
+                670,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "gate",
+            "target": "mix",
+            "label": "g",
+            "train": false,
+            "points": [
+              [
+                1120,
+                700
+              ],
+              [
+                1120,
+                1040
+              ],
+              [
+                690,
+                1040
+              ],
+              [
+                690,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "mix",
+            "target": "classifier",
+            "label": "z",
+            "train": false,
+            "points": [
+              [
+                680,
+                1260
+              ],
+              [
+                680,
+                1340
+              ]
+            ]
+          }
+        ],
+        "text_count": 57
+      }
+    },
+    {
+      "key": "m3fend",
+      "pdf_page": 13,
+      "svg": "M3FEND\\docs\\diagrams\\m3fend.svg",
+      "png": "M3FEND\\docs\\diagrams\\m3fend.png",
+      "extracted_characters": 1936,
+      "geometry": {
+        "width": 1360,
+        "height": 2000,
+        "nodes": {
+          "H": [
+            60,
+            220,
+            360,
+            200
+          ],
+          "aux": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "memory": [
+            940,
+            220,
+            360,
+            200
+          ],
+          "semantic": [
+            60,
+            500,
+            360,
+            200
+          ],
+          "features": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "stack": [
+            500,
+            780,
+            360,
+            200
+          ],
+          "lnn": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "mix": [
+            500,
+            1340,
+            360,
+            200
+          ],
+          "out": [
+            500,
+            1620,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "H",
+            "target": "semantic",
+            "label": "H,a",
+            "train": false,
+            "points": [
+              [
+                230,
+                420
+              ],
+              [
+                230,
+                480
+              ],
+              [
+                240,
+                480
+              ],
+              [
+                240,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "aux",
+            "target": "features",
+            "label": "190+32",
+            "train": false,
+            "points": [
+              [
+                670,
+                420
+              ],
+              [
+                670,
+                480
+              ],
+              [
+                680,
+                480
+              ],
+              [
+                680,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "H",
+            "target": "memory",
+            "label": "H,a",
+            "train": false,
+            "points": [
+              [
+                420,
+                330
+              ],
+              [
+                480,
+                330
+              ],
+              [
+                480,
+                200
+              ],
+              [
+                920,
+                200
+              ],
+              [
+                920,
+                310
+              ],
+              [
+                940,
+                310
+              ]
+            ]
+          },
+          {
+            "source": "aux",
+            "target": "memory",
+            "label": "auxiliary",
+            "train": false,
+            "points": [
+              [
+                860,
+                330
+              ],
+              [
+                940,
+                330
+              ]
+            ]
+          },
+          {
+            "source": "semantic",
+            "target": "stack",
+            "label": "7 experts",
+            "train": false,
+            "points": [
+              [
+                240,
+                700
+              ],
+              [
+                240,
+                760
+              ],
+              [
+                670,
+                760
+              ],
+              [
+                670,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "features",
+            "target": "stack",
+            "label": "9 experts",
+            "train": false,
+            "points": [
+              [
+                680,
+                700
+              ],
+              [
+                680,
+                760
+              ],
+              [
+                690,
+                760
+              ],
+              [
+                690,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "stack",
+            "target": "lnn",
+            "label": "E",
+            "train": false,
+            "points": [
+              [
+                680,
+                980
+              ],
+              [
+                680,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "lnn",
+            "target": "mix",
+            "label": "F",
+            "train": false,
+            "points": [
+              [
+                680,
+                1260
+              ],
+              [
+                680,
+                1320
+              ],
+              [
+                670,
+                1320
+              ],
+              [
+                670,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "memory",
+            "target": "mix",
+            "label": "gates",
+            "train": false,
+            "points": [
+              [
+                1120,
+                420
+              ],
+              [
+                1120,
+                1320
+              ],
+              [
+                690,
+                1320
+              ],
+              [
+                690,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "mix",
+            "target": "out",
+            "label": "z",
+            "train": false,
+            "points": [
+              [
+                680,
+                1540
+              ],
+              [
+                680,
+                1620
+              ]
+            ]
+          }
+        ],
+        "text_count": 73
+      }
+    },
+    {
+      "key": "m3_memory",
+      "pdf_page": 14,
+      "svg": "M3FEND\\docs\\diagrams\\m3_memory.svg",
+      "png": "M3FEND\\docs\\diagrams\\m3_memory.png",
+      "extracted_characters": 1952,
+      "geometry": {
+        "width": 1360,
+        "height": 1720,
+        "nodes": {
+          "pool": [
+            60,
+            220,
+            360,
+            200
+          ],
+          "f": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "mem": [
+            940,
+            220,
+            360,
+            200
+          ],
+          "topic": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "sep": [
+            500,
+            780,
+            360,
+            200
+          ],
+          "att": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "emb": [
+            940,
+            1060,
+            360,
+            200
+          ],
+          "gate": [
+            940,
+            1340,
+            360,
+            200
+          ],
+          "write": [
+            60,
+            1060,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "pool",
+            "target": "f",
+            "label": "text",
+            "train": false,
+            "points": [
+              [
+                420,
+                320
+              ],
+              [
+                500,
+                320
+              ]
+            ]
+          },
+          {
+            "source": "f",
+            "target": "topic",
+            "label": "f",
+            "train": false,
+            "points": [
+              [
+                660,
+                420
+              ],
+              [
+                660,
+                480
+              ],
+              [
+                670,
+                480
+              ],
+              [
+                670,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "mem",
+            "target": "topic",
+            "label": "memory",
+            "train": false,
+            "points": [
+              [
+                1110,
+                420
+              ],
+              [
+                1110,
+                480
+              ],
+              [
+                690,
+                480
+              ],
+              [
+                690,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "topic",
+            "target": "sep",
+            "label": "topic",
+            "train": false,
+            "points": [
+              [
+                680,
+                700
+              ],
+              [
+                680,
+                760
+              ],
+              [
+                670,
+                760
+              ],
+              [
+                670,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "mem",
+            "target": "sep",
+            "label": "memory",
+            "train": false,
+            "points": [
+              [
+                1130,
+                420
+              ],
+              [
+                1130,
+                760
+              ],
+              [
+                690,
+                760
+              ],
+              [
+                690,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "sep",
+            "target": "att",
+            "label": "sep",
+            "train": false,
+            "points": [
+              [
+                680,
+                980
+              ],
+              [
+                680,
+                1040
+              ],
+              [
+                670,
+                1040
+              ],
+              [
+                670,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "f",
+            "target": "att",
+            "label": "f",
+            "train": false,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                470
+              ],
+              [
+                880,
+                470
+              ],
+              [
+                880,
+                1040
+              ],
+              [
+                690,
+                1040
+              ],
+              [
+                690,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "att",
+            "target": "emb",
+            "label": "att",
+            "train": false,
+            "points": [
+              [
+                860,
+                1160
+              ],
+              [
+                940,
+                1160
+              ]
+            ]
+          },
+          {
+            "source": "emb",
+            "target": "gate",
+            "label": "concat",
+            "train": false,
+            "points": [
+              [
+                1120,
+                1260
+              ],
+              [
+                1120,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "f",
+            "target": "write",
+            "label": "sg(f)",
+            "train": true,
+            "points": [
+              [
+                700,
+                420
+              ],
+              [
+                700,
+                460
+              ],
+              [
+                240,
+                460
+              ],
+              [
+                240,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "write",
+            "target": "mem",
+            "label": "update",
+            "train": true,
+            "points": [
+              [
+                240,
+                1060
+              ],
+              [
+                240,
+                1040
+              ],
+              [
+                480,
+                1040
+              ],
+              [
+                480,
+                720
+              ],
+              [
+                1120,
+                720
+              ],
+              [
+                1120,
+                420
+              ]
+            ]
+          }
+        ],
+        "text_count": 73
+      }
+    },
+    {
+      "key": "dear",
+      "pdf_page": 15,
+      "svg": "DEAR\\docs\\diagrams\\dear.svg",
+      "png": "DEAR\\docs\\diagrams\\dear.png",
+      "extracted_characters": 1770,
+      "geometry": {
+        "width": 1360,
+        "height": 2000,
+        "nodes": {
+          "H": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "global": [
+            60,
+            500,
+            360,
+            200
+          ],
+          "local": [
+            940,
+            500,
+            360,
+            200
+          ],
+          "views": [
+            500,
+            780,
+            360,
+            200
+          ],
+          "c": [
+            60,
+            1060,
+            360,
+            200
+          ],
+          "e": [
+            940,
+            1060,
+            360,
+            200
+          ],
+          "auth": [
+            60,
+            1340,
+            360,
+            200
+          ],
+          "evt": [
+            940,
+            1340,
+            360,
+            200
+          ],
+          "out": [
+            60,
+            1620,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "auth",
+            "target": "out",
+            "label": "logits",
+            "train": false,
+            "points": [
+              [
+                240,
+                1540
+              ],
+              [
+                240,
+                1620
+              ]
+            ]
+          },
+          {
+            "source": "H",
+            "target": "global",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                670,
+                420
+              ],
+              [
+                670,
+                480
+              ],
+              [
+                240,
+                480
+              ],
+              [
+                240,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "H",
+            "target": "local",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                690,
+                420
+              ],
+              [
+                690,
+                480
+              ],
+              [
+                1120,
+                480
+              ],
+              [
+                1120,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "global",
+            "target": "views",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                240,
+                700
+              ],
+              [
+                240,
+                760
+              ],
+              [
+                670,
+                760
+              ],
+              [
+                670,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "local",
+            "target": "views",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                1120,
+                700
+              ],
+              [
+                1120,
+                760
+              ],
+              [
+                690,
+                760
+              ],
+              [
+                690,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "views",
+            "target": "c",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                670,
+                980
+              ],
+              [
+                670,
+                1040
+              ],
+              [
+                240,
+                1040
+              ],
+              [
+                240,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "views",
+            "target": "e",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                690,
+                980
+              ],
+              [
+                690,
+                1040
+              ],
+              [
+                1120,
+                1040
+              ],
+              [
+                1120,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "c",
+            "target": "auth",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                240,
+                1260
+              ],
+              [
+                240,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "e",
+            "target": "evt",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                1120,
+                1260
+              ],
+              [
+                1120,
+                1340
+              ]
+            ]
+          }
+        ],
+        "text_count": 63
+      }
+    },
+    {
+      "key": "dear_attention",
+      "pdf_page": 16,
+      "svg": "DEAR\\docs\\diagrams\\dear_attention.svg",
+      "png": "DEAR\\docs\\diagrams\\dear_attention.png",
+      "extracted_characters": 1330,
+      "geometry": {
+        "width": 1360,
+        "height": 1440,
+        "nodes": {
+          "global": [
+            60,
+            220,
+            360,
+            200
+          ],
+          "local": [
+            940,
+            220,
+            360,
+            200
+          ],
+          "gl": [
+            60,
+            500,
+            360,
+            200
+          ],
+          "ll": [
+            940,
+            500,
+            360,
+            200
+          ],
+          "glv": [
+            60,
+            780,
+            360,
+            200
+          ],
+          "llv": [
+            940,
+            780,
+            360,
+            200
+          ],
+          "stack": [
+            500,
+            1060,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "global",
+            "target": "gl",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                230,
+                420
+              ],
+              [
+                230,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "local",
+            "target": "gl",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                1110,
+                420
+              ],
+              [
+                1110,
+                480
+              ],
+              [
+                250,
+                480
+              ],
+              [
+                250,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "local",
+            "target": "ll",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                1130,
+                420
+              ],
+              [
+                1130,
+                480
+              ],
+              [
+                1120,
+                480
+              ],
+              [
+                1120,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "gl",
+            "target": "glv",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                240,
+                700
+              ],
+              [
+                240,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "ll",
+            "target": "llv",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                1120,
+                700
+              ],
+              [
+                1120,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "global",
+            "target": "stack",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                250,
+                420
+              ],
+              [
+                250,
+                470
+              ],
+              [
+                660,
+                470
+              ],
+              [
+                660,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "glv",
+            "target": "stack",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                240,
+                980
+              ],
+              [
+                240,
+                1040
+              ],
+              [
+                680,
+                1040
+              ],
+              [
+                680,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "llv",
+            "target": "stack",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                1120,
+                980
+              ],
+              [
+                1120,
+                1040
+              ],
+              [
+                700,
+                1040
+              ],
+              [
+                700,
+                1060
+              ]
+            ]
+          }
+        ],
+        "text_count": 49
+      }
+    },
+    {
+      "key": "dear_training",
+      "pdf_page": 17,
+      "svg": "DEAR\\docs\\diagrams\\dear_training.svg",
+      "png": "DEAR\\docs\\diagrams\\dear_training.png",
+      "extracted_characters": 1607,
+      "geometry": {
+        "width": 1360,
+        "height": 1440,
+        "nodes": {
+          "rep": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "cp": [
+            60,
+            500,
+            360,
+            200
+          ],
+          "super": [
+            60,
+            780,
+            360,
+            200
+          ],
+          "freeze": [
+            940,
+            500,
+            360,
+            200
+          ],
+          "refine": [
+            940,
+            780,
+            360,
+            200
+          ],
+          "final": [
+            500,
+            1060,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "rep",
+            "target": "cp",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                480
+              ],
+              [
+                240,
+                480
+              ],
+              [
+                240,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "cp",
+            "target": "super",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                240,
+                700
+              ],
+              [
+                240,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "super",
+            "target": "freeze",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                240,
+                780
+              ],
+              [
+                240,
+                760
+              ],
+              [
+                1120,
+                760
+              ],
+              [
+                1120,
+                700
+              ]
+            ]
+          },
+          {
+            "source": "freeze",
+            "target": "refine",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                1120,
+                700
+              ],
+              [
+                1120,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "refine",
+            "target": "final",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                1120,
+                980
+              ],
+              [
+                1120,
+                1040
+              ],
+              [
+                680,
+                1040
+              ],
+              [
+                680,
+                1060
+              ]
+            ]
+          }
+        ],
+        "text_count": 47
+      }
+    },
+    {
+      "key": "mermaid",
+      "pdf_page": 18,
+      "svg": "MERMAID\\docs\\diagrams\\mermaid.svg",
+      "png": "MERMAID\\docs\\diagrams\\mermaid.png",
+      "extracted_characters": 1428,
+      "geometry": {
+        "width": 1360,
+        "height": 1720,
+        "nodes": {
+          "H": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "pool": [
+            500,
+            500,
+            360,
+            200
+          ],
+          "experts": [
+            60,
+            780,
+            360,
+            200
+          ],
+          "pregate": [
+            940,
+            780,
+            360,
+            200
+          ],
+          "gate": [
+            500,
+            1060,
+            360,
+            200
+          ],
+          "domain": [
+            940,
+            1060,
+            360,
+            200
+          ],
+          "mix": [
+            500,
+            1340,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "H",
+            "target": "pool",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "pool",
+            "target": "experts",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                670,
+                700
+              ],
+              [
+                670,
+                760
+              ],
+              [
+                240,
+                760
+              ],
+              [
+                240,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "pool",
+            "target": "pregate",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                690,
+                700
+              ],
+              [
+                690,
+                760
+              ],
+              [
+                1120,
+                760
+              ],
+              [
+                1120,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "pregate",
+            "target": "gate",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                1110,
+                980
+              ],
+              [
+                1110,
+                1040
+              ],
+              [
+                680,
+                1040
+              ],
+              [
+                680,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "pregate",
+            "target": "domain",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                1130,
+                980
+              ],
+              [
+                1130,
+                1040
+              ],
+              [
+                1120,
+                1040
+              ],
+              [
+                1120,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "experts",
+            "target": "mix",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                240,
+                980
+              ],
+              [
+                240,
+                1320
+              ],
+              [
+                670,
+                1320
+              ],
+              [
+                670,
+                1340
+              ]
+            ]
+          },
+          {
+            "source": "gate",
+            "target": "mix",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                680,
+                1260
+              ],
+              [
+                680,
+                1320
+              ],
+              [
+                690,
+                1320
+              ],
+              [
+                690,
+                1340
+              ]
+            ]
+          }
+        ],
+        "text_count": 50
+      }
+    },
+    {
+      "key": "mermaid_training",
+      "pdf_page": 19,
+      "svg": "MERMAID\\docs\\diagrams\\mermaid_training.svg",
+      "png": "MERMAID\\docs\\diagrams\\mermaid_training.png",
+      "extracted_characters": 1781,
+      "geometry": {
+        "width": 1360,
+        "height": 1720,
+        "nodes": {
+          "split": [
+            500,
+            220,
+            360,
+            200
+          ],
+          "base": [
+            60,
+            500,
+            360,
+            200
+          ],
+          "adapt": [
+            940,
+            500,
+            360,
+            200
+          ],
+          "merge": [
+            500,
+            780,
+            360,
+            200
+          ],
+          "dom": [
+            60,
+            1060,
+            360,
+            200
+          ],
+          "joint": [
+            940,
+            1060,
+            360,
+            200
+          ],
+          "final": [
+            500,
+            1340,
+            360,
+            200
+          ]
+        },
+        "edges": [
+          {
+            "source": "split",
+            "target": "base",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                680,
+                420
+              ],
+              [
+                680,
+                480
+              ],
+              [
+                240,
+                480
+              ],
+              [
+                240,
+                500
+              ]
+            ]
+          },
+          {
+            "source": "base",
+            "target": "adapt",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                420,
+                590
+              ],
+              [
+                920,
+                590
+              ],
+              [
+                920,
+                600
+              ],
+              [
+                940,
+                600
+              ]
+            ]
+          },
+          {
+            "source": "base",
+            "target": "merge",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                250,
+                700
+              ],
+              [
+                250,
+                760
+              ],
+              [
+                670,
+                760
+              ],
+              [
+                670,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "adapt",
+            "target": "merge",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                1120,
+                700
+              ],
+              [
+                1120,
+                760
+              ],
+              [
+                690,
+                760
+              ],
+              [
+                690,
+                780
+              ]
+            ]
+          },
+          {
+            "source": "merge",
+            "target": "dom",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                680,
+                980
+              ],
+              [
+                680,
+                1040
+              ],
+              [
+                240,
+                1040
+              ],
+              [
+                240,
+                1060
+              ]
+            ]
+          },
+          {
+            "source": "dom",
+            "target": "joint",
+            "label": "",
+            "train": true,
+            "points": [
+              [
+                420,
+                1160
+              ],
+              [
+                940,
+                1160
+              ]
+            ]
+          },
+          {
+            "source": "joint",
+            "target": "final",
+            "label": "",
+            "train": false,
+            "points": [
+              [
+                1120,
+                1260
+              ],
+              [
+                1120,
+                1320
+              ],
+              [
+                680,
+                1320
+              ],
+              [
+                680,
+                1340
+              ]
+            ]
+          }
+        ],
+        "text_count": 53
+      }
+    }
+  ],
+  "source_code_hash": "6cd2899567ab780fb4d3534790ab5999babaf87077403879cf00ded55827456f"
+}

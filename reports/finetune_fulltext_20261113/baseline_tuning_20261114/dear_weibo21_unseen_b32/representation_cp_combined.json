@@ -1,0 +1,44 @@
+{
+  "budget": 8192,
+  "retain": 8192,
+  "timings": [
+    {
+      "kind": "normal",
+      "seconds": 0.3241062000161037,
+      "tokens": 3430,
+      "loss": 3.214158535003662,
+      "gradient": 47.584068298339844
+    },
+    {
+      "kind": "normal",
+      "seconds": 0.26932449999731034,
+      "tokens": 3531,
+      "loss": 3.0406336784362793,
+      "gradient": 0.8443690538406372
+    },
+    {
+      "kind": "stress",
+      "seconds": 0.6435758000006899,
+      "tokens": 15106,
+      "loss": 3.0413269996643066,
+      "gradient": 0.6920301914215088
+    },
+    {
+      "kind": "normal",
+      "seconds": 0.3081510000047274,
+      "tokens": 3799,
+      "loss": 3.044271230697632,
+      "gradient": 0.5829804539680481
+    },
+    {
+      "kind": "stress",
+      "seconds": 0.637769200024195,
+      "tokens": 15106,
+      "loss": 3.0300369262695312,
+      "gradient": 0.6749868988990784
+    }
+  ],
+  "batch_size": 32,
+  "peak_reserved": 8.46875,
+  "peak_allocated": 8.24088716506958
+}

@@ -1,0 +1,66 @@
+{
+  "reference_to_dg": {
+    "gossipcop": {
+      "reference_records": 21641,
+      "dg_unique": 19756,
+      "duplicate_copies_merged": 1551,
+      "conflicting_label": 297,
+      "cross_domain_duplicate": 37
+    },
+    "politifact": {
+      "reference_records": 2639,
+      "cross_domain_duplicate": 53,
+      "conflicting_label": 159,
+      "dg_unique": 617,
+      "duplicate_copies_merged": 1810
+    },
+    "covid": {
+      "reference_records": 6067,
+      "conflicting_label": 8,
+      "cross_domain_duplicate": 1,
+      "dg_unique": 5968,
+      "duplicate_copies_merged": 90
+    }
+  },
+  "source_training_folds": {
+    "covid": {
+      "source_counts": {
+        "gossipcop": {
+          "0": 12280,
+          "1": 3525
+        },
+        "politifact": {
+          "0": 238,
+          "1": 255
+        }
+      },
+      "balanced_fake_prior": 0.37013603290098074
+    },
+    "gossipcop": {
+      "source_counts": {
+        "politifact": {
+          "0": 238,
+          "1": 255
+        },
+        "covid": {
+          "0": 3778,
+          "1": 996
+        }
+      },
+      "balanced_fake_prior": 0.3629357294540832
+    },
+    "politifact": {
+      "source_counts": {
+        "gossipcop": {
+          "0": 12280,
+          "1": 3525
+        },
+        "covid": {
+          "0": 3778,
+          "1": 996
+        }
+      },
+      "balanced_fake_prior": 0.21583038304471908
+    }
+  }
+}

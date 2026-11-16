@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1720" viewBox="0 0 1360 1720">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#66768a"/></marker></defs>
+<rect width="1360" height="1720" fill="#ffffff"/>
+<rect x="0" y="0" width="1360" height="8" fill="#177b66"/>
+<text x="60" y="53" font-family="Helvetica" font-size="13" fill="#167b64" font-weight="bold">CODE ARCHITECTURE ATLAS     /     01</text>
+<text x="60" y="91" font-family="Helvetica" font-size="27" fill="#24344b" font-weight="bold">SHARED 01 / Text encoding contract</text>
+<text x="60" y="120" font-family="Helvetica" font-size="15" fill="#58677c">One real pretrained encoder; deterministic token cache in the frozen profile</text>
+<rect x="60" y="164" width="12" height="12" rx="3" fill="#eaf1fc" stroke="#265ca4"/>
+<text x="79" y="175" font-family="Helvetica" font-size="11" fill="#58677c">Input / frozen encoder</text>
+<rect x="307" y="164" width="12" height="12" rx="3" fill="#e7f4ef" stroke="#167b64"/>
+<text x="326" y="175" font-family="Helvetica" font-size="11" fill="#58677c">Learned computation</text>
+<rect x="554" y="164" width="12" height="12" rx="3" fill="#fff2dc" stroke="#a76810"/>
+<text x="573" y="175" font-family="Helvetica" font-size="11" fill="#58677c">Training only</text>
+<rect x="801" y="164" width="12" height="12" rx="3" fill="#f1ebfa" stroke="#7354a4"/>
+<text x="820" y="175" font-family="Helvetica" font-size="11" fill="#58677c">Required reference input</text>
+<rect x="1048" y="164" width="12" height="12" rx="3" fill="#edf0f4" stroke="#536277"/>
+<text x="1067" y="175" font-family="Helvetica" font-size="11" fill="#58677c">Persistent state</text>
+<polyline points="420,320 500,320" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="500,320 490.0,324.0 490.0,316.0" fill="#738396"/>
+<polyline points="680,420 680,500" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="680,500 676.0,490.0 684.0,490.0" fill="#738396"/>
+<polyline points="680,700 680,780" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="680,780 676.0,770.0 684.0,770.0" fill="#738396"/>
+<polyline points="680,980 680,1060" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="680,1060 676.0,1050.0 684.0,1050.0" fill="#738396"/>
+<polyline points="670,1260 670,1320 240,1320 240,1340" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="240,1340 236.0,1330.0 244.0,1330.0" fill="#738396"/>
+<polyline points="690,1260 690,1320 1110,1320 1110,1340" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="1110,1340 1106.0,1330.0 1114.0,1330.0" fill="#738396"/>
+<polyline points="420,1440 920,1440 920,1450 940,1450" fill="none" stroke="#738396" stroke-width="1.7"/>
+<polygon points="940,1450 930.0,1454.0 930.0,1446.0" fill="#738396"/>
+<g id="text"><title>common/data.py:52: Right padding; a is 1 on valid tokens</title><rect x="60" y="220" width="360" height="200" rx="10" fill="#eaf1fc" stroke="#265ca4" stroke-width="1.2"/>
+<text x="76" y="246" font-family="Helvetica" font-size="16" fill="#265ca4" font-weight="bold">News text / tokenizer</text>
+<text x="76" y="274" font-family="Courier" font-size="12.4" fill="#24344b">IN B text strings</text>
+<text x="76" y="293" font-family="Courier" font-size="12.4" fill="#24344b">OUT ids,a [B,L] (int64)</text>
+<text x="76" y="312" font-family="Courier" font-size="12.4" fill="#24344b">Right padding; a is 1 on valid tokens</text>
+<text x="76" y="408" font-family="Helvetica" font-size="10" fill="#67758a">common/data.py:52</text>
+</g>
+<g id="emb"><title>pretrained/{zh,en}/config.json: Chinese BERT vocab 21128
+English RoBERTa vocab 50265</title><rect x="500" y="220" width="360" height="200" rx="10" fill="#eaf1fc" stroke="#265ca4" stroke-width="1.2"/>
+<text x="516" y="246" font-family="Helvetica" font-size="16" fill="#265ca4" font-weight="bold">Token + position + type embeddings</text>
+<text x="516" y="274" font-family="Courier" font-size="12.4" fill="#24344b">IN ids [B,L]</text>
+<text x="516" y="293" font-family="Courier" font-size="12.4" fill="#24344b">OUT X [B,L,768]</text>
+<text x="516" y="312" font-family="Courier" font-size="12.4" fill="#24344b">Chinese BERT vocab 21128</text>
+<text x="516" y="331" font-family="Courier" font-size="12.4" fill="#24344b">English RoBERTa vocab 50265</text>
+<text x="516" y="408" font-family="Helvetica" font-size="10" fill="#67758a">pretrained/{zh,en}/config.json</text>
+</g>
+<g id="qkv"><title>12 encoder layers; pretrained config: Q,K,V [B,12,L,64]
+scores/probabilities [B,12,L,L]</title><rect x="500" y="500" width="360" height="200" rx="10" fill="#eaf1fc" stroke="#265ca4" stroke-width="1.2"/>
+<text x="516" y="526" font-family="Helvetica" font-size="16" fill="#265ca4" font-weight="bold">Self-attention / 12 heads</text>
+<text x="516" y="554" font-family="Courier" font-size="12.4" fill="#24344b">IN X [B,L,768]; key mask a</text>
+<text x="516" y="573" font-family="Courier" font-size="12.4" fill="#24344b">OUT attention result [B,L,768]</text>
+<text x="516" y="592" font-family="Courier" font-size="12.4" fill="#24344b">Q,K,V [B,12,L,64]</text>
+<text x="516" y="611" font-family="Courier" font-size="12.4" fill="#24344b">scores/probabilities [B,12,L,L]</text>
+<text x="516" y="688" font-family="Helvetica" font-size="10" fill="#67758a">12 encoder layers; pretrained config</text>
+</g>
+<g id="ffn"><title>AutoModel.from_pretrained(...): FFN 768 -&gt; 3072 -&gt; 768
+12 transformer layers; eval/frozen</title><rect x="500" y="780" width="360" height="200" rx="10" fill="#eaf1fc" stroke="#265ca4" stroke-width="1.2"/>
+<text x="516" y="806" font-family="Helvetica" font-size="16" fill="#265ca4" font-weight="bold">Residual + LayerNorm + FFN</text>
+<text x="516" y="834" font-family="Courier" font-size="12.4" fill="#24344b">IN [B,L,768]</text>
+<text x="516" y="853" font-family="Courier" font-size="12.4" fill="#24344b">OUT [B,L,768]</text>
+<text x="516" y="872" font-family="Courier" font-size="12.4" fill="#24344b">FFN 768 -&gt; 3072 -&gt; 768</text>
+<text x="516" y="891" font-family="Courier" font-size="12.4" fill="#24344b">12 transformer layers; eval/frozen</text>
+<text x="516" y="968" font-family="Helvetica" font-size="10" fill="#67758a">AutoModel.from_pretrained(...)</text>
+</g>
+<g id="mask"><title>common/data.py:52: a expanded to [B,L,1]
+HF pooler output is not consumed</title><rect x="500" y="1060" width="360" height="200" rx="10" fill="#eaf1fc" stroke="#265ca4" stroke-width="1.2"/>
+<text x="516" y="1086" font-family="Helvetica" font-size="16" fill="#265ca4" font-weight="bold">Final hidden layer + padding mask</text>
+<text x="516" y="1114" font-family="Courier" font-size="12.4" fill="#24344b">IN last_hidden_state [B,L,768]</text>
+<text x="516" y="1133" font-family="Courier" font-size="12.4" fill="#24344b">OUT H = a * hidden [B,L,768]</text>
+<text x="516" y="1152" font-family="Courier" font-size="12.4" fill="#24344b">a expanded to [B,L,1]</text>
+<text x="516" y="1171" font-family="Courier" font-size="12.4" fill="#24344b">HF pooler output is not consumed</text>
+<text x="516" y="1248" font-family="Helvetica" font-size="10" fill="#67758a">common/data.py:52</text>
+</g>
+<g id="cache"><title>common/data.py:52: Shared across folds/models/seeds
+Only permitted split IDs are read</title><rect x="60" y="1340" width="360" height="200" rx="10" fill="#edf0f4" stroke="#536277" stroke-width="1.2"/>
+<text x="76" y="1366" font-family="Helvetica" font-size="16" fill="#536277" font-weight="bold">Content-addressed token cache</text>
+<text x="76" y="1394" font-family="Courier" font-size="12.4" fill="#24344b">IN H FP32; a int64</text>
+<text x="76" y="1413" font-family="Courier" font-size="12.4" fill="#24344b">OUT per sample H [L,768] FP16</text>
+<text x="76" y="1432" font-family="Courier" font-size="12.4" fill="#24344b">Shared across folds/models/seeds</text>
+<text x="76" y="1451" font-family="Courier" font-size="12.4" fill="#24344b">Only permitted split IDs are read</text>
+<text x="76" y="1528" font-family="Helvetica" font-size="10" fill="#67758a">common/data.py:52</text>
+</g>
+<g id="head"><title>common/modules.py:89: Training uses cached H
+TextModel provides online inference</title><rect x="940" y="1340" width="360" height="200" rx="10" fill="#e7f4ef" stroke="#167b64" stroke-width="1.2"/>
+<text x="956" y="1366" font-family="Helvetica" font-size="16" fill="#167b64" font-weight="bold">Downstream model / common contract</text>
+<text x="956" y="1394" font-family="Courier" font-size="12.4" fill="#24344b">IN H [B,L,768] FP32; a [B,L]</text>
+<text x="956" y="1413" font-family="Courier" font-size="12.4" fill="#24344b">OUT ModelOutput(logits [B], aux)</text>
+<text x="956" y="1432" font-family="Courier" font-size="12.4" fill="#24344b">Training uses cached H</text>
+<text x="956" y="1451" font-family="Courier" font-size="12.4" fill="#24344b">TextModel provides online inference</text>
+<text x="956" y="1528" font-family="Helvetica" font-size="10" fill="#67758a">common/modules.py:89</text>
+</g>
+<text x="60" y="1632" font-family="Helvetica" font-size="13" fill="#58677c">L is the padded batch length (DG configured maximum 128; reference 170). All diagrams use h=768.</text>
+<text x="60" y="1696" font-family="Helvetica" font-size="11" fill="#64748b">B=batch, L=token length, Ds=source domains. Node brackets are tensor shapes; [] is a scalar.</text>
+<text x="1100" y="1696" font-family="Helvetica" font-size="11" fill="#64748b">Sheet 01 / code-grounded</text>
+</svg>

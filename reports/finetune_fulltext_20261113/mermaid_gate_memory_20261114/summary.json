@@ -1,0 +1,56 @@
+{
+  "job": "007_weibo21_mermaid_disasters_2021",
+  "dataset": "weibo21",
+  "model": "mermaid",
+  "chosen": 0,
+  "cases": {
+    "0": {
+      "stage": "gate_domain",
+      "checkpoint_step": 32960,
+      "checkpoint_sha256": "1a7f45dc46e3306e1adb4996b1e40f70927c28d815dae759eabf0ea5a44bac8e",
+      "limit": 0,
+      "peak_reserved_gib": 2.83984375,
+      "peak_allocated_gib": 2.6935768127441406,
+      "encoder_update": 0.00037954002618789673,
+      "counters": {},
+      "ordinary_speedup": 1.0,
+      "stress_speedup": 1.0,
+      "max_delta_total": 0.0,
+      "max_delta_gradient_norm": 0.0
+    },
+    "8192": {
+      "stage": "gate_domain",
+      "checkpoint_step": 32960,
+      "checkpoint_sha256": "1a7f45dc46e3306e1adb4996b1e40f70927c28d815dae759eabf0ea5a44bac8e",
+      "limit": 8192,
+      "peak_reserved_gib": 6.625,
+      "peak_allocated_gib": 6.433740615844727,
+      "encoder_update": 0.00037932442501187325,
+      "counters": {
+        "retained_tokens": 113287,
+        "recomputed_tokens": 16350
+      },
+      "ordinary_speedup": 1.1653768608735218,
+      "stress_speedup": 1.1340463155796288,
+      "max_delta_total": 0.0007871389389038086,
+      "max_delta_gradient_norm": 0.09076356887817383
+    },
+    "12288": {
+      "stage": "gate_domain",
+      "checkpoint_step": 32960,
+      "checkpoint_sha256": "1a7f45dc46e3306e1adb4996b1e40f70927c28d815dae759eabf0ea5a44bac8e",
+      "limit": 12288,
+      "peak_reserved_gib": 8.5078125,
+      "peak_allocated_gib": 8.279017448425293,
+      "encoder_update": 0.00037920568138360977,
+      "counters": {
+        "retained_tokens": 121239,
+        "recomputed_tokens": 8398
+      },
+      "ordinary_speedup": 1.194088661526463,
+      "stress_speedup": 1.2070273003410552,
+      "max_delta_total": 0.0004267841577529907,
+      "max_delta_gradient_norm": 0.0819549560546875
+    }
+  }
+}

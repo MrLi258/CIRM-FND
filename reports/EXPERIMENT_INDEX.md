@@ -16,3 +16,11 @@
 
 - [数据、划分和编码器版本](experiment_assets_20261113/)：保存审计、元数据和哈希。数据本体、权重、缓存、完整日志和逐样本预测仍在原训练环境。
 - CIRM-FND 未见域的训练代码：[原始 Git 快照](code/6cd2899567ab780fb4d3534790ab5999babaf87077403879cf00ded55827456f.zip)。首批基线与 MDFEND/M3FEND 参考批次使用相同的训练代码哈希；相应源码随[参考批次快照](reference_full_20261112/runtime_source/)归档。补跑的两个批次各有自己的 `runtime_source/` 与源码清单。
+
+另行启动的 [RoBERTa 微调 + 正文全量输入复跑](finetune_fulltext_20261113/README.md) 使用 `finetune_fulltext_v1`。该队列与本页的冻结版分别记录，完成的配对结果写入新批次目录。
+
+## 2026-11-17 微调全文记录补充
+
+[已完成运行的轻量归档](finetune_fulltext_20261113/completed_records_20261117/README.md)包含 176 条实际运行记录，覆盖 175 个 seed 2021 作业；轨道、batch 和种子分别保留，另有一个 seed 2022 的早期完成记录。对应磁盘进度快照为 175/226（完整 CIRM-FND 14/14、中文消融 72/72、基线与参考 89/140），来源时间为 2026-11-16 21:45:13 +0800，未由本次同步核验实时进程。
+
+归档保留原始 result.json、run manifest、选模重载信息、协议和 token 覆盖摘要及逐文件 SHA-256；不包含权重、原始新闻或可变 live 诊断。新的研究交接入口为 [当前研究档案](../docs/research_handoff/README.md)。
