@@ -2,6 +2,10 @@
 
 ## 2026 年 11 月 17 日
 
+- **协作规范 v0.2 发布任务**：[Issue #1](https://github.com/MrLi258/CIRM-FND/issues/1) 记录本次用户明确授权及验收。新增正式协作规范、任务/结果模板和架构历史元数据；更新 AGENTS、研究入口、渠道说明与备份默认流程，使完整尝试可在同一 Issue 连续完成。
+- 本次只登记既有 proposed_v1 为未评比的沿用入口，不接入运行时加载器，不发起模型晋升评比。负结果、失败和父版本都纳入后续归档规则。
+- 本次是 GitHub 文档与元数据工作，未访问本机 GPU、终端或队列，未启动实验。保留 CURRENT_STATE、HANDOFF_CURRENT、evidence 及历史结果原字节；现存进度仍是其原时点的磁盘快照。远端发布与回读结果以 Issue 关联 PR 的最终提交回执为准。
+
 - 按用户最新决定，后续 Codex 与网页版 ChatGPT 的研究交接全部通过 [GitHub 仓库](https://github.com/MrLi258/CIRM-FND)，默认分支 `main`。用远程已核验的提交 SHA 和其中的证据路径交接；后续评审与决策保存于仓库。网页版若只有只读权限，等待有权限的人员通过 GitHub 保存评审，不假设自动回写。
 - 停止原生会话发送、拉取评审和旧研究 Page 维护。旧会话、Page 和实际回执作为历史保留，见 [route.json](route.json) 与 [首轮记录](rounds/20261116_initial_handoff/)。
 - 补充 [已完成微调全文运行的轻量归档](../../reports/finetune_fulltext_20261113/completed_records_20261117/README.md)：176 条运行记录、175 个 seed 2021 作业，逐文件保留原始字节哈希；索引指标取自 target_metrics，使用 0–1 数值。当前进度是磁盘快照，未核验实时进程。
