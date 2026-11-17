@@ -39,6 +39,8 @@ En-3 covid A 单独报告，不与中文四格合并排名。其源验证域等�
 
 英文 A best 的 SHA-256 为 `6663d0d55aebc2c50ef0e5a71406ea9de3beedc486610167c9135f39baedbfe2`，本地保留位置为 `outputs/issue-3/issue-3_en3_covid_A_s2021_r01/best.pt`（相对本独立工作树）。该 hash 已由资产记录核对，未上传权重。
 
+16:31 的只读审计补充追溯了每个 best 对应的最后一次已完成优化器更新。中文 A/B/C/D 此次更新的辅助损失系数 `s(t)` 均为 1；英文 A 为 **0.5（爬坡期）**。该数值仅描述产生所选权重的最后一次更新，不是整个训练期间的恒定系数或累计作用量；中文 A 也只是到第 3 轮最后一次更新才达到 1。最终比较须同时保留所选轮次、步数和辅助项阶段，不能把所有差异归于充分训练后的对抗目标。唯一匹配依据为 `source_result_audit.json` 中的学习曲线记录与训练日志 `retry_id + step`；五个完成项各 20 条检查通过，未完成项不作推断。
+
 源证据为 `reports/issue-3/normalized_results.json`、各运行 `metrics_source_val.json`、`predictions_source_val.jsonl`、`learning_curve.jsonl` 和 `run_manifest.json`。`source_result_audit.json` 在 15:45 对五个已完成运行的身份、选模位置、预测重算指标及保留权重摘要进行了只读 CPU 审计，五项通过；它未读取目标文本／成绩、未拟合探针、未加载权重做前向。
 
 源验证差异尚不能回答内容表示是否减少专家可读域信息，也不能代表目标域泛化。best 条件领域探针、MLP 挑战、专家干预与统一目标评价仍未执行，不预判 D 获胜。后续四格分析必须保留容量净增 1,082,623 参数、单 seed、已观察目标的探索性质；不报告跨 seed SD，不给专家贴语义名称。

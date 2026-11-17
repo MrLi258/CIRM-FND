@@ -41,3 +41,11 @@ $IssueAssets = 'D:/course_files/mentor_group/graduate_paper/experiments'
 发生失败时先核对 manifest、恢复次数、完整 last 及实际资源；在原上限内用同一 run_id 继续。不得将以上命令无条件串联到失败阶段之后。`lock-target --partial-reason` 仍会要求实际失败／预算证据，不是任意跳过候选的开关。目标集合一旦锁定，拒绝继续本轮 smoke／正式训练。不可恢复时如实归档 partial／blocked，不清空状态重跑。
 
 本任务不自动合并 PR，不改 `CIRM-FND/champion.yaml` 或旧默认执行入口。四种方法全部保留，包括以后可能得到的失败或负结果。架构标签依项目约定不移动，未声称平台已设置标签保护。
+
+## 本轮有限执行与结果核对
+
+本轮正式执行由 `scripts/run_issue3_console.ps1` 顺序驱动，状态见 `console_status.json`，终态记录为 `console_workflow_result.json`。已启动时不要另开第二个 driver 或手动并发运行上述 GPU 阶段。`scripts/watch_issue3_console.ps1` 仅显示训练日志，不驱动队列；此安排不承诺关闭 Codex 或电脑后仍能自动接续。启动与窗口观察的实际记录见 `console_launch_audit.json`。
+
+`scripts/audit_issue3_completed_sources.py` 只读取已保存的源预测、学习曲线、训练日志和权重字节摘要，重算已完成项的源指标并追溯所选 best。`scripts/audit_issue3_diagnostics.py` 要求 driver 终态且资源 ledger 无活动 session，再核对 408 个线性与 36 个 MLP 槽位、合法不可评估项、专家诊断和一次性目标评价证据。两者均不会启动模型前向、拟合或目标评价；前者输出 `source_result_audit.json`，后者输出 `diagnostics_result_audit.json`。这些报告层检查不能替代封存运行代码的 CPU、梯度和真实 smoke 证据。
+
+最终按保存结果生成图时，使用 `scripts/plot_issue3_results.py --check-only` 先核对终态审计与八项结果，再在独立绘图环境中运行该脚本。共享训练环境未安装 matplotlib，不为绘图升级该环境。绘图只读汇总元数据，输出图、输入与图文件摘要，不增加实验结果或不确定性估计。`scripts/export_issue3_console.py` 可将原始 UTF-16 控制台日志的完整记录前缀另存为 UTF-8，并保留原文件与导出范围说明。

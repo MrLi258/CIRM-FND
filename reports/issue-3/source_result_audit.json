@@ -1,6 +1,6 @@
 {
   "attempt_id": "issue-3",
-  "recorded_at": "2026-11-17T15:45:39.061142+08:00",
+  "recorded_at": "2026-11-17T16:31:59.916135+08:00",
   "audit_kind": "read_only_cpu_saved_source_results",
   "audited_completed_count": 5,
   "not_completed_count": 3,
@@ -24,10 +24,20 @@
   "metric_atol": 1e-12,
   "probability_atol": 2e-07,
   "script_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\scripts\\audit_issue3_completed_sources.py",
-  "script_sha256": "d1f4a2fb4373d5afe5e2b69e933bba31a45e71efda62ab87e46231377fe511f4",
+  "script_sha256": "ed3006ad0fcf64daa40a12424ebd2d9ae660bf1db981a27327f508003aab7e08",
   "command": [
     "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
-    "scripts/audit_issue3_completed_sources.py"
+    "scripts/audit_issue3_completed_sources.py",
+    "--run-id",
+    "issue-3_weibo21_disasters_A_s2021_r01",
+    "--run-id",
+    "issue-3_weibo21_disasters_B_s2021_r01",
+    "--run-id",
+    "issue-3_weibo21_disasters_C_s2021_r01",
+    "--run-id",
+    "issue-3_weibo21_disasters_D_s2021_r01",
+    "--run-id",
+    "issue-3_en3_covid_A_s2021_r01"
   ],
   "plan_sha256": "d3259083b5c74d0a42f826ca8f635c64fe4b86b0bcd0db40e9fe49fa340a1f16",
   "runs": [
@@ -132,6 +142,29 @@
             4,
             5
           ]
+        },
+        {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 1.0,
+          "phase": "full_strength",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_A_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 3,
+            "retry_id": 0,
+            "step": 600,
+            "epoch": 3
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_A_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              600
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
         },
         {
           "name": "learning_curve_selection_and_stale_transitions",
@@ -239,6 +272,29 @@
         "real_false_positive_rate": 0.0676605504587156,
         "fake_recall": 0.8930555555555556,
         "predicted_fake_ratio": 0.44095477386934673
+      },
+      "selected_checkpoint_auxiliary_scale": 1.0,
+      "selected_checkpoint_auxiliary_phase": "full_strength",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 1.0,
+        "phase": "full_strength",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_A_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 3,
+          "retry_id": 0,
+          "step": 600,
+          "epoch": 3
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_A_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            600
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
       },
       "evidence_sha256": {
         "run_manifest.json": "c6af918d0804ffc5278ce369e2f5eb5ffd16e2a55117f318fb77f207909ad395",
@@ -364,6 +420,29 @@
           ]
         },
         {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 1.0,
+          "phase": "full_strength",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_B_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 6,
+            "retry_id": 0,
+            "step": 1200,
+            "epoch": 6
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_B_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              1200
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+        },
+        {
           "name": "learning_curve_selection_and_stale_transitions",
           "passed": true,
           "source_val_n_each_epoch": 1592,
@@ -469,6 +548,29 @@
         "real_false_positive_rate": 0.10091743119266056,
         "fake_recall": 0.9513888888888888,
         "predicted_fake_ratio": 0.48555276381909546
+      },
+      "selected_checkpoint_auxiliary_scale": 1.0,
+      "selected_checkpoint_auxiliary_phase": "full_strength",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 1.0,
+        "phase": "full_strength",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_B_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 6,
+          "retry_id": 0,
+          "step": 1200,
+          "epoch": 6
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_B_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            1200
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
       },
       "evidence_sha256": {
         "run_manifest.json": "c11a0c5fc59c650d5499493ec7cf1ab335703b0ab51a2cad32291a2ab805c5f9",
@@ -602,6 +704,29 @@
           ]
         },
         {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 1.0,
+          "phase": "full_strength",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_C_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 10,
+            "retry_id": 0,
+            "step": 2000,
+            "epoch": 10
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_C_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              2000
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+        },
+        {
           "name": "learning_curve_selection_and_stale_transitions",
           "passed": true,
           "source_val_n_each_epoch": 1592,
@@ -707,6 +832,29 @@
         "real_false_positive_rate": 0.06651376146788991,
         "fake_recall": 0.9208333333333333,
         "predicted_fake_ratio": 0.4528894472361809
+      },
+      "selected_checkpoint_auxiliary_scale": 1.0,
+      "selected_checkpoint_auxiliary_phase": "full_strength",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 1.0,
+        "phase": "full_strength",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_C_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 10,
+          "retry_id": 0,
+          "step": 2000,
+          "epoch": 10
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_C_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            2000
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
       },
       "evidence_sha256": {
         "run_manifest.json": "22f1b1a9dcd6ce30a0afd94a742c143af2ec7f0016270bf12e69c0b6c52e7bdf",
@@ -836,6 +984,29 @@
           ]
         },
         {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 1.0,
+          "phase": "full_strength",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_D_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 8,
+            "retry_id": 0,
+            "step": 1600,
+            "epoch": 8
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_D_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              1600
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+        },
+        {
           "name": "learning_curve_selection_and_stale_transitions",
           "passed": true,
           "source_val_n_each_epoch": 1592,
@@ -941,6 +1112,29 @@
         "real_false_positive_rate": 0.06192660550458716,
         "fake_recall": 0.9097222222222222,
         "predicted_fake_ratio": 0.4453517587939699
+      },
+      "selected_checkpoint_auxiliary_scale": 1.0,
+      "selected_checkpoint_auxiliary_phase": "full_strength",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 1.0,
+        "phase": "full_strength",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_D_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 8,
+          "retry_id": 0,
+          "step": 1600,
+          "epoch": 8
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_D_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            1600
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
       },
       "evidence_sha256": {
         "run_manifest.json": "c01426b3f4cc50b1406a35b20317ca8c2b9d180b66651e1d548b1f1c50c4e306",
@@ -1052,6 +1246,29 @@
           ]
         },
         {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 0.5,
+          "phase": "ramping",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_en3_covid_A_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 2,
+            "retry_id": 0,
+            "step": 1020,
+            "epoch": 2
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_en3_covid_A_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              1020
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+        },
+        {
           "name": "learning_curve_selection_and_stale_transitions",
           "passed": true,
           "source_val_n_each_epoch": 4075,
@@ -1151,6 +1368,29 @@
         "real_false_positive_rate": 0.054313099041533544,
         "fake_recall": 0.6592592592592592,
         "predicted_fake_ratio": 0.19460122699386503
+      },
+      "selected_checkpoint_auxiliary_scale": 0.5,
+      "selected_checkpoint_auxiliary_phase": "ramping",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 0.5,
+        "phase": "ramping",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_en3_covid_A_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 2,
+          "retry_id": 0,
+          "step": 1020,
+          "epoch": 2
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_en3_covid_A_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            1020
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
       },
       "evidence_sha256": {
         "run_manifest.json": "09cf7d4285c6576dd218aed7b88bf0950745edb93e481e5c7d1dfacb6ddb4144",

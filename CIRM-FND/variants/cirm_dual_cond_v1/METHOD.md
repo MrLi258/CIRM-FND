@@ -10,4 +10,6 @@ Loss: mean BCE + s(t) × (0.1 mean domain-specific CE + 0.1 mean content-adversa
 
 All four methods share exact untrained common initialization per language; A/C share mask and B/D share projections. Double mapping has 1,181,184 parameters versus mask 98,561 (+1,082,623); common conditional-head containers do not imply identical effective capacity. No causal/semantic expertise claim follows from architecture alone.
 
-Execution: cirm_attempts.loader explicitly imports this file; cirm_attempts.components reuses only the locked archived common/modules.py tensor components. See reports/issue-3/run_plan.json, initialization_manifest.json and each run manifest for actual execution, inputs, selected checkpoint and asset status. Exploratory single-seed evidence only; no champion promotion.
+Execution: cirm_attempts.loader explicitly imports model.py from this variant directory; cirm_attempts.components reuses only the locked archived common/modules.py tensor components. See reports/issue-3/run_plan.json, initialization_manifest.json and each run manifest for actual execution, inputs, selected checkpoint and asset status. Exploratory single-seed evidence only; no champion promotion.
+
+Research hypotheses and predeclared support/refutation criteria are recorded in the [frozen Issue #3 task contract](../../../reports/issue-3/task_contract.md), sections 1 and 9. Final results and mechanism conclusions remain pending completion of the fixed matrix, best-checkpoint diagnostics and unified target evaluation.

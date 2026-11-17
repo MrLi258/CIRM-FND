@@ -172,7 +172,9 @@ def audit_completed(plan, job, manifest, asset_root, run_root):
     # max returns the first item on exact ties, preserving earlier saved evidence.
     selected = max(curve, key=lambda row: (row["domain_macro_f1"], -row["bce"], -row["epoch"]))
     differences = compare(metrics, {key: selected[key] for key in metrics if key in selected})
-    check("source_selected_best", (manifest["selected_epoch"], manifest["selected_step"]) == (selected["epoch"], selected["step"]) and not differences,
+    selected_row_verified = ((manifest["selected_epoch"], manifest["selected_step"]) ==
+                             (selected["epoch"], selected["step"]) and not differences)
+    check("source_selected_best", selected_row_verified,
           recomputed_epoch=selected["epoch"], recomputed_step=selected["step"], selected_curve_differences=differences)
     steps_epoch = math.ceil(train_count / cfg["batch_size"])
     final_epoch = manifest["optimizer_steps"] // steps_epoch
@@ -186,6 +188,32 @@ def audit_completed(plan, job, manifest, asset_root, run_root):
           curve_epochs=[row["epoch"] for row in curve], curve_stale_epochs=[row["stale_epochs"] for row in curve])
 
     logs = list(json_lines(report_dir / "train_log.jsonl"))
+    matched_updates = [(index + 1, row) for index, row in enumerate(logs)
+                       if row.get("retry_id") == selected.get("retry_id") and row.get("step") == selected["step"]]
+    selected_scale, selected_phase, selected_scale_reason = None, "unknown", None
+    if not selected_row_verified:
+        selected_scale_reason = "Selected learning-curve row did not pass the source-best identity check."
+    elif len(matched_updates) != 1:
+        selected_scale_reason = "The selected retry_id + step did not uniquely match a completed optimizer log record."
+    else:
+        recorded_scale = matched_updates[0][1].get("auxiliary_scale")
+        if isinstance(recorded_scale, (int, float)) and math.isfinite(recorded_scale) and 0 <= recorded_scale <= 1:
+            selected_scale = recorded_scale
+            selected_phase = "warmup_zero" if recorded_scale == 0 else ("full_strength" if recorded_scale == 1 else "ramping")
+        else:
+            selected_scale_reason = "The unique completed update lacks a finite auxiliary_scale in [0, 1]."
+    auxiliary_trace = {
+        "scale": selected_scale, "phase": selected_phase, "matching_completed_update_count": len(matched_updates),
+        "reason_if_unknown": selected_scale_reason,
+        "learning_curve_source": {"path": (report_dir / "learning_curve.jsonl").relative_to(CODE_ROOT).as_posix(),
+                                  "record_index_1based": curve.index(selected) + 1,
+                                  "retry_id": selected.get("retry_id"), "step": selected["step"], "epoch": selected["epoch"]},
+        "train_log_source": {"path": (report_dir / "train_log.jsonl").relative_to(CODE_ROOT).as_posix(),
+                             "matching_record_indices_1based": [index for index, _ in matched_updates],
+                             "record_semantics": "Appended only after a completed optimizer update in the frozen runner."},
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase.",
+    }
+    check("selected_best_auxiliary_scale_traceable", selected_phase != "unknown", **auxiliary_trace)
     attempts = manifest["attempts"]
     attempt_by_retry = {row["retry_id"]: row for row in attempts}
     curve_ok, previous_retry, best_score, stale = True, None, (-1., float("-inf")), 0
@@ -272,6 +300,9 @@ def audit_completed(plan, job, manifest, asset_root, run_root):
         "run_id": run_id, "variant_id": cfg["variant_id"], "training_status": manifest["status"],
         "audit_status": "passed" if all(item["passed"] for item in checks) else "inconsistent",
         "passed": all(item["passed"] for item in checks), "checks": checks, "recomputed_source_metrics": metrics,
+        "selected_checkpoint_auxiliary_scale": selected_scale,
+        "selected_checkpoint_auxiliary_phase": selected_phase,
+        "selected_checkpoint_auxiliary_trace": auxiliary_trace,
         "evidence_sha256": {name: sha(report_dir / name) for name in
                             ("run_manifest.json", "predictions_source_val.jsonl", "metrics_source_val.json", "learning_curve.jsonl", "train_log.jsonl")},
         "source_split_path": str(split), "execution_code_ref": identity["execution_code_ref"],
