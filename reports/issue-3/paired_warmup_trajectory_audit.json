@@ -1,0 +1,2027 @@
+{
+  "attempt_id": "issue-3",
+  "task_revision": 1,
+  "audit_kind": "bounded_read_only_saved_paired_first_epoch_numerical_trajectory",
+  "observed_at": "2026-11-17T22:49:07.869490+08:00",
+  "completed_at": "2026-11-17T22:49:07.907576+08:00",
+  "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+  "review_worktree": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3",
+  "review_worktree_head": "0ce4a44b92fa2247d476238ee2c305be92d389c1",
+  "canonicalization": "UTF-8 JSON, ensure_ascii=false, sort_keys=true, separators=(comma,colon), allow_nan=false; no trailing newline",
+  "scope": {
+    "pairs": [
+      {
+        "dataset": "en3",
+        "left": "B",
+        "right": "D",
+        "epoch": 1
+      },
+      {
+        "dataset": "weibo21",
+        "left": "A",
+        "right": "C",
+        "epoch": 1
+      },
+      {
+        "dataset": "weibo21",
+        "left": "B",
+        "right": "D",
+        "epoch": 1
+      }
+    ],
+    "unique_runs": 6,
+    "total_first_epoch_optimizer_completion_records": 1820,
+    "D_observed_status": "running",
+    "D_final_result": false,
+    "model_or_checkpoint_deserialized": false,
+    "tensor_payload_or_sampling_array_loaded": false,
+    "torch_imported": false,
+    "new_forward_backward_or_training": false,
+    "new_tests_run": false,
+    "gpu_access": false,
+    "target_records_or_results_read": false,
+    "only_file_written": "reports/issue-3/paired_warmup_trajectory_audit.json"
+  },
+  "related_prior_audit": {
+    "path": "reports/issue-3/numerical_trajectory_audit.json",
+    "sha256": "77bf6064f86e145bc44f34513fc9c05092046d16c73bd20c0b8249b495eab132",
+    "original_scope": {
+      "dataset": "en3",
+      "target_fold_identifier_only": "covid",
+      "cells": [
+        "A",
+        "C"
+      ],
+      "epoch": 1,
+      "saved_steps": [
+        1,
+        510
+      ],
+      "C_observed_status": "running",
+      "C_final_result": false,
+      "model_or_checkpoint_deserialized": false,
+      "tensor_payload_loaded": false,
+      "torch_imported": false,
+      "new_forward_backward_or_training": false,
+      "new_tests_run": false,
+      "gpu_access": false,
+      "target_records_or_results_read": false,
+      "only_file_written": "reports/issue-3/numerical_trajectory_audit.json"
+    },
+    "recomputed_in_this_audit": false,
+    "relation": "Prior English A/C first-epoch observation is separate; this audit adds English B/D and Chinese A/C,B/D only."
+  },
+  "evidence": {
+    "issue-3_en3_covid_B_s2021_r01": {
+      "train_log_prefix": {
+        "path": "reports/issue-3/issue-3_en3_covid_B_s2021_r01/train_log.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 654292,
+        "byte_count": 654292,
+        "record_range_1_based_inclusive": [
+          1,
+          510
+        ],
+        "complete_newline_terminated_records": 510,
+        "sha256": "78cf26d48d46ac84ed83e34b3f7f09b108492e171ffdc4bb4ba277e087167105",
+        "whole_growing_file_hashed": false
+      },
+      "learning_curve_prefix": {
+        "path": "reports/issue-3/issue-3_en3_covid_B_s2021_r01/learning_curve.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 765,
+        "byte_count": 765,
+        "record_range_1_based_inclusive": [
+          1,
+          1
+        ],
+        "complete_newline_terminated_records": 1,
+        "sha256": "68a576e5b45105951db9f07afb135046944b928a013a7ed0dd1c028cc6aa2989",
+        "whole_growing_file_hashed": false
+      },
+      "manifest_stable_fields": {
+        "path": "reports/issue-3/issue-3_en3_covid_B_s2021_r01/run_manifest.json",
+        "whole_mutable_manifest_hashed": false,
+        "stable_field_selection_sha256": "5b27f05a5b60e73d4af7a6bbd45e036a1be85d189450e15229d5397fee91b0bd",
+        "selected_json_fields": [
+          "identity",
+          "cfg",
+          "initial_rng_summary",
+          "execution_budgets",
+          "runtime"
+        ],
+        "per_field_canonical_sha256": {
+          "identity": "5d594c55d22cb734fe080320d70eecb8e08a7a0fd08bed2b2948e8ada6db7cec",
+          "cfg": "379372d6165640da171c2bb1108eda24d772d4454123f3fe61bb3f6bd6b993fe",
+          "initial_rng_summary": "b7411b82ff59d78a8c4e89ad3ee053f1f003164008cced5c8afcae69d2a30add",
+          "execution_budgets": "92d0dacdf0c85e209a2a7466b6a07a917e65e3df609cfd0886c9bbb853693ac1",
+          "runtime": "16bbc78197ad6afcda19d62b723ce190e94c5788ec246be73673b5c8a1466883"
+        },
+        "canonicalization": "UTF-8 JSON, ensure_ascii=false, sort_keys=true, separators=(comma,colon), allow_nan=false; no trailing newline",
+        "observed_status": "completed",
+        "observed_retry_count": 0
+      },
+      "window_checks": {
+        "exact_first_epoch_step_sequence": true,
+        "all_retry_zero": true,
+        "curve_is_epoch_one_at_expected_last_step": true,
+        "all_logical_batches_32": true,
+        "all_saved_scalars_finite": true,
+        "execution_code_matches_locked_plan": true,
+        "recorded_initialization_matches_plan": true,
+        "recorded_sampling_matches_plan": true
+      },
+      "saved_first_epoch_steps": [
+        1,
+        510
+      ],
+      "complete_first_epoch_only": true
+    },
+    "issue-3_en3_covid_D_s2021_r01": {
+      "train_log_prefix": {
+        "path": "reports/issue-3/issue-3_en3_covid_D_s2021_r01/train_log.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 654334,
+        "byte_count": 654334,
+        "record_range_1_based_inclusive": [
+          1,
+          510
+        ],
+        "complete_newline_terminated_records": 510,
+        "sha256": "f3bb7a77123a3f513d0021581d7d80ac6028d9fe25072e1e6d60c07d6538b9ba",
+        "whole_growing_file_hashed": false
+      },
+      "learning_curve_prefix": {
+        "path": "reports/issue-3/issue-3_en3_covid_D_s2021_r01/learning_curve.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 760,
+        "byte_count": 760,
+        "record_range_1_based_inclusive": [
+          1,
+          1
+        ],
+        "complete_newline_terminated_records": 1,
+        "sha256": "b56c4143dc6b2cc869fd5ccd1e6768b2c8cd19dfea9a95923a9e58f4b763cf51",
+        "whole_growing_file_hashed": false
+      },
+      "manifest_stable_fields": {
+        "path": "reports/issue-3/issue-3_en3_covid_D_s2021_r01/run_manifest.json",
+        "whole_mutable_manifest_hashed": false,
+        "stable_field_selection_sha256": "4a9746f7e6c5c45136c85ac206497548c7b66ad902f26995c8686d6d4f3e1b4a",
+        "selected_json_fields": [
+          "identity",
+          "cfg",
+          "initial_rng_summary",
+          "execution_budgets",
+          "runtime"
+        ],
+        "per_field_canonical_sha256": {
+          "identity": "05934063e95fa859c995ccaf0f016b517f9c1f604eebe5cdcbba5e908babd5b6",
+          "cfg": "e4d1336a72584783fc9427d6c287c795b6c33e4fb10b47b3274cc8b5e7492f7a",
+          "initial_rng_summary": "b7411b82ff59d78a8c4e89ad3ee053f1f003164008cced5c8afcae69d2a30add",
+          "execution_budgets": "92d0dacdf0c85e209a2a7466b6a07a917e65e3df609cfd0886c9bbb853693ac1",
+          "runtime": "16bbc78197ad6afcda19d62b723ce190e94c5788ec246be73673b5c8a1466883"
+        },
+        "canonicalization": "UTF-8 JSON, ensure_ascii=false, sort_keys=true, separators=(comma,colon), allow_nan=false; no trailing newline",
+        "observed_status": "running",
+        "observed_retry_count": 0
+      },
+      "window_checks": {
+        "exact_first_epoch_step_sequence": true,
+        "all_retry_zero": true,
+        "curve_is_epoch_one_at_expected_last_step": true,
+        "all_logical_batches_32": true,
+        "all_saved_scalars_finite": true,
+        "execution_code_matches_locked_plan": true,
+        "recorded_initialization_matches_plan": true,
+        "recorded_sampling_matches_plan": true
+      },
+      "saved_first_epoch_steps": [
+        1,
+        510
+      ],
+      "complete_first_epoch_only": true
+    },
+    "issue-3_weibo21_disasters_A_s2021_r01": {
+      "train_log_prefix": {
+        "path": "reports/issue-3/issue-3_weibo21_disasters_A_s2021_r01/train_log.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 274861,
+        "byte_count": 274861,
+        "record_range_1_based_inclusive": [
+          1,
+          200
+        ],
+        "complete_newline_terminated_records": 200,
+        "sha256": "27cd2eb6a0040585db550b5e3dd3a8a5225e84b059a3c51979f0e3aa78f47e0d",
+        "whole_growing_file_hashed": false
+      },
+      "learning_curve_prefix": {
+        "path": "reports/issue-3/issue-3_weibo21_disasters_A_s2021_r01/learning_curve.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 952,
+        "byte_count": 952,
+        "record_range_1_based_inclusive": [
+          1,
+          1
+        ],
+        "complete_newline_terminated_records": 1,
+        "sha256": "2602fca67e0055c14a1b893f0faf0390cd5f57211c932b094b8ba2e7dc954ab9",
+        "whole_growing_file_hashed": false
+      },
+      "manifest_stable_fields": {
+        "path": "reports/issue-3/issue-3_weibo21_disasters_A_s2021_r01/run_manifest.json",
+        "whole_mutable_manifest_hashed": false,
+        "stable_field_selection_sha256": "9467b7d2e48e6bee26770d62b567a91b8c59df0e15cf3403b2d0a4ba97c6c3cb",
+        "selected_json_fields": [
+          "identity",
+          "cfg",
+          "initial_rng_summary",
+          "execution_budgets",
+          "runtime"
+        ],
+        "per_field_canonical_sha256": {
+          "identity": "7bc00992d435278f87e876380f06dc61a4b4cbbd73eeef9032df289fc0794e57",
+          "cfg": "7d6d3a11bb8dfad73afa7e5e7d24b63161ce6849f401ec90797329cd2ee88da6",
+          "initial_rng_summary": "b7411b82ff59d78a8c4e89ad3ee053f1f003164008cced5c8afcae69d2a30add",
+          "execution_budgets": "92d0dacdf0c85e209a2a7466b6a07a917e65e3df609cfd0886c9bbb853693ac1",
+          "runtime": "16bbc78197ad6afcda19d62b723ce190e94c5788ec246be73673b5c8a1466883"
+        },
+        "canonicalization": "UTF-8 JSON, ensure_ascii=false, sort_keys=true, separators=(comma,colon), allow_nan=false; no trailing newline",
+        "observed_status": "completed",
+        "observed_retry_count": 0
+      },
+      "window_checks": {
+        "exact_first_epoch_step_sequence": true,
+        "all_retry_zero": true,
+        "curve_is_epoch_one_at_expected_last_step": true,
+        "all_logical_batches_32": true,
+        "all_saved_scalars_finite": true,
+        "execution_code_matches_locked_plan": true,
+        "recorded_initialization_matches_plan": true,
+        "recorded_sampling_matches_plan": true
+      },
+      "saved_first_epoch_steps": [
+        1,
+        200
+      ],
+      "complete_first_epoch_only": true
+    },
+    "issue-3_weibo21_disasters_C_s2021_r01": {
+      "train_log_prefix": {
+        "path": "reports/issue-3/issue-3_weibo21_disasters_C_s2021_r01/train_log.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 274857,
+        "byte_count": 274857,
+        "record_range_1_based_inclusive": [
+          1,
+          200
+        ],
+        "complete_newline_terminated_records": 200,
+        "sha256": "284bf9ddbb428e367a17adad42b8e5c05e2fe010407195eb8c9fc6567ae7cc8a",
+        "whole_growing_file_hashed": false
+      },
+      "learning_curve_prefix": {
+        "path": "reports/issue-3/issue-3_weibo21_disasters_C_s2021_r01/learning_curve.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 953,
+        "byte_count": 953,
+        "record_range_1_based_inclusive": [
+          1,
+          1
+        ],
+        "complete_newline_terminated_records": 1,
+        "sha256": "1d9d50ded2d771872cfd9c19ee44f1eb5c3f425528fdee86cfa5ae70a5ec60f5",
+        "whole_growing_file_hashed": false
+      },
+      "manifest_stable_fields": {
+        "path": "reports/issue-3/issue-3_weibo21_disasters_C_s2021_r01/run_manifest.json",
+        "whole_mutable_manifest_hashed": false,
+        "stable_field_selection_sha256": "595a032b7f5cc31b07f7f35a4a05106c9e9def18e1eb456052b53ab34c58b616",
+        "selected_json_fields": [
+          "identity",
+          "cfg",
+          "initial_rng_summary",
+          "execution_budgets",
+          "runtime"
+        ],
+        "per_field_canonical_sha256": {
+          "identity": "b3a9e1d81d71f0f156824612be7abec04bbbfceb8b879f467896867e437baeaf",
+          "cfg": "97f4f58ab018c1da5efaa816e7e90b43a0ffbeaab18dc6d84bc0ba2435278938",
+          "initial_rng_summary": "b7411b82ff59d78a8c4e89ad3ee053f1f003164008cced5c8afcae69d2a30add",
+          "execution_budgets": "92d0dacdf0c85e209a2a7466b6a07a917e65e3df609cfd0886c9bbb853693ac1",
+          "runtime": "16bbc78197ad6afcda19d62b723ce190e94c5788ec246be73673b5c8a1466883"
+        },
+        "canonicalization": "UTF-8 JSON, ensure_ascii=false, sort_keys=true, separators=(comma,colon), allow_nan=false; no trailing newline",
+        "observed_status": "completed",
+        "observed_retry_count": 0
+      },
+      "window_checks": {
+        "exact_first_epoch_step_sequence": true,
+        "all_retry_zero": true,
+        "curve_is_epoch_one_at_expected_last_step": true,
+        "all_logical_batches_32": true,
+        "all_saved_scalars_finite": true,
+        "execution_code_matches_locked_plan": true,
+        "recorded_initialization_matches_plan": true,
+        "recorded_sampling_matches_plan": true
+      },
+      "saved_first_epoch_steps": [
+        1,
+        200
+      ],
+      "complete_first_epoch_only": true
+    },
+    "issue-3_weibo21_disasters_B_s2021_r01": {
+      "train_log_prefix": {
+        "path": "reports/issue-3/issue-3_weibo21_disasters_B_s2021_r01/train_log.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 274826,
+        "byte_count": 274826,
+        "record_range_1_based_inclusive": [
+          1,
+          200
+        ],
+        "complete_newline_terminated_records": 200,
+        "sha256": "0c8343462c8e30f60f8be21bd185f9bd7758d1a733f6be9d3e6badb88d35c95a",
+        "whole_growing_file_hashed": false
+      },
+      "learning_curve_prefix": {
+        "path": "reports/issue-3/issue-3_weibo21_disasters_B_s2021_r01/learning_curve.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 954,
+        "byte_count": 954,
+        "record_range_1_based_inclusive": [
+          1,
+          1
+        ],
+        "complete_newline_terminated_records": 1,
+        "sha256": "c0243fad6a6569c44f4a780c0a4c06904a2536edbcc7561814679f1be138bd29",
+        "whole_growing_file_hashed": false
+      },
+      "manifest_stable_fields": {
+        "path": "reports/issue-3/issue-3_weibo21_disasters_B_s2021_r01/run_manifest.json",
+        "whole_mutable_manifest_hashed": false,
+        "stable_field_selection_sha256": "464e71d7573593a5ee2bcfd7174761dbea3aac73de69d590ca485bf79b27167a",
+        "selected_json_fields": [
+          "identity",
+          "cfg",
+          "initial_rng_summary",
+          "execution_budgets",
+          "runtime"
+        ],
+        "per_field_canonical_sha256": {
+          "identity": "936905c9dbbeb4ff0da79b0a56052e45594fd73765ac46cfe39aba2079a89c6e",
+          "cfg": "ca5713b271f3604056cf8919531495235c70f0b577fda586b35ad65a66b48359",
+          "initial_rng_summary": "b7411b82ff59d78a8c4e89ad3ee053f1f003164008cced5c8afcae69d2a30add",
+          "execution_budgets": "92d0dacdf0c85e209a2a7466b6a07a917e65e3df609cfd0886c9bbb853693ac1",
+          "runtime": "16bbc78197ad6afcda19d62b723ce190e94c5788ec246be73673b5c8a1466883"
+        },
+        "canonicalization": "UTF-8 JSON, ensure_ascii=false, sort_keys=true, separators=(comma,colon), allow_nan=false; no trailing newline",
+        "observed_status": "completed",
+        "observed_retry_count": 0
+      },
+      "window_checks": {
+        "exact_first_epoch_step_sequence": true,
+        "all_retry_zero": true,
+        "curve_is_epoch_one_at_expected_last_step": true,
+        "all_logical_batches_32": true,
+        "all_saved_scalars_finite": true,
+        "execution_code_matches_locked_plan": true,
+        "recorded_initialization_matches_plan": true,
+        "recorded_sampling_matches_plan": true
+      },
+      "saved_first_epoch_steps": [
+        1,
+        200
+      ],
+      "complete_first_epoch_only": true
+    },
+    "issue-3_weibo21_disasters_D_s2021_r01": {
+      "train_log_prefix": {
+        "path": "reports/issue-3/issue-3_weibo21_disasters_D_s2021_r01/train_log.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 274837,
+        "byte_count": 274837,
+        "record_range_1_based_inclusive": [
+          1,
+          200
+        ],
+        "complete_newline_terminated_records": 200,
+        "sha256": "a173d84d4b9f220f3ab6bb05ef935c4ff00b96df82c68f86f603b96ec83d223e",
+        "whole_growing_file_hashed": false
+      },
+      "learning_curve_prefix": {
+        "path": "reports/issue-3/issue-3_weibo21_disasters_D_s2021_r01/learning_curve.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 953,
+        "byte_count": 953,
+        "record_range_1_based_inclusive": [
+          1,
+          1
+        ],
+        "complete_newline_terminated_records": 1,
+        "sha256": "d8bbe51734ea042fe1e1c1580a1266d2a3deb59be46e5c8215a06f96409ce3b2",
+        "whole_growing_file_hashed": false
+      },
+      "manifest_stable_fields": {
+        "path": "reports/issue-3/issue-3_weibo21_disasters_D_s2021_r01/run_manifest.json",
+        "whole_mutable_manifest_hashed": false,
+        "stable_field_selection_sha256": "d9fbbcd7053b4902519dbe29a121f64eee70537693e7725a0afede076f296e3d",
+        "selected_json_fields": [
+          "identity",
+          "cfg",
+          "initial_rng_summary",
+          "execution_budgets",
+          "runtime"
+        ],
+        "per_field_canonical_sha256": {
+          "identity": "3598c7b0ba25d3fd3f1cfb9b58855c3002cdb44cf0e5269527c0c00f35ebc8f3",
+          "cfg": "2647d995b70705c9d3c50121c07b15e61ee5f6359e8a23963c0ba717d9feb69a",
+          "initial_rng_summary": "b7411b82ff59d78a8c4e89ad3ee053f1f003164008cced5c8afcae69d2a30add",
+          "execution_budgets": "92d0dacdf0c85e209a2a7466b6a07a917e65e3df609cfd0886c9bbb853693ac1",
+          "runtime": "16bbc78197ad6afcda19d62b723ce190e94c5788ec246be73673b5c8a1466883"
+        },
+        "canonicalization": "UTF-8 JSON, ensure_ascii=false, sort_keys=true, separators=(comma,colon), allow_nan=false; no trailing newline",
+        "observed_status": "completed",
+        "observed_retry_count": 0
+      },
+      "window_checks": {
+        "exact_first_epoch_step_sequence": true,
+        "all_retry_zero": true,
+        "curve_is_epoch_one_at_expected_last_step": true,
+        "all_logical_batches_32": true,
+        "all_saved_scalars_finite": true,
+        "execution_code_matches_locked_plan": true,
+        "recorded_initialization_matches_plan": true,
+        "recorded_sampling_matches_plan": true
+      },
+      "saved_first_epoch_steps": [
+        1,
+        200
+      ],
+      "complete_first_epoch_only": true
+    }
+  },
+  "pairs": [
+    {
+      "dataset": "en3",
+      "target_fold_identifier_only": "covid",
+      "left_cell": "B",
+      "right_cell": "D",
+      "left_run_id": "issue-3_en3_covid_B_s2021_r01",
+      "right_run_id": "issue-3_en3_covid_D_s2021_r01",
+      "epoch": 1,
+      "saved_steps": [
+        1,
+        510
+      ],
+      "observed_manifest_statuses": {
+        "B": "completed",
+        "D": "running"
+      },
+      "right_run_final_result_claimed": false,
+      "paired_setup": {
+        "identity_fields_equal": {
+          "source": true,
+          "input_identity": true,
+          "initialization": true,
+          "sampling": true
+        },
+        "scientific_configuration_differences": {
+          "cell": [
+            "B",
+            "D"
+          ],
+          "run_id": [
+            "issue-3_en3_covid_B_s2021_r01",
+            "issue-3_en3_covid_D_s2021_r01"
+          ],
+          "variant_id": [
+            "cirm_dual_uncond_v1",
+            "cirm_dual_cond_v1"
+          ]
+        },
+        "initial_rng_summaries_equal": true,
+        "initial_rng_summaries": {
+          "B": {
+            "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+            "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+            "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+            "cuda": [
+              "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+            ]
+          },
+          "D": {
+            "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+            "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+            "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+            "cuda": [
+              "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+            ]
+          }
+        },
+        "recorded_initialization": {
+          "seed": 2021,
+          "num_domains": 2,
+          "h": 768,
+          "sha256": {
+            "common": "dd0a4d06b64c6a2ed194c6d6e55724a9d08899437f5bf791b7033fb2dfdb6d57",
+            "mask": "80522e3f6e744e43d726ae8b6dd1a4da31a88c7c0c40bf1667b5cb0815c0e90f",
+            "dual": "7938c2b7892828a448ee19202dba3a60399a2d0e10b964c4de6402282605258b"
+          },
+          "shared_domain_input_affines": true,
+          "trained": false,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\en3_head.pt",
+          "file_sha256": "71a794d1067478981a7364ff8e3aa3421e571c63001b45ee750f87fbdababc77",
+          "encoder_source": {
+            "repo": "FacebookAI/roberta-base",
+            "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+            "path": "pretrained\\en",
+            "assets": {
+              "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+              "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+              "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+              "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+              "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+              "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+            }
+          },
+          "encoder_not_copied": true
+        },
+        "initialization_group_used_by_both": "dual",
+        "initialization_identity_canonical_sha256": "c7ddb8096652bbd22b3a86e55852bfd9cf24ca4b50967f94ccd0fa86a6ff4451",
+        "initialization_tensor_payload_or_bytes_opened_in_this_audit": false,
+        "recorded_sampling": {
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\en3_sample_order.npy",
+          "sha256": "7f21c756d64cb1b8d4e493a57549fb17a8aff76105362af4495c751fdcafedab",
+          "steps_per_epoch": 510,
+          "max_steps": 10200,
+          "logical_batch": 32,
+          "source_train_order_sha256": "efbb89a95746e29ef3789de5a7bd7729ea4f7bd7321d35c6a7977c58c4620bd8",
+          "sampler": "archived common.data.BalancedSampler",
+          "sampler_seed": 2021,
+          "first_batches": [
+            [
+              "en3:released_v1:val:209",
+              "en3:released_v1:train:2269",
+              "en3:released_v1:val:254",
+              "en3:released_v1:train:6815",
+              "en3:released_v1:train:5090",
+              "en3:released_v1:train:11534",
+              "en3:released_v1:train:10947",
+              "en3:released_v1:val:2983",
+              "en3:released_v1:train:6924",
+              "en3:released_v1:test:1679",
+              "en3:released_v1:train:3047",
+              "en3:released_v1:train:3657",
+              "en3:released_v1:train:5686",
+              "en3:released_v1:test:2232",
+              "en3:released_v1:train:1230",
+              "en3:released_v1:train:11405",
+              "en3:released_v1:test:4485",
+              "en3:released_v1:train:13555",
+              "en3:released_v1:val:4415",
+              "en3:released_v1:train:13581",
+              "en3:released_v1:train:13558",
+              "en3:released_v1:train:13259",
+              "en3:released_v1:test:4355",
+              "en3:released_v1:val:4350",
+              "en3:released_v1:train:13309",
+              "en3:released_v1:train:13398",
+              "en3:released_v1:train:13356",
+              "en3:released_v1:train:13653",
+              "en3:released_v1:train:13332",
+              "en3:released_v1:train:13318",
+              "en3:released_v1:train:13734",
+              "en3:released_v1:train:13632"
+            ],
+            [
+              "en3:released_v1:train:11939",
+              "en3:released_v1:train:3680",
+              "en3:released_v1:test:2496",
+              "en3:released_v1:val:3740",
+              "en3:released_v1:val:3180",
+              "en3:released_v1:test:4134",
+              "en3:released_v1:test:4203",
+              "en3:released_v1:val:1964",
+              "en3:released_v1:test:2024",
+              "en3:released_v1:train:9161",
+              "en3:released_v1:test:301",
+              "en3:released_v1:train:7735",
+              "en3:released_v1:train:8617",
+              "en3:released_v1:train:516",
+              "en3:released_v1:train:11901",
+              "en3:released_v1:test:1990",
+              "en3:released_v1:train:13711",
+              "en3:released_v1:test:4471",
+              "en3:released_v1:train:13611",
+              "en3:released_v1:train:13454",
+              "en3:released_v1:test:4371",
+              "en3:released_v1:test:4419",
+              "en3:released_v1:train:13667",
+              "en3:released_v1:test:4488",
+              "en3:released_v1:train:13698",
+              "en3:released_v1:train:13527",
+              "en3:released_v1:train:13359",
+              "en3:released_v1:test:4346",
+              "en3:released_v1:test:4345",
+              "en3:released_v1:train:13509",
+              "en3:released_v1:test:4389",
+              "en3:released_v1:train:13382"
+            ],
+            [
+              "en3:released_v1:train:4887",
+              "en3:released_v1:val:1892",
+              "en3:released_v1:train:7871",
+              "en3:released_v1:train:3529",
+              "en3:released_v1:test:3206",
+              "en3:released_v1:test:976",
+              "en3:released_v1:train:6256",
+              "en3:released_v1:val:3784",
+              "en3:released_v1:train:6928",
+              "en3:released_v1:train:3000",
+              "en3:released_v1:train:6987",
+              "en3:released_v1:val:835",
+              "en3:released_v1:val:203",
+              "en3:released_v1:val:911",
+              "en3:released_v1:train:11609",
+              "en3:released_v1:train:4725",
+              "en3:released_v1:train:13703",
+              "en3:released_v1:test:4478",
+              "en3:released_v1:test:4438",
+              "en3:released_v1:train:13670",
+              "en3:released_v1:train:13473",
+              "en3:released_v1:test:4439",
+              "en3:released_v1:test:4396",
+              "en3:released_v1:train:13261",
+              "en3:released_v1:train:13272",
+              "en3:released_v1:test:4408",
+              "en3:released_v1:train:13576",
+              "en3:released_v1:test:4437",
+              "en3:released_v1:train:13559",
+              "en3:released_v1:train:13586",
+              "en3:released_v1:train:13496",
+              "en3:released_v1:train:13695"
+            ]
+          ],
+          "full_sample_id_order_sha256": "7f969437a4b4d5bb1e78aef49c864fe8610eca993aad444885b168d175631ad9"
+        },
+        "sampling_array_loaded_in_this_audit": false,
+        "saved_first_epoch_sample_ids_per_step_equal": true,
+        "first_epoch_sample_ids_nested_list_canonical_sha256": {
+          "B": "24dc506fdff05df098347238abdc810e6007de33269c7fe7163c67d65b819538",
+          "D": "24dc506fdff05df098347238abdc810e6007de33269c7fe7163c67d65b819538"
+        },
+        "saved_first_epoch_tokens_and_longest_equal": true,
+        "first_epoch_tokens_and_longest_sequence_canonical_sha256": {
+          "B": "4f8302e457023029c9c78dc4ca29ec3ce6a56faaf5dba711ef9ed3b903aca799",
+          "D": "4f8302e457023029c9c78dc4ca29ec3ce6a56faaf5dba711ef9ed3b903aca799"
+        },
+        "first_epoch_token_and_length_summary": {
+          "B": {
+            "logical_steps": 510,
+            "logical_sample_occurrences": 16320,
+            "tokens_sum": 24442560,
+            "maximum_saved_longest": 43413
+          },
+          "D": {
+            "logical_steps": 510,
+            "logical_sample_occurrences": 16320,
+            "tokens_sum": 24442560,
+            "maximum_saved_longest": 43413
+          }
+        },
+        "recorded_runtime_equal": true,
+        "recorded_runtime": {
+          "encoder_precision": "CUDA_BF16_autocast",
+          "head_precision": "FP32",
+          "encoder_dropout": "train_on_eval_off",
+          "optimizer": "AdamW",
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "fused": true,
+          "scheduler": null,
+          "encoder_token_budget": 2048,
+          "downstream_token_budget": 4096
+        },
+        "execution_budgets_equal": true,
+        "execution_budgets": {
+          "encoder_token_budget": 2048,
+          "downstream_token_budget": 4096
+        },
+        "first_invocation_recovery_sources": {
+          "B": "paired_untrained_initialization",
+          "D": "paired_untrained_initialization"
+        }
+      },
+      "observed_first_epoch": {
+        "learning_curve_records": {
+          "B": {
+            "step": 510,
+            "epoch": 1,
+            "retry_id": 0,
+            "improved": true,
+            "stale_epochs": 0,
+            "n": 4075,
+            "accuracy": 0.8647852760736197,
+            "macro_f1": 0.7967196661144338,
+            "domain_macro_f1": 0.8264334767326122,
+            "per_domain_macro_f1": {
+              "gossipcop": 0.7899726445221352,
+              "politifact": 0.8628943089430894
+            },
+            "precision": [
+              0.8904026642446261,
+              0.7551813471502591
+            ],
+            "recall": [
+              0.9396166134185303,
+              0.6169312169312169
+            ],
+            "f1": [
+              0.9143478936732473,
+              0.6790914385556203
+            ],
+            "bce": 0.34856048013850743,
+            "auroc": 0.9021113308653245,
+            "true_news_false_positive_rate": 0.06038338658146965,
+            "fake_news_recall": 0.6169312169312169,
+            "predicted_fake_fraction": 0.1894478527607362,
+            "real_false_positive_rate": 0.06038338658146965,
+            "fake_recall": 0.6169312169312169,
+            "predicted_fake_ratio": 0.1894478527607362
+          },
+          "D": {
+            "step": 510,
+            "epoch": 1,
+            "retry_id": 0,
+            "improved": true,
+            "stale_epochs": 0,
+            "n": 4075,
+            "accuracy": 0.8738650306748467,
+            "macro_f1": 0.7991879506059212,
+            "domain_macro_f1": 0.7953957060548926,
+            "per_domain_macro_f1": {
+              "gossipcop": 0.7972516185699916,
+              "politifact": 0.7935397935397935
+            },
+            "precision": [
+              0.8813411078717202,
+              0.834108527131783
+            ],
+            "recall": [
+              0.965814696485623,
+              0.5693121693121693
+            ],
+            "f1": [
+              0.9216463414634146,
+              0.6767295597484276
+            ],
+            "bce": 0.3329105781006869,
+            "auroc": 0.8943462312152409,
+            "true_news_false_positive_rate": 0.034185303514377,
+            "fake_news_recall": 0.5693121693121693,
+            "predicted_fake_fraction": 0.15828220858895706,
+            "real_false_positive_rate": 0.034185303514377,
+            "fake_recall": 0.5693121693121693,
+            "predicted_fake_ratio": 0.15828220858895706
+          }
+        },
+        "domain_macro_f1_right_minus_left_pp": -3.1037770677719623,
+        "macro_f1_right_minus_left_pp": 0.24682844914873936,
+        "all_auxiliary_scales_zero": true,
+        "auxiliary_scale_values_checked": 1020,
+        "all_weighted_auxiliary_loss_values_zero": true,
+        "weighted_auxiliary_loss_values_checked": 2040,
+        "all_total_values_equal_cls": true,
+        "first_step_saved_scalars": {
+          "B": {
+            "step": 1,
+            "retry_id": 0,
+            "auxiliary_scale": 0.0,
+            "cls": 0.688607394695282,
+            "domain_specific": 0.6918043494224548,
+            "domain_adv": 0.6985910534858704,
+            "weighted_domain_specific": 0.0,
+            "weighted_domain_adv": 0.0,
+            "total": 0.688607394695282,
+            "gradient_norm": 2.3230013847351074,
+            "tokens": 60983,
+            "longest": 23072
+          },
+          "D": {
+            "step": 1,
+            "retry_id": 0,
+            "auxiliary_scale": 0.0,
+            "cls": 0.688607394695282,
+            "domain_specific": 0.6918043494224548,
+            "domain_adv": 0.6985910534858704,
+            "weighted_domain_specific": 0.0,
+            "weighted_domain_adv": 0.0,
+            "total": 0.688607394695282,
+            "gradient_norm": 2.322990655899048,
+            "tokens": 60983,
+            "longest": 23072
+          }
+        },
+        "first_step_gradient_norm_right_minus_left": -1.0728836059570312e-05,
+        "saved_field_differences": {
+          "cls": {
+            "differing_saved_steps": 509,
+            "first_differing_step": 2,
+            "first_left_value": 1.024067759513855,
+            "first_right_value": 1.0241056680679321,
+            "first_right_minus_left": 3.790855407714844e-05,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.1760750710964203
+          },
+          "domain_specific": {
+            "differing_saved_steps": 509,
+            "first_differing_step": 2,
+            "first_left_value": 0.6935547590255737,
+            "first_right_value": 0.6935330033302307,
+            "first_right_minus_left": -2.1755695343017578e-05,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.025316596031188965
+          },
+          "domain_adv": {
+            "differing_saved_steps": 509,
+            "first_differing_step": 2,
+            "first_left_value": 0.6939623951911926,
+            "first_right_value": 0.6939705610275269,
+            "first_right_minus_left": 8.165836334228516e-06,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.014944076538085938
+          },
+          "weighted_domain_specific": {
+            "differing_saved_steps": 0,
+            "first_differing_step": null,
+            "first_left_value": null,
+            "first_right_value": null,
+            "first_right_minus_left": null,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.0
+          },
+          "weighted_domain_adv": {
+            "differing_saved_steps": 0,
+            "first_differing_step": null,
+            "first_left_value": null,
+            "first_right_value": null,
+            "first_right_minus_left": null,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.0
+          },
+          "total": {
+            "differing_saved_steps": 509,
+            "first_differing_step": 2,
+            "first_left_value": 1.024067759513855,
+            "first_right_value": 1.0241056680679321,
+            "first_right_minus_left": 3.790855407714844e-05,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.1760750710964203
+          },
+          "gradient_norm": {
+            "differing_saved_steps": 510,
+            "first_differing_step": 1,
+            "first_left_value": 2.3230013847351074,
+            "first_right_value": 2.322990655899048,
+            "first_right_minus_left": -1.0728836059570312e-05,
+            "maximum_absolute_saved_difference_in_first_epoch": 81.51865077018738
+          }
+        },
+        "earliest_saved_gradient_norm_difference_predates_first_optimizer_update": true,
+        "scalar_equality_limit": "Equal aggregate forward losses do not establish bitwise equality of every logit, hidden tensor or gradient."
+      }
+    },
+    {
+      "dataset": "weibo21",
+      "target_fold_identifier_only": "disasters",
+      "left_cell": "A",
+      "right_cell": "C",
+      "left_run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "right_run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "epoch": 1,
+      "saved_steps": [
+        1,
+        200
+      ],
+      "observed_manifest_statuses": {
+        "A": "completed",
+        "C": "completed"
+      },
+      "right_run_final_result_claimed": false,
+      "paired_setup": {
+        "identity_fields_equal": {
+          "source": true,
+          "input_identity": true,
+          "initialization": true,
+          "sampling": true
+        },
+        "scientific_configuration_differences": {
+          "cell": [
+            "A",
+            "C"
+          ],
+          "run_id": [
+            "issue-3_weibo21_disasters_A_s2021_r01",
+            "issue-3_weibo21_disasters_C_s2021_r01"
+          ],
+          "variant_id": [
+            "cirm_mask_uncond_v1",
+            "cirm_mask_cond_v1"
+          ]
+        },
+        "initial_rng_summaries_equal": true,
+        "initial_rng_summaries": {
+          "A": {
+            "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+            "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+            "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+            "cuda": [
+              "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+            ]
+          },
+          "C": {
+            "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+            "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+            "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+            "cuda": [
+              "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+            ]
+          }
+        },
+        "recorded_initialization": {
+          "seed": 2021,
+          "num_domains": 8,
+          "h": 768,
+          "sha256": {
+            "common": "6755290987972616b5b090fb22124e995239771e985b9a064b8ea1b41cc7960e",
+            "mask": "80522e3f6e744e43d726ae8b6dd1a4da31a88c7c0c40bf1667b5cb0815c0e90f",
+            "dual": "e292ea708d48b0e229356aaf5a8b1e4d8f1a383eea80d76a1af398765a114169"
+          },
+          "shared_domain_input_affines": true,
+          "trained": false,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\weibo21_head.pt",
+          "file_sha256": "cb59bb6e0bb5f4b2fb9448c30c4b24425c40153dfaf9f4ffe25e8c3e79c78865",
+          "encoder_source": {
+            "repo": "hfl/chinese-roberta-wwm-ext",
+            "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+            "path": "pretrained\\zh",
+            "assets": {
+              "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+              "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+              "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+              "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+              "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+              "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+            }
+          },
+          "encoder_not_copied": true
+        },
+        "initialization_group_used_by_both": "mask",
+        "initialization_identity_canonical_sha256": "7c16d432012eacc01e2dbd0274ba6202a843b1a3ad881e426531fd985545a6ce",
+        "initialization_tensor_payload_or_bytes_opened_in_this_audit": false,
+        "recorded_sampling": {
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\weibo21_sample_order.npy",
+          "sha256": "88c796cdb93ce6bef837049a894b5d05c9ec6bbe50645d32428575a5f7a24b94",
+          "steps_per_epoch": 200,
+          "max_steps": 4000,
+          "logical_batch": 32,
+          "source_train_order_sha256": "ba4e1a0985696cfb226b477a1a800e2e6dc3485e3353f83d36a8a84a6e04cd1a",
+          "sampler": "archived common.data.BalancedSampler",
+          "sampler_seed": 2021,
+          "first_batches": [
+            [
+              "weibo21:released_v1:train:513",
+              "weibo21:released_v1:val:140",
+              "weibo21:released_v1:train:607",
+              "weibo21:released_v1:train:428",
+              "weibo21:released_v1:train:3399",
+              "weibo21:released_v1:train:3512",
+              "weibo21:released_v1:train:3681",
+              "weibo21:released_v1:train:3288",
+              "weibo21:released_v1:val:793",
+              "weibo21:released_v1:train:2796",
+              "weibo21:released_v1:train:2522",
+              "weibo21:released_v1:train:2601",
+              "weibo21:released_v1:test:623",
+              "weibo21:released_v1:train:1953",
+              "weibo21:released_v1:val:638",
+              "weibo21:released_v1:train:1928",
+              "weibo21:released_v1:test:57",
+              "weibo21:released_v1:val:87",
+              "weibo21:released_v1:train:296",
+              "weibo21:released_v1:val:81",
+              "weibo21:released_v1:test:459",
+              "weibo21:released_v1:test:386",
+              "weibo21:released_v1:test:520",
+              "weibo21:released_v1:train:1123",
+              "weibo21:released_v1:train:50",
+              "weibo21:released_v1:train:132",
+              "weibo21:released_v1:test:37",
+              "weibo21:released_v1:test:43",
+              "weibo21:released_v1:train:5358",
+              "weibo21:released_v1:test:1701",
+              "weibo21:released_v1:test:1747",
+              "weibo21:released_v1:train:5415"
+            ],
+            [
+              "weibo21:released_v1:train:404",
+              "weibo21:released_v1:val:143",
+              "weibo21:released_v1:test:138",
+              "weibo21:released_v1:train:542",
+              "weibo21:released_v1:val:1242",
+              "weibo21:released_v1:train:3262",
+              "weibo21:released_v1:test:1215",
+              "weibo21:released_v1:val:1203",
+              "weibo21:released_v1:val:990",
+              "weibo21:released_v1:train:2928",
+              "weibo21:released_v1:train:2263",
+              "weibo21:released_v1:train:2506",
+              "weibo21:released_v1:train:2189",
+              "weibo21:released_v1:train:1922",
+              "weibo21:released_v1:val:722",
+              "weibo21:released_v1:train:2118",
+              "weibo21:released_v1:train:322",
+              "weibo21:released_v1:train:284",
+              "weibo21:released_v1:val:115",
+              "weibo21:released_v1:train:169",
+              "weibo21:released_v1:val:462",
+              "weibo21:released_v1:train:1276",
+              "weibo21:released_v1:train:1345",
+              "weibo21:released_v1:train:1598",
+              "weibo21:released_v1:train:119",
+              "weibo21:released_v1:train:44",
+              "weibo21:released_v1:train:120",
+              "weibo21:released_v1:train:48",
+              "weibo21:released_v1:test:1460",
+              "weibo21:released_v1:train:4833",
+              "weibo21:released_v1:train:4039",
+              "weibo21:released_v1:test:1514"
+            ],
+            [
+              "weibo21:released_v1:train:560",
+              "weibo21:released_v1:train:628",
+              "weibo21:released_v1:test:159",
+              "weibo21:released_v1:train:452",
+              "weibo21:released_v1:val:1103",
+              "weibo21:released_v1:test:1273",
+              "weibo21:released_v1:val:1174",
+              "weibo21:released_v1:train:3801",
+              "weibo21:released_v1:train:2393",
+              "weibo21:released_v1:train:2474",
+              "weibo21:released_v1:train:2706",
+              "weibo21:released_v1:train:2227",
+              "weibo21:released_v1:train:1925",
+              "weibo21:released_v1:test:560",
+              "weibo21:released_v1:val:568",
+              "weibo21:released_v1:train:1642",
+              "weibo21:released_v1:train:257",
+              "weibo21:released_v1:test:75",
+              "weibo21:released_v1:train:290",
+              "weibo21:released_v1:train:311",
+              "weibo21:released_v1:val:450",
+              "weibo21:released_v1:train:1409",
+              "weibo21:released_v1:train:1250",
+              "weibo21:released_v1:test:451",
+              "weibo21:released_v1:train:21",
+              "weibo21:released_v1:train:139",
+              "weibo21:released_v1:train:69",
+              "weibo21:released_v1:val:29",
+              "weibo21:released_v1:val:1345",
+              "weibo21:released_v1:train:4667",
+              "weibo21:released_v1:val:1685",
+              "weibo21:released_v1:train:4733"
+            ]
+          ],
+          "full_sample_id_order_sha256": "35ab4b7886dfcc67e59fcbd13e1e32f8edf69b39b192f42648aaf94b96590ecc"
+        },
+        "sampling_array_loaded_in_this_audit": false,
+        "saved_first_epoch_sample_ids_per_step_equal": true,
+        "first_epoch_sample_ids_nested_list_canonical_sha256": {
+          "A": "04b3e2a09e66a603bac1366e38c1908d5b3e650fc124c32abbcaf21d32232d70",
+          "C": "04b3e2a09e66a603bac1366e38c1908d5b3e650fc124c32abbcaf21d32232d70"
+        },
+        "saved_first_epoch_tokens_and_longest_equal": true,
+        "first_epoch_tokens_and_longest_sequence_canonical_sha256": {
+          "A": "1156f75d848ce1ca763a8308dfdfce836d5a6729008dc4fa0ea4e3c3fd396bfd",
+          "C": "1156f75d848ce1ca763a8308dfdfce836d5a6729008dc4fa0ea4e3c3fd396bfd"
+        },
+        "first_epoch_token_and_length_summary": {
+          "A": {
+            "logical_steps": 200,
+            "logical_sample_occurrences": 6400,
+            "tokens_sum": 782710,
+            "maximum_saved_longest": 2097
+          },
+          "C": {
+            "logical_steps": 200,
+            "logical_sample_occurrences": 6400,
+            "tokens_sum": 782710,
+            "maximum_saved_longest": 2097
+          }
+        },
+        "recorded_runtime_equal": true,
+        "recorded_runtime": {
+          "encoder_precision": "CUDA_BF16_autocast",
+          "head_precision": "FP32",
+          "encoder_dropout": "train_on_eval_off",
+          "optimizer": "AdamW",
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "fused": true,
+          "scheduler": null,
+          "encoder_token_budget": 2048,
+          "downstream_token_budget": 4096
+        },
+        "execution_budgets_equal": true,
+        "execution_budgets": {
+          "encoder_token_budget": 2048,
+          "downstream_token_budget": 4096
+        },
+        "first_invocation_recovery_sources": {
+          "A": "paired_untrained_initialization",
+          "C": "paired_untrained_initialization"
+        }
+      },
+      "observed_first_epoch": {
+        "learning_curve_records": {
+          "A": {
+            "step": 200,
+            "epoch": 1,
+            "retry_id": 0,
+            "improved": true,
+            "stale_epochs": 0,
+            "n": 1592,
+            "accuracy": 0.8932160804020101,
+            "macro_f1": 0.892383842625287,
+            "domain_macro_f1": 0.8869913398981314,
+            "per_domain_macro_f1": {
+              "education": 0.957427536231884,
+              "entertainment": 0.8084223468838854,
+              "finance": 0.8576535837826348,
+              "health": 0.9005126518079886,
+              "military": 0.9159443131074336,
+              "politics": 0.8623490126561405,
+              "science": 0.8769819573537452,
+              "society": 0.916639317361339
+            },
+            "precision": [
+              0.9081395348837209,
+              0.8756830601092896
+            ],
+            "recall": [
+              0.8956422018348624,
+              0.8902777777777777
+            ],
+            "f1": [
+              0.9018475750577367,
+              0.8829201101928374
+            ],
+            "bce": 0.2662527696365431,
+            "auroc": 0.961746623343527,
+            "true_news_false_positive_rate": 0.10435779816513761,
+            "fake_news_recall": 0.8902777777777777,
+            "predicted_fake_fraction": 0.45979899497487436,
+            "real_false_positive_rate": 0.10435779816513761,
+            "fake_recall": 0.8902777777777777,
+            "predicted_fake_ratio": 0.45979899497487436
+          },
+          "C": {
+            "step": 200,
+            "epoch": 1,
+            "retry_id": 0,
+            "improved": true,
+            "stale_epochs": 0,
+            "n": 1592,
+            "accuracy": 0.8932160804020101,
+            "macro_f1": 0.8924076297397652,
+            "domain_macro_f1": 0.8872277402652682,
+            "per_domain_macro_f1": {
+              "education": 0.957427536231884,
+              "entertainment": 0.8048100490196078,
+              "finance": 0.8631570845840069,
+              "health": 0.9005126518079886,
+              "military": 0.9159443131074336,
+              "politics": 0.8623490126561405,
+              "science": 0.8769819573537452,
+              "society": 0.916639317361339
+            },
+            "precision": [
+              0.9090909090909091,
+              0.8746594005449592
+            ],
+            "recall": [
+              0.8944954128440367,
+              0.8916666666666667
+            ],
+            "f1": [
+              0.9017341040462428,
+              0.8830811554332875
+            ],
+            "bce": 0.26719108748737797,
+            "auroc": 0.9614917813455658,
+            "true_news_false_positive_rate": 0.10550458715596331,
+            "fake_news_recall": 0.8916666666666667,
+            "predicted_fake_fraction": 0.4610552763819096,
+            "real_false_positive_rate": 0.10550458715596331,
+            "fake_recall": 0.8916666666666667,
+            "predicted_fake_ratio": 0.4610552763819096
+          }
+        },
+        "domain_macro_f1_right_minus_left_pp": 0.02364003671367909,
+        "macro_f1_right_minus_left_pp": 0.002378711447814652,
+        "all_auxiliary_scales_zero": true,
+        "auxiliary_scale_values_checked": 400,
+        "all_weighted_auxiliary_loss_values_zero": true,
+        "weighted_auxiliary_loss_values_checked": 800,
+        "all_total_values_equal_cls": true,
+        "first_step_saved_scalars": {
+          "A": {
+            "step": 1,
+            "retry_id": 0,
+            "auxiliary_scale": 0.0,
+            "cls": 0.6972734332084656,
+            "domain_specific": 2.08064866065979,
+            "domain_adv": 2.0800647735595703,
+            "weighted_domain_specific": 0.0,
+            "weighted_domain_adv": 0.0,
+            "total": 0.6972734332084656,
+            "gradient_norm": 0.8083036541938782,
+            "tokens": 3675,
+            "longest": 302
+          },
+          "C": {
+            "step": 1,
+            "retry_id": 0,
+            "auxiliary_scale": 0.0,
+            "cls": 0.6972734332084656,
+            "domain_specific": 2.08064866065979,
+            "domain_adv": 2.0800647735595703,
+            "weighted_domain_specific": 0.0,
+            "weighted_domain_adv": 0.0,
+            "total": 0.6972734332084656,
+            "gradient_norm": 0.8083036541938782,
+            "tokens": 3675,
+            "longest": 302
+          }
+        },
+        "first_step_gradient_norm_right_minus_left": 0.0,
+        "saved_field_differences": {
+          "cls": {
+            "differing_saved_steps": 188,
+            "first_differing_step": 13,
+            "first_left_value": 0.5107563734054565,
+            "first_right_value": 0.5107519626617432,
+            "first_right_minus_left": -4.410743713378906e-06,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.003594130277633667
+          },
+          "domain_specific": {
+            "differing_saved_steps": 186,
+            "first_differing_step": 13,
+            "first_left_value": 2.0796360969543457,
+            "first_right_value": 2.0796380043029785,
+            "first_right_minus_left": 1.9073486328125e-06,
+            "maximum_absolute_saved_difference_in_first_epoch": 5.888938903808594e-05
+          },
+          "domain_adv": {
+            "differing_saved_steps": 187,
+            "first_differing_step": 13,
+            "first_left_value": 2.0773463249206543,
+            "first_right_value": 2.0773634910583496,
+            "first_right_minus_left": 1.71661376953125e-05,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.0004248619079589844
+          },
+          "weighted_domain_specific": {
+            "differing_saved_steps": 0,
+            "first_differing_step": null,
+            "first_left_value": null,
+            "first_right_value": null,
+            "first_right_minus_left": null,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.0
+          },
+          "weighted_domain_adv": {
+            "differing_saved_steps": 0,
+            "first_differing_step": null,
+            "first_left_value": null,
+            "first_right_value": null,
+            "first_right_minus_left": null,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.0
+          },
+          "total": {
+            "differing_saved_steps": 188,
+            "first_differing_step": 13,
+            "first_left_value": 0.5107563734054565,
+            "first_right_value": 0.5107519626617432,
+            "first_right_minus_left": -4.410743713378906e-06,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.003594130277633667
+          },
+          "gradient_norm": {
+            "differing_saved_steps": 189,
+            "first_differing_step": 12,
+            "first_left_value": 2.2690205574035645,
+            "first_right_value": 2.2690200805664062,
+            "first_right_minus_left": -4.76837158203125e-07,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.19050216674804688
+          }
+        },
+        "earliest_saved_gradient_norm_difference_predates_first_optimizer_update": false,
+        "scalar_equality_limit": "Equal aggregate forward losses do not establish bitwise equality of every logit, hidden tensor or gradient."
+      }
+    },
+    {
+      "dataset": "weibo21",
+      "target_fold_identifier_only": "disasters",
+      "left_cell": "B",
+      "right_cell": "D",
+      "left_run_id": "issue-3_weibo21_disasters_B_s2021_r01",
+      "right_run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "epoch": 1,
+      "saved_steps": [
+        1,
+        200
+      ],
+      "observed_manifest_statuses": {
+        "B": "completed",
+        "D": "completed"
+      },
+      "right_run_final_result_claimed": false,
+      "paired_setup": {
+        "identity_fields_equal": {
+          "source": true,
+          "input_identity": true,
+          "initialization": true,
+          "sampling": true
+        },
+        "scientific_configuration_differences": {
+          "cell": [
+            "B",
+            "D"
+          ],
+          "run_id": [
+            "issue-3_weibo21_disasters_B_s2021_r01",
+            "issue-3_weibo21_disasters_D_s2021_r01"
+          ],
+          "variant_id": [
+            "cirm_dual_uncond_v1",
+            "cirm_dual_cond_v1"
+          ]
+        },
+        "initial_rng_summaries_equal": true,
+        "initial_rng_summaries": {
+          "B": {
+            "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+            "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+            "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+            "cuda": [
+              "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+            ]
+          },
+          "D": {
+            "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+            "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+            "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+            "cuda": [
+              "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+            ]
+          }
+        },
+        "recorded_initialization": {
+          "seed": 2021,
+          "num_domains": 8,
+          "h": 768,
+          "sha256": {
+            "common": "6755290987972616b5b090fb22124e995239771e985b9a064b8ea1b41cc7960e",
+            "mask": "80522e3f6e744e43d726ae8b6dd1a4da31a88c7c0c40bf1667b5cb0815c0e90f",
+            "dual": "e292ea708d48b0e229356aaf5a8b1e4d8f1a383eea80d76a1af398765a114169"
+          },
+          "shared_domain_input_affines": true,
+          "trained": false,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\weibo21_head.pt",
+          "file_sha256": "cb59bb6e0bb5f4b2fb9448c30c4b24425c40153dfaf9f4ffe25e8c3e79c78865",
+          "encoder_source": {
+            "repo": "hfl/chinese-roberta-wwm-ext",
+            "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+            "path": "pretrained\\zh",
+            "assets": {
+              "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+              "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+              "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+              "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+              "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+              "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+            }
+          },
+          "encoder_not_copied": true
+        },
+        "initialization_group_used_by_both": "dual",
+        "initialization_identity_canonical_sha256": "7c16d432012eacc01e2dbd0274ba6202a843b1a3ad881e426531fd985545a6ce",
+        "initialization_tensor_payload_or_bytes_opened_in_this_audit": false,
+        "recorded_sampling": {
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\weibo21_sample_order.npy",
+          "sha256": "88c796cdb93ce6bef837049a894b5d05c9ec6bbe50645d32428575a5f7a24b94",
+          "steps_per_epoch": 200,
+          "max_steps": 4000,
+          "logical_batch": 32,
+          "source_train_order_sha256": "ba4e1a0985696cfb226b477a1a800e2e6dc3485e3353f83d36a8a84a6e04cd1a",
+          "sampler": "archived common.data.BalancedSampler",
+          "sampler_seed": 2021,
+          "first_batches": [
+            [
+              "weibo21:released_v1:train:513",
+              "weibo21:released_v1:val:140",
+              "weibo21:released_v1:train:607",
+              "weibo21:released_v1:train:428",
+              "weibo21:released_v1:train:3399",
+              "weibo21:released_v1:train:3512",
+              "weibo21:released_v1:train:3681",
+              "weibo21:released_v1:train:3288",
+              "weibo21:released_v1:val:793",
+              "weibo21:released_v1:train:2796",
+              "weibo21:released_v1:train:2522",
+              "weibo21:released_v1:train:2601",
+              "weibo21:released_v1:test:623",
+              "weibo21:released_v1:train:1953",
+              "weibo21:released_v1:val:638",
+              "weibo21:released_v1:train:1928",
+              "weibo21:released_v1:test:57",
+              "weibo21:released_v1:val:87",
+              "weibo21:released_v1:train:296",
+              "weibo21:released_v1:val:81",
+              "weibo21:released_v1:test:459",
+              "weibo21:released_v1:test:386",
+              "weibo21:released_v1:test:520",
+              "weibo21:released_v1:train:1123",
+              "weibo21:released_v1:train:50",
+              "weibo21:released_v1:train:132",
+              "weibo21:released_v1:test:37",
+              "weibo21:released_v1:test:43",
+              "weibo21:released_v1:train:5358",
+              "weibo21:released_v1:test:1701",
+              "weibo21:released_v1:test:1747",
+              "weibo21:released_v1:train:5415"
+            ],
+            [
+              "weibo21:released_v1:train:404",
+              "weibo21:released_v1:val:143",
+              "weibo21:released_v1:test:138",
+              "weibo21:released_v1:train:542",
+              "weibo21:released_v1:val:1242",
+              "weibo21:released_v1:train:3262",
+              "weibo21:released_v1:test:1215",
+              "weibo21:released_v1:val:1203",
+              "weibo21:released_v1:val:990",
+              "weibo21:released_v1:train:2928",
+              "weibo21:released_v1:train:2263",
+              "weibo21:released_v1:train:2506",
+              "weibo21:released_v1:train:2189",
+              "weibo21:released_v1:train:1922",
+              "weibo21:released_v1:val:722",
+              "weibo21:released_v1:train:2118",
+              "weibo21:released_v1:train:322",
+              "weibo21:released_v1:train:284",
+              "weibo21:released_v1:val:115",
+              "weibo21:released_v1:train:169",
+              "weibo21:released_v1:val:462",
+              "weibo21:released_v1:train:1276",
+              "weibo21:released_v1:train:1345",
+              "weibo21:released_v1:train:1598",
+              "weibo21:released_v1:train:119",
+              "weibo21:released_v1:train:44",
+              "weibo21:released_v1:train:120",
+              "weibo21:released_v1:train:48",
+              "weibo21:released_v1:test:1460",
+              "weibo21:released_v1:train:4833",
+              "weibo21:released_v1:train:4039",
+              "weibo21:released_v1:test:1514"
+            ],
+            [
+              "weibo21:released_v1:train:560",
+              "weibo21:released_v1:train:628",
+              "weibo21:released_v1:test:159",
+              "weibo21:released_v1:train:452",
+              "weibo21:released_v1:val:1103",
+              "weibo21:released_v1:test:1273",
+              "weibo21:released_v1:val:1174",
+              "weibo21:released_v1:train:3801",
+              "weibo21:released_v1:train:2393",
+              "weibo21:released_v1:train:2474",
+              "weibo21:released_v1:train:2706",
+              "weibo21:released_v1:train:2227",
+              "weibo21:released_v1:train:1925",
+              "weibo21:released_v1:test:560",
+              "weibo21:released_v1:val:568",
+              "weibo21:released_v1:train:1642",
+              "weibo21:released_v1:train:257",
+              "weibo21:released_v1:test:75",
+              "weibo21:released_v1:train:290",
+              "weibo21:released_v1:train:311",
+              "weibo21:released_v1:val:450",
+              "weibo21:released_v1:train:1409",
+              "weibo21:released_v1:train:1250",
+              "weibo21:released_v1:test:451",
+              "weibo21:released_v1:train:21",
+              "weibo21:released_v1:train:139",
+              "weibo21:released_v1:train:69",
+              "weibo21:released_v1:val:29",
+              "weibo21:released_v1:val:1345",
+              "weibo21:released_v1:train:4667",
+              "weibo21:released_v1:val:1685",
+              "weibo21:released_v1:train:4733"
+            ]
+          ],
+          "full_sample_id_order_sha256": "35ab4b7886dfcc67e59fcbd13e1e32f8edf69b39b192f42648aaf94b96590ecc"
+        },
+        "sampling_array_loaded_in_this_audit": false,
+        "saved_first_epoch_sample_ids_per_step_equal": true,
+        "first_epoch_sample_ids_nested_list_canonical_sha256": {
+          "B": "04b3e2a09e66a603bac1366e38c1908d5b3e650fc124c32abbcaf21d32232d70",
+          "D": "04b3e2a09e66a603bac1366e38c1908d5b3e650fc124c32abbcaf21d32232d70"
+        },
+        "saved_first_epoch_tokens_and_longest_equal": true,
+        "first_epoch_tokens_and_longest_sequence_canonical_sha256": {
+          "B": "1156f75d848ce1ca763a8308dfdfce836d5a6729008dc4fa0ea4e3c3fd396bfd",
+          "D": "1156f75d848ce1ca763a8308dfdfce836d5a6729008dc4fa0ea4e3c3fd396bfd"
+        },
+        "first_epoch_token_and_length_summary": {
+          "B": {
+            "logical_steps": 200,
+            "logical_sample_occurrences": 6400,
+            "tokens_sum": 782710,
+            "maximum_saved_longest": 2097
+          },
+          "D": {
+            "logical_steps": 200,
+            "logical_sample_occurrences": 6400,
+            "tokens_sum": 782710,
+            "maximum_saved_longest": 2097
+          }
+        },
+        "recorded_runtime_equal": true,
+        "recorded_runtime": {
+          "encoder_precision": "CUDA_BF16_autocast",
+          "head_precision": "FP32",
+          "encoder_dropout": "train_on_eval_off",
+          "optimizer": "AdamW",
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "fused": true,
+          "scheduler": null,
+          "encoder_token_budget": 2048,
+          "downstream_token_budget": 4096
+        },
+        "execution_budgets_equal": true,
+        "execution_budgets": {
+          "encoder_token_budget": 2048,
+          "downstream_token_budget": 4096
+        },
+        "first_invocation_recovery_sources": {
+          "B": "paired_untrained_initialization",
+          "D": "paired_untrained_initialization"
+        }
+      },
+      "observed_first_epoch": {
+        "learning_curve_records": {
+          "B": {
+            "step": 200,
+            "epoch": 1,
+            "retry_id": 0,
+            "improved": true,
+            "stale_epochs": 0,
+            "n": 1592,
+            "accuracy": 0.8925879396984925,
+            "macro_f1": 0.8921709550938086,
+            "domain_macro_f1": 0.8870438023979912,
+            "per_domain_macro_f1": {
+              "education": 0.9468024900962082,
+              "entertainment": 0.8156684815486993,
+              "finance": 0.8581005586592179,
+              "health": 0.9057359069971485,
+              "military": 0.9321314952279958,
+              "politics": 0.8732642530519781,
+              "science": 0.8545258620689655,
+              "society": 0.9101213715337163
+            },
+            "precision": [
+              0.927960927960928,
+              0.8551099611901681
+            ],
+            "recall": [
+              0.8715596330275229,
+              0.9180555555555555
+            ],
+            "f1": [
+              0.898876404494382,
+              0.8854655056932351
+            ],
+            "bce": 0.2698169338020175,
+            "auroc": 0.9631594036697247,
+            "true_news_false_positive_rate": 0.12844036697247707,
+            "fake_news_recall": 0.9180555555555555,
+            "predicted_fake_fraction": 0.48555276381909546,
+            "real_false_positive_rate": 0.12844036697247707,
+            "fake_recall": 0.9180555555555555,
+            "predicted_fake_ratio": 0.48555276381909546
+          },
+          "D": {
+            "step": 200,
+            "epoch": 1,
+            "retry_id": 0,
+            "improved": true,
+            "stale_epochs": 0,
+            "n": 1592,
+            "accuracy": 0.8925879396984925,
+            "macro_f1": 0.8922040880813198,
+            "domain_macro_f1": 0.8854774615351639,
+            "per_domain_macro_f1": {
+              "education": 0.9468024900962082,
+              "entertainment": 0.8156684815486993,
+              "finance": 0.8581005586592179,
+              "health": 0.9109557109557109,
+              "military": 0.9321314952279958,
+              "politics": 0.8795454545454545,
+              "science": 0.832535885167464,
+              "society": 0.9080796160805602
+            },
+            "precision": [
+              0.9300613496932515,
+              0.8532818532818532
+            ],
+            "recall": [
+              0.8692660550458715,
+              0.9208333333333333
+            ],
+            "f1": [
+              0.8986366330764671,
+              0.8857715430861723
+            ],
+            "bce": 0.2702850609399234,
+            "auroc": 0.9632884174311926,
+            "true_news_false_positive_rate": 0.13073394495412843,
+            "fake_news_recall": 0.9208333333333333,
+            "predicted_fake_fraction": 0.4880653266331658,
+            "real_false_positive_rate": 0.13073394495412843,
+            "fake_recall": 0.9208333333333333,
+            "predicted_fake_ratio": 0.4880653266331658
+          }
+        },
+        "domain_macro_f1_right_minus_left_pp": -0.15663408628272535,
+        "macro_f1_right_minus_left_pp": 0.0033132987511175216,
+        "all_auxiliary_scales_zero": true,
+        "auxiliary_scale_values_checked": 400,
+        "all_weighted_auxiliary_loss_values_zero": true,
+        "weighted_auxiliary_loss_values_checked": 800,
+        "all_total_values_equal_cls": true,
+        "first_step_saved_scalars": {
+          "B": {
+            "step": 1,
+            "retry_id": 0,
+            "auxiliary_scale": 0.0,
+            "cls": 0.7025925517082214,
+            "domain_specific": 2.0973193645477295,
+            "domain_adv": 2.076852798461914,
+            "weighted_domain_specific": 0.0,
+            "weighted_domain_adv": 0.0,
+            "total": 0.7025925517082214,
+            "gradient_norm": 1.4096617698669434,
+            "tokens": 3675,
+            "longest": 302
+          },
+          "D": {
+            "step": 1,
+            "retry_id": 0,
+            "auxiliary_scale": 0.0,
+            "cls": 0.7025925517082214,
+            "domain_specific": 2.0973193645477295,
+            "domain_adv": 2.076852798461914,
+            "weighted_domain_specific": 0.0,
+            "weighted_domain_adv": 0.0,
+            "total": 0.7025925517082214,
+            "gradient_norm": 1.4096617698669434,
+            "tokens": 3675,
+            "longest": 302
+          }
+        },
+        "first_step_gradient_norm_right_minus_left": 0.0,
+        "saved_field_differences": {
+          "cls": {
+            "differing_saved_steps": 196,
+            "first_differing_step": 5,
+            "first_left_value": 0.7916076183319092,
+            "first_right_value": 0.7916122078895569,
+            "first_right_minus_left": 4.589557647705078e-06,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.028997346758842468
+          },
+          "domain_specific": {
+            "differing_saved_steps": 196,
+            "first_differing_step": 5,
+            "first_left_value": 2.0968823432922363,
+            "first_right_value": 2.096871852874756,
+            "first_right_minus_left": -1.049041748046875e-05,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.0010523796081542969
+          },
+          "domain_adv": {
+            "differing_saved_steps": 196,
+            "first_differing_step": 5,
+            "first_left_value": 2.075183153152466,
+            "first_right_value": 2.0751845836639404,
+            "first_right_minus_left": 1.430511474609375e-06,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.0015175342559814453
+          },
+          "weighted_domain_specific": {
+            "differing_saved_steps": 0,
+            "first_differing_step": null,
+            "first_left_value": null,
+            "first_right_value": null,
+            "first_right_minus_left": null,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.0
+          },
+          "weighted_domain_adv": {
+            "differing_saved_steps": 0,
+            "first_differing_step": null,
+            "first_left_value": null,
+            "first_right_value": null,
+            "first_right_minus_left": null,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.0
+          },
+          "total": {
+            "differing_saved_steps": 196,
+            "first_differing_step": 5,
+            "first_left_value": 0.7916076183319092,
+            "first_right_value": 0.7916122078895569,
+            "first_right_minus_left": 4.589557647705078e-06,
+            "maximum_absolute_saved_difference_in_first_epoch": 0.028997346758842468
+          },
+          "gradient_norm": {
+            "differing_saved_steps": 197,
+            "first_differing_step": 4,
+            "first_left_value": 3.495532512664795,
+            "first_right_value": 3.4955332279205322,
+            "first_right_minus_left": 7.152557373046875e-07,
+            "maximum_absolute_saved_difference_in_first_epoch": 1.3569774627685547
+          }
+        },
+        "earliest_saved_gradient_norm_difference_predates_first_optimizer_update": false,
+        "scalar_equality_limit": "Equal aggregate forward losses do not establish bitwise equality of every logit, hidden tensor or gradient."
+      }
+    }
+  ],
+  "frozen_source_byte_checks": [
+    {
+      "path": "CIRM-FND/variants/cirm_dual_cond_v1/loss.py",
+      "observed_sha256": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "locked_plan_sha256": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "CIRM-FND/variants/cirm_dual_cond_v1/model.py",
+      "observed_sha256": "f4b90d259e29fa286f4931d4e97487d0b58c8278abdb258cb653c9427d513e1d",
+      "locked_plan_sha256": "f4b90d259e29fa286f4931d4e97487d0b58c8278abdb258cb653c9427d513e1d",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "CIRM-FND/variants/cirm_dual_uncond_v1/loss.py",
+      "observed_sha256": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "locked_plan_sha256": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "CIRM-FND/variants/cirm_dual_uncond_v1/model.py",
+      "observed_sha256": "cbca62cd4ade26aed034d648bf3bcb1a7bd5b9833806fb5fbf8e8d2d79cf7ba5",
+      "locked_plan_sha256": "cbca62cd4ade26aed034d648bf3bcb1a7bd5b9833806fb5fbf8e8d2d79cf7ba5",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "CIRM-FND/variants/cirm_mask_cond_v1/loss.py",
+      "observed_sha256": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "locked_plan_sha256": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "CIRM-FND/variants/cirm_mask_cond_v1/model.py",
+      "observed_sha256": "f2819c3daa70f78d1001b959a0245a56a711ffa07e038e744850f67b141f04e0",
+      "locked_plan_sha256": "f2819c3daa70f78d1001b959a0245a56a711ffa07e038e744850f67b141f04e0",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "CIRM-FND/variants/cirm_mask_uncond_v1/loss.py",
+      "observed_sha256": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "locked_plan_sha256": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "CIRM-FND/variants/cirm_mask_uncond_v1/model.py",
+      "observed_sha256": "f60eb441614aef13ddf8ebc3696a0e34e8bd422cef595f3d5c92ddfe1a520910",
+      "locked_plan_sha256": "f60eb441614aef13ddf8ebc3696a0e34e8bd422cef595f3d5c92ddfe1a520910",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "cirm_attempts/adapter.py",
+      "observed_sha256": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+      "locked_plan_sha256": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "cirm_attempts/analysis.py",
+      "observed_sha256": "9e81bbfefe894ecc8c91b2a99b6ca58fd3dcdbc09a2675359e5be851446c8fdd",
+      "locked_plan_sha256": "9e81bbfefe894ecc8c91b2a99b6ca58fd3dcdbc09a2675359e5be851446c8fdd",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "cirm_attempts/assets.py",
+      "observed_sha256": "768c0fc0f4b4ffafba9763f79cc534a04c89b6f37ca27c7d4bcdb29d5960ef18",
+      "locked_plan_sha256": "768c0fc0f4b4ffafba9763f79cc534a04c89b6f37ca27c7d4bcdb29d5960ef18",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "cirm_attempts/components.py",
+      "observed_sha256": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+      "locked_plan_sha256": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "cirm_attempts/diagnostics.py",
+      "observed_sha256": "5dd5d09e92807f47ffdbb88cfaf9ed6c18965818418c3860a42bc1918fcaa0f1",
+      "locked_plan_sha256": "5dd5d09e92807f47ffdbb88cfaf9ed6c18965818418c3860a42bc1918fcaa0f1",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "cirm_attempts/loader.py",
+      "observed_sha256": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+      "locked_plan_sha256": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "cirm_attempts/plan.py",
+      "observed_sha256": "db4ca6d6289280e7a2e461ca80fbdde54f282a39fc997865c4b9a694fdf58f09",
+      "locked_plan_sha256": "db4ca6d6289280e7a2e461ca80fbdde54f282a39fc997865c4b9a694fdf58f09",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "cirm_attempts/resources.py",
+      "observed_sha256": "8d0ec8ea683f77cd76712cd481775524831eac8208ecfd2520644e6ab3001701",
+      "locked_plan_sha256": "8d0ec8ea683f77cd76712cd481775524831eac8208ecfd2520644e6ab3001701",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "cirm_attempts/runner.py",
+      "observed_sha256": "8e2c734ced8c936c13b1b59833a8e06d609d6988181de1d6979b4ff5676bd4f9",
+      "locked_plan_sha256": "8e2c734ced8c936c13b1b59833a8e06d609d6988181de1d6979b4ff5676bd4f9",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "finetune_fulltext/encoding.py",
+      "observed_sha256": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351",
+      "locked_plan_sha256": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/__init__.py",
+      "observed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "locked_plan_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/checkpoint.py",
+      "observed_sha256": "28ecad44d01dee6c0ade2cf1fb6126ec0365d1b8b712d4ceb8934d94eb26c993",
+      "locked_plan_sha256": "28ecad44d01dee6c0ade2cf1fb6126ec0365d1b8b712d4ceb8934d94eb26c993",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/data.py",
+      "observed_sha256": "76827a2ff6953a04f223fe194977d57df9b548f5075861f5c1ca98ae24850723",
+      "locked_plan_sha256": "76827a2ff6953a04f223fe194977d57df9b548f5075861f5c1ca98ae24850723",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/evaluation.py",
+      "observed_sha256": "4351b6e6d87f294b952c50f149b3003920f4359f5c672fc8c5e5ba6da5ccdc91",
+      "locked_plan_sha256": "4351b6e6d87f294b952c50f149b3003920f4359f5c672fc8c5e5ba6da5ccdc91",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/inference.py",
+      "observed_sha256": "5487e4b0beb50d17d49c5001c49acf173931c8c27af87a80688761db74e26b35",
+      "locked_plan_sha256": "5487e4b0beb50d17d49c5001c49acf173931c8c27af87a80688761db74e26b35",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/io.py",
+      "observed_sha256": "b12f32ff8514c2b5d970b05d8ea4a03a74031d0ad18084d915be87a0888367de",
+      "locked_plan_sha256": "b12f32ff8514c2b5d970b05d8ea4a03a74031d0ad18084d915be87a0888367de",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/losses.py",
+      "observed_sha256": "5cbabc092324763a78c9e22290914147be8cf2e67b7d24d2e2c12486db41af22",
+      "locked_plan_sha256": "5cbabc092324763a78c9e22290914147be8cf2e67b7d24d2e2c12486db41af22",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/metrics.py",
+      "observed_sha256": "e651a13aa05ebc15b6d0ce58c86cd8cd93c36cbde429fbafd24ab5690818a464",
+      "locked_plan_sha256": "e651a13aa05ebc15b6d0ce58c86cd8cd93c36cbde429fbafd24ab5690818a464",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/modules.py",
+      "observed_sha256": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+      "locked_plan_sha256": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/multistage.py",
+      "observed_sha256": "7de2b26f3f14beee1ba30d840d822366680cdf7b30afc6f3e186a04332bf193e",
+      "locked_plan_sha256": "7de2b26f3f14beee1ba30d840d822366680cdf7b30afc6f3e186a04332bf193e",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/objectives.py",
+      "observed_sha256": "df6a181f42099125ffd101ef901648acf572aeb2376c636139850a0aeacc0f26",
+      "locked_plan_sha256": "df6a181f42099125ffd101ef901648acf572aeb2376c636139850a0aeacc0f26",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/reference.py",
+      "observed_sha256": "36341e86abc003cddaae464b58860fe8ee16cc761dbbb5652e2341c55ada4340",
+      "locked_plan_sha256": "36341e86abc003cddaae464b58860fe8ee16cc761dbbb5652e2341c55ada4340",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/registry.py",
+      "observed_sha256": "fc26c3612926130bc9f77397801a53ce66c75cfa1a98e73dfa5a445cab1feb4e",
+      "locked_plan_sha256": "fc26c3612926130bc9f77397801a53ce66c75cfa1a98e73dfa5a445cab1feb4e",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/runtime_locks.py",
+      "observed_sha256": "1a9b49903c924f11686813df52514e5ef5f642848a466617ac10863b09607718",
+      "locked_plan_sha256": "1a9b49903c924f11686813df52514e5ef5f642848a466617ac10863b09607718",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    },
+    {
+      "path": "reports/dual_domain_20261112/runtime_source/common/training.py",
+      "observed_sha256": "813771dce22c2eac8ebabe6854e3c4c6699f789ea8a77673982fccd499844514",
+      "locked_plan_sha256": "813771dce22c2eac8ebabe6854e3c4c6699f789ea8a77673982fccd499844514",
+      "matches_locked_plan_and_all_six_recorded_sources": true
+    }
+  ],
+  "warnings": [],
+  "static_execution_findings": [
+    {
+      "claim": "Within each reviewed pair, conditional versus unconditional content-domain heads share the registered construction and chosen common+mask or common+dual initialization bundle; equality checks here use saved identities and RNG summaries, not loaded tensor payloads.",
+      "evidence": "components.py:36-77; loader.py:28-65; runner.py:393-406",
+      "kind": "static_code_fact_supported_by_saved_identity_metadata"
+    },
+    {
+      "claim": "Auxiliary scale is zero throughout the first epoch, but the two auxiliary forward/backward graphs still execute. A zero weighted scalar does not prove grad=None, identical full gradient lists or bitwise-identical internal tensors.",
+      "evidence": "components.py:120-135; first-epoch train_log prefixes",
+      "kind": "static_code_fact_and_limited_derivation"
+    },
+    {
+      "claim": "gradient_norm is computed after loss.backward() and before opt.step(). Any recorded first-step norm difference is already present before the first fused AdamW update; that optimizer update cannot be the cause of this earliest saved difference.",
+      "evidence": "runner.py:201-212",
+      "kind": "execution_order_fact"
+    },
+    {
+      "claim": "This audit does not localize the responsible operation, prove a CUDA/kernel bug, or estimate seed variance. No controlled repeat, additional seed, gradient tensor capture or kernel trace was performed.",
+      "kind": "evidence_limit"
+    }
+  ],
+  "interpretation_limits": [
+    "Same saved initialization/RNG/sampler and identical first-epoch examples/token lengths establish controlled paired inputs, not bitwise-identical numerical trajectories.",
+    "Warmup source-score differences are observed before nonzero auxiliary weighting and cannot be attributed solely to the intended nonzero conditional adversarial effect.",
+    "Only fixed first-epoch source-validation rows are compared; these are not final selected best checkpoints, target outcomes, additional experiments, or cross-seed variability.",
+    "The first differing saved scalar localizes only the log position and execution ordering, not a specific implementation defect or low-level cause.",
+    "Later optimizer/clipping dynamics can propagate existing numerical differences, but are not established causal explanations by these scalar logs.",
+    "Do not change seeds, protocol, implementation, run count or running jobs on the basis of this bounded observation."
+  ]
+}

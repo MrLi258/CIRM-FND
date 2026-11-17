@@ -4,6 +4,8 @@ Codex 和网页版 ChatGPT 后续通过 [MrLi258/CIRM-FND](https://github.com/Mr
 
 ## 新会话从哪里开始
 
+Issue #3 夜间离线运行期间，先读 [离线运行与再次接手](rounds/20261117_issue-3_dual_conditional/OFFLINE_HANDOFF.md)：用户要求暂停助手反复轮询，保留现有本地有限计算；不要重复启动仍在运行的 driver/worker，计算完毕后再完成审计、分析与交付。
+
 先读根目录 [AGENTS.md](../../AGENTS.md) 和本目录的 [协作规范 v0.2](COLLABORATION.md)，再读 [当前状态](CURRENT_STATE.md)、[已确认决策](DECISIONS.md) 与 [待解决问题](OPEN_QUESTIONS.md)。接手具体工作时读对应 Issue 的当前修订、最新评论和指定证据版本；不要把历史任务或候选建议自动变成执行清单。
 
 **一个 Issue 可以承载一次完整、有限预算的研究尝试**：方案、实现、验证、已授权的诊断与训练、分析、归档，以及符合预先条件时的默认模型晋升。无需按 implementation/training 拆单，也不在已授权阶段之间重复请求许可。

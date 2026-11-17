@@ -2,6 +2,8 @@
 
 ## 2026 年 11 月 17 日
 
+- **23:48 夜间离线交接**：用户因寝室将断网要求结束持续在线轮询，之后唤醒 Codex 完成剩余收尾。既有 driver/worker 保持运行；七项正式完成、英文 D 第 4 轮 step1910、诊断/目标均 0/8；保守约 11.2115/48 小时、新资产约 5.2417/20 GiB、可用约 81.3893 GiB。记录进程父链与本地 `local_files_only` 资产加载，未承诺退出 Codex 后存活，未迁移或重启进程。接手续记见 [OFFLINE_HANDOFF.md](rounds/20261117_issue-3_dual_conditional/OFFLINE_HANDOFF.md)，快照见 `reports/issue-3/offline_handoff.json`；本条不把计算或研究标记为完成。
+
 - **Issue #3 本地接手与隔离实现**：用户直接要求执行修订 1 完整尝试；从远端核验的 `c483208d46bef1f2e6d46e8f4fa29020b446d766` 创建独立 `codex/issue-3-dual-conditional` worktree，已在 Issue 留接手回执。四种方法、有限执行器、诊断与分析代码已实现；CPU 检查共 41 个用例通过，28 项两折输入哈希匹配，实际源域 tokenizer 覆盖核验通过。
 - **实际资源阻塞**：只读进程观察确认旧 `run_finetune_fulltext_seed2021.py` 队列和 `250_en3_mermaid_gossipcop_2021` worker 仍活动；实际 smoke CLI 在 CUDA 前返回 `waiting_for_resource`。本轮 GPU 0 秒，真实 smoke／正式／best 诊断／目标评价均 0/8，不能据代码与合成测试宣称实验完成或机制成立。详见 [本轮状态](../../reports/issue-3/attempt_status.json) 和 [回传](rounds/20261117_issue-3_dual_conditional/response.md)。
 - **保护与预算**：79 个受保护源码／旧 best 对象哈希及原工作树 HEAD 再核对一致；旧进度文件可由原队列正常变化。本轮保存约 54 MiB 配对初始化、采样顺序和轻量报告，旧数据／预训练权重只读复用，未将本轮 checkpoint 称为已有。实施策略在原 48 小时内预留 2 小时收尾，46 小时停止优化器工作；不额外增加资源。champion、旧入口和历史快照保持原样，不自动合并或启动其他基线。
