@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-11-17T19:22:59.824956+08:00",
+  "recorded_at": "2026-11-17T22:22:18.865979+08:00",
   "records": [
     {
       "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
@@ -624,6 +624,105 @@
       "variant_id": "cirm_mask_cond_v1",
       "dataset": "en3",
       "target_domain": "covid",
+      "status": "completed",
+      "reason": null,
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "checkpoint_sha256": "f8d515e277f94e48cf7f5b351c3f7739d14b16effac6270db60dbd5a23248847",
+      "epoch": 4,
+      "optimizer_steps": 4590,
+      "epoch_role": "compatibility alias of selected_best_epoch, not completed_training_epochs",
+      "retry_id": 0,
+      "selected_best_epoch": 4,
+      "selected_best_step": 2040,
+      "completed_training_epochs": 9,
+      "completed_training_epochs_scope": "highest fully logged logical schedule epoch; repeated recovery epochs are not counted twice",
+      "logged_completed_epoch_passes_including_replay": 9,
+      "completed_epoch_schedule_step": 4590,
+      "completed_epoch_schedule_step_role": "latest logged epoch-boundary checkpoint position; check retained last separately for current resumability because completed runs remove last",
+      "logged_completed_optimizer_updates_including_replay": 4590,
+      "logged_completed_optimizer_updates_scope": "newline-terminated saved optimizer completion log rows, including recovery replay; not checkpoint recovery position",
+      "logged_completed_optimizer_updates_source": "train_log.jsonl",
+      "tokens": 220437165,
+      "tokens_scope": "saved completed update tokens including recovery replay, not corpus unique token count",
+      "early_stopping_stale_epochs": 5,
+      "progress_evidence": {
+        "learning_curve": {
+          "exists": true,
+          "complete_rows": 9,
+          "ignored_trailing_bytes": 0,
+          "complete_bytes_sha256": "618e98e12abca655e2407eb777c446ced6c9c05e06443f133f7ee991fb175e5b"
+        },
+        "train_log": {
+          "exists": true,
+          "complete_rows": 4590,
+          "ignored_trailing_bytes": 0,
+          "complete_bytes_sha256": "30cc8b436f7d3ca47061e357f57141f988b4a823ac3adcc4d4b7ba15e07af06c"
+        },
+        "manifest_optimizer_steps": 4590,
+        "manifest_confirmed_steps_including_replay": 4590
+      },
+      "train_session_tokens_per_second": 20506.465605076133,
+      "train_session_optimizer_updates_per_second": 0.4269909619246802,
+      "train_session_closed_seconds": 10749.642051696777,
+      "train_session_throughput_scope": "recorded completed tokens/updates including recovery replay divided by closed train-session wall seconds; includes training CPU, source validation and checkpoint IO; excludes smoke/diagnose/target-evaluation sessions; not pure GPU kernel throughput",
+      "train_session_throughput_status": "available",
+      "train_session_throughput_reason": null,
+      "gpu_seconds": 10783.603263139725,
+      "gpu_seconds_scope": "all closed run sessions: smoke + train + diagnose + evaluate-target, including CPU/IO within sessions; not pure training time",
+      "budget_seconds_by_stage": {
+        "smoke": {
+          "closed_session_seconds": 33.96121144294739,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 33.96121144294739
+        },
+        "train": {
+          "closed_session_seconds": 10749.642051696777,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 10749.642051696777
+        }
+      },
+      "all_stage_budget_seconds_including_active_estimate": 10783.603263139725,
+      "peak_allocated_gib": 4.817507743835449,
+      "source_metrics": {
+        "n": 4075,
+        "accuracy": 0.8606134969325153,
+        "macro_f1": 0.8106662949685954,
+        "domain_macro_f1": 0.8422665456225815,
+        "per_domain_macro_f1": {
+          "gossipcop": 0.8055087010012607,
+          "politifact": 0.8790243902439024
+        },
+        "precision": [
+          0.9216589861751152,
+          0.6817743490838959
+        ],
+        "recall": [
+          0.8945686900958466,
+          0.7481481481481481
+        ],
+        "f1": [
+          0.9079118028534371,
+          0.7134207870837538
+        ],
+        "bce": 0.38529584113548565,
+        "auroc": 0.90082559967544,
+        "true_news_false_positive_rate": 0.10543130990415335,
+        "fake_news_recall": 0.7481481481481481,
+        "predicted_fake_fraction": 0.25447852760736195,
+        "real_false_positive_rate": 0.10543130990415335,
+        "fake_recall": 0.7481481481481481,
+        "predicted_fake_ratio": 0.25447852760736195
+      },
+      "target_metrics": {},
+      "manifest_path": "reports/issue-3/issue-3_en3_covid_C_s2021_r01/run_manifest.json"
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "variant_id": "cirm_dual_cond_v1",
+      "dataset": "en3",
+      "target_domain": "covid",
       "status": "running",
       "reason": null,
       "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
@@ -639,10 +738,10 @@
       "logged_completed_epoch_passes_including_replay": null,
       "completed_epoch_schedule_step": null,
       "completed_epoch_schedule_step_role": "latest logged epoch-boundary checkpoint position; check retained last separately for current resumability because completed runs remove last",
-      "logged_completed_optimizer_updates_including_replay": 22,
+      "logged_completed_optimizer_updates_including_replay": 17,
       "logged_completed_optimizer_updates_scope": "newline-terminated saved optimizer completion log rows, including recovery replay; not checkpoint recovery position",
       "logged_completed_optimizer_updates_source": "train_log.jsonl",
-      "tokens": 1004259,
+      "tokens": 762139,
       "tokens_scope": "saved completed update tokens including recovery replay, not corpus unique token count",
       "early_stopping_stale_epochs": null,
       "progress_evidence": {
@@ -653,9 +752,9 @@
         },
         "train_log": {
           "exists": true,
-          "complete_rows": 22,
+          "complete_rows": 17,
           "ignored_trailing_bytes": 0,
-          "complete_bytes_sha256": "cceb890c6246e2bfa794784969a1a3c0f23fcfbf61b25421bc0eac9b5de59d5b"
+          "complete_bytes_sha256": "14b7bd0bcf553902cfbd9081e989b5d5847783a881c01d1cb3442d6ad8fa16ae"
         },
         "manifest_optimizer_steps": null,
         "manifest_confirmed_steps_including_replay": null
@@ -663,74 +762,6 @@
       "train_session_tokens_per_second": null,
       "train_session_optimizer_updates_per_second": null,
       "train_session_closed_seconds": 0.0,
-      "train_session_throughput_scope": "recorded completed tokens/updates including recovery replay divided by closed train-session wall seconds; includes training CPU, source validation and checkpoint IO; excludes smoke/diagnose/target-evaluation sessions; not pure GPU kernel throughput",
-      "train_session_throughput_status": "unavailable",
-      "train_session_throughput_reason": "formal run is not completed",
-      "gpu_seconds": 33.96121144294739,
-      "gpu_seconds_scope": "all closed run sessions: smoke + train + diagnose + evaluate-target, including CPU/IO within sessions; not pure training time",
-      "budget_seconds_by_stage": {
-        "smoke": {
-          "closed_session_seconds": 33.96121144294739,
-          "active_seconds_estimate": 0.0,
-          "closed_session_count": 1,
-          "total_seconds_including_active_estimate": 33.96121144294739
-        },
-        "train": {
-          "closed_session_seconds": 0.0,
-          "active_seconds_estimate": 54.68881130218506,
-          "closed_session_count": 0,
-          "total_seconds_including_active_estimate": 54.68881130218506
-        }
-      },
-      "all_stage_budget_seconds_including_active_estimate": 88.65002274513245,
-      "peak_allocated_gib": null,
-      "source_metrics": {},
-      "target_metrics": {},
-      "manifest_path": "reports/issue-3/issue-3_en3_covid_C_s2021_r01/run_manifest.json"
-    },
-    {
-      "run_id": "issue-3_en3_covid_D_s2021_r01",
-      "variant_id": "cirm_dual_cond_v1",
-      "dataset": "en3",
-      "target_domain": "covid",
-      "status": "not_run",
-      "reason": "formal stages not yet executed",
-      "execution_code_ref": null,
-      "checkpoint_sha256": null,
-      "epoch": null,
-      "optimizer_steps": null,
-      "epoch_role": "compatibility alias of selected_best_epoch, not completed_training_epochs",
-      "retry_id": null,
-      "selected_best_epoch": null,
-      "selected_best_step": null,
-      "completed_training_epochs": null,
-      "completed_training_epochs_scope": "highest fully logged logical schedule epoch; repeated recovery epochs are not counted twice",
-      "logged_completed_epoch_passes_including_replay": null,
-      "completed_epoch_schedule_step": null,
-      "completed_epoch_schedule_step_role": "latest logged epoch-boundary checkpoint position; check retained last separately for current resumability because completed runs remove last",
-      "logged_completed_optimizer_updates_including_replay": null,
-      "logged_completed_optimizer_updates_scope": "newline-terminated saved optimizer completion log rows, including recovery replay; not checkpoint recovery position",
-      "logged_completed_optimizer_updates_source": "manifest.confirmed_optimizer_steps_including_replay",
-      "tokens": null,
-      "tokens_scope": "saved completed update tokens including recovery replay, not corpus unique token count",
-      "early_stopping_stale_epochs": null,
-      "progress_evidence": {
-        "learning_curve": {
-          "exists": false,
-          "complete_rows": 0,
-          "ignored_trailing_bytes": 0
-        },
-        "train_log": {
-          "exists": false,
-          "complete_rows": 0,
-          "ignored_trailing_bytes": 0
-        },
-        "manifest_optimizer_steps": null,
-        "manifest_confirmed_steps_including_replay": null
-      },
-      "train_session_tokens_per_second": null,
-      "train_session_optimizer_updates_per_second": null,
-      "train_session_closed_seconds": null,
       "train_session_throughput_scope": "recorded completed tokens/updates including recovery replay divided by closed train-session wall seconds; includes training CPU, source validation and checkpoint IO; excludes smoke/diagnose/target-evaluation sessions; not pure GPU kernel throughput",
       "train_session_throughput_status": "unavailable",
       "train_session_throughput_reason": "formal run is not completed",
@@ -742,9 +773,15 @@
           "active_seconds_estimate": 0.0,
           "closed_session_count": 1,
           "total_seconds_including_active_estimate": 34.82741618156433
+        },
+        "train": {
+          "closed_session_seconds": 0.0,
+          "active_seconds_estimate": 57.71547842025757,
+          "closed_session_count": 0,
+          "total_seconds_including_active_estimate": 57.71547842025757
         }
       },
-      "all_stage_budget_seconds_including_active_estimate": 34.82741618156433,
+      "all_stage_budget_seconds_including_active_estimate": 92.5428946018219,
       "peak_allocated_gib": null,
       "source_metrics": {},
       "target_metrics": {},

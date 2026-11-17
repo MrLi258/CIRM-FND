@@ -51,3 +51,11 @@ $IssueAssets = 'D:/course_files/mentor_group/graduate_paper/experiments'
 最终按保存结果生成图时，使用 `scripts/plot_issue3_results.py --check-only` 先核对终态审计与八项结果，再在独立绘图环境中运行该脚本。共享训练环境未安装 matplotlib，不为绘图升级该环境。绘图只读汇总元数据，输出图、输入与图文件摘要，不增加实验结果或不确定性估计。`scripts/export_issue3_console.py` 可将原始 UTF-16 控制台日志的完整记录前缀另存为 UTF-8，并保留原文件与导出范围说明。
 
 `scripts/audit_issue3_targets.py` 也只在流程终态、ledger 无活动 session 且目标锁身份通过后工作。它用 `predictions_target_test.jsonl` 重算固定阈值的指标，与 `target_result.json` 的 `target_metrics` 比对，并核对原始划分的 ID、标签和领域；原文不输出。结果仅写入 `target_result_audit.json`。这是保存结果的独立 CPU 核对，不重新运行模型、不重新选择权重或阈值，也不启动第二次目标前向。
+
+`execution_ref_byte_audit.json` 核对计划中的 33 个源码、8 个配置和探针协议与正式执行提交的 Git 原始字节。源码实际包含 LF 和 CRLF，两者均按原字节封存；本工作树所用仓库 local `core.autocrlf=false`。重建 checkout 时保留这些字节，例如为创建 worktree 的 Git 命令显式设置 `-c core.autocrlf=false`，不要自动格式化封存路径的换行。该核对不把提交后才锁定的 `run_plan.json` 整体当作执行提交内的同字节文件。
+
+### 计算状态与最终交付状态
+
+`report_issue3.py` 的 `attempt_status.status=completed` 表示八项正式结果、诊断、目标结果和 best 保留记录齐备，是计算产物状态。它不单独证明驱动已退出、资源账本无活动会话、最终三份独立审计通过，或 PR/Issue 已远端读回。整轮交付状态以最终 RESULT_TEMPLATE 回执为准，逐项核对这些条件后才声明交付完成。`console_workflow_result.json` 的 `gpu_workflow_completed` 也不替代分析、归档和远端交付。
+
+`plot_environment.json` 记录仅用于保存结果制图的独立 CPU 环境，位于 `outputs/issue-3/plot_environment`，包括安装临时目录在内都计入新增资产预算。共享训练环境没有安装或升级绘图库。制图前须先核验终态以及源结果、诊断结构和目标指标三份审计；绘图脚本自身的输入门禁不替代独立目标指标审计。
