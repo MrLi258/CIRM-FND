@@ -49,3 +49,5 @@ $IssueAssets = 'D:/course_files/mentor_group/graduate_paper/experiments'
 `scripts/audit_issue3_completed_sources.py` 只读取已保存的源预测、学习曲线、训练日志和权重字节摘要，重算已完成项的源指标并追溯所选 best。`scripts/audit_issue3_diagnostics.py` 要求 driver 终态且资源 ledger 无活动 session，再核对 408 个线性与 36 个 MLP 槽位、合法不可评估项、专家诊断和一次性目标评价证据。两者均不会启动模型前向、拟合或目标评价；前者输出 `source_result_audit.json`，后者输出 `diagnostics_result_audit.json`。这些报告层检查不能替代封存运行代码的 CPU、梯度和真实 smoke 证据。
 
 最终按保存结果生成图时，使用 `scripts/plot_issue3_results.py --check-only` 先核对终态审计与八项结果，再在独立绘图环境中运行该脚本。共享训练环境未安装 matplotlib，不为绘图升级该环境。绘图只读汇总元数据，输出图、输入与图文件摘要，不增加实验结果或不确定性估计。`scripts/export_issue3_console.py` 可将原始 UTF-16 控制台日志的完整记录前缀另存为 UTF-8，并保留原文件与导出范围说明。
+
+`scripts/audit_issue3_targets.py` 也只在流程终态、ledger 无活动 session 且目标锁身份通过后工作。它用 `predictions_target_test.jsonl` 重算固定阈值的指标，与 `target_result.json` 的 `target_metrics` 比对，并核对原始划分的 ID、标签和领域；原文不输出。结果仅写入 `target_result_audit.json`。这是保存结果的独立 CPU 核对，不重新运行模型、不重新选择权重或阈值，也不启动第二次目标前向。

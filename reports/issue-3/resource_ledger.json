@@ -1,7 +1,7 @@
 {
   "attempt_id": "issue-3",
   "gpu_seconds_cap": 172800,
-  "gpu_seconds_used": 11365.195482730865,
+  "gpu_seconds_used": 24378.91482400894,
   "sessions": [
     {
       "stage": "smoke",
@@ -158,21 +158,33 @@
       "status": "completed",
       "ended_at": "2026-11-17T15:45:05.919093+08:00",
       "seconds": 8200.823328495026
+    },
+    {
+      "stage": "train",
+      "run_id": "issue-3_en3_covid_B_s2021_r01",
+      "pid": 36084,
+      "process_created": 1794901506.8456888,
+      "started_at": "2026-11-17T15:45:08.915788+08:00",
+      "started_unix": 1794901508.9157882,
+      "deadline_unix": 1795062943.7203054,
+      "status": "completed",
+      "ended_at": "2026-11-17T19:22:02.635628+08:00",
+      "seconds": 13013.719341278076
     }
   ],
   "active": {
     "stage": "train",
-    "run_id": "issue-3_en3_covid_B_s2021_r01",
-    "pid": 36084,
-    "process_created": 1794901506.8456888,
-    "started_at": "2026-11-17T15:45:08.915788+08:00",
-    "started_unix": 1794901508.9157882,
-    "deadline_unix": 1795062943.7203054
+    "run_id": "issue-3_en3_covid_C_s2021_r01",
+    "pid": 20272,
+    "process_created": 1794914523.4448457,
+    "started_at": "2026-11-17T19:22:05.566679+08:00",
+    "started_unix": 1794914525.5666795,
+    "deadline_unix": 1795062946.6518555
   },
   "accounting": "conservative_session_wall_time_including_cpu_and_checkpoint_IO",
   "storage": {
-    "asset_bytes": 2323865987,
-    "free_bytes": 90698768384,
+    "asset_bytes": 2855861535,
+    "free_bytes": 90187665408,
     "cap_bytes": 21474836480
   }
 }

@@ -4,8 +4,8 @@
   "run_id": "issue-3_en3_covid_C_s2021_r01",
   "variant_id": "cirm_mask_cond_v1",
   "parent_variant": "proposed_v1",
-  "status": "not_run",
-  "stage": "prepared_cpu",
+  "status": "running",
+  "stage": "source_only_training",
   "cfg": {
     "attempt_id": "issue-3",
     "task_revision": 1,
@@ -93,5 +93,345 @@
     }
   },
   "checkpoint_status": "not_created",
-  "retry_count": 0
+  "retry_count": 0,
+  "attempts": [
+    {
+      "retry_id": 0,
+      "started_at": "2026-11-17T19:22:05.568183+08:00",
+      "status": "running",
+      "recovery_source": "paired_untrained_initialization",
+      "recovery_sha256": null,
+      "recovery_step": 0
+    }
+  ],
+  "identity": {
+    "attempt_id": "issue-3",
+    "task_revision": 1,
+    "run_id": "issue-3_en3_covid_C_s2021_r01",
+    "variant_id": "cirm_mask_cond_v1",
+    "configuration": {
+      "attempt_id": "issue-3",
+      "task_revision": 1,
+      "variant_id": "cirm_mask_cond_v1",
+      "parent_variant": "proposed_v1",
+      "cell": "C",
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "protocol": "en3_m3fend_lodo_v1",
+      "seed": 2021,
+      "split_seed": 2021,
+      "batch_size": 32,
+      "num_domains": 2,
+      "encoder_id": "FacebookAI/roberta-base",
+      "encoder_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "encoder_trainable": true,
+      "full_text": true,
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096,
+      "encoder_dtype": "bfloat16",
+      "downstream_dtype": "float32",
+      "encoder_lr": 2e-05,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "clip": 1,
+      "max_epochs": 20,
+      "patience": 5,
+      "threshold": 0.5,
+      "warmup_epochs": 1,
+      "ramp_epochs": 2,
+      "loss": {
+        "domain_specific": 0.1,
+        "domain_adv": 0.1,
+        "route": 0,
+        "prediction": 0,
+        "specialization": 0
+      },
+      "counterfactual": false
+    },
+    "config_sha256": "9310837e10227e733027a7b347b631101c7970fe5a9f944573e2acf758924407",
+    "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+    "source": {
+      "cirm_attempts/adapter.py": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+      "cirm_attempts/analysis.py": "9e81bbfefe894ecc8c91b2a99b6ca58fd3dcdbc09a2675359e5be851446c8fdd",
+      "cirm_attempts/assets.py": "768c0fc0f4b4ffafba9763f79cc534a04c89b6f37ca27c7d4bcdb29d5960ef18",
+      "cirm_attempts/components.py": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+      "cirm_attempts/diagnostics.py": "5dd5d09e92807f47ffdbb88cfaf9ed6c18965818418c3860a42bc1918fcaa0f1",
+      "cirm_attempts/loader.py": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+      "cirm_attempts/plan.py": "db4ca6d6289280e7a2e461ca80fbdde54f282a39fc997865c4b9a694fdf58f09",
+      "cirm_attempts/resources.py": "8d0ec8ea683f77cd76712cd481775524831eac8208ecfd2520644e6ab3001701",
+      "cirm_attempts/runner.py": "8e2c734ced8c936c13b1b59833a8e06d609d6988181de1d6979b4ff5676bd4f9",
+      "finetune_fulltext/encoding.py": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351",
+      "reports/dual_domain_20261112/runtime_source/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reports/dual_domain_20261112/runtime_source/common/checkpoint.py": "28ecad44d01dee6c0ade2cf1fb6126ec0365d1b8b712d4ceb8934d94eb26c993",
+      "reports/dual_domain_20261112/runtime_source/common/data.py": "76827a2ff6953a04f223fe194977d57df9b548f5075861f5c1ca98ae24850723",
+      "reports/dual_domain_20261112/runtime_source/common/evaluation.py": "4351b6e6d87f294b952c50f149b3003920f4359f5c672fc8c5e5ba6da5ccdc91",
+      "reports/dual_domain_20261112/runtime_source/common/inference.py": "5487e4b0beb50d17d49c5001c49acf173931c8c27af87a80688761db74e26b35",
+      "reports/dual_domain_20261112/runtime_source/common/io.py": "b12f32ff8514c2b5d970b05d8ea4a03a74031d0ad18084d915be87a0888367de",
+      "reports/dual_domain_20261112/runtime_source/common/losses.py": "5cbabc092324763a78c9e22290914147be8cf2e67b7d24d2e2c12486db41af22",
+      "reports/dual_domain_20261112/runtime_source/common/metrics.py": "e651a13aa05ebc15b6d0ce58c86cd8cd93c36cbde429fbafd24ab5690818a464",
+      "reports/dual_domain_20261112/runtime_source/common/modules.py": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+      "reports/dual_domain_20261112/runtime_source/common/multistage.py": "7de2b26f3f14beee1ba30d840d822366680cdf7b30afc6f3e186a04332bf193e",
+      "reports/dual_domain_20261112/runtime_source/common/objectives.py": "df6a181f42099125ffd101ef901648acf572aeb2376c636139850a0aeacc0f26",
+      "reports/dual_domain_20261112/runtime_source/common/reference.py": "36341e86abc003cddaae464b58860fe8ee16cc761dbbb5652e2341c55ada4340",
+      "reports/dual_domain_20261112/runtime_source/common/registry.py": "fc26c3612926130bc9f77397801a53ce66c75cfa1a98e73dfa5a445cab1feb4e",
+      "reports/dual_domain_20261112/runtime_source/common/runtime_locks.py": "1a9b49903c924f11686813df52514e5ef5f642848a466617ac10863b09607718",
+      "reports/dual_domain_20261112/runtime_source/common/training.py": "813771dce22c2eac8ebabe6854e3c4c6699f789ea8a77673982fccd499844514",
+      "CIRM-FND/variants/cirm_mask_uncond_v1/loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "CIRM-FND/variants/cirm_mask_uncond_v1/model.py": "f60eb441614aef13ddf8ebc3696a0e34e8bd422cef595f3d5c92ddfe1a520910",
+      "CIRM-FND/variants/cirm_dual_uncond_v1/loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "CIRM-FND/variants/cirm_dual_uncond_v1/model.py": "cbca62cd4ade26aed034d648bf3bcb1a7bd5b9833806fb5fbf8e8d2d79cf7ba5",
+      "CIRM-FND/variants/cirm_mask_cond_v1/loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "CIRM-FND/variants/cirm_mask_cond_v1/model.py": "f2819c3daa70f78d1001b959a0245a56a711ffa07e038e744850f67b141f04e0",
+      "CIRM-FND/variants/cirm_dual_cond_v1/loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "CIRM-FND/variants/cirm_dual_cond_v1/model.py": "f4b90d259e29fa286f4931d4e97487d0b58c8278abdb258cb653c9427d513e1d"
+    },
+    "input_identity": {
+      "split_path": "data/splits/en3/en3_m3fend_lodo_v1/covid",
+      "split": {
+        "manifest.json": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8",
+        "source_domain_mapping.json": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+        "source_train.ids": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+        "source_train.jsonl": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+        "source_val.ids": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+        "source_val.jsonl": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+        "target_test.ids": "561c256f00e41be59881a97c7133ab0eaa9cc79f9d63c8f49cf33aeaa87c4e5a",
+        "target_test.jsonl": "bc52fee5cb62e7e3aa8e1f4e57383336ac0619cb788436800e0e81c5a7d5c71c"
+      },
+      "manifest": {
+        "dataset": "en3",
+        "protocol": "en3_m3fend_lodo_v1",
+        "target": "covid",
+        "source_domains": [
+          "gossipcop",
+          "politifact"
+        ],
+        "split_seed": 2021,
+        "data_view": "dg_records",
+        "data_hash": "8bc73b6ca8c495bc733a43bbdd313dfa6c2e87a818a3fbf6d7c3570e2f8188af",
+        "label_mapping_hash": "e7117876832f8c80b2867d2dacc6906e0c10177fe775abed8eb41a78fb9c3bdf",
+        "cleaning": "nfc_newline_strip_v1",
+        "group_rule": "exact_normalized_text_sha256",
+        "id_hashes": {
+          "source_train": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+          "source_val": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+          "target_test": "561c256f00e41be59881a97c7133ab0eaa9cc79f9d63c8f49cf33aeaa87c4e5a"
+        }
+      },
+      "encoder": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      }
+    },
+    "initialization": {
+      "seed": 2021,
+      "num_domains": 2,
+      "h": 768,
+      "sha256": {
+        "common": "dd0a4d06b64c6a2ed194c6d6e55724a9d08899437f5bf791b7033fb2dfdb6d57",
+        "mask": "80522e3f6e744e43d726ae8b6dd1a4da31a88c7c0c40bf1667b5cb0815c0e90f",
+        "dual": "7938c2b7892828a448ee19202dba3a60399a2d0e10b964c4de6402282605258b"
+      },
+      "shared_domain_input_affines": true,
+      "trained": false,
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\en3_head.pt",
+      "file_sha256": "71a794d1067478981a7364ff8e3aa3421e571c63001b45ee750f87fbdababc77",
+      "encoder_source": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      },
+      "encoder_not_copied": true
+    },
+    "sampling": {
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\en3_sample_order.npy",
+      "sha256": "7f21c756d64cb1b8d4e493a57549fb17a8aff76105362af4495c751fdcafedab",
+      "steps_per_epoch": 510,
+      "max_steps": 10200,
+      "logical_batch": 32,
+      "source_train_order_sha256": "efbb89a95746e29ef3789de5a7bd7729ea4f7bd7321d35c6a7977c58c4620bd8",
+      "sampler": "archived common.data.BalancedSampler",
+      "sampler_seed": 2021,
+      "first_batches": [
+        [
+          "en3:released_v1:val:209",
+          "en3:released_v1:train:2269",
+          "en3:released_v1:val:254",
+          "en3:released_v1:train:6815",
+          "en3:released_v1:train:5090",
+          "en3:released_v1:train:11534",
+          "en3:released_v1:train:10947",
+          "en3:released_v1:val:2983",
+          "en3:released_v1:train:6924",
+          "en3:released_v1:test:1679",
+          "en3:released_v1:train:3047",
+          "en3:released_v1:train:3657",
+          "en3:released_v1:train:5686",
+          "en3:released_v1:test:2232",
+          "en3:released_v1:train:1230",
+          "en3:released_v1:train:11405",
+          "en3:released_v1:test:4485",
+          "en3:released_v1:train:13555",
+          "en3:released_v1:val:4415",
+          "en3:released_v1:train:13581",
+          "en3:released_v1:train:13558",
+          "en3:released_v1:train:13259",
+          "en3:released_v1:test:4355",
+          "en3:released_v1:val:4350",
+          "en3:released_v1:train:13309",
+          "en3:released_v1:train:13398",
+          "en3:released_v1:train:13356",
+          "en3:released_v1:train:13653",
+          "en3:released_v1:train:13332",
+          "en3:released_v1:train:13318",
+          "en3:released_v1:train:13734",
+          "en3:released_v1:train:13632"
+        ],
+        [
+          "en3:released_v1:train:11939",
+          "en3:released_v1:train:3680",
+          "en3:released_v1:test:2496",
+          "en3:released_v1:val:3740",
+          "en3:released_v1:val:3180",
+          "en3:released_v1:test:4134",
+          "en3:released_v1:test:4203",
+          "en3:released_v1:val:1964",
+          "en3:released_v1:test:2024",
+          "en3:released_v1:train:9161",
+          "en3:released_v1:test:301",
+          "en3:released_v1:train:7735",
+          "en3:released_v1:train:8617",
+          "en3:released_v1:train:516",
+          "en3:released_v1:train:11901",
+          "en3:released_v1:test:1990",
+          "en3:released_v1:train:13711",
+          "en3:released_v1:test:4471",
+          "en3:released_v1:train:13611",
+          "en3:released_v1:train:13454",
+          "en3:released_v1:test:4371",
+          "en3:released_v1:test:4419",
+          "en3:released_v1:train:13667",
+          "en3:released_v1:test:4488",
+          "en3:released_v1:train:13698",
+          "en3:released_v1:train:13527",
+          "en3:released_v1:train:13359",
+          "en3:released_v1:test:4346",
+          "en3:released_v1:test:4345",
+          "en3:released_v1:train:13509",
+          "en3:released_v1:test:4389",
+          "en3:released_v1:train:13382"
+        ],
+        [
+          "en3:released_v1:train:4887",
+          "en3:released_v1:val:1892",
+          "en3:released_v1:train:7871",
+          "en3:released_v1:train:3529",
+          "en3:released_v1:test:3206",
+          "en3:released_v1:test:976",
+          "en3:released_v1:train:6256",
+          "en3:released_v1:val:3784",
+          "en3:released_v1:train:6928",
+          "en3:released_v1:train:3000",
+          "en3:released_v1:train:6987",
+          "en3:released_v1:val:835",
+          "en3:released_v1:val:203",
+          "en3:released_v1:val:911",
+          "en3:released_v1:train:11609",
+          "en3:released_v1:train:4725",
+          "en3:released_v1:train:13703",
+          "en3:released_v1:test:4478",
+          "en3:released_v1:test:4438",
+          "en3:released_v1:train:13670",
+          "en3:released_v1:train:13473",
+          "en3:released_v1:test:4439",
+          "en3:released_v1:test:4396",
+          "en3:released_v1:train:13261",
+          "en3:released_v1:train:13272",
+          "en3:released_v1:test:4408",
+          "en3:released_v1:train:13576",
+          "en3:released_v1:test:4437",
+          "en3:released_v1:train:13559",
+          "en3:released_v1:train:13586",
+          "en3:released_v1:train:13496",
+          "en3:released_v1:train:13695"
+        ]
+      ],
+      "full_sample_id_order_sha256": "7f969437a4b4d5bb1e78aef49c864fe8610eca993aad444885b168d175631ad9"
+    }
+  },
+  "command": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\runner.py train --asset-root D:\\course_files\\mentor_group\\graduate_paper\\experiments --run-root D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3 --run-id issue-3_en3_covid_C_s2021_r01",
+  "actual_roots": {
+    "code": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3",
+    "asset": "D:\\course_files\\mentor_group\\graduate_paper\\experiments",
+    "run": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3",
+    "archive": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source"
+  },
+  "execution_budgets": {
+    "encoder_token_budget": 2048,
+    "downstream_token_budget": 4096
+  },
+  "actual_imports": {
+    "model": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_mask_cond_v1\\model.py",
+    "loss": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\components.py",
+    "shared": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\components.py",
+    "adapter": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\adapter.py",
+    "encoder": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\finetune_fulltext\\encoding.py",
+    "runner": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\runner.py"
+  },
+  "initial_rng_summary": {
+    "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+    "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+    "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+    "cuda": [
+      "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+    ]
+  },
+  "token_coverage": {
+    "source_train": {
+      "n": 16298,
+      "tokens": 13921799,
+      "longest": 43413,
+      "over_window": 7816,
+      "truncated": 0
+    },
+    "source_val": {
+      "n": 4075,
+      "tokens": 3348068,
+      "longest": 25933,
+      "over_window": 2002,
+      "truncated": 0
+    }
+  },
+  "runtime": {
+    "encoder_precision": "CUDA_BF16_autocast",
+    "head_precision": "FP32",
+    "encoder_dropout": "train_on_eval_off",
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "fused": true,
+    "scheduler": null,
+    "encoder_token_budget": 2048,
+    "downstream_token_budget": 4096
+  }
 }

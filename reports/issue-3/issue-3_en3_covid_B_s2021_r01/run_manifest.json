@@ -4,8 +4,8 @@
   "run_id": "issue-3_en3_covid_B_s2021_r01",
   "variant_id": "cirm_dual_uncond_v1",
   "parent_variant": "proposed_v1",
-  "status": "running",
-  "stage": "source_only_training",
+  "status": "completed",
+  "stage": "source_only_training_complete",
   "cfg": {
     "attempt_id": "issue-3",
     "task_revision": 1,
@@ -98,10 +98,16 @@
     {
       "retry_id": 0,
       "started_at": "2026-11-17T15:45:08.917789+08:00",
-      "status": "running",
+      "status": "completed",
       "recovery_source": "paired_untrained_initialization",
       "recovery_sha256": null,
-      "recovery_step": 0
+      "recovery_step": 0,
+      "ended_at": "2026-11-17T19:22:02.466625+08:00",
+      "optimizer_steps_this_invocation": 5610,
+      "tokens_this_invocation": 269505510,
+      "elapsed_seconds": 13005.8030574,
+      "peak_allocated_gib": 5.054196834564209,
+      "peak_reserved_gib": 6.73828125
     }
   ],
   "identity": {
@@ -433,5 +439,65 @@
     "scheduler": null,
     "encoder_token_budget": 2048,
     "downstream_token_budget": 4096
+  },
+  "completed_at": "2026-11-17T19:22:02.082584+08:00",
+  "selected_step": 3060,
+  "selected_epoch": 6,
+  "optimizer_steps": 5610,
+  "early_stopping_stale_epochs": 5,
+  "best": {
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_B_s2021_r01\\best.pt",
+    "sha256": "65c96ed9a934234d7d4f3379a620f16885a4eef11110b590232f6c84b575673b",
+    "status": "retained_local",
+    "backed_up": false,
+    "execution_budgets": {
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096
+    }
+  },
+  "source_metrics": {
+    "n": 4075,
+    "accuracy": 0.8861349693251533,
+    "macro_f1": 0.829758882106135,
+    "domain_macro_f1": 0.8321255199727855,
+    "per_domain_macro_f1": {
+      "gossipcop": 0.8276238989706038,
+      "politifact": 0.836627140974967
+    },
+    "precision": [
+      0.9051671732522797,
+      0.8063694267515924
+    ],
+    "recall": [
+      0.9514376996805112,
+      0.6698412698412698
+    ],
+    "f1": [
+      0.9277258566978193,
+      0.7317919075144509
+    ],
+    "bce": 0.3832406751904293,
+    "auroc": 0.9033683249657692,
+    "true_news_false_positive_rate": 0.04856230031948882,
+    "fake_news_recall": 0.6698412698412698,
+    "predicted_fake_fraction": 0.19263803680981595,
+    "real_false_positive_rate": 0.04856230031948882,
+    "fake_recall": 0.6698412698412698,
+    "predicted_fake_ratio": 0.19263803680981595
+  },
+  "reload_max_abs_delta": 0.0,
+  "checkpoint_selection": "source_val_domain_macro_f1_then_lower_sample_mean_bce_then_earlier_checkpoint",
+  "last": {
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_B_s2021_r01\\last.pt",
+    "status": "not_retained",
+    "reason": "completed_best_reload_verified"
+  },
+  "confirmed_optimizer_steps_including_replay": 5610,
+  "confirmed_tokens_including_replay": 269505510,
+  "latest_update_reservation": {
+    "retry_id": 0,
+    "schedule_step": 5610,
+    "status": "completed",
+    "recorded_at": "2026-11-17T19:20:39.123859+08:00"
   }
 }
