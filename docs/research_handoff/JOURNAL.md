@@ -9,6 +9,10 @@
 
 - **12:30 资源释放后继续**：用户表示已自行停止旧训练进程，将 GPU 交给本轮；只读进程核验无旧 Python 队列，RTX 5060 Ti 16 GiB 空闲余量充足。开始固定八配置真实 smoke，先前 waiting_for_resource 是带时间的历史状态，不是本轮结束。后续训练、诊断与结果继续进入同一 [Draft PR #4](https://github.com/MrLi258/CIRM-FND/pull/4)。未自动重启旧基线。
 
+- **13:02 正式阶段快照**：八项 smoke 已全部通过后，固定计划锁定正式 `execution_code_ref=c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0`。中文 A 完成 8 轮/1600 步，best 为第 3 轮/600 步，源验证域等权 Macro-F1 为 0.9014255725；B 完成 11 轮/2200 步，best 为第 6 轮/1200 步，为 0.9181643792。两者恢复均为 0，best 重载差均为 0，本地 best 哈希及保存预测的 CPU 重算审计通过。此刻 C 正在运行，未进行目标评价或真实 best 探针；源验证差值不能代替机制或目标泛化结论。完成后的本轮 last/optimizer 按明示策略清理，全部 best 保留，旧权重未动。证据见 `reports/issue-3/source_result_audit.json`、逐运行 manifest 与 `attempt_status.json`；这些是阶段快照，最终状态待后续实际结果。
+
+- **13:28 中文四格全部完成（阶段证据）**：Weibo21 disasters A/B/C/D 均完成源域选模训练，正式矩阵为 4/8。A/B/C/D 的 best 轮分别为 3/6/10/8，实际训练总轮为 8/11/15/13，总步为 1600/2200/3000/2600，恢复均为 0；源验证域等权 Macro-F1 分别为 0.9014255725/0.9181643792/0.9144659876/0.9072226129。四项 best 本地路径/hash 已核对且只读源结果审计通过；本轮完成后的 last/optimizer 按策略清理。13:28:40+08:00 状态观察显示英文 A 运行中，B/C/D 待执行，真实 best 诊断和目标评价仍为 0/8。正式执行 SHA 仍为 `c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0`，架构提交/标签仍为 `24a074827142b07f5736f021a8289a01406a12d6`。本次只整理 `normalized_results.json`、`asset_status.json`、`attempt_status.json` 与 `source_result_audit.json` 已保存事实，未重跑历史 CPU 检查或访问 GPU，未改运行源码、manifest、队列和默认模型。阶段 [response](rounds/20261117_issue-3_dual_conditional/response.md) 明确区分 best 轮和总轮、源成绩和未执行目标；最终回传待后续完成。
+
 - **协作规范 v0.2 发布任务**：[Issue #1](https://github.com/MrLi258/CIRM-FND/issues/1) 记录本次用户明确授权及验收。新增正式协作规范、任务/结果模板和架构历史元数据；更新 AGENTS、研究入口、渠道说明与备份默认流程，使完整尝试可在同一 Issue 连续完成。
 - 本次只登记既有 proposed_v1 为未评比的沿用入口，不接入运行时加载器，不发起模型晋升评比。负结果、失败和父版本都纳入后续归档规则。
 - 本次是 GitHub 文档与元数据工作，未访问本机 GPU、终端或队列，未启动实验。保留 CURRENT_STATE、HANDOFF_CURRENT、evidence 及历史结果原字节；现存进度仍是其原时点的磁盘快照。远端发布与回读结果以 Issue 关联 PR 的最终提交回执为准。

@@ -1,23 +1,51 @@
 {
   "attempt_id": "issue-3",
   "task_revision": 1,
-  "status": "partial",
-  "current_stage": "awaiting_next_authorized_stage",
-  "updated_at": "2026-11-17T12:34:54.133663+08:00",
-  "summary": "固定四种方法；真实 smoke 8/8，正式训练 0/8，最佳权重诊断 0/8，目标评价 0/8。",
-  "formal_completed": 0,
+  "status": "running",
+  "current_stage": "source_only_training",
+  "updated_at": "2026-11-17T13:28:42.006188+08:00",
+  "summary": "固定四种方法；真实 smoke 8/8，正式训练 4/8，最佳权重诊断 0/8，目标评价 0/8。",
+  "formal_completed": 4,
   "formal_planned": 8,
   "smoke_completed": 8,
   "diagnostics_completed": 0,
   "target_evaluated": 0,
-  "gpu_seconds_used": 189.42766690254211,
-  "gpu_seconds_closed_sessions": 189.42766690254211,
-  "gpu_active_session_readonly_estimate": 0,
+  "gpu_seconds_used": 3180.111986875534,
+  "gpu_seconds_closed_sessions": 3164.37215423584,
+  "gpu_active_session_readonly_estimate": 15.739832639694214,
   "gpu_seconds_cap": 172800,
-  "gpu_accounting_note": "saved conservative ledger; active elapsed is read-only estimate, no reconciliation",
-  "process_observed_at": "2026-11-17T12:34:53.806123+08:00",
+  "gpu_seconds_scope": "attempt-wide smoke + train + diagnose + evaluate-target sessions; includes CPU fitting and checkpoint IO inside those sessions",
+  "budget_seconds_by_stage": {
+    "smoke": {
+      "closed_session_seconds": 189.42766690254211,
+      "active_seconds_estimate": 0.0,
+      "closed_session_count": 8,
+      "total_seconds_including_active_estimate": 189.42766690254211
+    },
+    "train": {
+      "closed_session_seconds": 2974.9444873332977,
+      "active_seconds_estimate": 15.739832639694214,
+      "closed_session_count": 4,
+      "total_seconds_including_active_estimate": 2990.684319972992
+    }
+  },
+  "ledger_observed_unix": 1794893320.8355973,
+  "gpu_accounting_note": "saved conservative ledger plus active read-only elapsed estimate; no reconciliation; not isolated training/kernel time",
+  "attempt_stop_record": null,
+  "process_observed_at": "2026-11-17T13:28:40.499062+08:00",
   "protected_processes": [],
-  "same_task_processes": [],
+  "same_task_processes": [
+    {
+      "pid": 15220,
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe -u -m cirm_attempts.runner train --asset-root D:\\course_files\\mentor_group\\graduate_paper\\experiments --run-root D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3 --run-id issue-3_en3_covid_A_s2021_r01",
+      "created": 1794893302.9438865
+    },
+    {
+      "pid": 35292,
+      "command": "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe -u -m cirm_attempts.runner train --asset-root D:\\course_files\\mentor_group\\graduate_paper\\experiments --run-root D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3 --run-id issue-3_en3_covid_A_s2021_r01",
+      "created": 1794893302.9520907
+    }
+  ],
   "report_gpu_queries_used": false,
   "gpu_diagnostics_used": false,
   "gpu_diagnostics_observation_basis": "mechanism diagnose ledger session started; session metadata is not kernel telemetry",
@@ -26,66 +54,151 @@
   "hardware_gpu_query_observed": true,
   "hardware_gpu_query_evidence": "reports/issue-3/resource_release.json",
   "storage": {
-    "new_asset_bytes": 56988535,
+    "new_asset_bytes": 1798961999,
     "new_asset_cap_bytes": 21474836480,
-    "disk_free_bytes": 92981891072,
+    "disk_free_bytes": 91224195072,
     "disk_free_floor_bytes": 26843545600
   },
   "stages": [
     {
       "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
-      "formal_status": "not_run",
+      "formal_status": "completed",
       "smoke_passed": true,
       "smoke_optimizer_steps_reserved": 20,
-      "formal_invocations": 0,
+      "formal_invocations": 1,
       "formal_retry_count": 0,
       "diagnostics_complete": false,
       "target_evaluated": false,
-      "best_status": "not_created"
+      "best_status": "retained_local",
+      "selected_best_epoch": 3,
+      "completed_training_epochs": 8,
+      "logged_completed_optimizer_updates_including_replay": 1600,
+      "budget_seconds_by_stage": {
+        "smoke": {
+          "closed_session_seconds": 15.330073118209839,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 15.330073118209839
+        },
+        "train": {
+          "closed_session_seconds": 515.8706080913544,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 515.8706080913544
+        }
+      }
     },
     {
       "run_id": "issue-3_weibo21_disasters_B_s2021_r01",
-      "formal_status": "not_run",
+      "formal_status": "completed",
       "smoke_passed": true,
       "smoke_optimizer_steps_reserved": 20,
-      "formal_invocations": 0,
+      "formal_invocations": 1,
       "formal_retry_count": 0,
       "diagnostics_complete": false,
       "target_evaluated": false,
-      "best_status": "not_created"
+      "best_status": "retained_local",
+      "selected_best_epoch": 6,
+      "completed_training_epochs": 11,
+      "logged_completed_optimizer_updates_including_replay": 2200,
+      "budget_seconds_by_stage": {
+        "smoke": {
+          "closed_session_seconds": 12.155690431594849,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 12.155690431594849
+        },
+        "train": {
+          "closed_session_seconds": 698.9788091182709,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 698.9788091182709
+        }
+      }
     },
     {
       "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
-      "formal_status": "not_run",
+      "formal_status": "completed",
       "smoke_passed": true,
       "smoke_optimizer_steps_reserved": 20,
-      "formal_invocations": 0,
+      "formal_invocations": 1,
       "formal_retry_count": 0,
       "diagnostics_complete": false,
       "target_evaluated": false,
-      "best_status": "not_created"
+      "best_status": "retained_local",
+      "selected_best_epoch": 10,
+      "completed_training_epochs": 15,
+      "logged_completed_optimizer_updates_including_replay": 3000,
+      "budget_seconds_by_stage": {
+        "smoke": {
+          "closed_session_seconds": 11.984529256820679,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 11.984529256820679
+        },
+        "train": {
+          "closed_session_seconds": 930.7330484390259,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 930.7330484390259
+        }
+      }
     },
     {
       "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
-      "formal_status": "not_run",
+      "formal_status": "completed",
       "smoke_passed": true,
       "smoke_optimizer_steps_reserved": 20,
-      "formal_invocations": 0,
+      "formal_invocations": 1,
       "formal_retry_count": 0,
       "diagnostics_complete": false,
       "target_evaluated": false,
-      "best_status": "not_created"
+      "best_status": "retained_local",
+      "selected_best_epoch": 8,
+      "completed_training_epochs": 13,
+      "logged_completed_optimizer_updates_including_replay": 2600,
+      "budget_seconds_by_stage": {
+        "smoke": {
+          "closed_session_seconds": 12.380789756774902,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 12.380789756774902
+        },
+        "train": {
+          "closed_session_seconds": 829.3620216846466,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 829.3620216846466
+        }
+      }
     },
     {
       "run_id": "issue-3_en3_covid_A_s2021_r01",
-      "formal_status": "not_run",
+      "formal_status": "running",
       "smoke_passed": true,
       "smoke_optimizer_steps_reserved": 20,
-      "formal_invocations": 0,
+      "formal_invocations": 1,
       "formal_retry_count": 0,
       "diagnostics_complete": false,
       "target_evaluated": false,
-      "best_status": "not_created"
+      "best_status": "not_created",
+      "selected_best_epoch": null,
+      "completed_training_epochs": null,
+      "logged_completed_optimizer_updates_including_replay": 3,
+      "budget_seconds_by_stage": {
+        "smoke": {
+          "closed_session_seconds": 33.97540521621704,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 33.97540521621704
+        },
+        "train": {
+          "closed_session_seconds": 0.0,
+          "active_seconds_estimate": 15.739832639694214,
+          "closed_session_count": 0,
+          "total_seconds_including_active_estimate": 15.739832639694214
+        }
+      }
     },
     {
       "run_id": "issue-3_en3_covid_B_s2021_r01",
@@ -96,7 +209,18 @@
       "formal_retry_count": 0,
       "diagnostics_complete": false,
       "target_evaluated": false,
-      "best_status": "not_created"
+      "best_status": "not_created",
+      "selected_best_epoch": null,
+      "completed_training_epochs": null,
+      "logged_completed_optimizer_updates_including_replay": null,
+      "budget_seconds_by_stage": {
+        "smoke": {
+          "closed_session_seconds": 34.812551498413086,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 34.812551498413086
+        }
+      }
     },
     {
       "run_id": "issue-3_en3_covid_C_s2021_r01",
@@ -107,7 +231,18 @@
       "formal_retry_count": 0,
       "diagnostics_complete": false,
       "target_evaluated": false,
-      "best_status": "not_created"
+      "best_status": "not_created",
+      "selected_best_epoch": null,
+      "completed_training_epochs": null,
+      "logged_completed_optimizer_updates_including_replay": null,
+      "budget_seconds_by_stage": {
+        "smoke": {
+          "closed_session_seconds": 33.96121144294739,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 33.96121144294739
+        }
+      }
     },
     {
       "run_id": "issue-3_en3_covid_D_s2021_r01",
@@ -118,7 +253,18 @@
       "formal_retry_count": 0,
       "diagnostics_complete": false,
       "target_evaluated": false,
-      "best_status": "not_created"
+      "best_status": "not_created",
+      "selected_best_epoch": null,
+      "completed_training_epochs": null,
+      "logged_completed_optimizer_updates_including_replay": null,
+      "budget_seconds_by_stage": {
+        "smoke": {
+          "closed_session_seconds": 34.82741618156433,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 34.82741618156433
+        }
+      }
     }
   ],
   "checks": {
@@ -136,12 +282,14 @@
     }
   },
   "base_commit": "c483208d46bef1f2e6d46e8f4fa29020b446d766",
-  "local_code_head": "24a074827142b07f5736f021a8289a01406a12d6",
+  "local_code_head": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
   "local_execution_files_dirty": true,
-  "plan_status": "prepared_cpu",
-  "execution_code_ref": null,
-  "formal_execution_code_refs": [],
-  "locked_plan_code_ref": null,
+  "plan_status": "locked",
+  "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+  "formal_execution_code_refs": [
+    "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+  ],
+  "locked_plan_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
   "execution_code_ref_note": "actual formal manifest identities only, null if no formal execution; plan commit and local HEAD are separate",
   "prepared_sources_match_current": true,
   "environment_path": "reports/issue-3/environment.json",

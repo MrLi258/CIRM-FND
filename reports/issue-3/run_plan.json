@@ -2,7 +2,7 @@
   "attempt_id": "issue-3",
   "task_revision": 1,
   "base_commit": "c483208d46bef1f2e6d46e8f4fa29020b446d766",
-  "status": "prepared_cpu",
+  "status": "locked",
   "created_at": "2026-11-17T12:21:03.733852+08:00",
   "roots": {
     "code": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3",
@@ -797,7 +797,7 @@
     "CIRM-FND/variants/cirm_dual_cond_v1/loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
     "CIRM-FND/variants/cirm_dual_cond_v1/model.py": "f4b90d259e29fa286f4931d4e97487d0b58c8278abdb258cb653c9427d513e1d"
   },
-  "execution_code_ref": null,
+  "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
   "budget": {
     "formal_runs": 8,
     "smoke_steps_per_run": 20,
@@ -812,5 +812,40 @@
   "sampling_notes": "Same logical batch members/order across all four variants; length groups restore order before one loss.",
   "determinism_limits": "Identical initialization and sample order; CUDA SDPA/cuDNN/fused AdamW may not be bitwise deterministic.",
   "prepared_source_refreshed_at": "2026-11-17T12:28:02.827756+08:00",
-  "pre_execution_edit_note": "Only prepared metadata refreshed after implementation review and EOF whitespace cleanup; no smoke optimizer step or formal run has started; initialization and sampling files unchanged."
+  "pre_execution_edit_note": "Only prepared metadata refreshed after implementation review and EOF whitespace cleanup; no smoke optimizer step or formal run has started; initialization and sampling files unchanged.",
+  "locked_at": "2026-11-17T12:36:40.668585+08:00",
+  "execution_budgets": {
+    "issue-3_weibo21_disasters_A_s2021_r01": {
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096
+    },
+    "issue-3_weibo21_disasters_B_s2021_r01": {
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096
+    },
+    "issue-3_weibo21_disasters_C_s2021_r01": {
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096
+    },
+    "issue-3_weibo21_disasters_D_s2021_r01": {
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096
+    },
+    "issue-3_en3_covid_A_s2021_r01": {
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096
+    },
+    "issue-3_en3_covid_B_s2021_r01": {
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096
+    },
+    "issue-3_en3_covid_C_s2021_r01": {
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096
+    },
+    "issue-3_en3_covid_D_s2021_r01": {
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096
+    }
+  }
 }

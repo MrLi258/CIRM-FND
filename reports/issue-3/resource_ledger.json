@@ -1,7 +1,7 @@
 {
   "attempt_id": "issue-3",
   "gpu_seconds_cap": 172800,
-  "gpu_seconds_used": 189.42766690254211,
+  "gpu_seconds_used": 3164.37215423584,
   "sessions": [
     {
       "stage": "smoke",
@@ -98,13 +98,69 @@
       "status": "completed",
       "ended_at": "2026-11-17T12:33:46.834293+08:00",
       "seconds": 34.82741618156433
+    },
+    {
+      "stage": "train",
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "pid": 12372,
+      "process_created": 1794890316.0995512,
+      "started_at": "2026-11-17T12:38:38.222620+08:00",
+      "started_unix": 1794890318.2226207,
+      "deadline_unix": 1795062928.7949538,
+      "status": "completed",
+      "ended_at": "2026-11-17T12:47:14.093228+08:00",
+      "seconds": 515.8706080913544
+    },
+    {
+      "stage": "train",
+      "run_id": "issue-3_weibo21_disasters_B_s2021_r01",
+      "pid": 24564,
+      "process_created": 1794890834.8714888,
+      "started_at": "2026-11-17T12:47:16.968264+08:00",
+      "started_unix": 1794890836.9682639,
+      "deadline_unix": 1795062931.6699889,
+      "status": "completed",
+      "ended_at": "2026-11-17T12:58:55.947073+08:00",
+      "seconds": 698.9788091182709
+    },
+    {
+      "stage": "train",
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "pid": 14936,
+      "process_created": 1794891536.7663708,
+      "started_at": "2026-11-17T12:58:59.036497+08:00",
+      "started_unix": 1794891539.0364976,
+      "deadline_unix": 1795062934.7594135,
+      "status": "completed",
+      "ended_at": "2026-11-17T13:14:29.769546+08:00",
+      "seconds": 930.7330484390259
+    },
+    {
+      "stage": "train",
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "pid": 18344,
+      "process_created": 1794892470.5920632,
+      "started_at": "2026-11-17T13:14:32.771510+08:00",
+      "started_unix": 1794892472.7715108,
+      "deadline_unix": 1795062937.7613783,
+      "status": "completed",
+      "ended_at": "2026-11-17T13:28:22.133532+08:00",
+      "seconds": 829.3620216846466
     }
   ],
-  "active": null,
+  "active": {
+    "stage": "train",
+    "run_id": "issue-3_en3_covid_A_s2021_r01",
+    "pid": 35292,
+    "process_created": 1794893302.9520907,
+    "started_at": "2026-11-17T13:28:25.095764+08:00",
+    "started_unix": 1794893305.0957646,
+    "deadline_unix": 1795062940.7236104
+  },
   "accounting": "conservative_session_wall_time_including_cpu_and_checkpoint_IO",
   "storage": {
-    "asset_bytes": 56985002,
-    "free_bytes": 92982206464,
+    "asset_bytes": 1798906254,
+    "free_bytes": 91224391680,
     "cap_bytes": 21474836480
   }
 }

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import shutil
 import subprocess
@@ -34,6 +35,91 @@ def read_csv(path):
         return []
     with Path(path).open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def read_durable_jsonl(path):
+    """Read only newline-terminated saved records; a live final fragment is not evidence."""
+    path = Path(path)
+    if not path.exists():
+        return [], {"exists": False, "complete_rows": 0, "ignored_trailing_bytes": 0}
+    raw = path.read_bytes()
+    boundary = raw.rfind(b"\n") + 1
+    complete = raw[:boundary]
+    rows = [json.loads(line) for line in complete.decode("utf-8-sig").splitlines() if line.strip()]
+    return rows, {"exists": True, "complete_rows": len(rows), "ignored_trailing_bytes": len(raw) - boundary,
+                  "complete_bytes_sha256": hashlib.sha256(complete).hexdigest()}
+
+
+def training_progress(state, report_dir):
+    """Keep selected weights, completed epochs, and durable update logs distinct."""
+    curve, curve_evidence = read_durable_jsonl(report_dir / "learning_curve.jsonl")
+    updates, update_evidence = read_durable_jsonl(report_dir / "train_log.jsonl")
+    attempts = state.get("attempts", [])
+    epochs = [row["epoch"] for row in curve if isinstance(row.get("epoch"), int)]
+    epoch_steps = [row["step"] for row in curve if isinstance(row.get("step"), int)]
+    # Count actual saved completion rows, including any repeated schedule steps
+    # after recovery. Never infer updates from an in-flight reservation.
+    logged_updates = len(updates) if update_evidence["exists"] else state.get("confirmed_optimizer_steps_including_replay")
+    tokens = sum(row["tokens"] for row in updates) if updates and all("tokens" in row for row in updates) else state.get("confirmed_tokens_including_replay")
+    if tokens is None and attempts and all("tokens_this_invocation" in a for a in attempts):
+        tokens = sum(a["tokens_this_invocation"] for a in attempts)
+    return {"selected_best_epoch": state.get("selected_epoch"), "selected_best_step": state.get("selected_step"),
+            "completed_training_epochs": max(epochs) if epochs else (0 if curve_evidence["exists"] else None),
+            "completed_training_epochs_scope": "highest fully logged logical schedule epoch; repeated recovery epochs are not counted twice",
+            "logged_completed_epoch_passes_including_replay": len(curve) if curve_evidence["exists"] else None,
+            "completed_epoch_schedule_step": max(epoch_steps) if epoch_steps else None,
+            "completed_epoch_schedule_step_role": "latest logged epoch-boundary checkpoint position; check retained last separately for current resumability because completed runs remove last",
+            "logged_completed_optimizer_updates_including_replay": logged_updates,
+            "logged_completed_optimizer_updates_scope": "newline-terminated saved optimizer completion log rows, including recovery replay; not checkpoint recovery position",
+            "logged_completed_optimizer_updates_source": "train_log.jsonl" if update_evidence["exists"] else "manifest.confirmed_optimizer_steps_including_replay",
+            "tokens": tokens,
+            "tokens_scope": "saved completed update tokens including recovery replay, not corpus unique token count",
+            "early_stopping_stale_epochs": state.get("early_stopping_stale_epochs"),
+            "progress_evidence": {"learning_curve": curve_evidence, "train_log": update_evidence,
+                                  "manifest_optimizer_steps": state.get("optimizer_steps"),
+                                  "manifest_confirmed_steps_including_replay": state.get("confirmed_optimizer_steps_including_replay")}}
+
+
+def stage_seconds(ledger, run_id=None, observed_unix=None):
+    """Break down conservative ledger time; active estimates remain separate."""
+    observed_unix = time.time() if observed_unix is None else observed_unix
+    result = {}
+    for session in ledger.get("sessions", []):
+        if run_id is not None and session.get("run_id") != run_id:
+            continue
+        row = result.setdefault(session["stage"], {"closed_session_seconds": 0., "active_seconds_estimate": 0., "closed_session_count": 0})
+        row["closed_session_seconds"] += float(session["seconds"])
+        row["closed_session_count"] += 1
+    active = ledger.get("active")
+    if active and (run_id is None or active.get("run_id") == run_id):
+        row = result.setdefault(active["stage"], {"closed_session_seconds": 0., "active_seconds_estimate": 0., "closed_session_count": 0})
+        row["active_seconds_estimate"] = max(0., min(observed_unix, active["deadline_unix"]) - active["started_unix"])
+    for row in result.values():
+        row["total_seconds_including_active_estimate"] = row["closed_session_seconds"] + row["active_seconds_estimate"]
+    return result
+
+
+def attempt_phase(*, complete, diagnosed, evaluated, all_best_retained, own_running,
+                  protected_running, active, charged_seconds, records, smoked, attempt_stop):
+    if complete == diagnosed == evaluated == 8 and all_best_retained:
+        return "completed", "archive"
+    if complete == 8 and not all_best_retained:
+        return "partial", "best_asset_missing_or_changed"
+    if own_running:
+        active_pid_observed = active and any(p["pid"] == active["pid"] for p in own_running)
+        stages = {"smoke": "real_data_smoke", "train": "source_only_training",
+                  "diagnose": "best_checkpoint_diagnostics", "evaluate-target": "locked_target_evaluation"}
+        return "running", stages.get(active.get("stage"), "active_issue3_process_observed") if active_pid_observed else "active_issue3_process_observed"
+    if attempt_stop or any(r["status"] == "budget_stopped" for r in records):
+        stage = "formal_training_stopped_for_finalization" if attempt_stop.get("reason_code") == "finalization_time_reserve" else "budget_stopped"
+        return "partial", stage
+    if charged_seconds >= GPU_SECONDS:
+        return "partial", "gpu_budget_reached"
+    if protected_running:
+        return "blocked", "waiting_for_resource"
+    if any(r["status"] in {"failed", "failed_exhausted"} for r in records):
+        return "partial", "recorded_failure"
+    return "partial", "prepared_cpu" if not smoked else "awaiting_next_authorized_stage"
 
 
 def best_asset(state, roots):
@@ -68,12 +154,14 @@ def summarize():
     own_running = [p for p in processes if "cirm_attempts.runner" in p["command"]]
     protected_running = [p for p in processes if p not in own_running]
     ledger = optional(reports / "resource_ledger.json", {"gpu_seconds_used": 0, "sessions": [], "active": None})
+    ledger_observed_unix = time.time()
     closed_seconds = float(ledger.get("gpu_seconds_used", 0))
     active = ledger.get("active")
-    active_seconds = (max(0, min(time.time(), active["deadline_unix"]) - active["started_unix"]) if active else 0)
+    active_seconds = (max(0, min(ledger_observed_unix, active["deadline_unix"]) - active["started_unix"]) if active else 0)
     session_observations = ledger.get("sessions", []) + ([active] if active else [])
     mechanism_sessions = [s for s in session_observations if s.get("stage") == "diagnose"]
     release = optional(reports / "resource_release.json", {})
+    attempt_stop = optional(reports / "attempt_stop.json", {})
     # This is a conservative read-only estimate; only the runner owns the ledger.
     charged_seconds = closed_seconds + active_seconds
     records, probes, experts, expert_pairs, assets, stages = [], {}, [], [], [], []
@@ -94,23 +182,30 @@ def summarize():
             raise RuntimeError("Saved probes do not match run/best identity")
         assets.append({"run_id": job["id"], "variant_id": cfg["variant_id"], "best": checkpoint,
                        "last": state.get("last", {"status": "not_created"}),
-                       "manifest_checkpoint_status": state.get("checkpoint_status")})
+                       "manifest_checkpoint_status": state.get("checkpoint_status"),
+                       "manifest_checkpoint_status_role": "legacy preparation-time field retained verbatim; not current asset availability",
+                       "current_checkpoint_status_basis": "best.path existence and SHA-256 rehash above; no checkpoint payload loaded"})
         attempts = state.get("attempts", [])
         run_sessions = [s for s in ledger.get("sessions", []) if s.get("run_id") == job["id"]]
+        progress = training_progress(state, rd)
+        run_stage_seconds = stage_seconds(ledger, job["id"], observed_unix=ledger_observed_unix)
         run_status = state.get("status", "unknown")
         reason = state.get("error")
         if run_status == "not_run":
-            reason = "waiting_for_resource" if protected_running else "formal stages not yet executed"
+            reason = ("attempt stopped: " + str(attempt_stop.get("reason_code", "recorded_stop"))) if attempt_stop else ("waiting_for_resource" if protected_running else "formal stages not yet executed")
         record = {"run_id": job["id"], "variant_id": cfg["variant_id"], "dataset": cfg["dataset"],
                   "target_domain": cfg["target_domain"], "status": run_status, "reason": reason,
                   "execution_code_ref": state.get("identity", {}).get("execution_code_ref"),
                   "checkpoint_sha256": checkpoint.get("sha256") if checkpoint.get("retained_local") else None,
                   "epoch": state.get("selected_epoch"), "optimizer_steps": state.get("optimizer_steps"),
+                  "epoch_role": "compatibility alias of selected_best_epoch, not completed_training_epochs",
                   "retry_id": state.get("retry_count", 0) if attempts else None,
-                  "tokens": state.get("confirmed_tokens_including_replay",
-                                      sum(a.get("tokens_this_invocation", 0) for a in attempts) if attempts else None),
+                  **progress,
                   "gpu_seconds": sum(s.get("seconds", 0) for s in run_sessions) if run_sessions else None,
-                  "peak_allocated_gib": max((a.get("peak_allocated_gib", 0) for a in attempts), default=None),
+                  "gpu_seconds_scope": "all closed run sessions: smoke + train + diagnose + evaluate-target, including CPU/IO within sessions; not pure training time",
+                  "budget_seconds_by_stage": run_stage_seconds,
+                  "all_stage_budget_seconds_including_active_estimate": sum(s["total_seconds_including_active_estimate"] for s in run_stage_seconds.values()),
+                  "peak_allocated_gib": max((a["peak_allocated_gib"] for a in attempts if a.get("peak_allocated_gib") is not None), default=None),
                   "source_metrics": state.get("source_metrics", {}), "target_metrics": target.get("target_metrics", {}),
                   "manifest_path": str((rd / "run_manifest.json").relative_to(CODE)).replace("\\", "/")}
         records.append(record)
@@ -122,8 +217,21 @@ def summarize():
                        "smoke_optimizer_steps_reserved": smoke.get("optimizer_steps_reserved", 0),
                        "formal_invocations": len(attempts), "formal_retry_count": max(0, len(attempts) - 1),
                        "diagnostics_complete": bool(diag), "target_evaluated": bool(target),
-                       "best_status": checkpoint["status"]})
+                       "best_status": checkpoint["status"],
+                       "selected_best_epoch": progress["selected_best_epoch"],
+                       "completed_training_epochs": progress["completed_training_epochs"],
+                       "logged_completed_optimizer_updates_including_replay": progress["logged_completed_optimizer_updates_including_replay"],
+                       "budget_seconds_by_stage": run_stage_seconds})
     analysis = write_analysis(records, probes, reports)
+    # Add reporting detail without changing the frozen analysis/runtime module.
+    paired = read_csv(reports / "paired_results.csv")
+    extras = ("selected_best_epoch", "selected_best_step", "completed_training_epochs", "completed_training_epochs_scope",
+              "logged_completed_epoch_passes_including_replay", "completed_epoch_schedule_step",
+              "completed_epoch_schedule_step_role", "logged_completed_optimizer_updates_including_replay",
+              "logged_completed_optimizer_updates_scope", "tokens_scope", "early_stopping_stale_epochs",
+              "gpu_seconds_scope", "budget_seconds_by_stage", "all_stage_budget_seconds_including_active_estimate")
+    by_id = {r["run_id"]: r for r in records}
+    write_csv(reports / "paired_results.csv", [{**r, **{k: by_id[r["run_id"]][k] for k in extras}} for r in paired])
     if experts:
         write_csv(reports / "expert_diagnostics.csv", experts)
     if expert_pairs:
@@ -138,24 +246,10 @@ def summarize():
     evaluated = sum(s["target_evaluated"] for s in stages)
     smoked = sum(s["smoke_passed"] for s in stages)
     all_best_retained = all(a["best"].get("retained_local", False) for a in assets)
-    if complete == diagnosed == evaluated == 8 and all_best_retained:
-        status, stage = "completed", "archive"
-    elif complete == 8 and not all_best_retained:
-        status, stage = "partial", "best_asset_missing_or_changed"
-    elif own_running:
-        active_pid_observed = active and any(p["pid"] == active["pid"] for p in own_running)
-        stages_by_command = {"smoke": "real_data_smoke", "train": "source_only_training",
-                             "diagnose": "best_checkpoint_diagnostics", "evaluate-target": "locked_target_evaluation"}
-        status = "running"
-        stage = stages_by_command.get(active.get("stage"), "active_issue3_process_observed") if active_pid_observed else "active_issue3_process_observed"
-    elif protected_running:
-        status, stage = "blocked", "waiting_for_resource"
-    elif charged_seconds >= GPU_SECONDS:
-        status, stage = "partial", "gpu_budget_reached"
-    elif any(r["status"] in {"failed", "failed_exhausted"} for r in records):
-        status, stage = "partial", "recorded_failure"
-    else:
-        status, stage = "partial", "prepared_cpu" if not smoked else "awaiting_next_authorized_stage"
+    status, stage = attempt_phase(complete=complete, diagnosed=diagnosed, evaluated=evaluated,
+                                 all_best_retained=all_best_retained, own_running=own_running,
+                                 protected_running=protected_running, active=active, charged_seconds=charged_seconds,
+                                 records=records, smoked=smoked, attempt_stop=attempt_stop)
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=CODE, text=True).strip()
     dirty = subprocess.check_output(["git", "status", "--porcelain", "--", "cirm_attempts", "CIRM-FND/variants",
                                      "scripts/report_issue3.py"], cwd=CODE, text=True)
@@ -164,14 +258,19 @@ def summarize():
     checks = {name: optional(reports / name, {}) for name in ("implementation_checks.json", "gradient_checks.json", "diagnostic_checks.json")}
     actual_refs = sorted({r["execution_code_ref"] for r in records if r.get("execution_code_ref")})
     summary = (f"固定四种方法；真实 smoke {smoked}/8，正式训练 {complete}/8，最佳权重诊断 {diagnosed}/8，目标评价 {evaluated}/8。"
-               + ("已有受保护队列仍有进程，本轮等待资源，未抢占。" if protected_running else ""))
+               + ("已有受保护队列仍有进程，本轮等待资源，未抢占。" if stage == "waiting_for_resource" else "")
+               + ("本轮正式训练已按预算停止，停止原因见 attempt_stop 与各运行记录。" if attempt_stop else ""))
     result = {"attempt_id": "issue-3", "task_revision": plan["task_revision"], "status": status,
               "current_stage": stage, "updated_at": now(), "summary": summary,
               "formal_completed": complete, "formal_planned": 8, "smoke_completed": smoked,
               "diagnostics_completed": diagnosed, "target_evaluated": evaluated,
               "gpu_seconds_used": charged_seconds, "gpu_seconds_closed_sessions": closed_seconds,
               "gpu_active_session_readonly_estimate": active_seconds, "gpu_seconds_cap": GPU_SECONDS,
-              "gpu_accounting_note": "saved conservative ledger; active elapsed is read-only estimate, no reconciliation",
+              "gpu_seconds_scope": "attempt-wide smoke + train + diagnose + evaluate-target sessions; includes CPU fitting and checkpoint IO inside those sessions",
+              "budget_seconds_by_stage": stage_seconds(ledger, observed_unix=ledger_observed_unix),
+              "ledger_observed_unix": ledger_observed_unix,
+              "gpu_accounting_note": "saved conservative ledger plus active read-only elapsed estimate; no reconciliation; not isolated training/kernel time",
+              "attempt_stop_record": attempt_stop or None,
               "process_observed_at": observed_at, "protected_processes": protected_running,
               "same_task_processes": own_running,
               "report_gpu_queries_used": False,

@@ -1,0 +1,989 @@
+{
+  "attempt_id": "issue-3",
+  "recorded_at": "2026-11-17T13:28:38.207207+08:00",
+  "audit_kind": "read_only_cpu_saved_source_results",
+  "audited_completed_count": 4,
+  "not_completed_count": 4,
+  "not_selected_completed_count": 0,
+  "all_eight_completed_and_audited": false,
+  "audited_checks_passed": true,
+  "scope": {
+    "target_data_or_results_read": false,
+    "weights_deserialized": false,
+    "cuda_called": false,
+    "runtime_or_manifests_modified": false,
+    "torch_imported": false,
+    "output_is_the_only_write": "reports/issue-3/source_result_audit.json"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "cpu_thread_limit": 2
+  },
+  "metric_atol": 1e-12,
+  "probability_atol": 2e-07,
+  "script_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\scripts\\audit_issue3_completed_sources.py",
+  "script_sha256": "d1f4a2fb4373d5afe5e2b69e933bba31a45e71efda62ab87e46231377fe511f4",
+  "command": [
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+    "scripts/audit_issue3_completed_sources.py"
+  ],
+  "plan_sha256": "d3259083b5c74d0a42f826ca8f635c64fe4b86b0bcd0db40e9fe49fa340a1f16",
+  "runs": [
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "variant_id": "cirm_mask_uncond_v1",
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+            "source_train.jsonl": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+            "source_val.ids": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+            "source_val.jsonl": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+            "source_domain_mapping.json": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+            "manifest.json": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 6372,
+          "source_val_n": 1592
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "education",
+            "entertainment",
+            "finance",
+            "health",
+            "military",
+            "politics",
+            "science",
+            "society"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.578865062780494e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 3,
+          "recomputed_step": 600,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 200,
+          "final_epoch": 8,
+          "selected_epoch": 3,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "curve_stale_epochs": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 1592,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 1600,
+          "schedule_final_step": 1600,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 1600,
+              "reported_updates": 1600,
+              "steps_contiguous": true,
+              "reported_tokens": 6274827,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 4
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 6274827
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_A_s2021_r01\\best.pt",
+          "sha256": "c7b4ff9cab2e1212910fca42c00f6a642fa22973486fe0df964282dbdd150cab",
+          "bytes": 429665577,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_A_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_A_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 1592,
+        "accuracy": 0.914572864321608,
+        "macro_f1": 0.9135875196163419,
+        "domain_macro_f1": 0.9014255725163232,
+        "per_domain_macro_f1": {
+          "education": 0.9573696145124717,
+          "entertainment": 0.892077922077922,
+          "finance": 0.8795066413662238,
+          "health": 0.9319073083778966,
+          "military": 0.9143239625167336,
+          "politics": 0.8568739770867431,
+          "science": 0.8545258620689655,
+          "society": 0.9248192921236291
+        },
+        "precision": [
+          0.9134831460674158,
+          0.915954415954416
+        ],
+        "recall": [
+          0.9323394495412844,
+          0.8930555555555556
+        ],
+        "f1": [
+          0.9228149829738933,
+          0.9043600562587905
+        ],
+        "bce": 0.37016548417601514,
+        "auroc": 0.9697534403669724,
+        "true_news_false_positive_rate": 0.0676605504587156,
+        "fake_news_recall": 0.8930555555555556,
+        "predicted_fake_fraction": 0.44095477386934673,
+        "real_false_positive_rate": 0.0676605504587156,
+        "fake_recall": 0.8930555555555556,
+        "predicted_fake_ratio": 0.44095477386934673
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "c6af918d0804ffc5278ce369e2f5eb5ffd16e2a55117f318fb77f207909ad395",
+        "predictions_source_val.jsonl": "eece6f9cbb425173336694eb5788070e482e951367d822bbef0bdd44dc3e88a6",
+        "metrics_source_val.json": "4347c8abfe2333314116ea837a13195bfeff1dc391505bcaa42b1e7cdcbe81ed",
+        "learning_curve.jsonl": "07549e3d9e6e89fa096e730bc83ac3a17ac4d52d2ee43c0b91e815ebf420cd2f",
+        "train_log.jsonl": "32e5c837a38e0cbcde5292bb9d54879dbde280ce9ac79050e39ac902ec87958e"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_B_s2021_r01",
+      "variant_id": "cirm_dual_uncond_v1",
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+            "source_train.jsonl": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+            "source_val.ids": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+            "source_val.jsonl": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+            "source_domain_mapping.json": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+            "manifest.json": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 6372,
+          "source_val_n": 1592
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "education",
+            "entertainment",
+            "finance",
+            "health",
+            "military",
+            "politics",
+            "science",
+            "society"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.341257995425622e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 6,
+          "recomputed_step": 1200,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 200,
+          "final_epoch": 11,
+          "selected_epoch": 6,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "curve_stale_epochs": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 1592,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 2200,
+          "schedule_final_step": 2200,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 2200,
+              "reported_updates": 2200,
+              "steps_contiguous": true,
+              "reported_tokens": 8633636,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 4
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 8633636
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_B_s2021_r01\\best.pt",
+          "sha256": "d213b7ea4f3ec2da8cd52b40c2f88f75d1fdfa1a4bfdf7fb52e66f145ac58c7e",
+          "bytes": 433995945,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_B_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_B_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 1592,
+        "accuracy": 0.9227386934673367,
+        "macro_f1": 0.9224387571727395,
+        "domain_macro_f1": 0.9181643791529548,
+        "per_domain_macro_f1": {
+          "education": 0.9254559873116575,
+          "entertainment": 0.8713153201756357,
+          "finance": 0.8855855855855856,
+          "health": 0.9528330360817671,
+          "military": 0.9307359307359306,
+          "politics": 0.9132860678776692,
+          "science": 0.9298701298701298,
+          "society": 0.9362329755852633
+        },
+        "precision": [
+          0.9572649572649573,
+          0.8861578266494179
+        ],
+        "recall": [
+          0.8990825688073395,
+          0.9513888888888888
+        ],
+        "f1": [
+          0.9272619751626257,
+          0.9176155391828533
+        ],
+        "bce": 0.6672369632055457,
+        "auroc": 0.9752978465851173,
+        "true_news_false_positive_rate": 0.10091743119266056,
+        "fake_news_recall": 0.9513888888888888,
+        "predicted_fake_fraction": 0.48555276381909546,
+        "real_false_positive_rate": 0.10091743119266056,
+        "fake_recall": 0.9513888888888888,
+        "predicted_fake_ratio": 0.48555276381909546
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "c11a0c5fc59c650d5499493ec7cf1ab335703b0ab51a2cad32291a2ab805c5f9",
+        "predictions_source_val.jsonl": "18a5af2edd20c8d4e69fac4d2d6d45516847bc8bbcdb8d096f363cbb380fa7b8",
+        "metrics_source_val.json": "38da0b70200df0e105584403fa609595b6823410c22d734f252917cb600a9d9c",
+        "learning_curve.jsonl": "c84af5307b5be8c275fd95e7a21130d8af358a45f2e21c516995742333a66ec5",
+        "train_log.jsonl": "7b95280c4fea6a627f5da32b9742233de1a2760e67ac561015c2afa49c67c8ec"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+            "source_train.jsonl": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+            "source_val.ids": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+            "source_val.jsonl": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+            "source_domain_mapping.json": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+            "manifest.json": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 6372,
+          "source_val_n": 1592
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "education",
+            "entertainment",
+            "finance",
+            "health",
+            "military",
+            "politics",
+            "science",
+            "society"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.816216034990276e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 10,
+          "recomputed_step": 2000,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 200,
+          "final_epoch": 15,
+          "selected_epoch": 10,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "curve_stale_epochs": [
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            2,
+            3,
+            4,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 1592,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 3000,
+          "schedule_final_step": 3000,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 3000,
+              "reported_updates": 3000,
+              "steps_contiguous": true,
+              "reported_tokens": 11761015,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 4
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 11761015
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_C_s2021_r01\\best.pt",
+          "sha256": "56de6aa0aede18a4940ff5a66cc4b0b393e7930d19fad5787b2c5691db9514d4",
+          "bytes": 429665577,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_C_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_C_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 1592,
+        "accuracy": 0.9277638190954773,
+        "macro_f1": 0.9271080554994838,
+        "domain_macro_f1": 0.9144659876077557,
+        "per_domain_macro_f1": {
+          "education": 0.9042444821731749,
+          "entertainment": 0.9000360880548539,
+          "finance": 0.9112577639751553,
+          "health": 0.9266995614035087,
+          "military": 0.9321314952279958,
+          "politics": 0.925628268911851,
+          "science": 0.8769819573537452,
+          "society": 0.9387482837617609
+        },
+        "precision": [
+          0.9345579793340988,
+          0.9195561719833565
+        ],
+        "recall": [
+          0.9334862385321101,
+          0.9208333333333333
+        ],
+        "f1": [
+          0.934021801491681,
+          0.9201943095072866
+        ],
+        "bce": 0.439358015714414,
+        "auroc": 0.9637296126401631,
+        "true_news_false_positive_rate": 0.06651376146788991,
+        "fake_news_recall": 0.9208333333333333,
+        "predicted_fake_fraction": 0.4528894472361809,
+        "real_false_positive_rate": 0.06651376146788991,
+        "fake_recall": 0.9208333333333333,
+        "predicted_fake_ratio": 0.4528894472361809
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "22f1b1a9dcd6ce30a0afd94a742c143af2ec7f0016270bf12e69c0b6c52e7bdf",
+        "predictions_source_val.jsonl": "a0684cd155b76a884d9d6445bd5d0daac1d368bb206ad2ae45f223fb5f56cc13",
+        "metrics_source_val.json": "c79996172c868f8705b34f8505a708eef8aecf9ef79f3400d89a330b6102bbdb",
+        "learning_curve.jsonl": "d2682e1a7feb05fc5bdf05742a00c4c7cf42ab879f1df625645296dd37327834",
+        "train_log.jsonl": "16a81ef3d82cd792c0288b6d89432c1f520a4f0ad824626201ac393a4b1debd9"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "variant_id": "cirm_dual_cond_v1",
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+            "source_train.jsonl": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+            "source_val.ids": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+            "source_val.jsonl": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+            "source_domain_mapping.json": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+            "manifest.json": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 6372,
+          "source_val_n": 1592
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "education",
+            "entertainment",
+            "finance",
+            "health",
+            "military",
+            "politics",
+            "science",
+            "society"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.120998029603754e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 8,
+          "recomputed_step": 1600,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 200,
+          "final_epoch": 13,
+          "selected_epoch": 8,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "curve_stale_epochs": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 1592,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 2600,
+          "schedule_final_step": 2600,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 2600,
+              "reported_updates": 2600,
+              "steps_contiguous": true,
+              "reported_tokens": 10192502,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 4
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 10192502
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\best.pt",
+          "sha256": "6728a3570b61b6f064f780f93d95bf99ed4270c33571087dc59fef2698a2fab3",
+          "bytes": 433995945,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 1592,
+        "accuracy": 0.925251256281407,
+        "macro_f1": 0.9244593573494904,
+        "domain_macro_f1": 0.907222612938537,
+        "per_domain_macro_f1": {
+          "education": 0.8928408572731419,
+          "entertainment": 0.8953136810279667,
+          "finance": 0.9142488332836858,
+          "health": 0.9424083769633508,
+          "military": 0.9143239625167336,
+          "politics": 0.90746591286997,
+          "science": 0.8545258620689655,
+          "society": 0.9366534175044814
+        },
+        "precision": [
+          0.9263873159682899,
+          0.923836389280677
+        ],
+        "recall": [
+          0.9380733944954128,
+          0.9097222222222222
+        ],
+        "f1": [
+          0.9321937321937321,
+          0.9167249825052485
+        ],
+        "bce": 0.5531365189085219,
+        "auroc": 0.9747770132517839,
+        "true_news_false_positive_rate": 0.06192660550458716,
+        "fake_news_recall": 0.9097222222222222,
+        "predicted_fake_fraction": 0.4453517587939699,
+        "real_false_positive_rate": 0.06192660550458716,
+        "fake_recall": 0.9097222222222222,
+        "predicted_fake_ratio": 0.4453517587939699
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "c01426b3f4cc50b1406a35b20317ca8c2b9d180b66651e1d548b1f1c50c4e306",
+        "predictions_source_val.jsonl": "0a541d1ed42d5534d6c6ec314893762d87ad25ec89088b56826fb87cb8819bad",
+        "metrics_source_val.json": "a0d1827603d765a65ff2dbd55cc8108df69b8ff064912d32e1660c5b62f0b12c",
+        "learning_curve.jsonl": "e56cd91e3456b90c49b830761a17e86000077f197be4290dbc422de82d71d05f",
+        "train_log.jsonl": "b705d870c44d03aa8bc5ca087b5df4c2008b96a85127ea65ff4ebb0332874123"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "variant_id": "cirm_mask_uncond_v1",
+      "training_status": "running",
+      "audit_status": "not_completed",
+      "passed": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_B_s2021_r01",
+      "variant_id": "cirm_dual_uncond_v1",
+      "training_status": "not_run",
+      "audit_status": "not_completed",
+      "passed": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "training_status": "not_run",
+      "audit_status": "not_completed",
+      "passed": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "variant_id": "cirm_dual_cond_v1",
+      "training_status": "not_run",
+      "audit_status": "not_completed",
+      "passed": null
+    }
+  ]
+}

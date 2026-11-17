@@ -1,0 +1,319 @@
+{
+  "status": "passed",
+  "observed_at": "2026-11-17T12:53:20.995496+08:00",
+  "scope": "reporter-only compilation and read-only saved metadata/helper checks; summarize() not called",
+  "script": "scripts/report_issue3.py",
+  "script_sha256": "229d6d5c2ecc4a41775bc49d324b5ff1f7746b03f5b574e3db10d40bcb57c494",
+  "commands": [
+    "python -m py_compile scripts/report_issue3.py",
+    "Python importlib load reporter; call training_progress,stage_seconds,attempt_phase against saved metadata and in-memory stop branches"
+  ],
+  "checks": [
+    {
+      "check": "selected best versus fully logged epochs and replay completion counts",
+      "status": "passed",
+      "source": "actual saved per-run manifests/learning_curve/train_log; no checkpoint payload loaded",
+      "field_names": [
+        "selected_best_epoch",
+        "completed_training_epochs",
+        "completed_epoch_schedule_step",
+        "logged_completed_optimizer_updates_including_replay",
+        "logged_completed_epoch_passes_including_replay"
+      ]
+    },
+    {
+      "check": "stage time arithmetic and separation of active estimates",
+      "status": "passed",
+      "closed_seconds": 705.2982749938965,
+      "stages": {
+        "smoke": {
+          "closed_session_seconds": 189.42766690254211,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 8,
+          "total_seconds_including_active_estimate": 189.42766690254211
+        },
+        "train": {
+          "closed_session_seconds": 515.8706080913544,
+          "active_seconds_estimate": 363.99172735214233,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 879.8623354434967
+        }
+      },
+      "one_observation_instant_for_all_active_estimates": true
+    },
+    {
+      "check": "stopped budgets do not become awaiting; active finalization stage stays explicit",
+      "status": "passed",
+      "scope": "in-memory status branches only; no fake stop written"
+    },
+    {
+      "check": "frozen runtime sources unchanged",
+      "status": "passed",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "source_files": 33
+    }
+  ],
+  "progress_observations": [
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "manifest_status": "completed",
+      "selected_best_epoch": 3,
+      "selected_best_step": 600,
+      "completed_training_epochs": 8,
+      "completed_training_epochs_scope": "highest fully logged logical schedule epoch; repeated recovery epochs are not counted twice",
+      "logged_completed_epoch_passes_including_replay": 8,
+      "completed_epoch_schedule_step": 1600,
+      "completed_epoch_schedule_step_role": "latest logged epoch-boundary checkpoint position; check retained last separately for current resumability because completed runs remove last",
+      "logged_completed_optimizer_updates_including_replay": 1600,
+      "logged_completed_optimizer_updates_scope": "newline-terminated saved optimizer completion log rows, including recovery replay; not checkpoint recovery position",
+      "logged_completed_optimizer_updates_source": "train_log.jsonl",
+      "tokens": 6274827,
+      "tokens_scope": "saved completed update tokens including recovery replay, not corpus unique token count",
+      "early_stopping_stale_epochs": 5,
+      "progress_evidence": {
+        "learning_curve": {
+          "exists": true,
+          "complete_rows": 8,
+          "ignored_trailing_bytes": 0,
+          "complete_bytes_sha256": "07549e3d9e6e89fa096e730bc83ac3a17ac4d52d2ee43c0b91e815ebf420cd2f"
+        },
+        "train_log": {
+          "exists": true,
+          "complete_rows": 1600,
+          "ignored_trailing_bytes": 0,
+          "complete_bytes_sha256": "32e5c837a38e0cbcde5292bb9d54879dbde280ce9ac79050e39ac902ec87958e"
+        },
+        "manifest_optimizer_steps": 1600,
+        "manifest_confirmed_steps_including_replay": 1600
+      }
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_B_s2021_r01",
+      "manifest_status": "running",
+      "selected_best_epoch": null,
+      "selected_best_step": null,
+      "completed_training_epochs": 5,
+      "completed_training_epochs_scope": "highest fully logged logical schedule epoch; repeated recovery epochs are not counted twice",
+      "logged_completed_epoch_passes_including_replay": 5,
+      "completed_epoch_schedule_step": 1000,
+      "completed_epoch_schedule_step_role": "latest logged epoch-boundary checkpoint position; check retained last separately for current resumability because completed runs remove last",
+      "logged_completed_optimizer_updates_including_replay": 1150,
+      "logged_completed_optimizer_updates_scope": "newline-terminated saved optimizer completion log rows, including recovery replay; not checkpoint recovery position",
+      "logged_completed_optimizer_updates_source": "train_log.jsonl",
+      "tokens": 4508893,
+      "tokens_scope": "saved completed update tokens including recovery replay, not corpus unique token count",
+      "early_stopping_stale_epochs": null,
+      "progress_evidence": {
+        "learning_curve": {
+          "exists": true,
+          "complete_rows": 5,
+          "ignored_trailing_bytes": 0,
+          "complete_bytes_sha256": "94763c002cbf2fef07951a08fbbf29d30e608e795fe50b6355e1f7c51079519a"
+        },
+        "train_log": {
+          "exists": true,
+          "complete_rows": 1150,
+          "ignored_trailing_bytes": 0,
+          "complete_bytes_sha256": "dbf7be0778f51bb9b8dcbabe9da0a3ce64924be0563f7f649bd4973a2c650ea4"
+        },
+        "manifest_optimizer_steps": null,
+        "manifest_confirmed_steps_including_replay": null
+      }
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "manifest_status": "not_run",
+      "selected_best_epoch": null,
+      "selected_best_step": null,
+      "completed_training_epochs": null,
+      "completed_training_epochs_scope": "highest fully logged logical schedule epoch; repeated recovery epochs are not counted twice",
+      "logged_completed_epoch_passes_including_replay": null,
+      "completed_epoch_schedule_step": null,
+      "completed_epoch_schedule_step_role": "latest logged epoch-boundary checkpoint position; check retained last separately for current resumability because completed runs remove last",
+      "logged_completed_optimizer_updates_including_replay": null,
+      "logged_completed_optimizer_updates_scope": "newline-terminated saved optimizer completion log rows, including recovery replay; not checkpoint recovery position",
+      "logged_completed_optimizer_updates_source": "manifest.confirmed_optimizer_steps_including_replay",
+      "tokens": null,
+      "tokens_scope": "saved completed update tokens including recovery replay, not corpus unique token count",
+      "early_stopping_stale_epochs": null,
+      "progress_evidence": {
+        "learning_curve": {
+          "exists": false,
+          "complete_rows": 0,
+          "ignored_trailing_bytes": 0
+        },
+        "train_log": {
+          "exists": false,
+          "complete_rows": 0,
+          "ignored_trailing_bytes": 0
+        },
+        "manifest_optimizer_steps": null,
+        "manifest_confirmed_steps_including_replay": null
+      }
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "manifest_status": "not_run",
+      "selected_best_epoch": null,
+      "selected_best_step": null,
+      "completed_training_epochs": null,
+      "completed_training_epochs_scope": "highest fully logged logical schedule epoch; repeated recovery epochs are not counted twice",
+      "logged_completed_epoch_passes_including_replay": null,
+      "completed_epoch_schedule_step": null,
+      "completed_epoch_schedule_step_role": "latest logged epoch-boundary checkpoint position; check retained last separately for current resumability because completed runs remove last",
+      "logged_completed_optimizer_updates_including_replay": null,
+      "logged_completed_optimizer_updates_scope": "newline-terminated saved optimizer completion log rows, including recovery replay; not checkpoint recovery position",
+      "logged_completed_optimizer_updates_source": "manifest.confirmed_optimizer_steps_including_replay",
+      "tokens": null,
+      "tokens_scope": "saved completed update tokens including recovery replay, not corpus unique token count",
+      "early_stopping_stale_epochs": null,
+      "progress_evidence": {
+        "learning_curve": {
+          "exists": false,
+          "complete_rows": 0,
+          "ignored_trailing_bytes": 0
+        },
+        "train_log": {
+          "exists": false,
+          "complete_rows": 0,
+          "ignored_trailing_bytes": 0
+        },
+        "manifest_optimizer_steps": null,
+        "manifest_confirmed_steps_including_replay": null
+      }
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "manifest_status": "not_run",
+      "selected_best_epoch": null,
+      "selected_best_step": null,
+      "completed_training_epochs": null,
+      "completed_training_epochs_scope": "highest fully logged logical schedule epoch; repeated recovery epochs are not counted twice",
+      "logged_completed_epoch_passes_including_replay": null,
+      "completed_epoch_schedule_step": null,
+      "completed_epoch_schedule_step_role": "latest logged epoch-boundary checkpoint position; check retained last separately for current resumability because completed runs remove last",
+      "logged_completed_optimizer_updates_including_replay": null,
+      "logged_completed_optimizer_updates_scope": "newline-terminated saved optimizer completion log rows, including recovery replay; not checkpoint recovery position",
+      "logged_completed_optimizer_updates_source": "manifest.confirmed_optimizer_steps_including_replay",
+      "tokens": null,
+      "tokens_scope": "saved completed update tokens including recovery replay, not corpus unique token count",
+      "early_stopping_stale_epochs": null,
+      "progress_evidence": {
+        "learning_curve": {
+          "exists": false,
+          "complete_rows": 0,
+          "ignored_trailing_bytes": 0
+        },
+        "train_log": {
+          "exists": false,
+          "complete_rows": 0,
+          "ignored_trailing_bytes": 0
+        },
+        "manifest_optimizer_steps": null,
+        "manifest_confirmed_steps_including_replay": null
+      }
+    },
+    {
+      "run_id": "issue-3_en3_covid_B_s2021_r01",
+      "manifest_status": "not_run",
+      "selected_best_epoch": null,
+      "selected_best_step": null,
+      "completed_training_epochs": null,
+      "completed_training_epochs_scope": "highest fully logged logical schedule epoch; repeated recovery epochs are not counted twice",
+      "logged_completed_epoch_passes_including_replay": null,
+      "completed_epoch_schedule_step": null,
+      "completed_epoch_schedule_step_role": "latest logged epoch-boundary checkpoint position; check retained last separately for current resumability because completed runs remove last",
+      "logged_completed_optimizer_updates_including_replay": null,
+      "logged_completed_optimizer_updates_scope": "newline-terminated saved optimizer completion log rows, including recovery replay; not checkpoint recovery position",
+      "logged_completed_optimizer_updates_source": "manifest.confirmed_optimizer_steps_including_replay",
+      "tokens": null,
+      "tokens_scope": "saved completed update tokens including recovery replay, not corpus unique token count",
+      "early_stopping_stale_epochs": null,
+      "progress_evidence": {
+        "learning_curve": {
+          "exists": false,
+          "complete_rows": 0,
+          "ignored_trailing_bytes": 0
+        },
+        "train_log": {
+          "exists": false,
+          "complete_rows": 0,
+          "ignored_trailing_bytes": 0
+        },
+        "manifest_optimizer_steps": null,
+        "manifest_confirmed_steps_including_replay": null
+      }
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "manifest_status": "not_run",
+      "selected_best_epoch": null,
+      "selected_best_step": null,
+      "completed_training_epochs": null,
+      "completed_training_epochs_scope": "highest fully logged logical schedule epoch; repeated recovery epochs are not counted twice",
+      "logged_completed_epoch_passes_including_replay": null,
+      "completed_epoch_schedule_step": null,
+      "completed_epoch_schedule_step_role": "latest logged epoch-boundary checkpoint position; check retained last separately for current resumability because completed runs remove last",
+      "logged_completed_optimizer_updates_including_replay": null,
+      "logged_completed_optimizer_updates_scope": "newline-terminated saved optimizer completion log rows, including recovery replay; not checkpoint recovery position",
+      "logged_completed_optimizer_updates_source": "manifest.confirmed_optimizer_steps_including_replay",
+      "tokens": null,
+      "tokens_scope": "saved completed update tokens including recovery replay, not corpus unique token count",
+      "early_stopping_stale_epochs": null,
+      "progress_evidence": {
+        "learning_curve": {
+          "exists": false,
+          "complete_rows": 0,
+          "ignored_trailing_bytes": 0
+        },
+        "train_log": {
+          "exists": false,
+          "complete_rows": 0,
+          "ignored_trailing_bytes": 0
+        },
+        "manifest_optimizer_steps": null,
+        "manifest_confirmed_steps_including_replay": null
+      }
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "manifest_status": "not_run",
+      "selected_best_epoch": null,
+      "selected_best_step": null,
+      "completed_training_epochs": null,
+      "completed_training_epochs_scope": "highest fully logged logical schedule epoch; repeated recovery epochs are not counted twice",
+      "logged_completed_epoch_passes_including_replay": null,
+      "completed_epoch_schedule_step": null,
+      "completed_epoch_schedule_step_role": "latest logged epoch-boundary checkpoint position; check retained last separately for current resumability because completed runs remove last",
+      "logged_completed_optimizer_updates_including_replay": null,
+      "logged_completed_optimizer_updates_scope": "newline-terminated saved optimizer completion log rows, including recovery replay; not checkpoint recovery position",
+      "logged_completed_optimizer_updates_source": "manifest.confirmed_optimizer_steps_including_replay",
+      "tokens": null,
+      "tokens_scope": "saved completed update tokens including recovery replay, not corpus unique token count",
+      "early_stopping_stale_epochs": null,
+      "progress_evidence": {
+        "learning_curve": {
+          "exists": false,
+          "complete_rows": 0,
+          "ignored_trailing_bytes": 0
+        },
+        "train_log": {
+          "exists": false,
+          "complete_rows": 0,
+          "ignored_trailing_bytes": 0
+        },
+        "manifest_optimizer_steps": null,
+        "manifest_confirmed_steps_including_replay": null
+      }
+    }
+  ],
+  "did_run_full_report": false,
+  "did_write_active_reports": false,
+  "did_load_checkpoint_payload": false,
+  "did_use_gpu": false,
+  "did_fit_probe": false,
+  "did_call_target_evaluation": false,
+  "old_diagnostic_checks_unchanged": true,
+  "note": "This is a new reporter validation record; it does not alter or extend old diagnostic/model test evidence.",
+  "helper_validation_invocations": 2
+}

@@ -1,0 +1,29 @@
+{
+  "attempt_id": "issue-3",
+  "observed_at": "2026-11-17T12:51:23.5150609+08:00",
+  "driver": {
+    "pid": 24608,
+    "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+    "script": "scripts/run_issue3_console.ps1",
+    "script_sha256": "f57eb8a7d1942833ab3a5543fe56ffff0ad32d14f71c027e64dd93586402eb7c",
+    "launch": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File D:/course_files/mentor_group/graduate_paper/cirm-issue-3/scripts/run_issue3_console.ps1",
+    "launch_time": "2026-11-17T12:38:35+08:00",
+    "lifecycle": "Active Codex exec session 94571; no independent service or offline survival guarantee is claimed.",
+    "log": "reports/issue-3/console/20261117_123835.log",
+    "events": "reports/issue-3/console/20261117_123835.jsonl"
+  },
+  "read_only_visible_log": {
+    "powershell_pid": 2768,
+    "terminal_pid": 35808,
+    "observed_window_title": "CIRM-FND Issue 3 - Live Training Log",
+    "script": "scripts/watch_issue3_console.ps1",
+    "purpose": "Tails the single workflow log only. Closing the viewer does not issue stop commands to training."
+  },
+  "earlier_launch": {
+    "powershell_pid": 30188,
+    "launch_time": "2026-11-17T12:36:43+08:00",
+    "observation": "No worker_start event, manifest attempt or Python training child was created by this launch before the working driver started. Cause not established; process was not terminated.",
+    "is_formal_training_attempt": false
+  },
+  "protection": "No old terminal, queue or training process was terminated or restarted by Codex. The user had stopped the prior jobs before resource_release.json was recorded."
+}
