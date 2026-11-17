@@ -29,7 +29,7 @@
   "real_source_tokenization": "Separate smoke_selection.json; no encoder forward or optimizer update.",
   "actual_gpu_smoke_completed": 8,
   "post_cpu_smoke_evidence": "reports/issue-3/smoke_summary.json; user released GPU after earlier resource-gate rejection",
-  "actual_formal_runs_completed": 4,
+  "actual_formal_runs_completed": 5,
   "actual_best_probes_fitted": 0,
   "actual_target_evaluations": 0,
   "resource_gate": "CLI smoke reached protected-process guard and rejected before CUDA or smoke optimizer work; resource_wait.json and resource_gate.log.",
@@ -38,16 +38,17 @@
     "Real selected-best extraction/probe fitting, target metrics and scientific mechanism conclusions remain unexecuted.",
     "No cross-seed variance or semantic expert specialization is inferred."
   ],
-  "observed_at": "2026-11-17T13:28:42.006188+08:00",
+  "observed_at": "2026-11-17T15:45:43.160442+08:00",
   "observation_scope": "Post-CPU saved actual execution snapshot; historical CPU command results were not rerun in this update.",
   "actual_completed_run_ids": [
     "issue-3_weibo21_disasters_A_s2021_r01",
     "issue-3_weibo21_disasters_B_s2021_r01",
     "issue-3_weibo21_disasters_C_s2021_r01",
-    "issue-3_weibo21_disasters_D_s2021_r01"
+    "issue-3_weibo21_disasters_D_s2021_r01",
+    "issue-3_en3_covid_A_s2021_r01"
   ],
   "actual_current_stage": "source_only_training",
-  "actual_in_progress_run_id": "issue-3_en3_covid_A_s2021_r01",
+  "actual_in_progress_run_id": "issue-3_en3_covid_B_s2021_r01",
   "post_cpu_evidence_paths": [
     "reports/issue-3/normalized_results.json",
     "reports/issue-3/asset_status.json",
@@ -55,5 +56,14 @@
     "reports/issue-3/source_result_audit.json"
   ],
   "post_cpu_formal_execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
-  "cpu_checks_rerun_for_this_snapshot": false
+  "cpu_checks_rerun_for_this_snapshot": false,
+  "post_cpu_snapshot_history": [
+    {
+      "observed_at": "2026-11-17T13:28:42.006188+08:00",
+      "actual_formal_runs_completed": 4,
+      "actual_best_probes_fitted": 0,
+      "actual_target_evaluations": 0,
+      "actual_in_progress_run_id": "issue-3_en3_covid_A_s2021_r01"
+    }
+  ]
 }

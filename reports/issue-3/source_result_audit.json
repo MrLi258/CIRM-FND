@@ -1,9 +1,9 @@
 {
   "attempt_id": "issue-3",
-  "recorded_at": "2026-11-17T13:28:38.207207+08:00",
+  "recorded_at": "2026-11-17T15:45:39.061142+08:00",
   "audit_kind": "read_only_cpu_saved_source_results",
-  "audited_completed_count": 4,
-  "not_completed_count": 4,
+  "audited_completed_count": 5,
+  "not_completed_count": 3,
   "not_selected_completed_count": 0,
   "all_eight_completed_and_audited": false,
   "audited_checks_passed": true,
@@ -960,14 +960,217 @@
     {
       "run_id": "issue-3_en3_covid_A_s2021_r01",
       "variant_id": "cirm_mask_uncond_v1",
-      "training_status": "running",
-      "audit_status": "not_completed",
-      "passed": null
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+            "source_train.jsonl": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+            "source_val.ids": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+            "source_val.jsonl": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+            "source_domain_mapping.json": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+            "manifest.json": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 16298,
+          "source_val_n": 4075
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "gossipcop",
+            "politifact"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.262082007437499e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 2,
+          "recomputed_step": 1020,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 510,
+          "final_epoch": 7,
+          "selected_epoch": 2,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "curve_stale_epochs": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 4075,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 3570,
+          "schedule_final_step": 3570,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 3570,
+              "reported_updates": 3570,
+              "steps_contiguous": true,
+              "reported_tokens": 171582557,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 16
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 171582557
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_A_s2021_r01\\best.pt",
+          "sha256": "6663d0d55aebc2c50ef0e5a71406ea9de3beedc486610167c9135f39baedbfe2",
+          "bytes": 519470953,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_A_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_A_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 4075,
+        "accuracy": 0.8792638036809816,
+        "macro_f1": 0.820092433132066,
+        "domain_macro_f1": 0.8195420428961684,
+        "per_domain_macro_f1": {
+          "gossipcop": 0.8166882524590034,
+          "politifact": 0.8223958333333333
+        },
+        "precision": [
+          0.9018890920170628,
+          0.78562421185372
+        ],
+        "recall": [
+          0.9456869009584664,
+          0.6592592592592592
+        ],
+        "f1": [
+          0.9232688708671242,
+          0.716915995397008
+        ],
+        "bce": 0.3065836776439464,
+        "auroc": 0.913455381442602,
+        "true_news_false_positive_rate": 0.054313099041533544,
+        "fake_news_recall": 0.6592592592592592,
+        "predicted_fake_fraction": 0.19460122699386503,
+        "real_false_positive_rate": 0.054313099041533544,
+        "fake_recall": 0.6592592592592592,
+        "predicted_fake_ratio": 0.19460122699386503
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "09cf7d4285c6576dd218aed7b88bf0950745edb93e481e5c7d1dfacb6ddb4144",
+        "predictions_source_val.jsonl": "448205bd1af2061bc506ba0fcc50eab03c1926cf907a56b1b08f09b6d946611f",
+        "metrics_source_val.json": "9239d447efe1181e65edf69b2b632053240c08ca2ddde5a5c22e9daef93d402c",
+        "learning_curve.jsonl": "115916b612ff95a03480523fb38341ece277f16b5edc80bdf300a80695bc801b",
+        "train_log.jsonl": "421a6b48a633568306c24b383ad1123c9d0f7f01fcd60bccd1c02c12651feb51"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
     },
     {
       "run_id": "issue-3_en3_covid_B_s2021_r01",
       "variant_id": "cirm_dual_uncond_v1",
-      "training_status": "not_run",
+      "training_status": "running",
       "audit_status": "not_completed",
       "passed": null
     },

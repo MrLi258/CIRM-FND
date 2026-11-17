@@ -3,16 +3,16 @@
   "task_revision": 1,
   "status": "running",
   "current_stage": "source_only_training",
-  "updated_at": "2026-11-17T13:28:42.006188+08:00",
-  "summary": "固定四种方法；真实 smoke 8/8，正式训练 4/8，最佳权重诊断 0/8，目标评价 0/8。",
-  "formal_completed": 4,
+  "updated_at": "2026-11-17T15:45:43.160442+08:00",
+  "summary": "固定四种方法；真实 smoke 8/8，正式训练 5/8，最佳权重诊断 0/8，目标评价 0/8。",
+  "formal_completed": 5,
   "formal_planned": 8,
   "smoke_completed": 8,
   "diagnostics_completed": 0,
   "target_evaluated": 0,
-  "gpu_seconds_used": 3180.111986875534,
-  "gpu_seconds_closed_sessions": 3164.37215423584,
-  "gpu_active_session_readonly_estimate": 15.739832639694214,
+  "gpu_seconds_used": 11397.858040809631,
+  "gpu_seconds_closed_sessions": 11365.195482730865,
+  "gpu_active_session_readonly_estimate": 32.66255807876587,
   "gpu_seconds_cap": 172800,
   "gpu_seconds_scope": "attempt-wide smoke + train + diagnose + evaluate-target sessions; includes CPU fitting and checkpoint IO inside those sessions",
   "budget_seconds_by_stage": {
@@ -23,27 +23,27 @@
       "total_seconds_including_active_estimate": 189.42766690254211
     },
     "train": {
-      "closed_session_seconds": 2974.9444873332977,
-      "active_seconds_estimate": 15.739832639694214,
-      "closed_session_count": 4,
-      "total_seconds_including_active_estimate": 2990.684319972992
+      "closed_session_seconds": 11175.767815828323,
+      "active_seconds_estimate": 32.66255807876587,
+      "closed_session_count": 5,
+      "total_seconds_including_active_estimate": 11208.43037390709
     }
   },
-  "ledger_observed_unix": 1794893320.8355973,
+  "ledger_observed_unix": 1794901541.5783463,
   "gpu_accounting_note": "saved conservative ledger plus active read-only elapsed estimate; no reconciliation; not isolated training/kernel time",
   "attempt_stop_record": null,
-  "process_observed_at": "2026-11-17T13:28:40.499062+08:00",
+  "process_observed_at": "2026-11-17T15:45:41.275178+08:00",
   "protected_processes": [],
   "same_task_processes": [
     {
-      "pid": 15220,
-      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe -u -m cirm_attempts.runner train --asset-root D:\\course_files\\mentor_group\\graduate_paper\\experiments --run-root D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3 --run-id issue-3_en3_covid_A_s2021_r01",
-      "created": 1794893302.9438865
+      "pid": 34964,
+      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe -u -m cirm_attempts.runner train --asset-root D:\\course_files\\mentor_group\\graduate_paper\\experiments --run-root D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3 --run-id issue-3_en3_covid_B_s2021_r01",
+      "created": 1794901506.8375928
     },
     {
-      "pid": 35292,
-      "command": "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe -u -m cirm_attempts.runner train --asset-root D:\\course_files\\mentor_group\\graduate_paper\\experiments --run-root D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3 --run-id issue-3_en3_covid_A_s2021_r01",
-      "created": 1794893302.9520907
+      "pid": 36084,
+      "command": "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe -u -m cirm_attempts.runner train --asset-root D:\\course_files\\mentor_group\\graduate_paper\\experiments --run-root D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3 --run-id issue-3_en3_covid_B_s2021_r01",
+      "created": 1794901506.8456888
     }
   ],
   "report_gpu_queries_used": false,
@@ -54,9 +54,9 @@
   "hardware_gpu_query_observed": true,
   "hardware_gpu_query_evidence": "reports/issue-3/resource_release.json",
   "storage": {
-    "new_asset_bytes": 1798961999,
+    "new_asset_bytes": 2323916156,
     "new_asset_cap_bytes": 21474836480,
-    "disk_free_bytes": 91224195072,
+    "disk_free_bytes": 90698711040,
     "disk_free_floor_bytes": 26843545600
   },
   "stages": [
@@ -174,6 +174,34 @@
     },
     {
       "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "formal_status": "completed",
+      "smoke_passed": true,
+      "smoke_optimizer_steps_reserved": 20,
+      "formal_invocations": 1,
+      "formal_retry_count": 0,
+      "diagnostics_complete": false,
+      "target_evaluated": false,
+      "best_status": "retained_local",
+      "selected_best_epoch": 2,
+      "completed_training_epochs": 7,
+      "logged_completed_optimizer_updates_including_replay": 3570,
+      "budget_seconds_by_stage": {
+        "smoke": {
+          "closed_session_seconds": 33.97540521621704,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 33.97540521621704
+        },
+        "train": {
+          "closed_session_seconds": 8200.823328495026,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 8200.823328495026
+        }
+      }
+    },
+    {
+      "run_id": "issue-3_en3_covid_B_s2021_r01",
       "formal_status": "running",
       "smoke_passed": true,
       "smoke_optimizer_steps_reserved": 20,
@@ -184,41 +212,19 @@
       "best_status": "not_created",
       "selected_best_epoch": null,
       "completed_training_epochs": null,
-      "logged_completed_optimizer_updates_including_replay": 3,
-      "budget_seconds_by_stage": {
-        "smoke": {
-          "closed_session_seconds": 33.97540521621704,
-          "active_seconds_estimate": 0.0,
-          "closed_session_count": 1,
-          "total_seconds_including_active_estimate": 33.97540521621704
-        },
-        "train": {
-          "closed_session_seconds": 0.0,
-          "active_seconds_estimate": 15.739832639694214,
-          "closed_session_count": 0,
-          "total_seconds_including_active_estimate": 15.739832639694214
-        }
-      }
-    },
-    {
-      "run_id": "issue-3_en3_covid_B_s2021_r01",
-      "formal_status": "not_run",
-      "smoke_passed": true,
-      "smoke_optimizer_steps_reserved": 20,
-      "formal_invocations": 0,
-      "formal_retry_count": 0,
-      "diagnostics_complete": false,
-      "target_evaluated": false,
-      "best_status": "not_created",
-      "selected_best_epoch": null,
-      "completed_training_epochs": null,
-      "logged_completed_optimizer_updates_including_replay": null,
+      "logged_completed_optimizer_updates_including_replay": 11,
       "budget_seconds_by_stage": {
         "smoke": {
           "closed_session_seconds": 34.812551498413086,
           "active_seconds_estimate": 0.0,
           "closed_session_count": 1,
           "total_seconds_including_active_estimate": 34.812551498413086
+        },
+        "train": {
+          "closed_session_seconds": 0.0,
+          "active_seconds_estimate": 32.66255807876587,
+          "closed_session_count": 0,
+          "total_seconds_including_active_estimate": 32.66255807876587
         }
       }
     },
@@ -282,7 +288,7 @@
     }
   },
   "base_commit": "c483208d46bef1f2e6d46e8f4fa29020b446d766",
-  "local_code_head": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+  "local_code_head": "7270566ae9fd202d5d01d123d018b74931510e56",
   "local_execution_files_dirty": true,
   "plan_status": "locked",
   "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",

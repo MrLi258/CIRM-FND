@@ -11,6 +11,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import shutil
 import subprocess
 import sys
@@ -96,6 +97,34 @@ def stage_seconds(ledger, run_id=None, observed_unix=None):
         row["active_seconds_estimate"] = max(0., min(observed_unix, active["deadline_unix"]) - active["started_unix"])
     for row in result.values():
         row["total_seconds_including_active_estimate"] = row["closed_session_seconds"] + row["active_seconds_estimate"]
+    return result
+
+
+def training_session_throughput(state, progress, seconds_by_stage, *, active_train_session=False):
+    """Completed-run throughput uses only closed training-session ledger time."""
+    seconds = seconds_by_stage.get("train", {}).get("closed_session_seconds")
+    tokens = progress.get("tokens")
+    updates = progress.get("logged_completed_optimizer_updates_including_replay")
+    result = {
+        "train_session_tokens_per_second": None,
+        "train_session_optimizer_updates_per_second": None,
+        "train_session_closed_seconds": seconds,
+        "train_session_throughput_scope": "recorded completed tokens/updates including recovery replay divided by closed train-session wall seconds; includes training CPU, source validation and checkpoint IO; excludes smoke/diagnose/target-evaluation sessions; not pure GPU kernel throughput",
+        "train_session_throughput_status": "unavailable",
+        "train_session_throughput_reason": None,
+    }
+    if state.get("status") != "completed":
+        result["train_session_throughput_reason"] = "formal run is not completed"
+    elif active_train_session:
+        result["train_session_throughput_reason"] = "training session is still active; closed denominator is incomplete"
+    elif not isinstance(seconds, (int, float)) or not math.isfinite(seconds) or seconds <= 0:
+        result["train_session_throughput_reason"] = "positive closed train-session seconds unavailable"
+    elif any(not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0 for value in (tokens, updates)):
+        result["train_session_throughput_reason"] = "positive recorded completed token/update counts unavailable"
+    else:
+        result.update(train_session_tokens_per_second=tokens / seconds,
+                      train_session_optimizer_updates_per_second=updates / seconds,
+                      train_session_throughput_status="available")
     return result
 
 
@@ -189,6 +218,9 @@ def summarize():
         run_sessions = [s for s in ledger.get("sessions", []) if s.get("run_id") == job["id"]]
         progress = training_progress(state, rd)
         run_stage_seconds = stage_seconds(ledger, job["id"], observed_unix=ledger_observed_unix)
+        throughput = training_session_throughput(
+            state, progress, run_stage_seconds,
+            active_train_session=bool(active and active.get("run_id") == job["id"] and active.get("stage") == "train"))
         run_status = state.get("status", "unknown")
         reason = state.get("error")
         if run_status == "not_run":
@@ -201,6 +233,7 @@ def summarize():
                   "epoch_role": "compatibility alias of selected_best_epoch, not completed_training_epochs",
                   "retry_id": state.get("retry_count", 0) if attempts else None,
                   **progress,
+                  **throughput,
                   "gpu_seconds": sum(s.get("seconds", 0) for s in run_sessions) if run_sessions else None,
                   "gpu_seconds_scope": "all closed run sessions: smoke + train + diagnose + evaluate-target, including CPU/IO within sessions; not pure training time",
                   "budget_seconds_by_stage": run_stage_seconds,
@@ -229,7 +262,9 @@ def summarize():
               "logged_completed_epoch_passes_including_replay", "completed_epoch_schedule_step",
               "completed_epoch_schedule_step_role", "logged_completed_optimizer_updates_including_replay",
               "logged_completed_optimizer_updates_scope", "tokens_scope", "early_stopping_stale_epochs",
-              "gpu_seconds_scope", "budget_seconds_by_stage", "all_stage_budget_seconds_including_active_estimate")
+              "gpu_seconds_scope", "budget_seconds_by_stage", "all_stage_budget_seconds_including_active_estimate",
+              "train_session_tokens_per_second", "train_session_optimizer_updates_per_second", "train_session_closed_seconds",
+              "train_session_throughput_scope", "train_session_throughput_status", "train_session_throughput_reason")
     by_id = {r["run_id"]: r for r in records}
     write_csv(reports / "paired_results.csv", [{**r, **{k: by_id[r["run_id"]][k] for k in extras}} for r in paired])
     if experts:
