@@ -1,0 +1,347 @@
+{
+  "attempt_id": "issue-3",
+  "task_revision": 1,
+  "base_commit": "c483208d46bef1f2e6d46e8f4fa29020b446d766",
+  "observed_at": "2026-11-17T12:11:22.189683+08:00",
+  "code_root": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3",
+  "asset_root": "D:\\course_files\\mentor_group\\graduate_paper\\experiments",
+  "archive_root": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source",
+  "old_worktree_head": "8836eefd9281549959631e5bf00fa53b2bb71124",
+  "free_bytes": 94059040768,
+  "folds": [
+    {
+      "dataset": "weibo21",
+      "protocol": "weibo21_lodo_v1",
+      "target": "disasters",
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "historic_manifest": "reports\\finetune_fulltext_20261113\\completed_records_20261117\\finetune_fulltext_v1\\000_weibo21_cirm_fnd_disasters_2021\\run_manifest.json",
+      "checks": [
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters\\manifest.json",
+          "expected": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792",
+          "actual": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters\\source_domain_mapping.json",
+          "expected": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+          "actual": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters\\source_train.ids",
+          "expected": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+          "actual": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters\\source_train.jsonl",
+          "expected": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+          "actual": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters\\source_val.ids",
+          "expected": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+          "actual": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters\\source_val.jsonl",
+          "expected": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+          "actual": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters\\target_test.ids",
+          "expected": "ad978f999757da2cac5e8439739b18927ff8936bb97585c8937385149bdbf15d",
+          "actual": "ad978f999757da2cac5e8439739b18927ff8936bb97585c8937385149bdbf15d",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters\\target_test.jsonl",
+          "expected": "b977143a89b65ed89a84a76224a84a58ea83a7b3df7e88a33450e147f2b567b2",
+          "actual": "b977143a89b65ed89a84a76224a84a58ea83a7b3df7e88a33450e147f2b567b2",
+          "passed": true
+        },
+        {
+          "kind": "encoder",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\pretrained\\zh\\config.json",
+          "expected": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "actual": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "passed": true
+        },
+        {
+          "kind": "encoder",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\pretrained\\zh\\tokenizer_config.json",
+          "expected": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "actual": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "passed": true
+        },
+        {
+          "kind": "encoder",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\pretrained\\zh\\special_tokens_map.json",
+          "expected": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "actual": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "passed": true
+        },
+        {
+          "kind": "encoder",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\pretrained\\zh\\vocab.txt",
+          "expected": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "actual": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "passed": true
+        },
+        {
+          "kind": "encoder",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\pretrained\\zh\\tokenizer.json",
+          "expected": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "actual": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "passed": true
+        },
+        {
+          "kind": "encoder",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\pretrained\\zh\\pytorch_model.bin",
+          "expected": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35",
+          "actual": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35",
+          "passed": true
+        }
+      ],
+      "historical_best": {
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\outputs\\finetune_fulltext_v1\\000_weibo21_cirm_fnd_disasters_2021\\best.pt",
+        "state": "retained_local",
+        "bytes": 429041600,
+        "sha256": "827b54836098d6a56bb485ea9c6270a513be4338c10495264a5d2ab55199402a",
+        "reused_for_issue3": false
+      }
+    },
+    {
+      "dataset": "en3",
+      "protocol": "en3_m3fend_lodo_v1",
+      "target": "covid",
+      "encoder": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      },
+      "historic_manifest": "reports\\finetune_fulltext_20261113\\completed_records_20261117\\finetune_fulltext_v1\\027_en3_cirm_fnd_covid_2021\\run_manifest.json",
+      "checks": [
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid\\manifest.json",
+          "expected": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8",
+          "actual": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid\\source_domain_mapping.json",
+          "expected": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+          "actual": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid\\source_train.ids",
+          "expected": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+          "actual": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid\\source_train.jsonl",
+          "expected": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+          "actual": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid\\source_val.ids",
+          "expected": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+          "actual": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid\\source_val.jsonl",
+          "expected": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+          "actual": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid\\target_test.ids",
+          "expected": "561c256f00e41be59881a97c7133ab0eaa9cc79f9d63c8f49cf33aeaa87c4e5a",
+          "actual": "561c256f00e41be59881a97c7133ab0eaa9cc79f9d63c8f49cf33aeaa87c4e5a",
+          "passed": true
+        },
+        {
+          "kind": "split",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid\\target_test.jsonl",
+          "expected": "bc52fee5cb62e7e3aa8e1f4e57383336ac0619cb788436800e0e81c5a7d5c71c",
+          "actual": "bc52fee5cb62e7e3aa8e1f4e57383336ac0619cb788436800e0e81c5a7d5c71c",
+          "passed": true
+        },
+        {
+          "kind": "encoder",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\pretrained\\en\\config.json",
+          "expected": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "actual": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "passed": true
+        },
+        {
+          "kind": "encoder",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\pretrained\\en\\tokenizer_config.json",
+          "expected": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "actual": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "passed": true
+        },
+        {
+          "kind": "encoder",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\pretrained\\en\\vocab.json",
+          "expected": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "actual": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "passed": true
+        },
+        {
+          "kind": "encoder",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\pretrained\\en\\merges.txt",
+          "expected": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "actual": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "passed": true
+        },
+        {
+          "kind": "encoder",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\pretrained\\en\\tokenizer.json",
+          "expected": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "actual": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "passed": true
+        },
+        {
+          "kind": "encoder",
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\pretrained\\en\\model.safetensors",
+          "expected": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81",
+          "actual": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81",
+          "passed": true
+        }
+      ],
+      "historical_best": {
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\outputs\\finetune_fulltext_v1\\027_en3_cirm_fnd_covid_2021\\best.pt",
+        "state": "retained_local",
+        "bytes": 518547200,
+        "sha256": "261e26a4b2cccd8e82af1bb65020030181a94e8870f479a3b33cbd58334f0cf6",
+        "reused_for_issue3": false
+      }
+    }
+  ],
+  "passed": true,
+  "protected_files": {
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\champion.yaml": "dc0043f0d58c6e6064aa2916792790d0d0020cc835e7227d9f7c9b91caa95d1c",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\finetune_fulltext\\__init__.py": "a03f27a1846f4a971981cf88f6ba632c06b689975d82c4ea3f51b2b815b1b47a",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\finetune_fulltext\\__main__.py": "b00775c39c908540706bc262ec90ef247407c7f60d81ad845bfd1e9882ef3894",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\finetune_fulltext\\encoding.py": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\finetune_fulltext\\heads.py": "128b168c1e4f37245506dee6405785b055769560fe77c5e4391158ef59209586",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\finetune_fulltext\\plan.py": "bd723e122b010a3e1e8d46d5ef3b4ac7808fbc75121a721b7ddc79c5bfd8fa9b",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\finetune_fulltext\\probe.py": "0c4b9c47a90c5fff16766ddebb64bdf89d997f22bf10aa6eccef2e185e08ed43",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\finetune_fulltext\\runtime.py": "63d00f40a595b37877c35f976483733d8037c29106e7901566c5c4c10eb40c14",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\finetune_fulltext\\train.py": "eaefc650f2cded802cca5169e5b06e6673314bf2544f938a145fff694f3540bc",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\BiGRU\\evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\BiGRU\\loss.py": "0baec7a6292d77732678f97c055d75428886a7a1bb10e586f559a7d0dab98c1d",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\BiGRU\\model.py": "d06d2906c9ad76515c22e0d1ce425d22fe222b39d322806b949be43233c2fd2d",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\BiGRU\\train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\CIRM-FND\\evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\CIRM-FND\\loss.py": "461c719991aae521bf8cd96e510cc676860c3e5c7e6035203fa3567b68e7cc0f",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\CIRM-FND\\model.py": "9440b7ed8cb27d70bdbdf42ae6759a6b2d5fc3472da08d2e892481c94ff464e4",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\CIRM-FND\\train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\checkpoint.py": "28ecad44d01dee6c0ade2cf1fb6126ec0365d1b8b712d4ceb8934d94eb26c993",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\data.py": "76827a2ff6953a04f223fe194977d57df9b548f5075861f5c1ca98ae24850723",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\evaluation.py": "4351b6e6d87f294b952c50f149b3003920f4359f5c672fc8c5e5ba6da5ccdc91",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\inference.py": "5487e4b0beb50d17d49c5001c49acf173931c8c27af87a80688761db74e26b35",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\io.py": "b12f32ff8514c2b5d970b05d8ea4a03a74031d0ad18084d915be87a0888367de",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\losses.py": "5cbabc092324763a78c9e22290914147be8cf2e67b7d24d2e2c12486db41af22",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\metrics.py": "e651a13aa05ebc15b6d0ce58c86cd8cd93c36cbde429fbafd24ab5690818a464",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\modules.py": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\multistage.py": "7de2b26f3f14beee1ba30d840d822366680cdf7b30afc6f3e186a04332bf193e",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\objectives.py": "df6a181f42099125ffd101ef901648acf572aeb2376c636139850a0aeacc0f26",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\reference.py": "36341e86abc003cddaae464b58860fe8ee16cc761dbbb5652e2341c55ada4340",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\registry.py": "fc26c3612926130bc9f77397801a53ce66c75cfa1a98e73dfa5a445cab1feb4e",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\runtime_locks.py": "1a9b49903c924f11686813df52514e5ef5f642848a466617ac10863b09607718",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\common\\training.py": "813771dce22c2eac8ebabe6854e3c4c6699f789ea8a77673982fccd499844514",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\DEAR\\evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\DEAR\\loss.py": "80ff9ee8491c56663a096da7e62d0024effef2b5572d0aaf8000149651a583ac",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\DEAR\\model.py": "22bd71174012f62d8bb86196a4b05cf32633eb9394650ba0133cd429e502c43a",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\DEAR\\train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\DEAR\\trainer.py": "a440448b9a68da2ba2ee0e223f30122c680756eb2be02a340bdada67b154d7f0",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\EANN-Text\\evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\EANN-Text\\loss.py": "4162aa809a5ae53b6b7c74193cb627aa3ff38408018b5d3765c2d1ddbac03a0a",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\EANN-Text\\model.py": "21ca334aa5bf0f046dfb0af91e5a4ad2419ec715b33ef8d847ec9b39b0dfa09b",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\EANN-Text\\train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\ERM\\evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\ERM\\loss.py": "2e4a459ce8eacb417f30137504e4e793859b7bb17f71363cfab19d2f796dc51a",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\ERM\\model.py": "529af69b6cb1f48b933b3fe57a6d925846c5633d3c068acd39a0dd45d0dbd86b",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\ERM\\train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\GroupDRO\\evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\GroupDRO\\loss.py": "ef4f5eb9f28a209b7da08976d4553f6adcccff156d91e80bc081f27dc79c6fdb",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\GroupDRO\\model.py": "a48b9a8ea5aed049db39fa60da2406d9cb90315ee4f056a57793bab2facefbeb",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\GroupDRO\\train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\M3FEND\\evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\M3FEND\\loss.py": "440a07a8b85ff94ea30755fcba4cdc59877760d3d985d8c1f449375d6756b6d5",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\M3FEND\\model.py": "8ad58cc698eb323547d7aecc1ebda7148849a180af579b91e66e22cca572fc26",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\M3FEND\\train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\MDFEND\\evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\MDFEND\\loss.py": "9a6e39ac1c698fa164a84b64d355a08a1239cfb92f2ce6235777a00d3d9577a4",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\MDFEND\\model.py": "b239a4ac652a4ae53491f554c62cb05d138e4756a92d4a9770edc1dbb3b8bf17",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\MDFEND\\train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\MERMAID\\evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\MERMAID\\loss.py": "9ccd091c1857225b96e9031fd5f45c4853b9d6e0904c6d398b75e0496f4bd7e1",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\MERMAID\\model.py": "234650fc765c73579ea71263a075b8117f98178e2fb7bf02dd8524bc8cd37eda",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\MERMAID\\train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\MERMAID\\trainer.py": "57b3f70a3cbfa2883525b9609e597fbd047b496433d358269fae16b055e79780",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\PlainMoE\\evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\PlainMoE\\loss.py": "11cdd9460d88b8b75fd7b90db7f754067ed145922961463a9f4fdb2ceda6ea83",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\PlainMoE\\model.py": "f2dbc4d0252ca152a9908bb613405df2d115062c209e06586c869c166e2d66e5",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\PlainMoE\\train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\scripts\\evaluate_run.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\TextCNN\\evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\TextCNN\\loss.py": "dd7932b39829333f99c563e9873519ff4efcd8cdf2040db397dba808835ff55c",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\TextCNN\\model.py": "50de4715f15c1a64625ffb869f0c352ea17683ebc2640edfa7b32d52915f7048",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\TextCNN\\train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\third_party\\MERMAID\\utils\\merging.py": "a69287d619fe8c2edbeef168551030f03c24d18bf4c0811325f3d323c27bf0f3",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\VREx\\evaluate.py": "c6508d4ec3e129cddeee63716837a456ef115aa3a4c7eba7c85f404ebbb86580",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\VREx\\loss.py": "3da2eb9b582e58171e38d25c6cea1437ec39aae9c24f12bef007e7fad3f2ffa1",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\VREx\\model.py": "f437ee508c6ea55eba371d2b08cd1373ac9fac00a1b74e9d72d7a361006f7c01",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\reports\\dual_domain_20261112\\runtime_source\\VREx\\train.py": "7867021060f87f1a561d56c46eb3906b1293897edd7db185ed26c02c9a05acf8",
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\START_FINETUNE_FULLTEXT.cmd": "6092963c16b7775c1a61764feb9512051e2b7b456656fc7b4e523e9666c48497"
+  },
+  "target_access": "Only target file hashes checked; no target records parsed or used.",
+  "cuda_access": false
+}

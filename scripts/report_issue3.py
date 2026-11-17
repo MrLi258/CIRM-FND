@@ -71,6 +71,9 @@ def summarize():
     closed_seconds = float(ledger.get("gpu_seconds_used", 0))
     active = ledger.get("active")
     active_seconds = (max(0, min(time.time(), active["deadline_unix"]) - active["started_unix"]) if active else 0)
+    session_observations = ledger.get("sessions", []) + ([active] if active else [])
+    mechanism_sessions = [s for s in session_observations if s.get("stage") == "diagnose"]
+    release = optional(reports / "resource_release.json", {})
     # This is a conservative read-only estimate; only the runner owns the ledger.
     charged_seconds = closed_seconds + active_seconds
     records, probes, experts, expert_pairs, assets, stages = [], {}, [], [], [], []
@@ -104,7 +107,8 @@ def summarize():
                   "checkpoint_sha256": checkpoint.get("sha256") if checkpoint.get("retained_local") else None,
                   "epoch": state.get("selected_epoch"), "optimizer_steps": state.get("optimizer_steps"),
                   "retry_id": state.get("retry_count", 0) if attempts else None,
-                  "tokens": sum(a.get("tokens_this_invocation", 0) for a in attempts) if attempts else None,
+                  "tokens": state.get("confirmed_tokens_including_replay",
+                                      sum(a.get("tokens_this_invocation", 0) for a in attempts) if attempts else None),
                   "gpu_seconds": sum(s.get("seconds", 0) for s in run_sessions) if run_sessions else None,
                   "peak_allocated_gib": max((a.get("peak_allocated_gib", 0) for a in attempts), default=None),
                   "source_metrics": state.get("source_metrics", {}), "target_metrics": target.get("target_metrics", {}),
@@ -139,7 +143,11 @@ def summarize():
     elif complete == 8 and not all_best_retained:
         status, stage = "partial", "best_asset_missing_or_changed"
     elif own_running:
-        status, stage = "running", "active_issue3_process_observed"
+        active_pid_observed = active and any(p["pid"] == active["pid"] for p in own_running)
+        stages_by_command = {"smoke": "real_data_smoke", "train": "source_only_training",
+                             "diagnose": "best_checkpoint_diagnostics", "evaluate-target": "locked_target_evaluation"}
+        status = "running"
+        stage = stages_by_command.get(active.get("stage"), "active_issue3_process_observed") if active_pid_observed else "active_issue3_process_observed"
     elif protected_running:
         status, stage = "blocked", "waiting_for_resource"
     elif charged_seconds >= GPU_SECONDS:
@@ -165,7 +173,14 @@ def summarize():
               "gpu_active_session_readonly_estimate": active_seconds, "gpu_seconds_cap": GPU_SECONDS,
               "gpu_accounting_note": "saved conservative ledger; active elapsed is read-only estimate, no reconciliation",
               "process_observed_at": observed_at, "protected_processes": protected_running,
-              "same_task_processes": own_running, "gpu_diagnostics_used": False,
+              "same_task_processes": own_running,
+              "report_gpu_queries_used": False,
+              "gpu_diagnostics_used": bool(mechanism_sessions),
+              "gpu_diagnostics_observation_basis": "mechanism diagnose ledger session started; session metadata is not kernel telemetry",
+              "gpu_work_session_observed": bool(session_observations),
+              "gpu_mechanism_diagnostics_completed": diagnosed,
+              "hardware_gpu_query_observed": release.get("query_observed"),
+              "hardware_gpu_query_evidence": "reports/issue-3/resource_release.json" if release else None,
               "storage": storage, "stages": stages, "checks": {k: {"passed": v.get("passed"), "status": v.get("status")} for k, v in checks.items()},
               "base_commit": plan["base_commit"], "local_code_head": head,
               "local_execution_files_dirty": bool(dirty.strip()), "plan_status": plan["status"],

@@ -1,16 +1,16 @@
 # CIRM-FND 当前研究状态
 
-整理时间：2026-11-17T01:27:44+08:00。进度来源时间：2026-11-16 21:45:13 +0800。结果快照时间：2026-11-16 17:23:27 +0800。
+整理时间：2026-11-17T12:34:54+08:00。进度来源时间：2026-11-17 12:29:03 +0800。结果快照时间：2026-11-16 17:23:27 +0800。
 
 ## 已保存的实验进度
 
-seed 2021 完成 175/226，剩余 51 项。
+seed 2021 完成 183/226，剩余 43 项。
 
 - CIRM-FND 完整模型：14/14。
 - 中文消融：72/72。
-- 基线与参考：89/140。
+- 基线与参考：97/140。
 
-进度文件最后记录状态 `running`，当前项 `224_en3_plain_moe_covid_2021`，batch=32。这是磁盘快照；本次维护未核验实时进程，不据此估算剩余时间。
+进度文件最后记录状态 `worker_failed`，当前项 `250_en3_mermaid_gossipcop_2021`，batch=32。这是磁盘快照；本次维护未核验实时进程，不据此估算剩余时间。
 
 ## 已完成的可比结果
 
@@ -33,10 +33,19 @@ seed 2021 完成 175/226，剩余 51 项。
 
 ## 版本与证据
 
-- 本地 Git HEAD：`b5e2c4fe66f5e8748d11f6c72bfc5bf291daa8af`；已有跟踪文件改动：true。此 HEAD 只标识当前工作区基底，不代表各次训练实际源码。
+- 本地 Git HEAD：`24a074827142b07f5736f021a8289a01406a12d6`；已有跟踪文件改动：true。此 HEAD 只标识当前工作区基底，不代表各次训练实际源码。
 - 实际训练版本以 run manifest、封存 runtime_source 和源码哈希为准。
 - 结果与诊断快照：`output/cirm_chatgpt_handoff_20261116`；证据 SHA-256 见 `evidence.json` 和原包 `manifest.json`。
 - 进度源：`reports/finetune_fulltext_20261113/progress_seed2021.json`；旧批次与新批次分别保留。
 - 唯一交接渠道：[GitHub 仓库](https://github.com/MrLi258/CIRM-FND)，默认分支 `main`。交接入口为 `docs/research_handoff/HANDOFF_CURRENT.md`，按远程已核验的提交 SHA 和仓库文件路径定位。
 
 本次刷新只生成本地文件，不确认远程发布。评审保存于 `docs/research_handoff/rounds`；网页版只有 GitHub 只读权限时不能自动回写，须核验 GitHub 上的评审记录后才算回传。
+
+
+## Issue #3 独立尝试
+
+任务修订 1；状态 `partial`，阶段 `awaiting_next_authorized_stage`。
+此处来源为本地 [attempt_status.json](../../reports/issue-3/attempt_status.json)，证据时间 2026-11-17T12:34:54.133663+08:00。
+完成情况：固定四种方法；真实 smoke 8/8，正式训练 0/8，最佳权重诊断 0/8，目标评价 0/8。。正式完成 0/8；GPU 累计 189.42766690254211 秒。
+接手基准 `c483208d46bef1f2e6d46e8f4fa29020b446d766`；新旧运行分开登记，默认模型未变。
+上述旧队列进度来自只读资产根 `D:\course_files\mentor_group\graduate_paper\experiments`，不是本任务训练进度。

@@ -1,0 +1,194 @@
+{
+  "observed_at": "2026-11-17T12:34:53.806123+08:00",
+  "new_attempt_assets_only": true,
+  "old_assets": "unchanged; inspect asset_preflight.json for the separate prior checkpoint observation",
+  "runs": [
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "variant_id": "cirm_mask_uncond_v1",
+      "best": {
+        "status": "not_created",
+        "path": null,
+        "sha256": null,
+        "retained_local": false,
+        "backed_up": false,
+        "reason": "no source-selected best recorded"
+      },
+      "last": {
+        "status": "not_created"
+      },
+      "manifest_checkpoint_status": "not_created"
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_B_s2021_r01",
+      "variant_id": "cirm_dual_uncond_v1",
+      "best": {
+        "status": "not_created",
+        "path": null,
+        "sha256": null,
+        "retained_local": false,
+        "backed_up": false,
+        "reason": "no source-selected best recorded"
+      },
+      "last": {
+        "status": "not_created"
+      },
+      "manifest_checkpoint_status": "not_created"
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "best": {
+        "status": "not_created",
+        "path": null,
+        "sha256": null,
+        "retained_local": false,
+        "backed_up": false,
+        "reason": "no source-selected best recorded"
+      },
+      "last": {
+        "status": "not_created"
+      },
+      "manifest_checkpoint_status": "not_created"
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "variant_id": "cirm_dual_cond_v1",
+      "best": {
+        "status": "not_created",
+        "path": null,
+        "sha256": null,
+        "retained_local": false,
+        "backed_up": false,
+        "reason": "no source-selected best recorded"
+      },
+      "last": {
+        "status": "not_created"
+      },
+      "manifest_checkpoint_status": "not_created"
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "variant_id": "cirm_mask_uncond_v1",
+      "best": {
+        "status": "not_created",
+        "path": null,
+        "sha256": null,
+        "retained_local": false,
+        "backed_up": false,
+        "reason": "no source-selected best recorded"
+      },
+      "last": {
+        "status": "not_created"
+      },
+      "manifest_checkpoint_status": "not_created"
+    },
+    {
+      "run_id": "issue-3_en3_covid_B_s2021_r01",
+      "variant_id": "cirm_dual_uncond_v1",
+      "best": {
+        "status": "not_created",
+        "path": null,
+        "sha256": null,
+        "retained_local": false,
+        "backed_up": false,
+        "reason": "no source-selected best recorded"
+      },
+      "last": {
+        "status": "not_created"
+      },
+      "manifest_checkpoint_status": "not_created"
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "best": {
+        "status": "not_created",
+        "path": null,
+        "sha256": null,
+        "retained_local": false,
+        "backed_up": false,
+        "reason": "no source-selected best recorded"
+      },
+      "last": {
+        "status": "not_created"
+      },
+      "manifest_checkpoint_status": "not_created"
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "variant_id": "cirm_dual_cond_v1",
+      "best": {
+        "status": "not_created",
+        "path": null,
+        "sha256": null,
+        "retained_local": false,
+        "backed_up": false,
+        "reason": "no source-selected best recorded"
+      },
+      "last": {
+        "status": "not_created"
+      },
+      "manifest_checkpoint_status": "not_created"
+    }
+  ],
+  "initializations": {
+    "weibo21": {
+      "seed": 2021,
+      "num_domains": 8,
+      "h": 768,
+      "sha256": {
+        "common": "6755290987972616b5b090fb22124e995239771e985b9a064b8ea1b41cc7960e",
+        "mask": "80522e3f6e744e43d726ae8b6dd1a4da31a88c7c0c40bf1667b5cb0815c0e90f",
+        "dual": "e292ea708d48b0e229356aaf5a8b1e4d8f1a383eea80d76a1af398765a114169"
+      },
+      "shared_domain_input_affines": true,
+      "trained": false,
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\weibo21_head.pt",
+      "file_sha256": "cb59bb6e0bb5f4b2fb9448c30c4b24425c40153dfaf9f4ffe25e8c3e79c78865",
+      "encoder_source": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "encoder_not_copied": true
+    },
+    "en3": {
+      "seed": 2021,
+      "num_domains": 2,
+      "h": 768,
+      "sha256": {
+        "common": "dd0a4d06b64c6a2ed194c6d6e55724a9d08899437f5bf791b7033fb2dfdb6d57",
+        "mask": "80522e3f6e744e43d726ae8b6dd1a4da31a88c7c0c40bf1667b5cb0815c0e90f",
+        "dual": "7938c2b7892828a448ee19202dba3a60399a2d0e10b964c4de6402282605258b"
+      },
+      "shared_domain_input_affines": true,
+      "trained": false,
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\en3_head.pt",
+      "file_sha256": "71a794d1067478981a7364ff8e3aa3421e571c63001b45ee750f87fbdababc77",
+      "encoder_source": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      },
+      "encoder_not_copied": true
+    }
+  },
+  "raw_data_and_pretrained_assets": "existing asset_root read-only; not duplicated or uploaded"
+}

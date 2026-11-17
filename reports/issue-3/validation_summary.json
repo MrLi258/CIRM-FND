@@ -1,0 +1,41 @@
+{
+  "attempt_id": "issue-3",
+  "task_revision": 1,
+  "status": "passed_cpu_only",
+  "passed": true,
+  "recorded_date": "2026-11-17",
+  "timezone": "Asia/Shanghai",
+  "python": "D:/course_files/mentor_group/graduate_paper/experiments/.venv/Scripts/python.exe",
+  "commands": [
+    {
+      "arguments": "tests/test_cirm_attempt.py --report-dir reports/issue-3",
+      "test_count": 10,
+      "result": "OK",
+      "seconds": 1.441,
+      "exit_code": 0,
+      "source_hash_evidence": "reports/issue-3/implementation_checks.json"
+    },
+    {
+      "arguments": "-m pytest tests/test_issue3_runner.py tests/test_issue3_guards.py tests/test_issue3_budget_reserve.py tests/test_issue3_diagnostics.py -q --basetemp reports/issue-3/pytest_tmp_final",
+      "test_count": 31,
+      "result": "31 passed",
+      "seconds": 3.95,
+      "exit_code": 0
+    }
+  ],
+  "total_cases_in_final_validation": 41,
+  "final_source_note": "The model/gradient report was refreshed after the final runner failure-asset audit change; the agent reran 22 runner/resource/reserve tests after that change. The 9 diagnostics cases have unchanged diagnostic sources.",
+  "scope": "Synthetic CPU model, gradient, optimizer, ragged adapter, diagnostic, source-only gates, checkpoint identity/retry, time/storage isolation checks.",
+  "real_source_tokenization": "Separate smoke_selection.json; no encoder forward or optimizer update.",
+  "actual_gpu_smoke_completed": 8,
+  "post_cpu_smoke_evidence": "reports/issue-3/smoke_summary.json; user released GPU after earlier resource-gate rejection",
+  "actual_formal_runs_completed": 0,
+  "actual_best_probes_fitted": 0,
+  "actual_target_evaluations": 0,
+  "resource_gate": "CLI smoke reached protected-process guard and rejected before CUDA or smoke optimizer work; resource_wait.json and resource_gate.log.",
+  "limitations": [
+    "CPU synthetic tests do not establish CUDA BF16 behavior, memory, throughput or successful training.",
+    "Real selected-best extraction/probe fitting, target metrics and scientific mechanism conclusions remain unexecuted.",
+    "No cross-seed variance or semantic expert specialization is inferred."
+  ]
+}

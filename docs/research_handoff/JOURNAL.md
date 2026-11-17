@@ -2,6 +2,13 @@
 
 ## 2026 年 11 月 17 日
 
+- **Issue #3 本地接手与隔离实现**：用户直接要求执行修订 1 完整尝试；从远端核验的 `c483208d46bef1f2e6d46e8f4fa29020b446d766` 创建独立 `codex/issue-3-dual-conditional` worktree，已在 Issue 留接手回执。四种方法、有限执行器、诊断与分析代码已实现；CPU 检查共 41 个用例通过，28 项两折输入哈希匹配，实际源域 tokenizer 覆盖核验通过。
+- **实际资源阻塞**：只读进程观察确认旧 `run_finetune_fulltext_seed2021.py` 队列和 `250_en3_mermaid_gossipcop_2021` worker 仍活动；实际 smoke CLI 在 CUDA 前返回 `waiting_for_resource`。本轮 GPU 0 秒，真实 smoke／正式／best 诊断／目标评价均 0/8，不能据代码与合成测试宣称实验完成或机制成立。详见 [本轮状态](../../reports/issue-3/attempt_status.json) 和 [回传](rounds/20261117_issue-3_dual_conditional/response.md)。
+- **保护与预算**：79 个受保护源码／旧 best 对象哈希及原工作树 HEAD 再核对一致；旧进度文件可由原队列正常变化。本轮保存约 54 MiB 配对初始化、采样顺序和轻量报告，旧数据／预训练权重只读复用，未将本轮 checkpoint 称为已有。实施策略在原 48 小时内预留 2 小时收尾，46 小时停止优化器工作；不额外增加资源。champion、旧入口和历史快照保持原样，不自动合并或启动其他基线。
+- 本轮在实际本机环境使用独立工作树的 refresh 脚本和显式只读 `--asset-root` 刷新交接，区分旧队列快照与 Issue #3 的未训练状态。远端交付 SHA 在推送回读后的 Issue 回执记录；没有后台轮询、同步或自动续跑服务。
+
+- **12:30 资源释放后继续**：用户表示已自行停止旧训练进程，将 GPU 交给本轮；只读进程核验无旧 Python 队列，RTX 5060 Ti 16 GiB 空闲余量充足。开始固定八配置真实 smoke，先前 waiting_for_resource 是带时间的历史状态，不是本轮结束。后续训练、诊断与结果继续进入同一 [Draft PR #4](https://github.com/MrLi258/CIRM-FND/pull/4)。未自动重启旧基线。
+
 - **协作规范 v0.2 发布任务**：[Issue #1](https://github.com/MrLi258/CIRM-FND/issues/1) 记录本次用户明确授权及验收。新增正式协作规范、任务/结果模板和架构历史元数据；更新 AGENTS、研究入口、渠道说明与备份默认流程，使完整尝试可在同一 Issue 连续完成。
 - 本次只登记既有 proposed_v1 为未评比的沿用入口，不接入运行时加载器，不发起模型晋升评比。负结果、失败和父版本都纳入后续归档规则。
 - 本次是 GitHub 文档与元数据工作，未访问本机 GPU、终端或队列，未启动实验。保留 CURRENT_STATE、HANDOFF_CURRENT、evidence 及历史结果原字节；现存进度仍是其原时点的磁盘快照。远端发布与回读结果以 Issue 关联 PR 的最终提交回执为准。

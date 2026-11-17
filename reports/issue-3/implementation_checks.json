@@ -1,0 +1,129 @@
+{
+  "recorded_at": "2026-11-17T12:28:05.841842+08:00",
+  "passed": true,
+  "command": "python tests/test_cirm_attempt.py --report-dir reports/issue-3",
+  "environment": {
+    "torch": "2.7.1+cu128",
+    "python": "3.11.15 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+    "device": "cpu",
+    "threads": 2,
+    "dtype": "float32"
+  },
+  "tolerance": {
+    "atol": 2e-05,
+    "rtol": 0.001
+  },
+  "tests_run": 10,
+  "failures": [],
+  "actual_source": {
+    "cirm_mask_uncond_v1": {
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_mask_uncond_v1\\model.py": "f60eb441614aef13ddf8ebc3696a0e34e8bd422cef595f3d5c92ddfe1a520910",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_mask_uncond_v1\\loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\components.py": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\loader.py": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\adapter.py": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\modules.py": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\finetune_fulltext\\encoding.py": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351"
+    },
+    "cirm_dual_uncond_v1": {
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_dual_uncond_v1\\model.py": "cbca62cd4ade26aed034d648bf3bcb1a7bd5b9833806fb5fbf8e8d2d79cf7ba5",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_dual_uncond_v1\\loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\components.py": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\loader.py": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\adapter.py": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\modules.py": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\finetune_fulltext\\encoding.py": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351"
+    },
+    "cirm_mask_cond_v1": {
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_mask_cond_v1\\model.py": "f2819c3daa70f78d1001b959a0245a56a711ffa07e038e744850f67b141f04e0",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_mask_cond_v1\\loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\components.py": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\loader.py": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\adapter.py": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\modules.py": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\finetune_fulltext\\encoding.py": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351"
+    },
+    "cirm_dual_cond_v1": {
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_dual_cond_v1\\model.py": "f4b90d259e29fa286f4931d4e97487d0b58c8278abdb258cb653c9427d513e1d",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_dual_cond_v1\\loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\components.py": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\loader.py": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\adapter.py": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\modules.py": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+      "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\finetune_fulltext\\encoding.py": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351"
+    }
+  },
+  "test_source": {
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\tests\\test_cirm_attempt.py": "d5ff8d78c70a01e966dcf8b2313ea26fb9cc207235936d6885ff1f1eb6d6ce07"
+  },
+  "runner_source": {
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\runner.py": "8e2c734ced8c936c13b1b59833a8e06d609d6988181de1d6979b4ff5676bd4f9"
+  },
+  "limitations": [
+    "Synthetic CPU FP32; encoder replaced by a differentiable Linear for gradient-path checks",
+    "Small h=16 for extensive gradients; h=768 initialization, capacity and short forward checked",
+    "Real tokenizer/encoder/data, GPU BF16, smoke and formal training are separate acceptance gates"
+  ],
+  "observations": {
+    "optimizer": {
+      "parameters_registered": 74,
+      "unique": true,
+      "encoder_lr": 2e-05,
+      "head_lr": 0.0003,
+      "weight_decay": 0.01,
+      "bias_and_one_dimensional_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "fused": true,
+      "cpu_optimizer_step_executed": false
+    },
+    "closed_paths": "No donor/alpha/perturbation/consistency/specialization code; CPU RNG unchanged",
+    "full_dimension_initialization": {
+      "seed": 2021,
+      "num_domains": 8,
+      "h": 768,
+      "sha256": {
+        "common": "6755290987972616b5b090fb22124e995239771e985b9a064b8ea1b41cc7960e",
+        "mask": "80522e3f6e744e43d726ae8b6dd1a4da31a88c7c0c40bf1667b5cb0815c0e90f",
+        "dual": "e292ea708d48b0e229356aaf5a8b1e4d8f1a383eea80d76a1af398765a114169"
+      },
+      "shared_domain_input_affines": true,
+      "trained": false
+    },
+    "capacity": {
+      "mask": 98561,
+      "dual": 1181184,
+      "added": 1082623
+    },
+    "legacy_A": {
+      "comparator": "archived disentangled_moe objective, not full",
+      "loss_abs": 0.0,
+      "input_grad_max_abs": 0.0
+    },
+    "ragged_padded": {
+      "cirm_mask_uncond_v1": {
+        "logit_max_abs": 7.450580596923828e-08,
+        "loss_abs": 0.0,
+        "parameter_grad_max_abs": 2.2351741790771484e-08
+      },
+      "cirm_dual_uncond_v1": {
+        "logit_max_abs": 1.1920928955078125e-07,
+        "loss_abs": 5.960464477539063e-08,
+        "parameter_grad_max_abs": 4.470348358154297e-08
+      },
+      "cirm_mask_cond_v1": {
+        "logit_max_abs": 7.450580596923828e-08,
+        "loss_abs": 0.0,
+        "parameter_grad_max_abs": 2.2351741790771484e-08
+      },
+      "cirm_dual_cond_v1": {
+        "logit_max_abs": 1.1920928955078125e-07,
+        "loss_abs": 5.960464477539063e-08,
+        "parameter_grad_max_abs": 4.470348358154297e-08
+      }
+    }
+  }
+}

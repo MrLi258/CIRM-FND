@@ -1,5 +1,17 @@
 # 已确认的研究和运行决定
 
+## 2026-11-17：Issue #3 完整有限尝试已由本地用户指令接手
+
+用户在本地 Codex 会话明确要求：“请接手并执行 MrLi258/CIRM-FND 的 Issue #3”，并要求按清单连续推进实现、CPU/梯度检查、真实数据 smoke、固定八项训练、最佳权重诊断、统一目标评价、分析、全版本归档与 PR。授权由本次用户直接指令提供；Issue 中先前的 ChatGPT 代理转录与本次直接指令分开记录。任务契约见 [Issue #3](https://github.com/MrLi258/CIRM-FND/issues/3)，修订 1，基准 `c483208d46bef1f2e6d46e8f4fa29020b446d766`；冻结接手正文见 [task_contract.md](../../reports/issue-3/task_contract.md)。
+
+- 只执行 A/B/C/D（互补 mask／独立映射 × 无条件／类条件内容域头）在 Weibo21 disasters、En-3 covid 的八项配置；train/split seed 2021、逻辑 B32、微调全文独立分窗、encoder BF16／下游 FP32。关闭反事实构造、路由／预测一致性及专门化目标；A 为 disentangled_moe 语义，不是旧 full。
+- 48 GPU 小时包括 smoke、正式训练、提取、评价与恢复；新资产上限 20 GiB、空闲底线 25 GiB 加原子保存余量；每项 smoke 最多 20 steps、正式最多 20 epoch／patience 5、同配置恢复最多一次。源域探针拟合在 Issue 限定清单内已授权，无搜索。
+- 已在独立 `codex/issue-3-dual-conditional` worktree 接手；旧训练工作树、终端、队列及检查点不改。旧队列仍占用时记录 `waiting_for_resource`，先完成 CPU 工作，不抢占。
+- 全部方法、失败及负结果归档；不增加 seed／折／其他基线，不自动合并、不改 champion 或旧执行入口。两个目标域已被观察，结果为探索性单 seed 证据。
+- 阶段转换不重复请示；新增研究建议保持 proposed。后续完成情况以 `reports/issue-3/` 的实际证据及远端回读提交为准，授权不等于训练已执行。
+
+同日本轮执行中，用户进一步明确：“旧的训练进程我已经停掉了……我现在把资源释放给你了”，并表示其他基线需要时再继续。Codex 于 12:30（+08:00）只读核验旧 Python 队列／worker 已退出后，直接进入原授权的真实 smoke；停止旧任务由用户完成，Codex 未终止或删除旧任务／检查点。该资源释放不扩大八项清单、seed、折、时间或存储预算，也不授权自动重启旧基线。
+
 更新日期：2026-11-17（北京时间）。以下记录现有任务的决定和结果使用边界，不代表批准新的实验。
 
 | 已确认的决定 | 交接约定 |

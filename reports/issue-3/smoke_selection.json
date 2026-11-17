@@ -1,0 +1,589 @@
+{
+  "attempt_id": "issue-3",
+  "observed_at": "2026-11-17T12:26:07.701868+08:00",
+  "device": "cpu_tokenizer_only",
+  "gpu_seconds": 0,
+  "encoder_forward": false,
+  "target_records_read": false,
+  "datasets": {
+    "weibo21": {
+      "source_train_stats": {
+        "n": 6372,
+        "tokens": 762993,
+        "longest": 3037,
+        "over_window": 72,
+        "truncated": 0
+      },
+      "window": 512,
+      "capacity": 510,
+      "sample_ids": [
+        "weibo21:released_v1:val:186",
+        "weibo21:released_v1:train:381",
+        "weibo21:released_v1:train:396",
+        "weibo21:released_v1:train:547",
+        "weibo21:released_v1:train:3747",
+        "weibo21:released_v1:train:3273",
+        "weibo21:released_v1:train:3720",
+        "weibo21:released_v1:test:1177",
+        "weibo21:released_v1:train:2670",
+        "weibo21:released_v1:test:936",
+        "weibo21:released_v1:train:2846",
+        "weibo21:released_v1:train:2358",
+        "weibo21:released_v1:train:1976",
+        "weibo21:released_v1:train:2127",
+        "weibo21:released_v1:train:1843",
+        "weibo21:released_v1:train:2191",
+        "weibo21:released_v1:val:87",
+        "weibo21:released_v1:test:101",
+        "weibo21:released_v1:val:88",
+        "weibo21:released_v1:train:329",
+        "weibo21:released_v1:test:451",
+        "weibo21:released_v1:train:1139",
+        "weibo21:released_v1:test:498",
+        "weibo21:released_v1:train:1270",
+        "weibo21:released_v1:val:20",
+        "weibo21:released_v1:train:81",
+        "weibo21:released_v1:train:136",
+        "weibo21:released_v1:train:119",
+        "weibo21:released_v1:train:4391",
+        "weibo21:released_v1:train:4312",
+        "weibo21:released_v1:train:5350",
+        "weibo21:released_v1:val:1321"
+      ],
+      "sample_ids_sha256": "132591536676d28ac1cba9ae06c49666795e0446ae5b6b66b31c4454d0777c1c",
+      "samples": [
+        {
+          "sample_id": "weibo21:released_v1:val:186",
+          "domain": "education",
+          "label": 0,
+          "body_tokens": 7,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:381",
+          "domain": "education",
+          "label": 0,
+          "body_tokens": 542,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:396",
+          "domain": "education",
+          "label": 1,
+          "body_tokens": 4,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:547",
+          "domain": "education",
+          "label": 1,
+          "body_tokens": 516,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:3747",
+          "domain": "entertainment",
+          "label": 0,
+          "body_tokens": 1,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:3273",
+          "domain": "entertainment",
+          "label": 0,
+          "body_tokens": 488,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:3720",
+          "domain": "entertainment",
+          "label": 1,
+          "body_tokens": 5,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:1177",
+          "domain": "entertainment",
+          "label": 1,
+          "body_tokens": 606,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2670",
+          "domain": "finance",
+          "label": 0,
+          "body_tokens": 10,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:936",
+          "domain": "finance",
+          "label": 0,
+          "body_tokens": 519,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2846",
+          "domain": "finance",
+          "label": 1,
+          "body_tokens": 6,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2358",
+          "domain": "finance",
+          "label": 1,
+          "body_tokens": 523,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:1976",
+          "domain": "health",
+          "label": 0,
+          "body_tokens": 14,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2127",
+          "domain": "health",
+          "label": 0,
+          "body_tokens": 535,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:1843",
+          "domain": "health",
+          "label": 1,
+          "body_tokens": 10,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:2191",
+          "domain": "health",
+          "label": 1,
+          "body_tokens": 529,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:87",
+          "domain": "military",
+          "label": 0,
+          "body_tokens": 17,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:101",
+          "domain": "military",
+          "label": 0,
+          "body_tokens": 770,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:88",
+          "domain": "military",
+          "label": 1,
+          "body_tokens": 7,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:329",
+          "domain": "military",
+          "label": 1,
+          "body_tokens": 466,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:451",
+          "domain": "politics",
+          "label": 0,
+          "body_tokens": 13,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:1139",
+          "domain": "politics",
+          "label": 0,
+          "body_tokens": 521,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:test:498",
+          "domain": "politics",
+          "label": 1,
+          "body_tokens": 6,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:1270",
+          "domain": "politics",
+          "label": 1,
+          "body_tokens": 625,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:20",
+          "domain": "science",
+          "label": 0,
+          "body_tokens": 13,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:81",
+          "domain": "science",
+          "label": 0,
+          "body_tokens": 857,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:136",
+          "domain": "science",
+          "label": 1,
+          "body_tokens": 9,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:119",
+          "domain": "science",
+          "label": 1,
+          "body_tokens": 659,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:4391",
+          "domain": "society",
+          "label": 0,
+          "body_tokens": 5,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:4312",
+          "domain": "society",
+          "label": 0,
+          "body_tokens": 512,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "weibo21:released_v1:train:5350",
+          "domain": "society",
+          "label": 1,
+          "body_tokens": 4,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "weibo21:released_v1:val:1321",
+          "domain": "society",
+          "label": 1,
+          "body_tokens": 531,
+          "crosses_encoder_window": true
+        }
+      ],
+      "source_domain_count": 8,
+      "selected_domains": [
+        "education",
+        "entertainment",
+        "finance",
+        "health",
+        "military",
+        "politics",
+        "science",
+        "society"
+      ],
+      "selected_labels": [
+        0,
+        1
+      ],
+      "source_train_only": true,
+      "encoder_revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44"
+    },
+    "en3": {
+      "source_train_stats": {
+        "n": 16298,
+        "tokens": 13921799,
+        "longest": 43413,
+        "over_window": 7816,
+        "truncated": 0
+      },
+      "window": 512,
+      "capacity": 510,
+      "sample_ids": [
+        "en3:released_v1:train:1727",
+        "en3:released_v1:test:1167",
+        "en3:released_v1:train:10352",
+        "en3:released_v1:test:3950",
+        "en3:released_v1:test:4377",
+        "en3:released_v1:train:13479",
+        "en3:released_v1:train:13528",
+        "en3:released_v1:train:13728",
+        "en3:released_v1:test:1",
+        "en3:released_v1:test:100",
+        "en3:released_v1:test:1000",
+        "en3:released_v1:test:1001",
+        "en3:released_v1:test:1002",
+        "en3:released_v1:test:1003",
+        "en3:released_v1:test:1004",
+        "en3:released_v1:test:1005",
+        "en3:released_v1:test:1006",
+        "en3:released_v1:test:1007",
+        "en3:released_v1:test:1008",
+        "en3:released_v1:test:1009",
+        "en3:released_v1:test:1010",
+        "en3:released_v1:test:1011",
+        "en3:released_v1:test:1013",
+        "en3:released_v1:test:1017",
+        "en3:released_v1:test:1018",
+        "en3:released_v1:test:1019",
+        "en3:released_v1:test:1020",
+        "en3:released_v1:test:1021",
+        "en3:released_v1:test:1022",
+        "en3:released_v1:test:1023",
+        "en3:released_v1:test:1024",
+        "en3:released_v1:test:1025"
+      ],
+      "sample_ids_sha256": "68f023f49374523eb8cc8adca7851b49a1e692e545d988f5c700036abfc8667f",
+      "samples": [
+        {
+          "sample_id": "en3:released_v1:train:1727",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 4,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1167",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 511,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "en3:released_v1:train:10352",
+          "domain": "gossipcop",
+          "label": 1,
+          "body_tokens": 5,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:3950",
+          "domain": "gossipcop",
+          "label": 1,
+          "body_tokens": 511,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "en3:released_v1:test:4377",
+          "domain": "politifact",
+          "label": 0,
+          "body_tokens": 15,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:train:13479",
+          "domain": "politifact",
+          "label": 0,
+          "body_tokens": 518,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "en3:released_v1:train:13528",
+          "domain": "politifact",
+          "label": 1,
+          "body_tokens": 7,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:train:13728",
+          "domain": "politifact",
+          "label": 1,
+          "body_tokens": 523,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "en3:released_v1:test:1",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 971,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "en3:released_v1:test:100",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 29,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1000",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 1791,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "en3:released_v1:test:1001",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 158,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1002",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 386,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1003",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 49,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1004",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 278,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1005",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 55,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1006",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 534,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "en3:released_v1:test:1007",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 381,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1008",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 493,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1009",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 617,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "en3:released_v1:test:1010",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 447,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1011",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 332,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1013",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 284,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1017",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 485,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1018",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 379,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1019",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 8681,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "en3:released_v1:test:1020",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 445,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1021",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 908,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "en3:released_v1:test:1022",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 6951,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "en3:released_v1:test:1023",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 327,
+          "crosses_encoder_window": false
+        },
+        {
+          "sample_id": "en3:released_v1:test:1024",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 625,
+          "crosses_encoder_window": true
+        },
+        {
+          "sample_id": "en3:released_v1:test:1025",
+          "domain": "gossipcop",
+          "label": 0,
+          "body_tokens": 686,
+          "crosses_encoder_window": true
+        }
+      ],
+      "source_domain_count": 2,
+      "selected_domains": [
+        "gossipcop",
+        "politifact"
+      ],
+      "selected_labels": [
+        0,
+        1
+      ],
+      "source_train_only": true,
+      "encoder_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b"
+    }
+  },
+  "passed": true,
+  "implementation_sources": {
+    "scripts\\prepare_issue3_source_smoke.py": "e436c7cfedce1a554f9c8016b042187fa899a35a7c89ba33f67ed9c2dabdcfb8",
+    "finetune_fulltext\\encoding.py": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351",
+    "cirm_attempts\\runner.py": "17586549cebcabe6a7dfb6ef11409b31fb4e3d49dee33447e30169b416229d8c",
+    "cirm_attempts\\assets.py": "768c0fc0f4b4ffafba9763f79cc534a04c89b6f37ca27c7d4bcdb29d5960ef18"
+  }
+}

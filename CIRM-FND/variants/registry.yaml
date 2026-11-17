@@ -1,5 +1,5 @@
 schema_version: 1
-registry_status: initial_metadata_registration
+registry_status: historical_and_issue3_candidate_registration
 runtime_integration: false
 updated_at: "2026-11-17"
 policy_ref: docs/research_handoff/COLLABORATION.md
@@ -32,3 +32,119 @@ variants:
     checkpoint_status: not_verified_in_this_task
     historical_attempt_ids: null
     historical_attempt_note: "旧运行尚未迁移为新 attempt_id；保留原始运行 ID 和证据路径，不回填虚构身份。"
+  - variant_id: cirm_mask_uncond_v1
+    parent_variant: proposed_v1
+    attempt_id: issue-3
+    task_revision: 1
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/3
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/4
+    method: complementary_mask_unconditional
+    implementation_status: implemented_runtime_validation_in_progress
+    implementation_code_ref: 24a074827142b07f5736f021a8289a01406a12d6
+    archive_tag: arch/cirm_mask_uncond_v1-r1
+    archive_tag_status: pushed_and_github_refs_read_back
+    archive_policy: do_not_move_or_delete_by_project_convention_not_platform_protection
+    execution_identity_note: "实际执行提交和依赖摘要逐运行记录；smoke、正式与诊断身份分开；不以架构标签替代 run manifest。"
+    implementation_paths:
+      - CIRM-FND/variants/cirm_mask_uncond_v1/model.py
+      - CIRM-FND/variants/cirm_mask_uncond_v1/loss.py
+      - cirm_attempts
+    configs: CIRM-FND/variants/cirm_mask_uncond_v1/configs
+    method_document: CIRM-FND/variants/cirm_mask_uncond_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-3/run_plan.json
+      - reports/issue-3/issue-3_weibo21_disasters_A_s2021_r01/run_manifest.json
+      - reports/issue-3/issue-3_en3_covid_A_s2021_r01/run_manifest.json
+      - reports/issue-3/attempt_status.json
+      - reports/issue-3/asset_status.json
+    conclusion: pending_fixed_matrix_and_best_diagnostics
+    checkpoint_status: see_per_run_asset_status
+    default_promotion: not_in_scope
+  - variant_id: cirm_dual_uncond_v1
+    parent_variant: proposed_v1
+    attempt_id: issue-3
+    task_revision: 1
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/3
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/4
+    method: independent_maps_unconditional
+    implementation_status: implemented_runtime_validation_in_progress
+    implementation_code_ref: 24a074827142b07f5736f021a8289a01406a12d6
+    archive_tag: arch/cirm_dual_uncond_v1-r1
+    archive_tag_status: pushed_and_github_refs_read_back
+    archive_policy: do_not_move_or_delete_by_project_convention_not_platform_protection
+    execution_identity_note: "实际执行提交和依赖摘要逐运行记录；smoke、正式与诊断身份分开；不以架构标签替代 run manifest。"
+    implementation_paths:
+      - CIRM-FND/variants/cirm_dual_uncond_v1/model.py
+      - CIRM-FND/variants/cirm_dual_uncond_v1/loss.py
+      - cirm_attempts
+    configs: CIRM-FND/variants/cirm_dual_uncond_v1/configs
+    method_document: CIRM-FND/variants/cirm_dual_uncond_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-3/run_plan.json
+      - reports/issue-3/issue-3_weibo21_disasters_B_s2021_r01/run_manifest.json
+      - reports/issue-3/issue-3_en3_covid_B_s2021_r01/run_manifest.json
+      - reports/issue-3/attempt_status.json
+      - reports/issue-3/asset_status.json
+    conclusion: pending_fixed_matrix_and_best_diagnostics
+    checkpoint_status: see_per_run_asset_status
+    default_promotion: not_in_scope
+  - variant_id: cirm_mask_cond_v1
+    parent_variant: proposed_v1
+    attempt_id: issue-3
+    task_revision: 1
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/3
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/4
+    method: complementary_mask_class_conditional
+    implementation_status: implemented_runtime_validation_in_progress
+    implementation_code_ref: 24a074827142b07f5736f021a8289a01406a12d6
+    archive_tag: arch/cirm_mask_cond_v1-r1
+    archive_tag_status: pushed_and_github_refs_read_back
+    archive_policy: do_not_move_or_delete_by_project_convention_not_platform_protection
+    execution_identity_note: "实际执行提交和依赖摘要逐运行记录；smoke、正式与诊断身份分开；不以架构标签替代 run manifest。"
+    implementation_paths:
+      - CIRM-FND/variants/cirm_mask_cond_v1/model.py
+      - CIRM-FND/variants/cirm_mask_cond_v1/loss.py
+      - cirm_attempts
+    configs: CIRM-FND/variants/cirm_mask_cond_v1/configs
+    method_document: CIRM-FND/variants/cirm_mask_cond_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-3/run_plan.json
+      - reports/issue-3/issue-3_weibo21_disasters_C_s2021_r01/run_manifest.json
+      - reports/issue-3/issue-3_en3_covid_C_s2021_r01/run_manifest.json
+      - reports/issue-3/attempt_status.json
+      - reports/issue-3/asset_status.json
+    conclusion: pending_fixed_matrix_and_best_diagnostics
+    checkpoint_status: see_per_run_asset_status
+    default_promotion: not_in_scope
+  - variant_id: cirm_dual_cond_v1
+    parent_variant: proposed_v1
+    attempt_id: issue-3
+    task_revision: 1
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/3
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/4
+    method: independent_maps_class_conditional
+    implementation_status: implemented_runtime_validation_in_progress
+    implementation_code_ref: 24a074827142b07f5736f021a8289a01406a12d6
+    archive_tag: arch/cirm_dual_cond_v1-r1
+    archive_tag_status: pushed_and_github_refs_read_back
+    archive_policy: do_not_move_or_delete_by_project_convention_not_platform_protection
+    execution_identity_note: "实际执行提交和依赖摘要逐运行记录；smoke、正式与诊断身份分开；不以架构标签替代 run manifest。"
+    implementation_paths:
+      - CIRM-FND/variants/cirm_dual_cond_v1/model.py
+      - CIRM-FND/variants/cirm_dual_cond_v1/loss.py
+      - cirm_attempts
+    configs: CIRM-FND/variants/cirm_dual_cond_v1/configs
+    method_document: CIRM-FND/variants/cirm_dual_cond_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-3/run_plan.json
+      - reports/issue-3/issue-3_weibo21_disasters_D_s2021_r01/run_manifest.json
+      - reports/issue-3/issue-3_en3_covid_D_s2021_r01/run_manifest.json
+      - reports/issue-3/attempt_status.json
+      - reports/issue-3/asset_status.json
+    conclusion: pending_fixed_matrix_and_best_diagnostics
+    checkpoint_status: see_per_run_asset_status
+    default_promotion: not_in_scope

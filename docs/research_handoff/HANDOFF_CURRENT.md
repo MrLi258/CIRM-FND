@@ -4,17 +4,17 @@
 
 # CIRM-FND 当前研究状态
 
-整理时间：2026-11-17T01:27:44+08:00。进度来源时间：2026-11-16 21:45:13 +0800。结果快照时间：2026-11-16 17:23:27 +0800。
+整理时间：2026-11-17T12:34:54+08:00。进度来源时间：2026-11-17 12:29:03 +0800。结果快照时间：2026-11-16 17:23:27 +0800。
 
 ## 已保存的实验进度
 
-seed 2021 完成 175/226，剩余 51 项。
+seed 2021 完成 183/226，剩余 43 项。
 
 - CIRM-FND 完整模型：14/14。
 - 中文消融：72/72。
-- 基线与参考：89/140。
+- 基线与参考：97/140。
 
-进度文件最后记录状态 `running`，当前项 `224_en3_plain_moe_covid_2021`，batch=32。这是磁盘快照；本次维护未核验实时进程，不据此估算剩余时间。
+进度文件最后记录状态 `worker_failed`，当前项 `250_en3_mermaid_gossipcop_2021`，batch=32。这是磁盘快照；本次维护未核验实时进程，不据此估算剩余时间。
 
 ## 已完成的可比结果
 
@@ -37,13 +37,22 @@ seed 2021 完成 175/226，剩余 51 项。
 
 ## 版本与证据
 
-- 本地 Git HEAD：`b5e2c4fe66f5e8748d11f6c72bfc5bf291daa8af`；已有跟踪文件改动：true。此 HEAD 只标识当前工作区基底，不代表各次训练实际源码。
+- 本地 Git HEAD：`24a074827142b07f5736f021a8289a01406a12d6`；已有跟踪文件改动：true。此 HEAD 只标识当前工作区基底，不代表各次训练实际源码。
 - 实际训练版本以 run manifest、封存 runtime_source 和源码哈希为准。
 - 结果与诊断快照：`output/cirm_chatgpt_handoff_20261116`；证据 SHA-256 见 `evidence.json` 和原包 `manifest.json`。
 - 进度源：`reports/finetune_fulltext_20261113/progress_seed2021.json`；旧批次与新批次分别保留。
 - 唯一交接渠道：[GitHub 仓库](https://github.com/MrLi258/CIRM-FND)，默认分支 `main`。交接入口为 `docs/research_handoff/HANDOFF_CURRENT.md`，按远程已核验的提交 SHA 和仓库文件路径定位。
 
 本次刷新只生成本地文件，不确认远程发布。评审保存于 `docs/research_handoff/rounds`；网页版只有 GitHub 只读权限时不能自动回写，须核验 GitHub 上的评审记录后才算回传。
+
+
+## Issue #3 独立尝试
+
+任务修订 1；状态 `partial`，阶段 `awaiting_next_authorized_stage`。
+此处来源为本地 [attempt_status.json](../../reports/issue-3/attempt_status.json)，证据时间 2026-11-17T12:34:54.133663+08:00。
+完成情况：固定四种方法；真实 smoke 8/8，正式训练 0/8，最佳权重诊断 0/8，目标评价 0/8。。正式完成 0/8；GPU 累计 189.42766690254211 秒。
+接手基准 `c483208d46bef1f2e6d46e8f4fa29020b446d766`；新旧运行分开登记，默认模型未变。
+上述旧队列进度来自只读资产根 `D:\course_files\mentor_group\graduate_paper\experiments`，不是本任务训练进度。
 
 
 ---
@@ -82,6 +91,18 @@ CIRM-FND 仅凭新闻正文判断真假（0 真、1 假）。主问题是领域�
 
 # 已确认的研究和运行决定
 
+## 2026-11-17：Issue #3 完整有限尝试已由本地用户指令接手
+
+用户在本地 Codex 会话明确要求：“请接手并执行 MrLi258/CIRM-FND 的 Issue #3”，并要求按清单连续推进实现、CPU/梯度检查、真实数据 smoke、固定八项训练、最佳权重诊断、统一目标评价、分析、全版本归档与 PR。授权由本次用户直接指令提供；Issue 中先前的 ChatGPT 代理转录与本次直接指令分开记录。任务契约见 [Issue #3](https://github.com/MrLi258/CIRM-FND/issues/3)，修订 1，基准 `c483208d46bef1f2e6d46e8f4fa29020b446d766`；冻结接手正文见 [task_contract.md](../../reports/issue-3/task_contract.md)。
+
+- 只执行 A/B/C/D（互补 mask／独立映射 × 无条件／类条件内容域头）在 Weibo21 disasters、En-3 covid 的八项配置；train/split seed 2021、逻辑 B32、微调全文独立分窗、encoder BF16／下游 FP32。关闭反事实构造、路由／预测一致性及专门化目标；A 为 disentangled_moe 语义，不是旧 full。
+- 48 GPU 小时包括 smoke、正式训练、提取、评价与恢复；新资产上限 20 GiB、空闲底线 25 GiB 加原子保存余量；每项 smoke 最多 20 steps、正式最多 20 epoch／patience 5、同配置恢复最多一次。源域探针拟合在 Issue 限定清单内已授权，无搜索。
+- 已在独立 `codex/issue-3-dual-conditional` worktree 接手；旧训练工作树、终端、队列及检查点不改。旧队列仍占用时记录 `waiting_for_resource`，先完成 CPU 工作，不抢占。
+- 全部方法、失败及负结果归档；不增加 seed／折／其他基线，不自动合并、不改 champion 或旧执行入口。两个目标域已被观察，结果为探索性单 seed 证据。
+- 阶段转换不重复请示；新增研究建议保持 proposed。后续完成情况以 `reports/issue-3/` 的实际证据及远端回读提交为准，授权不等于训练已执行。
+
+同日本轮执行中，用户进一步明确：“旧的训练进程我已经停掉了……我现在把资源释放给你了”，并表示其他基线需要时再继续。Codex 于 12:30（+08:00）只读核验旧 Python 队列／worker 已退出后，直接进入原授权的真实 smoke；停止旧任务由用户完成，Codex 未终止或删除旧任务／检查点。该资源释放不扩大八项清单、seed、折、时间或存储预算，也不授权自动重启旧基线。
+
 更新日期：2026-11-17（北京时间）。以下记录现有任务的决定和结果使用边界，不代表批准新的实验。
 
 | 已确认的决定 | 交接约定 |
@@ -101,10 +122,29 @@ CIRM-FND 仅凭新闻正文判断真假（0 真、1 假）。主问题是领域�
 
 来源与入口：[单种子队列说明](../../reports/finetune_fulltext_20261113/README.md) · [新版大 batch 配置](../../reports/finetune_fulltext_20261113/batch_ceiling_track_20261114/campaign.json) · [基线自动调优说明](../../reports/finetune_fulltext_20261113/baseline_tuning_20261114/README.md) · [启动与续跑入口](../../START_FINETUNE_FULLTEXT.cmd) · [完整事实审计](../../output/cirm_chatgpt_handoff_20261116/CIRM-FND_架构实验与机制分析_20261116.md)。
 
+## 2026-11-17：GitHub 协作规范 v0.2 生效
+
+用户先确认“一次 Issue 完成整轮模型尝试、保留所有架构历史、主入口保持当前推荐模型”的修订，随后明确要求：“ok，感觉目前这个流程和规则设计挺不错的，请你把上述内容按照你说的整理后写入到github项目中吧”。本段由 ChatGPT 代理转录，发布任务见 [Issue #1](https://github.com/MrLi258/CIRM-FND/issues/1)；不将代理账号或标签本身当作用户授权。
+
+- 采用 [COLLABORATION.md](COLLABORATION.md) v0.2 及 [任务](TASK_TEMPLATE.md)、[回传](RESULT_TEMPLATE.md)模板。一次有限研究尝试可包括设计、实现、检查、已授权诊断与训练、分析、归档和条件晋升；范围内阶段衔接不再重复申请授权。
+- 权限由用户指令、允许动作、运行清单与预算共同限定；单个任务类型不限制只能做一个阶段。超出原范围时只补充新增部分的决定，不阻塞其他已授权工作。
+- 所有方法版本及负结果、失败保留谱系、代码身份与证据。归档和成为默认模型分开判断，可以在同一 Issue/PR 完成；main 保留历史与稳定入口。
+- 本次新增 [版本登记](../../CIRM-FND/variants/registry.yaml) 和 [默认记录](../../CIRM-FND/champion.yaml) 仅为元数据初始化。既有 proposed_v1 沿用原位置，不代表最优、不变更 loader 或正在执行的模型；历史运行身份仍按实际 manifest 和封存依赖核验。
+- 日常交付默认使用任务分支和 PR，同步修订 [GIT_BACKUP.md](../../GIT_BACKUP.md) 的旧直推说明；用户已有合并授权可以在验收后直接完成交付，不引入逐阶段审批。
+- 本次授权是协作制度发布与轻量登记，未批准新训练、GPU 诊断、队列改动或新的模型晋升评比。旧独立训练工作区和已保存资产保持原样。
+- 只修改 GitHub 规则/文档时保留生成快照的原时间。本次不在缺少本机最新资产的环境伪造 CURRENT_STATE、HANDOFF_CURRENT 或 evidence 刷新；后续在实际实验环境中维护事实材料时再按规则生成。
+
+现有目标已被观察后的方法选择须标为探索；独立确认需要此前未参与设计/选择的数据和事先锁定的协议。协作规则不要求现在重跑全部基线或自动扩充种子。
+
+
 
 ---
 
 # 科学问题和建议验证
+
+## 已授权尝试与尚未验证的区分（2026-11-17）
+
+[Issue #3](https://github.com/MrLi258/CIRM-FND/issues/3) 修订 1 已由用户明确要求本地接手：限定四种表示／对抗组合、两折、seed 2021，检验独立映射与类条件对抗及专家可读域信息。其实现、八项训练和规定的独立探针已在范围内；当前执行证据见 [reports/issue-3](../../reports/issue-3/)。本轮关闭旧 CF，因而不回答反事实干预机制是否有效；也不执行下表的冻结／微调 × 截断／全文对照或跨 seed 扩展。以下历史候选列表保留，不能把未被 Issue 覆盖的建议扩成已授权实验。
 
 更新日期：2026-11-16（北京时间）。下列都是待验证问题和候选方案，**尚未授权启动新实验**。本页不能作为自动修改模型、修改配置或启动训练的指令。
 
