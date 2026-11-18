@@ -1,0 +1,402 @@
+{
+  "attempt_id": "issue-6",
+  "task_revision": 1,
+  "execution_code_ref": "5149c196545cdde4729bc75669444a07c4fad653",
+  "plan_sha256": "466c0bad0d0341d74afc084973a769f820a2ae952ee0d95c225abe79663a43ef",
+  "contract_commit": "4ece8b6068bd1d6127cfbae1edca2c8b34f8fba4",
+  "launch_time": "2026-11-18T18:27:38.953601+08:00",
+  "observation_deadline": "2026-11-18T18:32:38.953601+08:00",
+  "python": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+  "worktree": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6",
+  "agent_state": "handed_back_to_user",
+  "awaiting_user_resume": true,
+  "per_fold": {
+    "weibo21": {
+      "configuration": [
+        256,
+        4096,
+        8192
+      ],
+      "samples_per_second": 160.61094395388142,
+      "body_tokens_per_second": 20010.701540587364,
+      "normal_step_seconds": 1.5939138000054907,
+      "preflight_candidates": 6,
+      "preflight_seconds": 65.11461210250854,
+      "peak_pressure_min_free_bytes": 11439964160,
+      "r1_decision": "train_matched",
+      "r1_reason": "New fold recipe differs from historical B32 logical batch or execution grouping, or a necessary reuse identity is missing",
+      "selected_final_projection": {
+        "training_jobs": 4,
+        "r1_reused": false,
+        "train_seconds_per_run_20_epochs": 876.6525900030199,
+        "validation_seconds_per_epoch": 5.996851623489409,
+        "save_seconds_per_epoch": 15.0,
+        "max_20epoch_fold_seconds": 5546.358489891232,
+        "typical_10epoch_fold_seconds": 2953.179244945616,
+        "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+      }
+    },
+    "en3": {
+      "configuration": [
+        32,
+        2048,
+        4096
+      ],
+      "samples_per_second": 15.878095130793536,
+      "body_tokens_per_second": 21035.995095937247,
+      "normal_step_seconds": 2.0153550999918175,
+      "preflight_candidates": 6,
+      "preflight_seconds": 218.31964325904846,
+      "peak_pressure_min_free_bytes": 10313793536,
+      "r1_decision": "reuse",
+      "r1_reason": "Verified original B32, untrained initialization, full schedule, train RNG, identical token grouping and selected best state",
+      "selected_final_projection": {
+        "training_jobs": 3,
+        "r1_reused": true,
+        "train_seconds_per_run_20_epochs": 25586.59706590025,
+        "validation_seconds_per_epoch": 155.26893998882275,
+        "save_seconds_per_epoch": 15.0,
+        "max_20epoch_fold_seconds": 87245.92759703011,
+        "typical_10epoch_fold_seconds": 43757.963798515055,
+        "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+      }
+    }
+  },
+  "budget_projection": {
+    "projected_20epoch_seconds": 92792.28608692135,
+    "charged_before_launch_seconds": 510.25073862075806,
+    "closeout_margin_seconds": 900,
+    "remaining_after_projection_seconds": 64197.463174457895,
+    "typical_10epoch_seconds": 46711.143043460674,
+    "storage": {
+      "used": 166290394,
+      "minimum_free": 26843545600,
+      "free": 88194772992,
+      "measured_peak": 2257867787,
+      "margin": 2296381440
+    },
+    "passed": true
+  },
+  "jobs": [
+    {
+      "id": "issue-6_weibo21_disasters_R0_s2021_r01",
+      "action": "train",
+      "batch": 256,
+      "encoder_tokens": 4096,
+      "downstream_tokens": 8192
+    },
+    {
+      "id": "issue-6_weibo21_disasters_R1_s2021_r01",
+      "action": "train",
+      "batch": 256,
+      "encoder_tokens": 4096,
+      "downstream_tokens": 8192
+    },
+    {
+      "id": "issue-6_weibo21_disasters_R2_s2021_r01",
+      "action": "train",
+      "batch": 256,
+      "encoder_tokens": 4096,
+      "downstream_tokens": 8192
+    },
+    {
+      "id": "issue-6_weibo21_disasters_R3_s2021_r01",
+      "action": "train",
+      "batch": 256,
+      "encoder_tokens": 4096,
+      "downstream_tokens": 8192
+    },
+    {
+      "id": "issue-6_en3_covid_R0_s2021_r01",
+      "action": "train",
+      "batch": 32,
+      "encoder_tokens": 2048,
+      "downstream_tokens": 4096
+    },
+    {
+      "id": "issue-6_en3_covid_R1_s2021_r01",
+      "action": "reuse",
+      "batch": 32,
+      "encoder_tokens": 2048,
+      "downstream_tokens": 4096
+    },
+    {
+      "id": "issue-6_en3_covid_R2_s2021_r01",
+      "action": "train",
+      "batch": 32,
+      "encoder_tokens": 2048,
+      "downstream_tokens": 4096
+    },
+    {
+      "id": "issue-6_en3_covid_R3_s2021_r01",
+      "action": "train",
+      "batch": 32,
+      "encoder_tokens": 2048,
+      "downstream_tokens": 4096
+    }
+  ],
+  "budgets": {
+    "train_and_preparation_h": 44,
+    "gpu_postprocess_reserved_h": 4,
+    "gpu_total_h": 48,
+    "cpu_probes_and_diagnostics_h": 8,
+    "enabled_probe_slots": 480,
+    "new_assets_peak_GiB": 20,
+    "minimum_free_GiB": 25,
+    "reserve": "max(1 GiB, complete best+last)",
+    "max_retries_per_run": 1
+  },
+  "markers": {
+    "TRAINING_COMPLETE": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\TRAINING_COMPLETE",
+    "FAILED": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\FAILED",
+    "BUDGET_STOPPED": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\BUDGET_STOPPED"
+  },
+  "resume_instruction": "终端出现结束标记后，请再次唤起 Issue #6。先核对进程、锁、已选 best、账本和标记，再按修订 1 和剩余预算继续。",
+  "start_status": "verified_started",
+  "active_run_id": "issue-6_weibo21_disasters_R1_s2021_r01",
+  "active_retry": 1,
+  "recovery": {
+    "run_id": "issue-6_weibo21_disasters_R1_s2021_r01",
+    "source": "5149c196545cdde4729bc75669444a07c4fad653",
+    "plan_sha256": "466c0bad0d0341d74afc084973a769f820a2ae952ee0d95c225abe79663a43ef",
+    "audit_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\recovery_r1\\io_checkpoint_audit.json",
+    "audit_sha256": "c4305668f98a2b70c4882e58a42cd6cb6c9f9f4d2e16018e1a5d48a2d1cc5b03",
+    "checkpoint_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\last.pt",
+    "checkpoint_sha256": "16903b1952c60f2d83266a9b0b97d85bdfdb8cde95827a6b82778a8f79c0992c",
+    "resume_step": 50,
+    "previous_highest_step": 74,
+    "replay_steps": [
+      51,
+      74
+    ],
+    "runtime_lock_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\recovery_r1\\runtime_lock.json",
+    "operational_runtime": {
+      "execution_code_ref": "cc5141680f050e0958589099e584fc839a23a1fd",
+      "operational_sources": {
+        "issue6/console.py": "d22118fbbc8dbc2ba1ec7456d272eede56ffac5af526c3c13e135371d5bb10e8",
+        "issue6/recovery_identity.py": "af12711b5f8119b425cdf19aaef426b7ba828841bc062fdac7e32173c742c13e",
+        "issue6/resources.py": "19fd1ba9b800705a6c552f8bc376c5b8a3d83bad6fb620cbd3b6189ed1f8393a",
+        "issue6/runner.py": "c1523f967844d2a70ec11fff179de92aca895b70421d37be7b88a6dfa22a4101",
+        "issue6/status_io.py": "ad36acfa2df3ab619a19bdf9e457a66d8eb875f9213a23ef234953cd7c7c8121"
+      },
+      "lock_sha256": "626076550303ea883b34711f50346fba00b7b53293602bfbf6261e3d8254a553"
+    },
+    "journal_record_sha256": "f83f29b7c902b05c8f5eb2c961a70c899c562c0437a528792ca39e5b87c7d9fe"
+  },
+  "active_configuration": {
+    "attempt_id": "issue-6",
+    "task_revision": 1,
+    "variant_id": "cirm_dual_cond_v1",
+    "parent_variant": "proposed_v1",
+    "cell": "R1",
+    "run_id": "issue-6_weibo21_disasters_R1_s2021_r01",
+    "dataset": "weibo21",
+    "target_domain": "disasters",
+    "protocol": "weibo21_lodo_v1",
+    "seed": 2021,
+    "split_seed": 2021,
+    "batch_size": 256,
+    "num_domains": 8,
+    "encoder_id": "hfl/chinese-roberta-wwm-ext",
+    "encoder_revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+    "encoder_trainable": true,
+    "full_text": true,
+    "encoder_token_budget": 4096,
+    "downstream_token_budget": 8192,
+    "encoder_dtype": "bfloat16",
+    "downstream_dtype": "float32",
+    "encoder_lr": 2e-05,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "clip": 1,
+    "max_epochs": 20,
+    "patience": 5,
+    "threshold": 0.5,
+    "warmup_epochs": 1,
+    "ramp_epochs": 2,
+    "loss": {
+      "domain_specific": 0.1,
+      "domain_adv": 0.1,
+      "route": 0,
+      "prediction": 0,
+      "specialization": 0
+    },
+    "counterfactual": false,
+    "loader_workers": 0,
+    "prefetch": false,
+    "pin_memory": false,
+    "encoder_checkpoint": true,
+    "downstream_checkpoint": true,
+    "serial_workers": 1
+  },
+  "active_q": {
+    "c": 49.71247482299805,
+    "e_all": 94.28433990478516,
+    "z": 5.51918888092041
+  },
+  "queue": {
+    "pid": 21920,
+    "creation_time": "2026-11-18T18:27:39.933763+08:00",
+    "created_unix": 1794997659.9337626,
+    "ppid": 24368,
+    "executable": "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11.15-windows-x86_64-none\\python.exe",
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-m",
+      "issue6.runner",
+      "queue",
+      "--resume-reviewed"
+    ],
+    "cwd": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6",
+    "matching_process_tree": {
+      "21920": 24368
+    }
+  },
+  "worker": {
+    "pid": 26348,
+    "creation_time": "2026-11-18T18:27:44.356843+08:00",
+    "created_unix": 1794997664.3568428,
+    "ppid": 31340,
+    "executable": "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11.15-windows-x86_64-none\\python.exe",
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-u",
+      "-m",
+      "issue6.runner",
+      "worker",
+      "--stage",
+      "train",
+      "--claim",
+      "a9035735dcd455ca9bbadd47f2c891cac6b099465c3e2d05"
+    ],
+    "cwd": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6",
+    "matching_process_tree": {
+      "26348": 31340
+    }
+  },
+  "independent_console": {
+    "title": "CIRM-FND Issue 6 - source training",
+    "hwnd": 2557630,
+    "visible": true,
+    "window_pid": 23848,
+    "session": 1,
+    "conhost": {
+      "pid": 30660,
+      "ppid": 10476,
+      "name": "conhost.exe",
+      "in_job": false,
+      "created_unix": 1794997658.9733717
+    },
+    "explorer": {
+      "pid": 10476,
+      "ppid": 4840,
+      "name": "explorer.exe",
+      "in_job": false,
+      "created_unix": 1794800426.1238956
+    },
+    "actual_console_launch": {
+      "observed_at": "2026-11-18T18:27:39.924716+08:00",
+      "title": "CIRM-FND Issue 6 - source training",
+      "hwnd": 2557630,
+      "visible": true,
+      "session_id": 1,
+      "desktop_session": 1,
+      "current_process_in_job": true,
+      "ancestors": [
+        {
+          "pid": 24068,
+          "ppid": 32472,
+          "name": "python.exe",
+          "in_job": true,
+          "created_unix": 1794997659.7964163
+        },
+        {
+          "pid": 32472,
+          "ppid": 11400,
+          "name": "python.exe",
+          "in_job": false,
+          "created_unix": 1794997659.7886105
+        },
+        {
+          "pid": 11400,
+          "ppid": 23848,
+          "name": "powershell.exe",
+          "in_job": false,
+          "created_unix": 1794997659.579601
+        },
+        {
+          "pid": 23848,
+          "ppid": 30660,
+          "name": "cmd.exe",
+          "in_job": false,
+          "created_unix": 1794997659.5449553
+        },
+        {
+          "pid": 30660,
+          "ppid": 10476,
+          "name": "conhost.exe",
+          "in_job": false,
+          "created_unix": 1794997658.9733717
+        },
+        {
+          "pid": 10476,
+          "ppid": 4840,
+          "name": "explorer.exe",
+          "in_job": false,
+          "created_unix": 1794800426.1238956
+        }
+      ],
+      "worktree": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6",
+      "python": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+      "hwnd_owner": {
+        "pid": 23848,
+        "created_unix": 1794997659.5449553,
+        "command": [
+          "C:\\WINDOWS\\System32\\cmd.exe",
+          "/d",
+          "/s",
+          "/c",
+          "set CIRM_ISSUE6_REVIEWED_IO_RECOVERY=1&&call D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\START_ISSUE6.cmd --from-explorer"
+        ],
+        "title": "CIRM-FND Issue 6 - source training"
+      }
+    },
+    "scope": "Interactive user session; visible independent Explorer-hosted conhost outside Job Objects; worker descends from queue and launch interpreter. User session exit, sleep, restart or closing the console were not tested."
+  },
+  "queue_lock": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6.lock",
+  "exclusive_lock_held": true,
+  "training_step": {
+    "step": 51,
+    "epoch": 3,
+    "at": "2026-11-18T18:27:53.896617+08:00",
+    "scale": 0.52,
+    "loss": 0.2618336081504822,
+    "gradient_norm": 4.523582935333252,
+    "samples": 256,
+    "tokens": 29484,
+    "source_split": "source_train"
+  },
+  "gpu_charged_before_active_seconds": 1320.3517487049103,
+  "active_stage_started": "2026-11-18T18:27:44.347452+08:00",
+  "paths": {
+    "queue_log": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\queue.log",
+    "queue_state": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\queue_state.json",
+    "worker_log": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\worker.log",
+    "steps_log": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\steps.jsonl",
+    "live": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\live.json",
+    "run_manifest": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\run_manifest.json",
+    "best": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\best.pt",
+    "last": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\last.pt",
+    "gpu_ledger": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\gpu_ledger.json",
+    "smoke": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\smoke.json",
+    "offline_assets": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\offline_assets.json",
+    "performance_lock": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\performance_lock.json",
+    "plan": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\run_plan.json"
+  },
+  "checkpoint_observation": "Paths for source-selected best and recoverable last. Startup was verified from the recorded optimizer step. Smoke validated save/reload of both roles. Formal checkpoint contents were not read by the observer.",
+  "observed_at": "2026-11-18T18:27:54.487852+08:00",
+  "seconds_since_launch": 15.53425145149231,
+  "requested_retry_id": 1
+}
