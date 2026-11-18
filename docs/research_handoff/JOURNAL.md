@@ -2,6 +2,8 @@
 
 ## 2026 年 11 月 18 日
 
+- **最终证据远端读回**：`173f30d34a2badfb033baf883913fc771f27cd6f` 已推送；6个完整目录树834个blob逐路径匹配，29关键文件全文读取，4个arch标签仍为24a，PR head匹配、draft未合并。准确路径/hash见 `reports/issue-3/remote_readback_final_evidence.json`；后续delivery提交与最终Issue回执见[交付记录](rounds/20261117_issue-3_dual_conditional/delivery.md)，不把报告提交当执行c6。
+
 - 用户恢复联网后继续原任务。实际exec回收exit0；driver终态02:27:47+08:00，32闭合会话、49876.6092秒（13.8546/48小时）、active=null。8正式/8诊断/8目标，0恢复；84轮、28270更新。未重启计算或旧基线。
 - 今晨保存证据的CPU审计：source8×20、diagnostics444槽位/112干预/80专家对、target8/8全部通过；执行资产294项检查和79保护项通过。444 probe全部有结果，59中文线性触达迭代上限并收敛警告，未额外拟合。全部8best本地保留，未备份，完成后的last按既定策略清理。
 - 四格实际结果和机制解释见[最终回传](rounds/20261117_issue-3_dual_conditional/response.md)与完整机制分析。中文B目标F1最高、D机制不支持；英文D目标F1最高且probe判据支持，但AUROC并非最高且路由几乎全落expert2，未证明多专家互补。单seed、容量/优化轨迹与源聚合限制均保留。

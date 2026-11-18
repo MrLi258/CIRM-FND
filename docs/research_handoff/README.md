@@ -4,7 +4,7 @@ Codex 和网页版 ChatGPT 后续通过 [MrLi258/CIRM-FND](https://github.com/Mr
 
 ## 新会话从哪里开始
 
-Issue #3 已完成固定8项训练、8项最佳权重诊断与8项目标评价，2026-11-18恢复联网后已审计并整理终态。先读[最终回传](rounds/20261117_issue-3_dual_conditional/response.md)和交付记录，按远端核验的SHA定位证据；不要重启本轮计算。[夜间离线交接](rounds/20261117_issue-3_dual_conditional/OFFLINE_HANDOFF.md)仅保留为历史快照。
+Issue #3 已完成固定8项训练、8项最佳权重诊断与8项目标评价，2026-11-18恢复联网后已审计并整理终态。先读[最终回传](rounds/20261117_issue-3_dual_conditional/response.md)和[交付记录](rounds/20261117_issue-3_dual_conditional/delivery.md)，按远端核验的SHA定位证据；不要重启本轮计算。[夜间离线交接](rounds/20261117_issue-3_dual_conditional/OFFLINE_HANDOFF.md)仅保留为历史快照。
 
 先读根目录 [AGENTS.md](../../AGENTS.md) 和本目录的 [协作规范 v0.2](COLLABORATION.md)，再读 [当前状态](CURRENT_STATE.md)、[已确认决策](DECISIONS.md) 与 [待解决问题](OPEN_QUESTIONS.md)。接手具体工作时读对应 Issue 的当前修订、最新评论和指定证据版本；不要把历史任务或候选建议自动变成执行清单。
 
