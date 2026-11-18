@@ -10,7 +10,8 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from cirm_attempts.assets import now, read_json, write_json
+from cirm_attempts.assets import now, read_json
+from .status_io import write_json
 
 GIB = 2**30
 TRAIN_SECONDS = 44 * 3600

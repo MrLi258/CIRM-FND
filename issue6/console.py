@@ -77,7 +77,10 @@ def main():
         if not (explorer_hosted and evidence["visible"] and evidence["session_id"] == evidence["desktop_session"]):
             raise RuntimeError("Independent interactive Explorer console could not be verified")
     os.environ["CIRM_ISSUE6_PLAN_SHA256"] = seal["plan_sha256"]
-    return subprocess.call([sys.executable, "-B", "-m", "issue6.runner", "queue"], cwd=CODE)
+    args = [sys.executable, "-B", "-m", "issue6.runner", "queue"]
+    if os.environ.get("CIRM_ISSUE6_REVIEWED_IO_RECOVERY") == "1":
+        args.append("--resume-reviewed")
+    return subprocess.call(args, cwd=CODE)
 
 
 if __name__ == "__main__":

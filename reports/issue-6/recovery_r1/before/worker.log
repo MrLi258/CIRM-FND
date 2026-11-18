@@ -1,0 +1,15 @@
+issue-6_weibo21_disasters_R1_s2021_r01 verified source_train optimizer step 1 loss=0.691467
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 1/20, source macro-F1=0.82453, stale=0/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 2/20, source macro-F1=0.85009, stale=0/5
+Traceback (most recent call last):
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 756, in <module>
+    main()
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 749, in main
+    worker(roots,args)
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 548, in worker
+    train(roots,plan,job,guard,device,state["retry_id"])
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 427, in train
+    write_json(rd/"live.json",record)
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\cirm_attempts\assets.py", line 39, in write_json
+    os.replace(temporary, path)
+PermissionError: [WinError 5] ¾Ü¾ø·ÃÎÊ¡£: 'D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\live.json.tmp' -> 'D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\live.json'

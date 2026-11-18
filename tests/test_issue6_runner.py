@@ -148,3 +148,16 @@ def test_formal_epoch_commit_recovery_keeps_patience_and_best(roots,monkeypatch)
     assert final["attempts"][1]["resume_step"]==2 and final["selected_exposure"]["samples"]==2
     assert sha(final["best"]["path"])==final["best"]["sha256"]
     assert final["final_exposure"]["samples"]==12
+
+
+def test_console_tail_defers_partial_progress_record(tmp_path):
+    path = tmp_path / "steps.jsonl"
+    path.write_bytes(b'{"step": 1}\n{"step":')
+    record, pos = runner.appended_progress(path, 0)
+    assert record == {"step": 1}
+    assert runner.appended_progress(path, pos) == (None, pos)
+    with path.open("ab") as stream:
+        stream.write(b' 2}\n')
+    record, pos = runner.appended_progress(path, pos)
+    assert record == {"step": 2}
+    assert pos == path.stat().st_size

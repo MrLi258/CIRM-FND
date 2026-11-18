@@ -26,10 +26,13 @@ import numpy as np
 import torch
 from torch import nn
 
-from cirm_attempts.assets import Split, bind_archive, digest, jsonl, now, read_json, sha, verify_inputs, write_json
+from cirm_attempts.assets import Split, bind_archive, digest, jsonl, now, read_json, sha, verify_inputs
 from cirm_attempts.runner import (_subset, apply_budgets, evaluate, fixed_smoke_indices,
                                   optimizer, restore_rng, rng_state, rng_summary, seed_all)
 from .resources import (BudgetStop, Guard, Ledger, Roots, Storage, append, ownership, process_identity)
+
+from .recovery_identity import recovery_runtime, reviewed_io_eligible, verified_sources
+from .status_io import write_json
 
 DATASETS = (("weibo21","disasters"), ("en3","covid"))
 CELLS = ("R0","R1","R2","R3")
@@ -82,12 +85,10 @@ def checked_plan(roots, formal):
         if set(qs) != {"c","e_all","z"} or not all(math.isfinite(x) and x > 1e-12 for x in qs.values()):
             raise ValueError("Invalid frozen MMD scales")
     locked = dict(plan.get("locked_files", {}))
-    for filename, checksum in {**locked, **plan["source"]}.items():
+    for filename, checksum in locked.items():
         if sha(roots.code / filename) != checksum:
             raise RuntimeError(f"Locked asset or code drift {filename}")
-    from .intake import execution_sources
-    if not plan["source"] or plan["source"] != execution_sources():
-        raise RuntimeError("Missing or incomplete actual execution source lock")
+    verified_sources(roots, plan, recovery_runtime(roots, plan))
     return plan
 
 
@@ -312,7 +313,8 @@ def read_checkpoint(path,role,identity):
 
 def make_best(last):
     return {k:last[k] for k in ("identity","model","step","epoch","validation","source_predictions","execution_budgets",
-                               "exposure","retry_id")} | dict(checkpoint_role="best",selected_on="source_val")
+                               "exposure","retry_id")} | dict(checkpoint_role="best",selected_on="source_val") | (
+                       {"operational_runtime": last["operational_runtime"]} if "operational_runtime" in last else {})
 
 
 def train(roots,plan,job,guard,device,retry_id):
@@ -336,6 +338,9 @@ def train(roots,plan,job,guard,device,retry_id):
         raise RuntimeError("Stray prior checkpoint in untouched formal slot")
     attempt={"retry_id":retry_id,"parent_run":job["id"] if retry_id else None,"started_at":now(),
              "worker":process_identity(),"execution_budgets":budgets,"status":"running"}
+    runtime = recovery_runtime(roots, plan)
+    if runtime:
+        attempt["operational_runtime"] = runtime
     state.setdefault("attempts",[]).append(attempt)
     state.update(status="running",run_id=job["id"],attempt_id="issue-6",task_revision=1,
                  identity=identity,actual_roots=roots.as_dict(),attempt_started_at=now(),execution_budgets=budgets)
@@ -362,8 +367,10 @@ def train(roots,plan,job,guard,device,retry_id):
         from common.metrics import metrics as _validate_metrics
         from cirm_attempts import adapter
         imports = imported_code(roots,model)
-        if any(plan["source"].get(k) != v for k,v in imports.items()):
-            raise RuntimeError("Unregistered runtime source: "+str([k for k,v in imports.items() if plan["source"].get(k)!=v]))
+        effective_source = runtime["source"] if runtime else plan["source"]
+        unexpected = [k for k, v in imports.items() if effective_source.get(k) != v]
+        if unexpected:
+            raise RuntimeError("Unregistered runtime source: "+str(unexpected))
         state.update(actual_imports=imports,source_coverage={"source_train":train_data.stats(model.encoder),"source_val":validation.stats(model.encoder)},
                      initial_training_rng=rng_summary(), precision={"encoder":"cuda_bfloat16","head_kernel":"float32",
                      "encoder_dropout":"train_on_eval_off","cudnn_deterministic":torch.backends.cudnn.deterministic,
@@ -384,7 +391,10 @@ def train(roots,plan,job,guard,device,retry_id):
                 exposure,streak=saved["exposure"],saved["saturation_streak"]
                 # last commits the epoch first. A crash between atomic last and best
                 # writes can be repaired from this exact committed selected state.
-                if best_step == step:
+                # A reviewed status-file interruption already has a verified matching
+                # best. Preserve its original bytes and provenance across the resume.
+                reviewed_best = runtime and retry_id and job["id"] == "issue-6_weibo21_disasters_R1_s2021_r01"
+                if best_step == step and not reviewed_best:
                     guard.check()
                     guard.storage.checkpoint(best_path,make_best(saved),"best")
                 attempt.update(resumed_from=str(last_path),resume_sha256=sha(last_path),resume_step=step)
@@ -454,6 +464,8 @@ def train(roots,plan,job,guard,device,retry_id):
                    "budget_deadline":guard.deadline,"budget_ledger_at_save":read_json(roots.run/"gpu_ledger.json"),
                    "budget_seconds_remaining_at_save":guard.deadline-time.time()}
             guard.check()
+            if runtime:
+                saved["operational_runtime"] = runtime
             guard.storage.checkpoint(last_path,saved,"last")
             if improved:
                 guard.check()
@@ -571,6 +583,20 @@ def stop_child(proc):
     proc.wait(timeout=15)
 
 
+def appended_progress(path, position):
+    """Read only complete newly appended records. Leave a partial final line for the next poll."""
+    latest = None
+    if path.is_file():
+        with path.open("rb") as stream:
+            stream.seek(position)
+            for line in stream:
+                if not line.endswith(b"\n"):
+                    break
+                latest = line
+                position += len(line)
+    return (json.loads(latest) if latest else None), position
+
+
 def execute(roots,plan,job,ledger,stage,state,retry_id):
     token=secrets.token_hex(24)
     phase=ledger.claim(stage,job["id"],token)
@@ -590,6 +616,7 @@ def execute(roots,plan,job,ledger,stage,state,retry_id):
                 # The Windows venv redirector can be the child. Capture the actual
                 # interpreter PID separately when the child publishes its identity.
                 announced=False
+                log_position=0
                 while rc is None:
                     left=phase["deadline"]-time.time()
                     if left<=0:
@@ -605,9 +632,8 @@ def execute(roots,plan,job,ledger,stage,state,retry_id):
                                 write_json(roots.run/"queue_state.json",state)
                                 announced=True
                         if stage=="train":
-                            live=rd/"live.json"
-                            if live.exists():
-                                record=read_json(live)
+                            record, log_position = appended_progress(rd/"steps.jsonl", log_position)
+                            if record is not None:
                                 epoch=record["epoch"]
                                 progress_key=(job["id"],retry_id,epoch)
                                 if (record["retry_id"]==retry_id and list(progress_key) != state.get("displayed_epoch")):
@@ -695,8 +721,14 @@ def run_queue(roots,args):
                         continue
                 retry=0
                 if formal and prior.get("attempts"):
-                    if not args.resume_reviewed or not recovery_eligible(roots,job,prior,True):
+                    reviewed_io = args.resume_reviewed and reviewed_io_eligible(roots, job, prior, plan)
+                    if not args.resume_reviewed or not (reviewed_io or recovery_eligible(roots,job,prior,True)):
                         raise RuntimeError("Existing run requires an eligible, reviewed one-time recovery")
+                    if reviewed_io:
+                        historical = roots.run / "FAILED.retry0"
+                        if historical.exists() or sha(failed) != sha(roots.reports/"recovery_r1/before/FAILED.json"):
+                            raise RuntimeError("Prior failure marker differs from the reviewed incident")
+                        failed.rename(historical)
                     retry=1
                 elif formal:
                     write_json(manifest,dict(attempt_id="issue-6",task_revision=1,run_id=job["id"],status="pending",
