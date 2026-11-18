@@ -1,8 +1,9 @@
 # 科研代码与实验文档入口
 
-## 当前协作入口（v0.2）
+## 当前协作入口（v0.3）
 
-- [正式协作规范](docs/research_handoff/COLLABORATION.md)：一个 Issue 承载一次完整、有限预算的研究尝试，已授权阶段连续执行。
+- [正式协作规范](docs/research_handoff/COLLABORATION.md)：一个 Issue 承载一次完整、有限预算的研究尝试，已授权阶段自主衔接；训练启动后按用户约定交还。
+- [实验执行约定](docs/research_handoff/EXECUTION_POLICY.md) · [新会话提示词](docs/research_handoff/SESSION_PROMPTS.md)：吞吐优先、独立终端、启动验收后停止助手轮询，用户再次唤起后收尾。
 - [任务契约模板](docs/research_handoff/TASK_TEMPLATE.md) · [结果与评审模板](docs/research_handoff/RESULT_TEMPLATE.md)：记录允许动作、预算、执行版本与真实证据。
 - [方法版本与架构历史](CIRM-FND/variants/README.md) · [默认推荐项记录](CIRM-FND/champion.yaml)：保留所有尝试，归档与晋升分开。当前只登记原 `proposed_v1`，未接入新的运行时选择器，也未宣称最优。
 

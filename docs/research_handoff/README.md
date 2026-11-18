@@ -1,5 +1,11 @@
 # CIRM-FND 研究档案与 GitHub 协作
 
+## 最新执行约定与直接接续（2026-11-18）
+
+用户新增要求已形成 [实验执行约定](EXECUTION_POLICY.md)：有限预检后选择实测更快的配置，独立可见终端启动验收后交还，用户再次唤起才做约定后处理。实际训练队列须独立，源验证/早停/保存自动运行，助手不实时监督。下一会话直接使用 [三段提示词](SESSION_PROMPTS.md)。本次只改规则/模板，未创建MMD新Issue、未启动计算。
+
+旧 Issue #3 已按 completed 关闭，PR #4 已合并，归档合并 SHA 为 `99b34a6d4ca3fdb36b8f9ba3453abb619527813d`；默认模型未晋升。科学结论和下一轮MMD背景仍见下面旧轮接续材料。
+
 ## 最新接续：Issue #3 收尾与 MMD 下一会话（2026-11-18）
 
 旧四格尝试已通过研究归档验收。用户要求先处理旧 Issue/PR，下一会话再处理类别条件 MMD 新 Issue。请先读[收尾与下一会话入口](rounds/20261118_issue-3_closeout/NEXT_SESSION.md)，再读 [Issue #3 最新回执](https://github.com/MrLi258/CIRM-FND/issues/3) 和 [PR #4](https://github.com/MrLi258/CIRM-FND/pull/4) 的实际状态。归档合并不代表默认模型晋升；R1优先复用，MMD的新矩阵和预算尚待新任务定稿。以下旧阶段记录和生成快照保留原证据时间。
@@ -10,7 +16,7 @@ Codex 和网页版 ChatGPT 后续通过 [MrLi258/CIRM-FND](https://github.com/Mr
 
 Issue #3 已完成固定8项训练、8项最佳权重诊断与8项目标评价，2026-11-18恢复联网后已审计并整理终态。先读[最终回传](rounds/20261117_issue-3_dual_conditional/response.md)和[交付记录](rounds/20261117_issue-3_dual_conditional/delivery.md)，按远端核验的SHA定位证据；不要重启本轮计算。[夜间离线交接](rounds/20261117_issue-3_dual_conditional/OFFLINE_HANDOFF.md)仅保留为历史快照。
 
-先读根目录 [AGENTS.md](../../AGENTS.md) 和本目录的 [协作规范 v0.2](COLLABORATION.md)，再读 [当前状态](CURRENT_STATE.md)、[已确认决策](DECISIONS.md) 与 [待解决问题](OPEN_QUESTIONS.md)。接手具体工作时读对应 Issue 的当前修订、最新评论和指定证据版本；不要把历史任务或候选建议自动变成执行清单。
+先读根目录 [AGENTS.md](../../AGENTS.md) 和本目录的 [协作规范 v0.3](COLLABORATION.md)，再读 [当前状态](CURRENT_STATE.md)、[已确认决策](DECISIONS.md) 与 [待解决问题](OPEN_QUESTIONS.md)。接手具体工作时读对应 Issue 的当前修订、最新评论和指定证据版本；不要把历史任务或候选建议自动变成执行清单。
 
 **一个 Issue 可以承载一次完整、有限预算的研究尝试**：方案、实现、验证、已授权的诊断与训练、分析、归档，以及符合预先条件时的默认模型晋升。无需按 implementation/training 拆单，也不在已授权阶段之间重复请求许可。
 
@@ -19,6 +25,7 @@ Issue #3 已完成固定8项训练、8项最佳权重诊断与8项目标评价�
 | 内容 | 用途 |
 |---|---|
 | [正式协作规范](COLLABORATION.md) | 授权、完整尝试、执行边界、归档、晋升与远端验收 |
+| [执行约定](EXECUTION_POLICY.md) / [新会话提示词](SESSION_PROMPTS.md) | 有限吞吐预检、独立离线队列、启动后交接及再次唤起 |
 | [任务契约模板](TASK_TEMPLATE.md) | Issue 的目标、允许动作、运行清单、预算和停止条件 |
 | [结果与评审模板](RESULT_TEMPLATE.md) | 实际执行身份、证据、结论、失败、采纳与发布状态 |
 | [方法版本与架构历史](../../CIRM-FND/variants/README.md) | 每次架构尝试及父版本、完整源码与资产保留规则 |

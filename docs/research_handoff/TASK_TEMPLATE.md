@@ -1,12 +1,12 @@
 # GitHub 任务模板
 
-**适用规范：[COLLABORATION.md](COLLABORATION.md) v0.2；生效日期：2026-11-17。**
+**适用规范：[COLLABORATION.md](COLLABORATION.md) v0.3；生效日期：2026-11-18。**
 
 本文件是待填写模板，不是实际任务或运行授权。所有占位符、示例身份、阶段和预算均须根据用户本次指令填写。字段用于记录既有授权，不能由代理填写来产生用户授权。
 
 ## 1. 填写原则
 
-一个 Issue 默认承载一次完整研究尝试，可同时包含实现、检查、诊断、训练、分析、归档及条件晋升。`task_kind` 仅分类，不限只能一种活动。一次授权覆盖列明阶段，Codex 在检查和资源条件满足后自主衔接，不在 implementation → training 等转换时重复请求批准。
+一个 Issue 默认承载一次完整研究尝试，可同时包含实现、检查、诊断、训练、分析、归档及条件晋升。`task_kind` 仅分类，不限只能一种活动。一次授权覆盖列明阶段，Codex 在检查和资源条件满足后自主衔接，不在 implementation → training 等转换时重复请求批准。默认按 [EXECUTION_POLICY.md](EXECUTION_POLICY.md) 启动验收后交还，再次唤起才做约定后处理；这是用户指定节奏，既有授权不失效。
 
 将主要假设、明确改动、固定条件、有限运行清单、预算和停止条件写清。已有决定可引用固定提交／Issue 评论，避免重复复制；授权若来自用户当前会话，忠实转录原指令并注明来源、时间与转录者，不强迫用户到 GitHub 再确认。未定范围保持 proposed，不能自行补成已批准。
 
@@ -27,8 +27,8 @@ workflow:
   - design
   - implementation
   - validation
-  - diagnostics
   - training
+  - diagnostics
   - analysis
   - archive
   - promotion_if_eligible
@@ -70,6 +70,27 @@ budget:
   resource_window: "<资源、空闲窗口、串行规则>"
   preserve_existing_jobs: true
 
+execution:
+  mode: launch_and_handoff
+  performance_policy: docs/research_handoff/EXECUTION_POLICY.md
+  performance_preflight:
+    max_candidates_per_fold: "<任务采用的有限数>"
+    max_gpu_minutes_per_fold: "<任务采用的有限分钟数，计总预算>"
+    logical_batch_candidates: ["<明确候选>"]
+    allowed_execution_changes: ["<微批/token budget/数据路径等>"]
+    max_concurrent_new_jobs: "<1或明确允许的有限并发>"
+    selection_basis: source_only_throughput_and_correctness
+    lock_matched_recipe_per_fold: true
+    conditional_matched_control_slots: "<配方变化或历史资产缺失时可补对照数>"
+  offline_queue_stages: ["training", "source_validation", "checkpoint_acceptance"]
+  deferred_until_user_resume: ["<已授权诊断/目标评价/分析/归档>"]
+  independent_driver_required: true
+  launch_verification_cap_minutes: "<例如5；超时如实交接，不能虚称成功>"
+  no_continuous_agent_polling: true
+  failure_policy: "<默认停止队列并保留已完成项；有限恢复按budget>"
+  launch_receipt_ref: "<执行后填写，含PID/创建时间/日志/真实步/独立性范围>"
+  resume_instruction_ref: "<启动后给用户的接续指令>"
+
 archive:
   keep_all_method_versions: true
   include_negative_and_failed_attempts: true
@@ -100,7 +121,7 @@ stop_conditions: []
 |---|---|---|---|---|---|
 | `<待填写>` | `<待填写>` | `<待填写>` | `<待填写>` | `<batch、冻结、长度／分窗、精度、dropout、采样、更新预算等>` | `<待填写>` |
 
-在已有结果足以构成对照时引用对应 manifest，无须默认重跑全部基线或三个 seed。若复用对照有不匹配因素，明确列出，不写成严格单因素比较。探针拟合和小型恢复计算如实计入适用预算。
+在已有结果足以构成对照时引用对应 manifest，无须默认重跑全部基线或三个 seed。若复用对照有不匹配因素，明确列出，不写成严格单因素比较。探针拟合和小型恢复计算如实计入适用预算。吞吐试跑权重不进入正式初始化。对照是否复用以实际公共配方和资产为准：B32匹配优先复用，选择更大batch则在预留槽位补匹配R1。预留允许条件分支，不是必须把所有槽位跑满；在原定条件和总预算内选择无需再请示。
 
 ### 2.2 验证与判据
 
@@ -110,7 +131,13 @@ stop_conditions: []
 
 阶段清单可在同一 Issue 逐项更新：方法／实现、相关检查、指定诊断、指定训练、结果分析、版本及失败归档、是否晋升的结论。不存在“只有指标上升才能完成”的默认条件。
 
-### 2.3 交付与停止条件
+### 2.3 启动后交接与再接手
+
+任务需明确训练内自动源验证/早停/保存、离线队列可执行阶段，以及用户再次唤起后再做的阶段。锁定全部待运行资产为本地可加载；不能只开日志查看器，却让实际训练依赖 Codex 在线会话。必要时提供一键本机启动器并如实注明待启动。
+
+首次交付是“已启动并交还”，不是“实验完成”；使用 RESULT_TEMPLATE 第2.1节。用户再次唤起先核验进程、锁、清单、manifest和预算；仍在训练则报告后交还，已结束则继续原授权后处理。源验证照常由本地程序执行，独立探针/目标评价不因同属一个Issue就默认提前执行。
+
+### 2.4 交付与停止条件
 
 交付至少覆盖方法差异、实际执行版本与配置、必要验证、运行状态及证据、负结果／失败说明、版本登记、权重资产状态、默认是否改变及理由。使用 [RESULT_TEMPLATE.md](RESULT_TEMPLATE.md) 回传。
 
@@ -147,4 +174,4 @@ base_commit／需阅读文件或证据：
 
 示例任务为“实现指定内容表示改良，完成有限对照并保存新方法版本”。同一 Issue 写明新 variant、父版本、唯一主要假设、两项预先指定运行和资源上限；这里的“两项”只是示例数字，不是项目默认预算或真实运行许可。
 
-当用户明确批准这整个尝试后，Codex 完成实现及检查即可进入批准清单内训练、分析和归档。未提升则保存全部版本和结果，默认不变，正常完成；符合已有条件晋升政策则同一 PR 更新默认并保留旧版。新的结构假设、未覆盖的中英文取舍或预算扩大成为后续具体决定，不自动无限搜索。
+当用户明确批准这整个尝试后，Codex 完成实现、检查和有限预检即可启动批准清单；启动验收后交还，用户再次唤起后完成已授权诊断、分析和归档，无需阶段性再批准。未提升则保存全部版本和结果，默认不变，正常完成；符合已有条件晋升政策则同一 PR 更新默认并保留旧版。新的结构假设、未覆盖的中英文取舍或预算扩大成为后续具体决定，不自动无限搜索。
