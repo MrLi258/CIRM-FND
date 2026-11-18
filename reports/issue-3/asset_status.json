@@ -1,5 +1,5 @@
 {
-  "observed_at": "2026-11-17T22:22:18.865979+08:00",
+  "observed_at": "2026-11-18T08:48:14.976722+08:00",
   "new_attempt_assets_only": true,
   "old_assets": "unchanged; inspect asset_preflight.json for the separate prior checkpoint observation",
   "runs": [
@@ -168,15 +168,20 @@
       "run_id": "issue-3_en3_covid_D_s2021_r01",
       "variant_id": "cirm_dual_cond_v1",
       "best": {
-        "status": "not_created",
-        "path": null,
-        "sha256": null,
-        "retained_local": false,
+        "status": "retained_local",
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_D_s2021_r01\\best.pt",
+        "sha256": "2867171d71111bd1d4db47630132baa2de1d5a1c8b8e267f63cde3c456228ca4",
+        "expected_sha256": "2867171d71111bd1d4db47630132baa2de1d5a1c8b8e267f63cde3c456228ca4",
+        "hash_matches_manifest": true,
+        "bytes": 523801321,
+        "retained_local": true,
         "backed_up": false,
-        "reason": "no source-selected best recorded"
+        "reason": null
       },
       "last": {
-        "status": "not_created"
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_D_s2021_r01\\last.pt",
+        "status": "not_retained",
+        "reason": "completed_best_reload_verified"
       },
       "manifest_checkpoint_status": "not_created",
       "manifest_checkpoint_status_role": "legacy preparation-time field retained verbatim; not current asset availability",

@@ -1,77 +1,151 @@
-# Issue #3 执行回传（进行中：中文四格与英文 A/B/C 完成）
+# Issue #3 最终执行回传
 
-角色：Codex 执行者。Issue #3／task_revision 1／attempt_id issue-3。交付状态为 **进行中阶段快照，正式训练 7/8**；这不是本轮最终执行回传。
+[Codex 执行回传] Issue #3 / task_revision 1 / attempt_id issue-3。
 
-**后续监控方式更新（23:48+08:00）**：用户因夜间断网要求停止助手持续轮询，保留本地有限计算，之后再唤醒完成剩余审计和交付。原范围未取消，训练没有停止。再次接手先读 [OFFLINE_HANDOFF.md](OFFLINE_HANDOFF.md)，不要把下文 22:22 快照当作唤醒时的实时状态，也不要重复启动活动进程。
+**固定计算、检查、结果分析和本地全版本归档已完成；远程交付状态由本轮 delivery.md、远端读回凭证及 Issue 最终回执共同确认。** 本报告不预写自己的提交 SHA。任务完成不表示候选机制在两折都成立，也不表示默认模型晋升。
 
-整理时间：2026-11-17T22:26:17+08:00。本页采用的结果证据时间为 `2026-11-17T22:22:18.865979+08:00`；状态证据时间为 `2026-11-17T22:22:21.968196+08:00`，其中进程观察时间为 `2026-11-17T22:22:18.865979+08:00`。以下计数固定于该快照，不代表读取本页时的实时进度。
+整理时间：2026-11-18T08:56:31.788970+08:00。有限流程于 **2026-11-18T02:27:47.8389758+08:00** 正常结束，exec 会话实际回收 exit_code=0。结果汇总证据时间 2026-11-18T08:48:14.976722+08:00；进程观察时间 2026-11-18T08:48:14.976722+08:00，没有本任务或旧队列的活动 Python 训练进程。夜间离线快照和阶段提交作为历史保留，不替代此次终态。
 
-## 实际完成范围
+## 一、实际完成范围
 
-独立 worktree 为 `D:/course_files/mentor_group/graduate_paper/cirm-issue-3`，分支为 `codex/issue-3-dual-conditional`。已实现 A/B/C/D 四种方法、有限运行器、源域诊断和统一目标评价门禁。
+四个方法实现 → 41 项相关 CPU/梯度用例 → 8 项真实源域 smoke（各 20 步）→ 固定 8 项训练 → 8 个 source-selected best 的机制诊断 → 锁定目标评价集合 → 8 项一次性目标评价 → 三份真实结果审计 → 分析、图表和全部方法归档，均完成。CPU 41 项为实际历史记录，今晨没有冒称重测。另有报告层合成检查，其范围不等同模型梯度或真实数据验证。
 
-历史验证记录为 41 项 CPU 用例通过、28 项 split／encoder 哈希匹配及真实源域 tokenizer 覆盖通过；本次文档整理没有重新运行这些测试。八项 CUDA BF16 encoder／FP32 下游 smoke 均已通过，每项 20 步，累计预算 189.4277 秒，重载源预测差值均为 0。正式训练由公共未训练初始化重置，不沿用 smoke 权重。
+正式矩阵按中文 A/B/C/D、英文 A/B/C/D 顺序完成，train/split seed 均 2021；84 个实际完成 epoch、28270 次正式优化器更新。每项仅 1 次正式 invocation，retry_id=0，无 OOM 降额、恢复、隐藏重训或额外 seed/折/基线。早停均因连续 5 轮无改善，不是预算触顶。最初旧任务占用时按规则 waiting_for_resource；用户自行停止旧任务后才使用 GPU，Codex 没有终止旧任务，也未重启旧基线。
 
-13:28 阶段快照已记录 Weibo21 disasters 的 A/B/C/D 全部正式完成，合计 47 个逻辑训练轮、9400 次优化器更新，恢复均为 0；15:45、19:23 节点分别记录 En-3 covid A、B 完成，历史节点均保留于 JOURNAL。英文 C 于 `2026-11-17T22:21:14.597514+08:00` 完成；截至本次 22:22 快照，固定矩阵为 7/8，英文 D 已进入正式训练，其进程在该快照中被观察为运行中。D 的首个正式调用记录时间为 `2026-11-17T22:21:21.489487+08:00`，从配对未训练初始化开始，retry_id=0。真实 best 机制诊断 **0/8**，统一目标评价 **0/8**，目标成绩仍为空。继续按原固定清单执行，不按当前源成绩删选候选。
+实际驱动为 `scripts/run_issue3_console.ps1`，18 条阶段命令均 exit 0；完整命令与 run_id 在每个 `reports/issue-3/<run_id>/run_manifest.json` 的 command 字段和 `reports/issue-3/console/20261117_123835.jsonl`。Python 为 `D:/course_files/mentor_group/graduate_paper/experiments/.venv/Scripts/python.exe`，工作目录为 `D:/course_files/mentor_group/graduate_paper/cirm-issue-3`。固定入口示例（历史执行说明，不是重跑指令）：
 
-旧队列最初占用 GPU，曾记录 waiting_for_resource。用户随后表示已自行停止旧进程、释放 GPU；12:30+08:00 只读核验后继续 smoke 和正式训练。Codex 未终止旧任务，未自动重启旧基线，原工作树与检查点保留。
+```text
+python -m cirm_attempts.runner train --asset-root D:/course_files/mentor_group/graduate_paper/experiments --run-root D:/course_files/mentor_group/graduate_paper/cirm-issue-3/outputs/issue-3 --run-id <已登记run_id>
+python -m cirm_attempts.runner diagnose ...
+python -m cirm_attempts.runner lock-target ...
+python -m cirm_attempts.runner evaluate-target ...
+```
 
-## 执行与输入身份
+32 个闭合 GPU 阶段会话：smoke 189.4277 秒、train 48623.2812 秒、diagnose 534.9488 秒、evaluate-target 528.9516 秒，合计 **49876.6092 秒 = 13.8546 / 48 小时**，ledger.active=null。会话墙钟含阶段内 CPU 拟合/验证/IO，属于保守预算口径，不是 GPU kernel 时间。46 小时优化器停线、48 小时硬上限均未触发。最终新增资产/磁盘可用量见 `final_resource_status.json`，20 GiB / 25 GiB 加保存余量规则不变。
+
+未执行的范围内计算：无。运行失败：无。英文B移除专家4、英文D移除专家2因至少一条样本的剩余门控质量过小而合法不可评估；其余110干预和80专家对相关/Jaccard都有结果。两项不可评估与59个线性探针收敛警告均保留，未填零或追加拟合。未执行的新增研究：更多 seed/折、其他基线、CF/语义能力测试、校准与新模型，均未获本轮授权，也不是本轮验收缺项。
+
+## 二、执行与输入身份
 
 - base_commit：`c483208d46bef1f2e6d46e8f4fa29020b446d766`。
-- 架构实现／CPU 与 smoke 源码快照：`24a074827142b07f5736f021a8289a01406a12d6`。
-- 正式 execution_code_ref：`c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0`，来自锁定计划及实际运行 manifest。架构标签与正式执行身份分开记录。
-- `reports/issue-3/execution_ref_byte_audit.json` 保存了 33 个源码文件、8 份配置和固定 probe protocol 与 c6 提交原始 Git blob 的逐字节 SHA-256 核对，审计通过；保留 LF/CRLF 原字节，不将可变、自引用的整份 run_plan 当作执行源码比较。该审计不代表新增训练或机制验证。
-- 两折为 Weibo21 disasters／En-3 covid；train/split seed 2021，B32，全文独立分窗，encoder 微调，CUDA BF16 encoder／FP32 下游，固定阈值 0.5。encoder revision、输入／split 哈希、初始化及完整采样摘要见 `reports/issue-3/run_plan.json`、`initialization_manifest.json`；实际软件版本见 `environment.json` 和 `environment_packages.json`。
-- run_id 为 `issue-3_weibo21_disasters_{A,B,C,D}_s2021_r01` 与 `issue-3_en3_covid_{A,B,C,D}_s2021_r01`。实际命令见逐运行 manifest 的 `command`；有限阶段入口见 `reports/issue-3/README.md` 和控制台记录。
+- 架构 implementation_revision 1 / 初始 CPU 与 smoke 源快照：`24a074827142b07f5736f021a8289a01406a12d6`。
+- 正式训练、诊断和目标 evaluation 的 **execution_code_ref：`c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0`**。后续报告/图表提交不是新的执行身份。
+- 任务分支 `codex/issue-3-dual-conditional`，独立 worktree 如上；原工作树 HEAD 保持 `8836eefd9281549959631e5bf00fa53b2bb71124`。
+- 实际导入本 worktree 的 `cirm_attempts/`、四 variant 和 `reports/dual_domain_20261112/runtime_source` 封存公共组件，不导入可变旧运行代码。33 源码、8 配置、固定 probe protocol 的原始 Git 字节与 c6 全部匹配；含 LF/CRLF，不能归一化后声称原始源码哈希匹配。
+- 完整配置、环境、encoder/tokenizer 来源及哈希、划分/输入身份、初始化与采样顺序见 `run_plan.json`、`initialization_manifest.json`、`environment.json`、`environment_packages.json`、8 份 manifest/config。28 项旧 split/encoder 哈希匹配。原文与预训练权重只读引用旧资产根，不上传。
 
-## 中文源验证成绩与选择位置
+A=`cirm_mask_uncond_v1`，B=`cirm_dual_uncond_v1`，C=`cirm_mask_cond_v1`，D=`cirm_dual_cond_v1`；parent 与谱系见 registry 和各 METHOD。A 为简化 disentangled_moe 对照，并非历史 full CIRM。五专家仍以域无关推理能力为设计目标，未重新定义成领域专家。
 
-下表仅为**源验证**，每项使用源域等权 Macro-F1、随后更低样本均值 BCE、随后更早权重的既定选择规则。Macro-F1 单位为百分数；BCE 为样本均值。best 轮／步与实际训练结束轮／步分别列出，不能互换。四项均在连续 5 轮未改善后停止。
+共同协议：B32、h768、encoder 微调、全文独立不重叠窗口（不是无限全局注意力）、BF16 encoder / FP32 下游、固定阈值 0.5、最多 20 epoch / patience 5。主预测仅接收 hidden/mask，不接收真实 y/d；真实 y 用于训练监督、C/D辅助头的条件选择及离线诊断，不进入真假主链推理。CF、donor、alpha、route/pred consistency 和 specialization 不执行。两映射使用独立 Linear768→768+ReLU，bias=0；B/D 比 mask 净多 **1082623** 个参数，容量混杂如实保留。无条件/条件版本都执行两套克隆第一仿射、同参数容器及顺序，仅选择方式不同，不声称梯度张量数不同。
 
-| 方法 | 源域等权 Macro-F1 (%) | 源验证 BCE | best 轮 / 步 | 实际总轮 / 总步 | 恢复次数 |
-|---|---:|---:|---:|---:|---:|
-| A | 90.1426 | 0.370165 | 3 / 600 | 8 / 1600 | 0 |
-| B | 91.8164 | 0.667237 | 6 / 1200 | 11 / 2200 | 0 |
-| C | 91.4466 | 0.439358 | 10 / 2000 | 15 / 3000 | 0 |
-| D | 90.7223 | 0.553137 | 8 / 1600 | 13 / 2600 | 0 |
+初始化/采样配对和重置 RNG 已核验，但没有逐 bit CUDA 轨迹保证。`numerical_trajectory_audit.json` 与 `paired_warmup_trajectory_audit.json` 记录四对首轮零辅助损失期的数值分歧；英文 A/C、B/D 首步 preclip 梯度范数在首个 optimizer step 之前已有微小差值。不能归因于首个优化器更新、特定 CUDA 算子或解释为训练 seed 方差；其成因尚未定位。所选 best 的末次更新系数英文 A=0.5，其余=1；并非全程恒定系数/累计作用量。中文 A 也直到第3轮最后一次更新才达1。
 
-## 英文 A/B/C 源验证成绩与选择位置
+今晨独立 CPU 只读核验：source 8×20 条检查通过，diagnostics 444 槽位/112 干预行/80 专家对核验通过，target 8/8 保存预测重算与原划分身份通过，执行/资产审计 294/294 通过，79 保护项和旧 HEAD 通过。八 best 重载预测最大绝对差均为0。未做新的模型前向或探针拟合。h16 详细梯度用替代 encoder，h768 初始化/容量/短前向的历史测试边界保留于 validation_summary，真实窗口路径由8项smoke覆盖。
 
-En-3 covid 单独报告，不与中文四格合并排名。A/B/C 均在连续 5 轮未改善后停止，恢复次数均为 0，best 重载源预测最大绝对差均为 0。D 尚未完成，英文四格比较目前不足。
+## 三、结果与解释
 
-| 方法 | 源域等权 Macro-F1 (%) | 源验证 BCE | best 轮 / 步 | 实际总轮 / 总步 | 恢复次数 |
-|---|---:|---:|---:|---:|---:|
-| A | 81.9542 | 0.306584 | 2 / 1020 | 7 / 3570 | 0 |
-| B | 83.2126 | 0.383241 | 6 / 3060 | 11 / 5610 | 0 |
-| C | 84.2267 | 0.385296 | 4 / 2040 | 9 / 4590 | 0 |
+### 四格任务结果
 
-英文 B 相对 A 的源域等权 Macro-F1 点差为 **+1.2583 个百分点**；这仅是同折单 seed 的源验证观测，不作统计显著性判断，也不代表目标泛化或机制成立。B 是独立双映射／无条件对抗版本，不是 D；当前没有最终胜者结论。
+best 只由源验证域等权 Macro-F1 最大、再 BCE 更低、再更早选定。源整体 Macro-F1 由合并混淆计数计算，不是各域 F1 的样本权重均值。源验证中文1592条、英文4075条；英文 politifact 只有124条，却在域等权主指标中占一半。不能混淆整体与域等权的改善。
 
-C 的源域等权 Macro-F1 为 84.2267%，但样本整体 Macro-F1 为 **81.0666%**，低于 A 的 **82.0092%**；C 的 gossipcop／politifact 域内 Macro-F1 分别为 80.5509%／87.9024%。不同聚合口径可能呈不同方向，不能笼统称 C 的源任务全面提高。C 的正式训练闭合会话为 10749.6421 秒，保存的完成更新共处理 220437165 token，峰值 allocated 显存为 4.8175 GiB；该会话时间包含训练 CPU、源验证和检查点 IO，不是纯 GPU kernel 时间。
+| 折 / 格 | 源域等权 F1 % | 源整体 F1 % | 源 BCE | best 轮 / 步 | 实际轮 / 更新 | 训练会话秒 | 峰值 allocated GiB |
+|---|---|---|---|---|---|---|---|
+| weibo21 / A | 90.1426 | 91.3588 | 0.370165 | 3 / 600 | 8 / 1600 | 515.87 | 2.7543 |
+| weibo21 / B | 91.8164 | 92.2439 | 0.667237 | 6 / 1200 | 11 / 2200 | 698.98 | 2.7706 |
+| weibo21 / C | 91.4466 | 92.7108 | 0.439358 | 10 / 2000 | 15 / 3000 | 930.73 | 2.7574 |
+| weibo21 / D | 90.7223 | 92.4459 | 0.553137 | 8 / 1600 | 13 / 2600 | 829.36 | 2.7706 |
+| en3 / A | 81.9542 | 82.0092 | 0.306584 | 2 / 1020 | 7 / 3570 | 8200.82 | 4.8175 |
+| en3 / B | 83.2126 | 82.9759 | 0.383241 | 6 / 3060 | 11 / 5610 | 13013.72 | 5.0542 |
+| en3 / C | 84.2267 | 81.0666 | 0.385296 | 4 / 2040 | 9 / 4590 | 10749.64 | 4.8175 |
+| en3 / D | 84.3715 | 82.2021 | 0.377022 | 5 / 2550 | 10 / 5100 | 13684.15 | 5.0542 |
 
-英文 A best 的 SHA-256 为 `6663d0d55aebc2c50ef0e5a71406ea9de3beedc486610167c9135f39baedbfe2`，本地保留位置为 `outputs/issue-3/issue-3_en3_covid_A_s2021_r01/best.pt`（相对本独立工作树）。英文 B best 的 SHA-256 为 `65c96ed9a934234d7d4f3379a620f16885a4eef11110b590232f6c84b575673b`，位置为 `outputs/issue-3/issue-3_en3_covid_B_s2021_r01/best.pt`。英文 C best 的 SHA-256 为 `f8d515e277f94e48cf7f5b351c3f7739d14b16effac6270db60dbd5a23248847`，位置为 `outputs/issue-3/issue-3_en3_covid_C_s2021_r01/best.pt`。三项 hash 均已由资产记录核对，未上传权重。
+上表训练时间包含训练 CPU、验证与检查点 IO。token 与吞吐定义、全部损失/学习曲线和实际更新记录见 paired_results、normalized_results 及逐 run 日志。best epoch/step 与实际总训练量明确分开；live.json 只代表最后记录批次。
 
-16:31 阶段的只读审计已补充追溯 best 对应的最后一次已完成优化器更新；19:23、22:22 审计分别增加英文 B、C。中文 A/B/C/D 此次更新的辅助损失系数 `s(t)` 均为 1；英文 A 仍为 **0.5（爬坡期）**，英文 B/C 为 **1（完整强度）**。该数值仅描述产生所选权重的最后一次更新，不是整个训练期间的恒定系数或累计作用量；中文 A 也只是到第 3 轮最后一次更新才达到 1。最终比较须同时保留所选轮次、步数和辅助项阶段，不能把所有差异归于充分训练后的对抗目标。唯一匹配依据为 `source_result_audit.json` 中的学习曲线记录与训练日志 `retry_id + step`；七个完成项各 20 条检查通过，未完成项不作推断。
+以下为固定一次统一目标评价，中文 disasters N749、英文 covid N5968，两个目标此前已在旧研究中观察，均为探索性结果。
 
-源证据为 `reports/issue-3/normalized_results.json`、各运行 `metrics_source_val.json`、`predictions_source_val.jsonl`、`learning_curve.jsonl` 和 `run_manifest.json`。`source_result_audit.json` 于 `2026-11-17T22:22:05.110564+08:00` 对七个已完成运行的身份、选模位置、预测重算指标及保留权重摘要进行了只读 CPU 审计，七项均通过；它未读取目标文本／成绩、未拟合探针、未加载权重做前向。本次文档更新只读取这些已保存审计结果。
+| 折 / 格 | N | Macro-F1 % | AUROC % | Accuracy % | 真新闻误报 % | 假新闻召回 % | 预测为假 % |
+|---|---|---|---|---|---|---|---|
+| weibo21 / A | 749 | 78.9898 | 92.1451 | 82.7770 | 16.1111 | 82.4253 | 66.4887 |
+| weibo21 / B | 749 | 83.1561 | 88.5296 | 87.5834 | 24.4444 | 91.3884 | 75.3004 |
+| weibo21 / C | 749 | 80.5816 | 90.5956 | 84.5127 | 17.7778 | 85.2373 | 69.0254 |
+| weibo21 / D | 749 | 82.5496 | 92.6958 | 86.3818 | 17.7778 | 87.6977 | 70.8945 |
+| en3 / A | 5968 | 67.4389 | 80.9605 | 72.9893 | 27.8001 | 75.9839 | 37.8519 |
+| en3 / B | 5968 | 67.6577 | 81.3924 | 81.0824 | 8.0669 | 39.9197 | 14.7118 |
+| en3 / C | 5968 | 65.4572 | 76.9308 | 70.4591 | 31.4419 | 77.6707 | 41.0858 |
+| en3 / D | 5968 | 68.8431 | 78.5028 | 77.4296 | 17.9123 | 59.7590 | 26.6421 |
 
-`reports/issue-3/numerical_trajectory_audit.json` 固定了 A/C 首轮各 510 条完整训练日志及学习曲线首行的原始字节前缀 SHA。初始 RNG、初始化和首轮采样一致，辅助加权项均为零；第 1 步保存的裁剪前梯度范数相差约 3.8×10⁻⁶，第 2 步分类损失开始分歧。具体来源尚未定位，不能归因于条件对抗收益、seed 方差或已确认 bug，也不能把第一次范数分歧归因于其后才执行的 fused AdamW 更新。附录编制时 C 仍运行，其范围始终是首轮限定观察；C 后来完成不改变该历史范围。保留既有 CUDA 非逐位确定性限制，没有为此新增前向、测试或重跑。
+中文 B 的目标 F1 最高，D 的 AUROC 最高；D 相对 A 的目标 F1 +3.5597pp，但相对 B −0.6066pp。英文 D 的目标 F1 最高，相对 A +1.4042pp，但 AUROC −2.4576pp，真假召回/误报取舍改变；B 的 Accuracy/AUROC 更高而 fake recall 更低。英文 C 源域等权分数上升、目标 F1 比 A 下降1.9817pp，保留负结果，不宣称条件化普遍改善。
 
-源验证差异尚不能回答内容表示是否减少专家可读域信息，也不能代表目标域泛化。best 条件领域探针、MLP 挑战、专家干预与统一目标评价仍未执行，不预判 D 获胜。后续四格分析必须保留容量净增 1,082,623 参数、单 seed、已观察目标的探索性质；不报告跨 seed SD，不给专家贴语义名称。
+预设配对效应（单 seed 点差；交互为 D−B−C+A）：
 
-## 资产、预算与未完成项
+| 折 | 对比 | 源域等权 F1 Δpp | 目标 F1 Δpp | 目标 AUROC Δpp |
+|---|---|---|---|---|
+| weibo21 | B-A | +1.6739 | +4.1663 | -3.6155 |
+| weibo21 | C-A | +1.3040 | +1.5918 | -1.5495 |
+| weibo21 | D-B | -1.0942 | -0.6066 | +4.1662 |
+| weibo21 | D-C | -0.7243 | +1.9679 | +2.1002 |
+| weibo21 | interaction_D-B-C+A | -2.3982 | -2.1984 | +5.7157 |
+| en3 | B-A | +1.2583 | +0.2188 | +0.4319 |
+| en3 | C-A | +2.2725 | -1.9817 | -4.0296 |
+| en3 | D-B | +1.1589 | +1.1854 | -2.8896 |
+| en3 | D-C | +0.1448 | +3.3859 | +1.5720 |
+| en3 | interaction_D-B-C+A | -1.1135 | +3.1671 | +1.1400 |
 
-中文四项及英文 A/B/C 共七项 best 均已实际重载验证，并在 `asset_status.json` 中逐项核对本地路径和 SHA-256，状态为 `retained_local`、`backed_up=false`。其本轮 last／optimizer 仅在 best 验证后按既定策略清理。英文 D 尚在运行，其 last／best 情况以其后续带时间记录为准，本页不把尚未完成的权重记作最终 best。`preservation_check.json` 于 `2026-11-17T22:22:17.146626+08:00` 对 79 个既定保护对象核验通过；该清单范围和观察时间不等同于全盘或全程保证，也未将源码上传等同于权重备份。
+全指标效应在 `four_cell_contrasts.csv`，不能把中文、英文合并成总提升，不作跨 seed SD 或显著性声明。
 
-22:22 状态快照的保守累计预算为 35186.2724 秒（含已闭合阶段和活动阶段只读估计，不是纯 GPU kernel 时间）；本轮新增资产约 3.289 GiB，磁盘空闲约 83.339 GiB。原始字节数和观察时间见 `attempt_status.json` 的 `storage` 与 `process_observed_at`。上限仍为 8 项正式配置、48 GPU 小时、20 GiB 新资产、25 GiB 空闲底线及每项一次恢复；其中 2 小时预留收尾，46 小时停止优化器工作。没有发生额外配置、seed 或折的扩展。
+### 最佳权重机制诊断
 
-未完成项是英文 D 正式训练（运行中）、八项 best 机制诊断、统一目标评价、最终结果分析与归档回执；当前不是失败或最终 partial 结论，原授权范围内继续推进。
+所有17种表示、3种条件的408个线性槽位，以及 c/e_concat/z 在 A/D 两折的36个固定 MLP 槽位全部完成（444 ok）。每个槽位只拟合一次，无搜索。source_train 按(d,y)最多128条拟合/调参划分，source_val全量最终测量；source_val已经参与CIRM选模，不能称独立确认。**59个中文线性槽位均达到200次预设上限并有收敛警告**（A20/B9/C24/D6；是同59项的两种标志，不是118次失败）；MLP无该警告，不重拟合。
 
-## 归档、默认项与远端发布状态
+冻结判据是 e_concat **或** z 的按真实y0/y1等权平均条件域BA至少下降3pp、源域等权任务F1下降不超过1pp、相应固定MLP方向相容，并且A高于chance+3pp；保留OR筛选性质和全表示结果。
 
-四版本方法和配置位于 `CIRM-FND/variants/<variant_id>/`，登记见 `registry.yaml`。四个 `arch/<variant_id>-r1` 标签均保持指向架构实现提交 `24a074827142b07f5736f021a8289a01406a12d6`，此前已通过 GitHub refs 回读；依项目约定不移动，不声称平台标签保护。数据原文、预训练权重、checkpoint 和表示缓存不上传 GitHub。
+| 折 | D−A源任务F1 pp | e_concat BA降低 pp：线性 / MLP | z BA降低 pp：线性 / MLP | 冻结判定 |
+|---|---:|---:|---:|---|
+| Weibo21 disasters | +0.579704 | −35.042698 / −36.123221 | −41.263906 / −46.263524 | not_supported |
+| En3 covid | +2.417297 | +8.677005 / +5.574469 | +7.817297 / +12.783558 | exploratory_support |
 
-继续通过主要 [Draft PR #4](https://github.com/MrLi258/CIRM-FND/pull/4) 交付；champion／旧默认入口未变，不自动合并。最近已发布并远端回读的六项阶段提交为 `91ccef5f9c0d8f206a57911023d5eb3ea6908d98`，凭证见 `reports/issue-3/remote_readback_six_runs.json`（记录回读时间 `2026-11-17 11:29:38 UTC`）；该快照覆盖此前六项完成，并已包含当时的阶段回传页。更早五项／报告工具快照仍由 `remote_readback_five_runs.json` 和 `remote_readback_reporting_tools.json` 保留。报告提交不同于正式执行 `c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0` 和架构提交 `24a074827142b07f5736f021a8289a01406a12d6`。
+这里“降低”为A−D，中文负号表示D可读域信息明显更多。两个核心表示的A都不在近机会范围。完整逐类别值、17表示方向、路由、14种×8项=112行专家干预/80专家对、合法未定义项及正式source指标与诊断缓存指标的差异，详见 **`reports/issue-3/mechanism_result_analysis.md`**、`probe_results.csv`、`expert_diagnostics.csv`、`expert_pairs.csv` 和逐run diagnostics。报告不以诊断缓存分数替换正式选模成绩。
 
-本次 22:22 七项完成快照及新增审计附录待主执行者纳入下一次证据提交；新的 evidence_snapshot_commit／PR head 在推送并逐项回读后另记，不能把先前六项快照称为已核验本次七项结果。最终交付仍待剩余阶段完成或达到停止条件，再以完整 delivery_commit 另行回传。后续研究建议保持 proposed，不自动增加基线、折或 seed。
+英文D的 mean_gate[2]=0.9999673963、top1全部为expert2，single2预测与actual完全相同；等权混合源域F1只有26.137585%。英文B类似集中于expert4。**英文域探针下降的支持不能延伸为五专家形成有效互补、语义推理能力或普遍域不变性。** oracle使用真实标签，仅是诊断上界，不能替代正式部署成绩。低probe分数也不是独立性证明。
+
+解释性假设（未证实）：容量、优化轨迹、早停及辅助项暴露差异都可能影响性能；英文路由集中可能使多个专家不足以承担有效组合。数值初始分歧与具体路由成因尚待新协议，不能由本轮单seed相关关系确定。下一优先问题是解释现有路由集中/源聚合差异、再预先决定独立确认方案；本轮不自动重训、扩seed或改loss。
+
+科学图表为 `reports/issue-3/figures/task_macro_f1.(png|pdf)` 和 `conditional_domain_probes.(png|pdf)`；输入/输出hash、独立CPU绘图环境与人工视觉核对分别见plot_manifest、plot_environment、visual_review。没有虚构误差条。
+
+## 四、归档与默认项
+
+四种结构与所有负结果均保留在 `CIRM-FND/variants/<variant_id>/`、`registry.yaml` 及8份manifest。全部best在本独立worktree的 `outputs/issue-3/<run_id>/best.pt`，状态 **retained_local / backed_up=false**。GitHub不含权重、缓存、原始新闻或预训练资产；“可重新训练”不替代实际权重保留状态。
+
+| run_id | best SHA-256 |
+|---|---|
+| issue-3_weibo21_disasters_A_s2021_r01 | `c7b4ff9cab2e1212910fca42c00f6a642fa22973486fe0df964282dbdd150cab` |
+| issue-3_weibo21_disasters_B_s2021_r01 | `d213b7ea4f3ec2da8cd52b40c2f88f75d1fdfa1a4bfdf7fb52e66f145ac58c7e` |
+| issue-3_weibo21_disasters_C_s2021_r01 | `56de6aa0aede18a4940ff5a66cc4b0b393e7930d19fad5787b2c5691db9514d4` |
+| issue-3_weibo21_disasters_D_s2021_r01 | `6728a3570b61b6f064f780f93d95bf99ed4270c33571087dc59fef2698a2fab3` |
+| issue-3_en3_covid_A_s2021_r01 | `6663d0d55aebc2c50ef0e5a71406ea9de3beedc486610167c9135f39baedbfe2` |
+| issue-3_en3_covid_B_s2021_r01 | `65c96ed9a934234d7d4f3379a620f16885a4eef11110b590232f6c84b575673b` |
+| issue-3_en3_covid_C_s2021_r01 | `f8d515e277f94e48cf7f5b351c3f7739d14b16effac6270db60dbd5a23248847` |
+| issue-3_en3_covid_D_s2021_r01 | `2867171d71111bd1d4db47630132baa2de1d5a1c8b8e267f63cde3c456228ca4` |
+
+8个best合计3813867592字节；16个表示缓存合计534727826字节；初始化/采样4件56570506字节均保留并校验。8个本轮last/optimizer仅在对应best重载核验后按预声明策略清理，当前无活动训练需要恢复。manifest保留准备期checkpoint_status=not_created这一旧字段；其历史字段不代表现在资产缺失，实际存在/hash见asset_status和final_execution_audit。
+
+架构标签 `arch/cirm_mask_uncond_v1-r1`、`arch/cirm_dual_uncond_v1-r1`、`arch/cirm_mask_cond_v1-r1`、`arch/cirm_dual_cond_v1-r1` 全部保持24a提交；项目约定不移动，未声称平台受保护。最终远端再次核验见交付凭证。旧 proposed_v1、champion.yaml、旧默认入口、原训练工作树/终端/队列/旧best都保留；用户先前停止旧任务不由本轮重启。
+
+本地归档验收通过，代码可审查、8best可本地加载，分享边界保留。远端代码/轻量证据归档由下一节交付记录核验，**权重未备份至远端**。不合并PR、不晋升默认模型。exploratory_selection=true；单训练seed、旧目标已观察、源验证重复使用、容量与数值轨迹差异，均未满足独立确认条件。
+
+## 五、验收与远程交付
+
+| Issue验收项 | 证据与状态 |
+|---|---|
+| 规则/授权/base/隔离/旧任务保护 | takeover、冻结契约、远端接手回执、preservation_check，完成 |
+| 四格/损失/CF关闭/初始化/源码配对 | METHOD、实现/梯度检查、初始化、execution_ref_byte_audit、final_execution_audit，完成 |
+| CPU/真实smoke/固定8项/预算恢复 | validation_summary、8份manifest、32session ledger，完成 |
+| source-only选模与统一一次目标评价 | source_result_audit、target_evaluation_lock、target_result_audit，完成 |
+| best独立条件probe/任务保留/专家诊断 | 444probe、112干预、80专家对和diagnostics_result_audit，完成；59警告保留 |
+| 实现/机制/性能边界与负结果 | 本报告、完整机制分析、四格效应CSV，完成 |
+| 全版本/权重/旧方法/默认状态 | registry、asset_status、final_execution_audit，完成；未改变默认 |
+| PR推送、逐项远端读回、Issue最终回执 | [PR #4](https://github.com/MrLi258/CIRM-FND/pull/4)，准确snapshot/delivery SHA及验证状态写入delivery.md和最终回执 |
+
+evidence_snapshot_commit、delivery_commit 不在本文件中自引用：推送本最终证据快照后由 `delivery.md` 和 `remote_readback_final_evidence.json` 记录前者，后续交付提交及Issue/PR读回记在最终回执。此前阶段已发布，但不能拿旧阶段SHA冒充本次终态。远端仍需读取该指定提交中的 `docs/research_handoff/HANDOFF_CURRENT.md`、本response、完整机制分析、三份结果审计、final_execution_audit、registry、8份manifest/target_result和其预测/诊断文件。完整路径列表与Git blob SHA对照在远端凭证中。
+
+下一次接手：先按最终Issue回执固定SHA读HANDOFF_CURRENT及本报告；本轮计算已完成，不再运行smoke/train/diagnose/evaluate-target。若进行研究评审，按RESULT_TEMPLATE保存实际审阅SHA与证据路径，建议仍为proposed；合并、默认晋升和新实验等待用户决定。

@@ -1,7 +1,8 @@
 schema_version: 1
-registry_status: historical_and_issue3_candidate_registration
+registry_status: historical_and_issue3_completed_attempt_registration
 runtime_integration: false
-updated_at: "2026-11-17"
+runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3 used its isolated loader."
+updated_at: "2026-11-18"
 policy_ref: docs/research_handoff/COLLABORATION.md
 variants:
   - variant_id: proposed_v1
@@ -40,8 +41,10 @@ variants:
     issue: https://github.com/MrLi258/CIRM-FND/issues/3
     pull_request: https://github.com/MrLi258/CIRM-FND/pull/4
     method: complementary_mask_unconditional
-    implementation_status: implemented_runtime_validation_in_progress
+    implementation_status: implemented_and_validated
+    execution_status: completed_two_fixed_folds
     implementation_code_ref: 24a074827142b07f5736f021a8289a01406a12d6
+    execution_code_ref: c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0
     archive_tag: arch/cirm_mask_uncond_v1-r1
     archive_tag_status: pushed_and_github_refs_read_back
     archive_policy: do_not_move_or_delete_by_project_convention_not_platform_protection
@@ -58,8 +61,21 @@ variants:
       - reports/issue-3/issue-3_en3_covid_A_s2021_r01/run_manifest.json
       - reports/issue-3/attempt_status.json
       - reports/issue-3/asset_status.json
-    conclusion: pending_fixed_matrix_and_best_diagnostics
-    checkpoint_status: see_per_run_asset_status
+      - reports/issue-3/validation_summary.json
+      - reports/issue-3/paired_results.csv
+      - reports/issue-3/four_cell_contrasts.csv
+      - reports/issue-3/mechanism_screen.json
+      - reports/issue-3/mechanism_result_analysis.md
+      - reports/issue-3/source_result_audit.json
+      - reports/issue-3/diagnostics_result_audit.json
+      - reports/issue-3/target_result_audit.json
+      - reports/issue-3/architecture_refs.json
+      - docs/research_handoff/rounds/20261117_issue-3_dual_conditional/response.md
+    conclusion: "Completed matched control in both folds; retained as the D-versus-A mechanism reference, not a causal or promoted baseline."
+    scientific_evidence_level: exploratory_single_seed
+    diagnostic_warning_evidence: reports/issue-3/diagnostics_result_audit.json
+    delivery_identity_note: "Final evidence/delivery SHA belongs to the remotely read-back response; it does not replace the execution commit."
+    checkpoint_status: both_selected_bests_retained_local_not_backed_up
     default_promotion: not_in_scope
   - variant_id: cirm_dual_uncond_v1
     parent_variant: proposed_v1
@@ -69,8 +85,10 @@ variants:
     issue: https://github.com/MrLi258/CIRM-FND/issues/3
     pull_request: https://github.com/MrLi258/CIRM-FND/pull/4
     method: independent_maps_unconditional
-    implementation_status: implemented_runtime_validation_in_progress
+    implementation_status: implemented_and_validated
+    execution_status: completed_two_fixed_folds
     implementation_code_ref: 24a074827142b07f5736f021a8289a01406a12d6
+    execution_code_ref: c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0
     archive_tag: arch/cirm_dual_uncond_v1-r1
     archive_tag_status: pushed_and_github_refs_read_back
     archive_policy: do_not_move_or_delete_by_project_convention_not_platform_protection
@@ -87,8 +105,21 @@ variants:
       - reports/issue-3/issue-3_en3_covid_B_s2021_r01/run_manifest.json
       - reports/issue-3/attempt_status.json
       - reports/issue-3/asset_status.json
-    conclusion: pending_fixed_matrix_and_best_diagnostics
-    checkpoint_status: see_per_run_asset_status
+      - reports/issue-3/validation_summary.json
+      - reports/issue-3/paired_results.csv
+      - reports/issue-3/four_cell_contrasts.csv
+      - reports/issue-3/mechanism_screen.json
+      - reports/issue-3/mechanism_result_analysis.md
+      - reports/issue-3/source_result_audit.json
+      - reports/issue-3/diagnostics_result_audit.json
+      - reports/issue-3/target_result_audit.json
+      - reports/issue-3/architecture_refs.json
+      - docs/research_handoff/rounds/20261117_issue-3_dual_conditional/response.md
+    conclusion: "Completed both folds; highest target Macro-F1 within the four-cell Weibo21 comparison, above D. En3 target point estimate slightly above A; exploratory only."
+    scientific_evidence_level: exploratory_single_seed
+    diagnostic_warning_evidence: reports/issue-3/diagnostics_result_audit.json
+    delivery_identity_note: "Final evidence/delivery SHA belongs to the remotely read-back response; it does not replace the execution commit."
+    checkpoint_status: both_selected_bests_retained_local_not_backed_up
     default_promotion: not_in_scope
   - variant_id: cirm_mask_cond_v1
     parent_variant: proposed_v1
@@ -98,8 +129,10 @@ variants:
     issue: https://github.com/MrLi258/CIRM-FND/issues/3
     pull_request: https://github.com/MrLi258/CIRM-FND/pull/4
     method: complementary_mask_class_conditional
-    implementation_status: implemented_runtime_validation_in_progress
+    implementation_status: implemented_and_validated
+    execution_status: completed_two_fixed_folds
     implementation_code_ref: 24a074827142b07f5736f021a8289a01406a12d6
+    execution_code_ref: c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0
     archive_tag: arch/cirm_mask_cond_v1-r1
     archive_tag_status: pushed_and_github_refs_read_back
     archive_policy: do_not_move_or_delete_by_project_convention_not_platform_protection
@@ -116,8 +149,21 @@ variants:
       - reports/issue-3/issue-3_en3_covid_C_s2021_r01/run_manifest.json
       - reports/issue-3/attempt_status.json
       - reports/issue-3/asset_status.json
-    conclusion: pending_fixed_matrix_and_best_diagnostics
-    checkpoint_status: see_per_run_asset_status
+      - reports/issue-3/validation_summary.json
+      - reports/issue-3/paired_results.csv
+      - reports/issue-3/four_cell_contrasts.csv
+      - reports/issue-3/mechanism_screen.json
+      - reports/issue-3/mechanism_result_analysis.md
+      - reports/issue-3/source_result_audit.json
+      - reports/issue-3/diagnostics_result_audit.json
+      - reports/issue-3/target_result_audit.json
+      - reports/issue-3/architecture_refs.json
+      - docs/research_handoff/rounds/20261117_issue-3_dual_conditional/response.md
+    conclusion: "Completed both folds; Weibo21 target point estimate above A, En3 target Macro-F1 below A. English negative result and differing source aggregation directions retained."
+    scientific_evidence_level: exploratory_single_seed
+    diagnostic_warning_evidence: reports/issue-3/diagnostics_result_audit.json
+    delivery_identity_note: "Final evidence/delivery SHA belongs to the remotely read-back response; it does not replace the execution commit."
+    checkpoint_status: both_selected_bests_retained_local_not_backed_up
     default_promotion: not_in_scope
   - variant_id: cirm_dual_cond_v1
     parent_variant: proposed_v1
@@ -127,8 +173,10 @@ variants:
     issue: https://github.com/MrLi258/CIRM-FND/issues/3
     pull_request: https://github.com/MrLi258/CIRM-FND/pull/4
     method: independent_maps_class_conditional
-    implementation_status: implemented_runtime_validation_in_progress
+    implementation_status: implemented_and_validated
+    execution_status: completed_two_fixed_folds
     implementation_code_ref: 24a074827142b07f5736f021a8289a01406a12d6
+    execution_code_ref: c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0
     archive_tag: arch/cirm_dual_cond_v1-r1
     archive_tag_status: pushed_and_github_refs_read_back
     archive_policy: do_not_move_or_delete_by_project_convention_not_platform_protection
@@ -145,6 +193,19 @@ variants:
       - reports/issue-3/issue-3_en3_covid_D_s2021_r01/run_manifest.json
       - reports/issue-3/attempt_status.json
       - reports/issue-3/asset_status.json
-    conclusion: pending_fixed_matrix_and_best_diagnostics
-    checkpoint_status: see_per_run_asset_status
+      - reports/issue-3/validation_summary.json
+      - reports/issue-3/paired_results.csv
+      - reports/issue-3/four_cell_contrasts.csv
+      - reports/issue-3/mechanism_screen.json
+      - reports/issue-3/mechanism_result_analysis.md
+      - reports/issue-3/source_result_audit.json
+      - reports/issue-3/diagnostics_result_audit.json
+      - reports/issue-3/target_result_audit.json
+      - reports/issue-3/architecture_refs.json
+      - docs/research_handoff/rounds/20261117_issue-3_dual_conditional/response.md
+    conclusion: "Completed both folds; D-versus-A mechanism screen not_supported for Weibo21 and exploratory_support for En3. D is not the Chinese target-F1 leader; no causal or cross-seed claim."
+    scientific_evidence_level: exploratory_single_seed
+    diagnostic_warning_evidence: reports/issue-3/diagnostics_result_audit.json
+    delivery_identity_note: "Final evidence/delivery SHA belongs to the remotely read-back response; it does not replace the execution commit."
+    checkpoint_status: both_selected_bests_retained_local_not_backed_up
     default_promotion: not_in_scope

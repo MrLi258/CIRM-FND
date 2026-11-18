@@ -1,5 +1,12 @@
 # 研究交接维护日志
 
+## 2026 年 11 月 18 日
+
+- 用户恢复联网后继续原任务。实际exec回收exit0；driver终态02:27:47+08:00，32闭合会话、49876.6092秒（13.8546/48小时）、active=null。8正式/8诊断/8目标，0恢复；84轮、28270更新。未重启计算或旧基线。
+- 今晨保存证据的CPU审计：source8×20、diagnostics444槽位/112干预/80专家对、target8/8全部通过；执行资产294项检查和79保护项通过。444 probe全部有结果，59中文线性触达迭代上限并收敛警告，未额外拟合。全部8best本地保留，未备份，完成后的last按既定策略清理。
+- 四格实际结果和机制解释见[最终回传](rounds/20261117_issue-3_dual_conditional/response.md)与完整机制分析。中文B目标F1最高、D机制不支持；英文D目标F1最高且probe判据支持，但AUROC并非最高且路由几乎全落expert2，未证明多专家互补。单seed、容量/优化轨迹与源聚合限制均保留。
+- 更新四METHOD/registry和人审入口，使用真实本地保存元数据刷新handoff。图表在独立CPU环境生成，未升级共享训练环境；绘图hash和视觉检查归档。最终远端snapshot/delivery、PR及Issue读回凭证另存于交付记录，未合并或改champion。
+
 ## 2026 年 11 月 17 日
 
 - **23:48 夜间离线交接**：用户因寝室将断网要求结束持续在线轮询，之后唤醒 Codex 完成剩余收尾。既有 driver/worker 保持运行；七项正式完成、英文 D 第 4 轮 step1910、诊断/目标均 0/8；保守约 11.2115/48 小时、新资产约 5.2417/20 GiB、可用约 81.3893 GiB。记录进程父链与本地 `local_files_only` 资产加载，未承诺退出 Codex 后存活，未迁移或重启进程。接手续记见 [OFFLINE_HANDOFF.md](rounds/20261117_issue-3_dual_conditional/OFFLINE_HANDOFF.md)，快照见 `reports/issue-3/offline_handoff.json`；本条不把计算或研究标记为完成。

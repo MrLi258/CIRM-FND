@@ -1,0 +1,6956 @@
+{
+  "identity": {
+    "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+    "variant_id": "cirm_mask_cond_v1",
+    "checkpoint_role": "best",
+    "checkpoint_sha256": "56de6aa0aede18a4940ff5a66cc4b0b393e7930d19fad5787b2c5691db9514d4",
+    "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+  },
+  "protocol_sha256": "9d36e4d70df0bec2c40a786fa5614b1fcf1b619f7ad5faecaad32a4e8ccbc2b3",
+  "cache_identity": {
+    "train_sha256": "e8dab919a20d66f881e1f76a04a5bdeeaeb6a5dbae87a3d29d86d0e19a539f6e",
+    "val_sha256": "0bcba3c34d412d87affc127ba14b0b0d3d60c154ad95d95c1d932298472879ef",
+    "best": {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "checkpoint_role": "best",
+      "checkpoint_sha256": "56de6aa0aede18a4940ff5a66cc4b0b393e7930d19fad5787b2c5691db9514d4",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+    }
+  },
+  "results": [
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "c",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.6278712294127634,
+      "domain_recall": {
+        "0": 0.7021276595744681,
+        "1": 0.6064981949458483,
+        "2": 0.6535433070866141,
+        "3": 0.7015706806282722,
+        "4": 0.78125,
+        "5": 0.5660377358490566,
+        "6": 0.4666666666666667,
+        "7": 0.5452755905511811
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.1953063000109978
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "c",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.6613023332682972,
+      "domain_recall": {
+        "0": 0.7291666666666666,
+        "1": 0.6345177664974619,
+        "2": 0.6951871657754011,
+        "3": 0.7204301075268817,
+        "4": 0.6086956521739131,
+        "5": 0.65,
+        "6": 0.7142857142857143,
+        "7": 0.538135593220339
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.1164674999890849
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "c",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.5797348335410277,
+      "domain_recall": {
+        "0": 0.5434782608695652,
+        "1": 0.525,
+        "2": 0.6119402985074627,
+        "3": 0.7040816326530612,
+        "4": 0.7804878048780488,
+        "5": 0.494949494949495,
+        "6": 0.4117647058823529,
+        "7": 0.5661764705882353
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.1112647999834735
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "u",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.3877722178218318,
+      "domain_recall": {
+        "0": 0.40425531914893614,
+        "1": 0.21660649819494585,
+        "2": 0.7913385826771654,
+        "3": 0.32460732984293195,
+        "4": 0.5,
+        "5": 0.29559748427672955,
+        "6": 0.1111111111111111,
+        "7": 0.45866141732283466
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.17537039998569526
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "u",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.40757292166972037,
+      "domain_recall": {
+        "0": 0.4375,
+        "1": 0.6446700507614214,
+        "2": 0.5935828877005348,
+        "3": 0.45161290322580644,
+        "4": 0.34782608695652173,
+        "5": 0.23333333333333334,
+        "6": 0.35714285714285715,
+        "7": 0.19491525423728814
+      },
+      "iterations": [
+        141
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.10203320000437088
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "u",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.5585750977510444,
+      "domain_recall": {
+        "0": 0.45652173913043476,
+        "1": 0.5,
+        "2": 0.5522388059701493,
+        "3": 0.7653061224489796,
+        "4": 0.7317073170731707,
+        "5": 0.4444444444444444,
+        "6": 0.4117647058823529,
+        "7": 0.6066176470588235
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.11479059999692254
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "hc_summary",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.612184517136752,
+      "domain_recall": {
+        "0": 0.6808510638297872,
+        "1": 0.6064981949458483,
+        "2": 0.6614173228346457,
+        "3": 0.7382198952879581,
+        "4": 0.734375,
+        "5": 0.5283018867924528,
+        "6": 0.4222222222222222,
+        "7": 0.5255905511811023
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.3557616999896709
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "hc_summary",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.6431359202878228,
+      "domain_recall": {
+        "0": 0.6666666666666666,
+        "1": 0.6548223350253807,
+        "2": 0.6898395721925134,
+        "3": 0.7634408602150538,
+        "4": 0.6086956521739131,
+        "5": 0.6,
+        "6": 0.6785714285714286,
+        "7": 0.4830508474576271
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.22152390002156608
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "hc_summary",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.5825332574452284,
+      "domain_recall": {
+        "0": 0.5869565217391305,
+        "1": 0.55,
+        "2": 0.5970149253731343,
+        "3": 0.7142857142857143,
+        "4": 0.7804878048780488,
+        "5": 0.5050505050505051,
+        "6": 0.35294117647058826,
+        "7": 0.5735294117647058
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.21899659998598509
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_0",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.43946879003490513,
+      "domain_recall": {
+        "0": 0.4148936170212766,
+        "1": 0.5270758122743683,
+        "2": 0.531496062992126,
+        "3": 0.4293193717277487,
+        "4": 0.578125,
+        "5": 0.32075471698113206,
+        "6": 0.28888888888888886,
+        "7": 0.4251968503937008
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.09571759999380447
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_0",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.5506886662960347,
+      "domain_recall": {
+        "0": 0.5416666666666666,
+        "1": 0.6243654822335025,
+        "2": 0.5614973262032086,
+        "3": 0.6344086021505376,
+        "4": 0.5217391304347826,
+        "5": 0.5333333333333333,
+        "6": 0.6071428571428571,
+        "7": 0.3813559322033898
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.0670860999962315
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_0",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.4457786877431592,
+      "domain_recall": {
+        "0": 0.391304347826087,
+        "1": 0.3375,
+        "2": 0.6268656716417911,
+        "3": 0.5612244897959183,
+        "4": 0.6341463414634146,
+        "5": 0.47474747474747475,
+        "6": 0.058823529411764705,
+        "7": 0.48161764705882354
+      },
+      "iterations": [
+        175
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.05962280000676401
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_1",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.4594317975474002,
+      "domain_recall": {
+        "0": 0.39361702127659576,
+        "1": 0.48736462093862815,
+        "2": 0.4921259842519685,
+        "3": 0.5340314136125655,
+        "4": 0.625,
+        "5": 0.3836477987421384,
+        "6": 0.37777777777777777,
+        "7": 0.38188976377952755
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.09811200000694953
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_1",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.5506002813409294,
+      "domain_recall": {
+        "0": 0.5625,
+        "1": 0.6243654822335025,
+        "2": 0.5561497326203209,
+        "3": 0.5806451612903226,
+        "4": 0.5217391304347826,
+        "5": 0.5666666666666667,
+        "6": 0.6071428571428571,
+        "7": 0.3855932203389831
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.06771329999901354
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_1",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.4622481611514251,
+      "domain_recall": {
+        "0": 0.4782608695652174,
+        "1": 0.3875,
+        "2": 0.43283582089552236,
+        "3": 0.5408163265306123,
+        "4": 0.7073170731707317,
+        "5": 0.43434343434343436,
+        "6": 0.23529411764705882,
+        "7": 0.48161764705882354
+      },
+      "iterations": [
+        185
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.06174780000583269
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_2",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.42226400171147227,
+      "domain_recall": {
+        "0": 0.30851063829787234,
+        "1": 0.4584837545126354,
+        "2": 0.5,
+        "3": 0.4973821989528796,
+        "4": 0.609375,
+        "5": 0.31446540880503143,
+        "6": 0.26666666666666666,
+        "7": 0.42322834645669294
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.1006753999972716
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_2",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.5462303024244132,
+      "domain_recall": {
+        "0": 0.5416666666666666,
+        "1": 0.6446700507614214,
+        "2": 0.5721925133689839,
+        "3": 0.6344086021505376,
+        "4": 0.5217391304347826,
+        "5": 0.4666666666666667,
+        "6": 0.6071428571428571,
+        "7": 0.3813559322033898
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.06699969997862354
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_2",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.4486578956964338,
+      "domain_recall": {
+        "0": 0.3695652173913043,
+        "1": 0.3375,
+        "2": 0.5223880597014925,
+        "3": 0.5306122448979592,
+        "4": 0.7073170731707317,
+        "5": 0.3939393939393939,
+        "6": 0.23529411764705882,
+        "7": 0.49264705882352944
+      },
+      "iterations": [
+        169
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.06063329998869449
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_3",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.40569968446238763,
+      "domain_recall": {
+        "0": 0.2765957446808511,
+        "1": 0.516245487364621,
+        "2": 0.4645669291338583,
+        "3": 0.39790575916230364,
+        "4": 0.5625,
+        "5": 0.3018867924528302,
+        "6": 0.28888888888888886,
+        "7": 0.43700787401574803
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.0965577999886591
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_3",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.5034228840584387,
+      "domain_recall": {
+        "0": 0.4791666666666667,
+        "1": 0.6446700507614214,
+        "2": 0.5828877005347594,
+        "3": 0.5053763440860215,
+        "4": 0.5217391304347826,
+        "5": 0.4666666666666667,
+        "6": 0.42857142857142855,
+        "7": 0.3983050847457627
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.06841530001838692
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_3",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.4222501348693986,
+      "domain_recall": {
+        "0": 0.45652173913043476,
+        "1": 0.375,
+        "2": 0.44776119402985076,
+        "3": 0.5714285714285714,
+        "4": 0.6829268292682927,
+        "5": 0.3333333333333333,
+        "6": 0.058823529411764705,
+        "7": 0.4522058823529412
+      },
+      "iterations": [
+        193
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.06497830001171678
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_4",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.45159193288330923,
+      "domain_recall": {
+        "0": 0.4148936170212766,
+        "1": 0.5306859205776173,
+        "2": 0.5433070866141733,
+        "3": 0.5078534031413613,
+        "4": 0.5625,
+        "5": 0.3081761006289308,
+        "6": 0.35555555555555557,
+        "7": 0.38976377952755903
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.09737350000068545
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_4",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.5613598463325339,
+      "domain_recall": {
+        "0": 0.5625,
+        "1": 0.6700507614213198,
+        "2": 0.5721925133689839,
+        "3": 0.6129032258064516,
+        "4": 0.5217391304347826,
+        "5": 0.5333333333333333,
+        "6": 0.6071428571428571,
+        "7": 0.4110169491525424
+      },
+      "iterations": [
+        187
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.06501759999082424
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_4",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.43608278816860624,
+      "domain_recall": {
+        "0": 0.4782608695652174,
+        "1": 0.3875,
+        "2": 0.5223880597014925,
+        "3": 0.5204081632653061,
+        "4": 0.6585365853658537,
+        "5": 0.3333333333333333,
+        "6": 0.17647058823529413,
+        "7": 0.4117647058823529
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.06825440001557581
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_concat",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.4961846390443167,
+      "domain_recall": {
+        "0": 0.46808510638297873,
+        "1": 0.5415162454873647,
+        "2": 0.5669291338582677,
+        "3": 0.5759162303664922,
+        "4": 0.578125,
+        "5": 0.4339622641509434,
+        "6": 0.37777777777777777,
+        "7": 0.4271653543307087
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.3738141999929212
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_concat",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.5754306774236577,
+      "domain_recall": {
+        "0": 0.5625,
+        "1": 0.6598984771573604,
+        "2": 0.6203208556149733,
+        "3": 0.6451612903225806,
+        "4": 0.5217391304347826,
+        "5": 0.5,
+        "6": 0.6785714285714286,
+        "7": 0.4152542372881356
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.2345309000229463
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_concat",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.4899221490880482,
+      "domain_recall": {
+        "0": 0.41304347826086957,
+        "1": 0.4125,
+        "2": 0.5522388059701493,
+        "3": 0.5612244897959183,
+        "4": 0.7317073170731707,
+        "5": 0.45454545454545453,
+        "6": 0.29411764705882354,
+        "7": 0.5
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.22569619998103008
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "z",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.4495135289787547,
+      "domain_recall": {
+        "0": 0.4148936170212766,
+        "1": 0.5234657039711191,
+        "2": 0.531496062992126,
+        "3": 0.5026178010471204,
+        "4": 0.5625,
+        "5": 0.34591194968553457,
+        "6": 0.3333333333333333,
+        "7": 0.38188976377952755
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.09870880001108162
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "z",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.5558679293572919,
+      "domain_recall": {
+        "0": 0.5833333333333334,
+        "1": 0.6751269035532995,
+        "2": 0.5882352941176471,
+        "3": 0.5913978494623656,
+        "4": 0.4782608695652174,
+        "5": 0.5166666666666667,
+        "6": 0.6071428571428571,
+        "7": 0.4067796610169492
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.06700409998302348
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "z",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.43409437859406486,
+      "domain_recall": {
+        "0": 0.5,
+        "1": 0.375,
+        "2": 0.4925373134328358,
+        "3": 0.47959183673469385,
+        "4": 0.6829268292682927,
+        "5": 0.3434343434343434,
+        "6": 0.17647058823529413,
+        "7": 0.4227941176470588
+      },
+      "iterations": [
+        200
+      ],
+      "warnings": [
+        "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.06798969997907989
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "g",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.2187647920475596,
+      "domain_recall": {
+        "0": 0.19148936170212766,
+        "1": 0.628158844765343,
+        "2": 0.468503937007874,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.012578616352201259,
+        "6": 0.022222222222222223,
+        "7": 0.4271653543307087
+      },
+      "iterations": [
+        41
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.010375099984230474
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "g",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.2645503691805459,
+      "domain_recall": {
+        "0": 0.3333333333333333,
+        "1": 0.5380710659898477,
+        "2": 0.6256684491978609,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.06666666666666667,
+        "6": 0.03571428571428571,
+        "7": 0.5169491525423728
+      },
+      "iterations": [
+        40
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.007528099988121539
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "g",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.16563301891328427,
+      "domain_recall": {
+        "0": 0.08695652173913043,
+        "1": 0.1875,
+        "2": 0.05970149253731343,
+        "3": 0.15306122448979592,
+        "4": 0.3902439024390244,
+        "5": 0.010101010101010102,
+        "6": 0.0,
+        "7": 0.4375
+      },
+      "iterations": [
+        57
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.009675899986177683
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_0",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.15866976747491401,
+      "domain_recall": {
+        "0": 0.0,
+        "1": 0.0036101083032490976,
+        "2": 0.6692913385826772,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.5964566929133859
+      },
+      "iterations": [
+        5
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.004038100014440715
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_0",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.17012710706458806,
+      "domain_recall": {
+        "0": 0.041666666666666664,
+        "1": 0.1218274111675127,
+        "2": 0.6844919786096256,
+        "3": 0.021505376344086023,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.4915254237288136
+      },
+      "iterations": [
+        9
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.004642800020519644
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_0",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.1524211956625619,
+      "domain_recall": {
+        "0": 0.13043478260869565,
+        "1": 0.0625,
+        "2": 0.029850746268656716,
+        "3": 0.46938775510204084,
+        "4": 0.07317073170731707,
+        "5": 0.020202020202020204,
+        "6": 0.0,
+        "7": 0.4338235294117647
+      },
+      "iterations": [
+        7
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.004487500002142042
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_1",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.16052190311125464,
+      "domain_recall": {
+        "0": 0.010638297872340425,
+        "1": 0.007220216606498195,
+        "2": 0.5669291338582677,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.022222222222222223,
+        "7": 0.6771653543307087
+      },
+      "iterations": [
+        5
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.004570099990814924
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_1",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.166607622551722,
+      "domain_recall": {
+        "0": 0.0625,
+        "1": 0.050761421319796954,
+        "2": 0.6256684491978609,
+        "3": 0.08602150537634409,
+        "4": 0.0,
+        "5": 0.03333333333333333,
+        "6": 0.0,
+        "7": 0.4745762711864407
+      },
+      "iterations": [
+        8
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.003961700014770031
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_1",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.13583831767900134,
+      "domain_recall": {
+        "0": 0.021739130434782608,
+        "1": 0.3,
+        "2": 0.04477611940298507,
+        "3": 0.11224489795918367,
+        "4": 0.024390243902439025,
+        "5": 0.09090909090909091,
+        "6": 0.058823529411764705,
+        "7": 0.4338235294117647
+      },
+      "iterations": [
+        7
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.003846100007649511
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_2",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.1580719132182945,
+      "domain_recall": {
+        "0": 0.010638297872340425,
+        "1": 0.0,
+        "2": 0.6692913385826772,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.5846456692913385
+      },
+      "iterations": [
+        5
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.003993900027126074
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_2",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.15761400944396023,
+      "domain_recall": {
+        "0": 0.0625,
+        "1": 0.1218274111675127,
+        "2": 0.2620320855614973,
+        "3": 0.08602150537634409,
+        "4": 0.0,
+        "5": 0.016666666666666666,
+        "6": 0.25,
+        "7": 0.461864406779661
+      },
+      "iterations": [
+        9
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.004227099998388439
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_2",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.14517986185191223,
+      "domain_recall": {
+        "0": 0.0,
+        "1": 0.025,
+        "2": 0.05970149253731343,
+        "3": 0.061224489795918366,
+        "4": 0.5853658536585366,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.43014705882352944
+      },
+      "iterations": [
+        7
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.004943600011756644
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_3",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.1586289050285682,
+      "domain_recall": {
+        "0": 0.0,
+        "1": 0.007220216606498195,
+        "2": 0.6692913385826772,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.59251968503937
+      },
+      "iterations": [
+        5
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.003992400015704334
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_3",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.17153260099181294,
+      "domain_recall": {
+        "0": 0.0625,
+        "1": 0.15228426395939088,
+        "2": 0.6042780748663101,
+        "3": 0.053763440860215055,
+        "4": 0.0,
+        "5": 0.03333333333333333,
+        "6": 0.0,
+        "7": 0.4661016949152542
+      },
+      "iterations": [
+        9
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.004343100008554757
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_3",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.14536961107560878,
+      "domain_recall": {
+        "0": 0.043478260869565216,
+        "1": 0.025,
+        "2": 0.34328358208955223,
+        "3": 0.030612244897959183,
+        "4": 0.6829268292682927,
+        "5": 0.030303030303030304,
+        "6": 0.0,
+        "7": 0.007352941176470588
+      },
+      "iterations": [
+        6
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.004278500011423603
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_4",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.12091640140727089,
+      "domain_recall": {
+        "0": 0.5106382978723404,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.4566929133858268
+      },
+      "iterations": [
+        3
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.003719400003319606
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_4",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.16135529758009834,
+      "domain_recall": {
+        "0": 0.5208333333333334,
+        "1": 0.26903553299492383,
+        "2": 0.19786096256684493,
+        "3": 0.1935483870967742,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.07142857142857142,
+        "7": 0.038135593220338986
+      },
+      "iterations": [
+        9
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.0042461999983061105
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_4",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.1220766222411017,
+      "domain_recall": {
+        "0": 0.0,
+        "1": 0.1625,
+        "2": 0.07462686567164178,
+        "3": 0.09183673469387756,
+        "4": 0.12195121951219512,
+        "5": 0.04040404040404041,
+        "6": 0.0,
+        "7": 0.4852941176470588
+      },
+      "iterations": [
+        9
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.004061299987370148
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "final_logit",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          },
+          "2": {
+            "0": 96,
+            "1": 96
+          },
+          "3": {
+            "0": 96,
+            "1": 96
+          },
+          "4": {
+            "0": 69,
+            "1": 96
+          },
+          "5": {
+            "0": 96,
+            "1": 96
+          },
+          "6": {
+            "0": 84,
+            "1": 51
+          },
+          "7": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          },
+          "2": {
+            "0": 32,
+            "1": 32
+          },
+          "3": {
+            "0": 32,
+            "1": 32
+          },
+          "4": {
+            "0": 23,
+            "1": 32
+          },
+          "5": {
+            "0": 32,
+            "1": 32
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 46
+          },
+          "1": {
+            "0": 197,
+            "1": 80
+          },
+          "2": {
+            "0": 187,
+            "1": 67
+          },
+          "3": {
+            "0": 93,
+            "1": 98
+          },
+          "4": {
+            "0": 23,
+            "1": 41
+          },
+          "5": {
+            "0": 60,
+            "1": 99
+          },
+          "6": {
+            "0": 28,
+            "1": 17
+          },
+          "7": {
+            "0": 236,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 1452,
+      "n_tune": 484,
+      "n_val": 1592,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.12091640140727089,
+      "domain_recall": {
+        "0": 0.5106382978723404,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.4566929133858268
+      },
+      "iterations": [
+        3
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "4c97cd6457ec14f3c60083183798d4c52922d9732c8ebdb46548b00ebf6dd9a9",
+      "seconds": 0.0043895000126212835
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "final_logit",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          },
+          "2": {
+            "0": 96,
+            "1": 0
+          },
+          "3": {
+            "0": 96,
+            "1": 0
+          },
+          "4": {
+            "0": 69,
+            "1": 0
+          },
+          "5": {
+            "0": 96,
+            "1": 0
+          },
+          "6": {
+            "0": 84,
+            "1": 0
+          },
+          "7": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          },
+          "2": {
+            "0": 32,
+            "1": 0
+          },
+          "3": {
+            "0": 32,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 32,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 48,
+            "1": 0
+          },
+          "1": {
+            "0": 197,
+            "1": 0
+          },
+          "2": {
+            "0": 187,
+            "1": 0
+          },
+          "3": {
+            "0": 93,
+            "1": 0
+          },
+          "4": {
+            "0": 23,
+            "1": 0
+          },
+          "5": {
+            "0": 60,
+            "1": 0
+          },
+          "6": {
+            "0": 28,
+            "1": 0
+          },
+          "7": {
+            "0": 236,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 729,
+      "n_tune": 243,
+      "n_val": 872,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.16456181784394916,
+      "domain_recall": {
+        "0": 0.5208333333333334,
+        "1": 0.2893401015228426,
+        "2": 0.20320855614973263,
+        "3": 0.1935483870967742,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.07142857142857142,
+        "7": 0.038135593220338986
+      },
+      "iterations": [
+        9
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "b3793277a7ad17a37aa298a1be2cbbc70567b5757ff3a86521695a63d8e909dc",
+      "seconds": 0.004298899992136285
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "final_logit",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          },
+          "2": {
+            "0": 0,
+            "1": 96
+          },
+          "3": {
+            "0": 0,
+            "1": 96
+          },
+          "4": {
+            "0": 0,
+            "1": 96
+          },
+          "5": {
+            "0": 0,
+            "1": 96
+          },
+          "6": {
+            "0": 0,
+            "1": 51
+          },
+          "7": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          },
+          "2": {
+            "0": 0,
+            "1": 32
+          },
+          "3": {
+            "0": 0,
+            "1": 32
+          },
+          "4": {
+            "0": 0,
+            "1": 32
+          },
+          "5": {
+            "0": 0,
+            "1": 32
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 46
+          },
+          "1": {
+            "0": 0,
+            "1": 80
+          },
+          "2": {
+            "0": 0,
+            "1": 67
+          },
+          "3": {
+            "0": 0,
+            "1": 98
+          },
+          "4": {
+            "0": 0,
+            "1": 41
+          },
+          "5": {
+            "0": 0,
+            "1": 99
+          },
+          "6": {
+            "0": 0,
+            "1": 17
+          },
+          "7": {
+            "0": 0,
+            "1": 272
+          }
+        }
+      },
+      "n_fit": 723,
+      "n_tune": 241,
+      "n_val": 720,
+      "expected_domains": 8,
+      "effective_domains": 8,
+      "chance_reference": 0.125,
+      "status": "ok",
+      "balanced_accuracy": 0.1220766222411017,
+      "domain_recall": {
+        "0": 0.0,
+        "1": 0.1625,
+        "2": 0.07462686567164178,
+        "3": 0.09183673469387756,
+        "4": 0.12195121951219512,
+        "5": 0.04040404040404041,
+        "6": 0.0,
+        "7": 0.4852941176470588
+      },
+      "iterations": [
+        9
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "03560c823135f99e01d1f24975abf7e04b799da9d1e3f865267a459f9051b65f",
+      "seconds": 0.004478100017877296
+    }
+  ]
+}

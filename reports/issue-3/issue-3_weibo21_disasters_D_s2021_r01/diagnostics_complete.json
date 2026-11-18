@@ -1,0 +1,39 @@
+{
+  "recorded_at": "2026-11-18T02:12:34.575593+08:00",
+  "identity": {
+    "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+    "variant_id": "cirm_dual_cond_v1",
+    "checkpoint_role": "best",
+    "checkpoint_sha256": "6728a3570b61b6f064f780f93d95bf99ed4270c33571087dc59fef2698a2fab3",
+    "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+  },
+  "source_metrics": {
+    "status": "ok",
+    "n": 1592,
+    "macro_f1": 0.9244593573494904,
+    "domain_macro_f1": 0.907222612938537,
+    "per_domain_macro_f1": {
+      "0": 0.8928408572731419,
+      "1": 0.8953136810279667,
+      "2": 0.9142488332836858,
+      "3": 0.9424083769633508,
+      "4": 0.9143239625167336,
+      "5": 0.90746591286997,
+      "6": 0.8545258620689655,
+      "7": 0.9366534175044814
+    },
+    "auroc": 0.9747770132517839,
+    "accuracy": 0.925251256281407,
+    "real_false_positive_rate": 0.06192660550458716,
+    "fake_recall": 0.9097222222222222,
+    "predicted_fake_ratio": 0.4453517587939699,
+    "bce": 0.5532139937421762
+  },
+  "probe_rows": 60,
+  "probe_ok": 60,
+  "probe_unavailable": 0,
+  "cache_paths": [
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\diagnostics\\cache\\source_train.npz",
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\diagnostics\\cache\\source_val.npz"
+  ]
+}

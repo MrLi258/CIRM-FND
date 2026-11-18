@@ -1,5 +1,7 @@
 # Issue #3：独立双分支 × 类条件领域对抗
 
+**2026-11-18 终态：固定8项训练、8项best诊断、8项目标评价全部完成。** 下列命令保留为执行来源说明，不是再次启动指令。源/诊断/目标三审计已通过，完整解释见[mechanism_result_analysis.md](mechanism_result_analysis.md)，执行/资产核验见[final_execution_audit.json](final_execution_audit.json)，最终预算与文件检查见[final_resource_status.json](final_resource_status.json)。最终远端回读和Issue回执以本轮delivery.md为准。
+
 本目录对应 [Issue #3](https://github.com/MrLi258/CIRM-FND/issues/3) 修订 1；基准提交 `c483208d46bef1f2e6d46e8f4fa29020b446d766`。用户直接指令已授权完整有限尝试。当前完成范围看 [attempt_status.json](attempt_status.json) 和 [最终回传](../../docs/research_handoff/rounds/20261117_issue-3_dual_conditional/response.md)，不要把已实现代码、合成检查或预生成运行清单当成正式训练结果。
 
 ## 实现和证据

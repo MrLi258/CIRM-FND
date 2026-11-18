@@ -1,0 +1,30 @@
+{
+  "reviewed_at": "2026-11-18T08:56:31.788970+08:00",
+  "reviewer": "Codex visual inspection",
+  "status": "passed",
+  "artifacts": [
+    {
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\figures\\task_macro_f1.png",
+      "sha256": "07737a9786e334db28ff854dc788b2de833e80ab235066b46802c423e2075656"
+    },
+    {
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\figures\\task_macro_f1.pdf",
+      "sha256": "356e4787af577e2a168bd42a297639273e34f361b3da144a5a1f471de5bf23ec"
+    },
+    {
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\figures\\conditional_domain_probes.png",
+      "sha256": "ccb5f08165eead0f163bfedc3124c66d38479ddfbe6b4a83df3b19e094529265"
+    },
+    {
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\figures\\conditional_domain_probes.pdf",
+      "sha256": "08058c580dd5daea3a99c8398528d665729020bd5d26db902960944b5cab7a1d"
+    }
+  ],
+  "observed": [
+    "Both PNGs inspected individually; no clipping or overlapping values after moving probe labels and chance annotations.",
+    "Task figure preserves source-domain-equal versus target metrics, four cells and both folds.",
+    "Probe figure shows both true classes, both core representations and linear/MLP points, with saved chance and single-seed limitations."
+  ],
+  "pdf_review_scope": "PDF generated from same matplotlib figures; not separately rasterized/visually inspected.",
+  "changes": "Report-only plot label placement; frozen runtime unchanged."
+}

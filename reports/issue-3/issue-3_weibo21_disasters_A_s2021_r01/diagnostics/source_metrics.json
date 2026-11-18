@@ -1,0 +1,31 @@
+{
+  "identity": {
+    "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+    "variant_id": "cirm_mask_uncond_v1",
+    "checkpoint_role": "best",
+    "checkpoint_sha256": "c7b4ff9cab2e1212910fca42c00f6a642fa22973486fe0df964282dbdd150cab",
+    "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+  },
+  "metrics": {
+    "status": "ok",
+    "n": 1592,
+    "macro_f1": 0.9135875196163419,
+    "domain_macro_f1": 0.9014255725163232,
+    "per_domain_macro_f1": {
+      "0": 0.9573696145124717,
+      "1": 0.892077922077922,
+      "2": 0.8795066413662238,
+      "3": 0.9319073083778966,
+      "4": 0.9143239625167336,
+      "5": 0.8568739770867431,
+      "6": 0.8545258620689655,
+      "7": 0.9248192921236291
+    },
+    "auroc": 0.9697550331294599,
+    "accuracy": 0.914572864321608,
+    "real_false_positive_rate": 0.0676605504587156,
+    "fake_recall": 0.8930555555555556,
+    "predicted_fake_ratio": 0.44095477386934673,
+    "bce": 0.3701851024324119
+  }
+}

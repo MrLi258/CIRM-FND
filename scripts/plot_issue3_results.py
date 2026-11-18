@@ -215,8 +215,8 @@ def draw(data, output_dir):
             chances = sorted({p["chance_reference"] for p in rows if p["chance_reference"] is not None})
             if len(chances) == 1:
                 ax.axhline(chances[0], color="#777777", linestyle="--", linewidth=1)
-                ax.text(.97, chances[0] + .025, f"saved chance {chances[0]:.3f}",
-                        transform=ax.get_yaxis_transform(), ha="right", color="#666666", fontsize=8)
+                ax.text(.03, chances[0] - .055, f"saved chance {chances[0]:.3f}",
+                        transform=ax.get_yaxis_transform(), ha="left", color="#666666", fontsize=8)
             elif not chances:
                 ax.text(.5, .9, "chance unavailable", transform=ax.transAxes, ha="center", fontsize=8, color="#666666")
             for i, cell in enumerate(("A", "D")):
@@ -232,8 +232,8 @@ def draw(data, output_dir):
                                 ha="center", fontsize=8, color="#666666", rotation=90)
                     else:
                         ax.scatter(i + offset, value, color=color, marker=marker, s=45, zorder=3)
-                        ax.annotate(f"{value:.3f}", (i + offset, value), xytext=(-5 if kind == "linear" else 5, 9 if kind == "linear" else -16),
-                                    textcoords="offset points", ha="center", fontsize=8, color=color)
+                        ax.annotate(f"{value:.3f}", (i + offset, value), xytext=(-5, 9) if kind == "linear" else (7, -2),
+                                    textcoords="offset points", ha="center" if kind == "linear" else "left", fontsize=8, color=color)
             condition_label = "real (y=0)" if condition == "y=0" else "fake (y=1)"
             ax.set(title=f"{representation} | {condition_label}", xticks=[0, 1], xticklabels=["A", "D"],
                    ylim=(0, 1.08), xlim=(-.5, 1.5))

@@ -5,8 +5,8 @@ Source-selected best checkpoints and fixed threshold 0.5 are the only allowed re
 
 | Dataset / target | Screen | Reason |
 |---|---|---|
-| en3 / covid | inconclusive | missing source-selected best evaluation |
-| weibo21 / disasters | inconclusive | missing probe groups, near-chance baseline, or unavailable MLP challenge |
+| en3 / covid | exploratory_support | predeclared linear engineering threshold with compatible fixed MLP challenge and task retention |
+| weibo21 / disasters | not_supported | engineering threshold or MLP compatibility not met in assessable representations |
 
 Full per-class domain probes and all representations are in probe_results.csv and per-run probe_results.json.
 B−A, C−A, D−B, D−C and D−B−C+A are reported per fold in four_cell_contrasts.csv. Missing cells remain unavailable.

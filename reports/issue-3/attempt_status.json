@@ -1,18 +1,18 @@
 {
   "attempt_id": "issue-3",
   "task_revision": 1,
-  "status": "running",
-  "current_stage": "source_only_training",
-  "updated_at": "2026-11-17T22:22:21.968196+08:00",
-  "summary": "固定四种方法；真实 smoke 8/8，正式训练 7/8，最佳权重诊断 0/8，目标评价 0/8。",
-  "formal_completed": 7,
+  "status": "completed",
+  "current_stage": "archive",
+  "updated_at": "2026-11-18T08:48:18.041456+08:00",
+  "summary": "固定四种方法；真实 smoke 8/8，正式训练 8/8，最佳权重诊断 8/8，目标评价 8/8。",
+  "formal_completed": 8,
   "formal_planned": 8,
   "smoke_completed": 8,
-  "diagnostics_completed": 0,
-  "target_evaluated": 0,
-  "gpu_seconds_used": 35186.27235412598,
-  "gpu_seconds_closed_sessions": 35128.55687570572,
-  "gpu_active_session_readonly_estimate": 57.71547842025757,
+  "diagnostics_completed": 8,
+  "target_evaluated": 8,
+  "gpu_seconds_used": 49876.6092209816,
+  "gpu_seconds_closed_sessions": 49876.6092209816,
+  "gpu_active_session_readonly_estimate": 0,
   "gpu_seconds_cap": 172800,
   "gpu_seconds_scope": "attempt-wide smoke + train + diagnose + evaluate-target sessions; includes CPU fitting and checkpoint IO inside those sessions",
   "budget_seconds_by_stage": {
@@ -23,40 +23,41 @@
       "total_seconds_including_active_estimate": 189.42766690254211
     },
     "train": {
-      "closed_session_seconds": 34939.12920880318,
-      "active_seconds_estimate": 57.71547842025757,
-      "closed_session_count": 7,
-      "total_seconds_including_active_estimate": 34996.844687223434
+      "closed_session_seconds": 48623.28118181229,
+      "active_seconds_estimate": 0.0,
+      "closed_session_count": 8,
+      "total_seconds_including_active_estimate": 48623.28118181229
+    },
+    "diagnose": {
+      "closed_session_seconds": 534.9488008022308,
+      "active_seconds_estimate": 0.0,
+      "closed_session_count": 8,
+      "total_seconds_including_active_estimate": 534.9488008022308
+    },
+    "evaluate-target": {
+      "closed_session_seconds": 528.9515714645386,
+      "active_seconds_estimate": 0.0,
+      "closed_session_count": 8,
+      "total_seconds_including_active_estimate": 528.9515714645386
     }
   },
-  "ledger_observed_unix": 1794925339.202964,
+  "ledger_observed_unix": 1794962895.247479,
   "gpu_accounting_note": "saved conservative ledger plus active read-only elapsed estimate; no reconciliation; not isolated training/kernel time",
   "attempt_stop_record": null,
-  "process_observed_at": "2026-11-17T22:22:18.865979+08:00",
+  "process_observed_at": "2026-11-18T08:48:14.976722+08:00",
   "protected_processes": [],
-  "same_task_processes": [
-    {
-      "pid": 33168,
-      "command": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe -u -m cirm_attempts.runner train --asset-root D:\\course_files\\mentor_group\\graduate_paper\\experiments --run-root D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3 --run-id issue-3_en3_covid_D_s2021_r01",
-      "created": 1794925276.4521365
-    },
-    {
-      "pid": 35728,
-      "command": "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe -u -m cirm_attempts.runner train --asset-root D:\\course_files\\mentor_group\\graduate_paper\\experiments --run-root D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3 --run-id issue-3_en3_covid_D_s2021_r01",
-      "created": 1794925276.4599965
-    }
-  ],
+  "same_task_processes": [],
   "report_gpu_queries_used": false,
-  "gpu_diagnostics_used": false,
+  "gpu_diagnostics_used": true,
   "gpu_diagnostics_observation_basis": "mechanism diagnose ledger session started; session metadata is not kernel telemetry",
   "gpu_work_session_observed": true,
-  "gpu_mechanism_diagnostics_completed": 0,
+  "gpu_mechanism_diagnostics_completed": 8,
   "hardware_gpu_query_observed": true,
   "hardware_gpu_query_evidence": "reports/issue-3/resource_release.json",
   "storage": {
-    "new_asset_bytes": 3531204093,
+    "new_asset_bytes": 4608238832,
     "new_asset_cap_bytes": 21474836480,
-    "disk_free_bytes": 89485025280,
+    "disk_free_bytes": 88399618048,
     "disk_free_floor_bytes": 26843545600
   },
   "stages": [
@@ -67,8 +68,8 @@
       "smoke_optimizer_steps_reserved": 20,
       "formal_invocations": 1,
       "formal_retry_count": 0,
-      "diagnostics_complete": false,
-      "target_evaluated": false,
+      "diagnostics_complete": true,
+      "target_evaluated": true,
       "best_status": "retained_local",
       "selected_best_epoch": 3,
       "completed_training_epochs": 8,
@@ -85,6 +86,18 @@
           "active_seconds_estimate": 0.0,
           "closed_session_count": 1,
           "total_seconds_including_active_estimate": 515.8706080913544
+        },
+        "diagnose": {
+          "closed_session_seconds": 45.32805824279785,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 45.32805824279785
+        },
+        "evaluate-target": {
+          "closed_session_seconds": 16.30242657661438,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 16.30242657661438
         }
       }
     },
@@ -95,8 +108,8 @@
       "smoke_optimizer_steps_reserved": 20,
       "formal_invocations": 1,
       "formal_retry_count": 0,
-      "diagnostics_complete": false,
-      "target_evaluated": false,
+      "diagnostics_complete": true,
+      "target_evaluated": true,
       "best_status": "retained_local",
       "selected_best_epoch": 6,
       "completed_training_epochs": 11,
@@ -113,6 +126,18 @@
           "active_seconds_estimate": 0.0,
           "closed_session_count": 1,
           "total_seconds_including_active_estimate": 698.9788091182709
+        },
+        "diagnose": {
+          "closed_session_seconds": 42.70654606819153,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 42.70654606819153
+        },
+        "evaluate-target": {
+          "closed_session_seconds": 13.346356630325317,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 13.346356630325317
         }
       }
     },
@@ -123,8 +148,8 @@
       "smoke_optimizer_steps_reserved": 20,
       "formal_invocations": 1,
       "formal_retry_count": 0,
-      "diagnostics_complete": false,
-      "target_evaluated": false,
+      "diagnostics_complete": true,
+      "target_evaluated": true,
       "best_status": "retained_local",
       "selected_best_epoch": 10,
       "completed_training_epochs": 15,
@@ -141,6 +166,18 @@
           "active_seconds_estimate": 0.0,
           "closed_session_count": 1,
           "total_seconds_including_active_estimate": 930.7330484390259
+        },
+        "diagnose": {
+          "closed_session_seconds": 43.48036003112793,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 43.48036003112793
+        },
+        "evaluate-target": {
+          "closed_session_seconds": 13.321394681930542,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 13.321394681930542
         }
       }
     },
@@ -151,8 +188,8 @@
       "smoke_optimizer_steps_reserved": 20,
       "formal_invocations": 1,
       "formal_retry_count": 0,
-      "diagnostics_complete": false,
-      "target_evaluated": false,
+      "diagnostics_complete": true,
+      "target_evaluated": true,
       "best_status": "retained_local",
       "selected_best_epoch": 8,
       "completed_training_epochs": 13,
@@ -169,6 +206,18 @@
           "active_seconds_estimate": 0.0,
           "closed_session_count": 1,
           "total_seconds_including_active_estimate": 829.3620216846466
+        },
+        "diagnose": {
+          "closed_session_seconds": 44.404566049575806,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 44.404566049575806
+        },
+        "evaluate-target": {
+          "closed_session_seconds": 13.321118593215942,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 13.321118593215942
         }
       }
     },
@@ -179,8 +228,8 @@
       "smoke_optimizer_steps_reserved": 20,
       "formal_invocations": 1,
       "formal_retry_count": 0,
-      "diagnostics_complete": false,
-      "target_evaluated": false,
+      "diagnostics_complete": true,
+      "target_evaluated": true,
       "best_status": "retained_local",
       "selected_best_epoch": 2,
       "completed_training_epochs": 7,
@@ -197,6 +246,18 @@
           "active_seconds_estimate": 0.0,
           "closed_session_count": 1,
           "total_seconds_including_active_estimate": 8200.823328495026
+        },
+        "diagnose": {
+          "closed_session_seconds": 89.57963228225708,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 89.57963228225708
+        },
+        "evaluate-target": {
+          "closed_session_seconds": 118.51638054847717,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 118.51638054847717
         }
       }
     },
@@ -207,8 +268,8 @@
       "smoke_optimizer_steps_reserved": 20,
       "formal_invocations": 1,
       "formal_retry_count": 0,
-      "diagnostics_complete": false,
-      "target_evaluated": false,
+      "diagnostics_complete": true,
+      "target_evaluated": true,
       "best_status": "retained_local",
       "selected_best_epoch": 6,
       "completed_training_epochs": 11,
@@ -225,6 +286,18 @@
           "active_seconds_estimate": 0.0,
           "closed_session_count": 1,
           "total_seconds_including_active_estimate": 13013.719341278076
+        },
+        "diagnose": {
+          "closed_session_seconds": 89.76143288612366,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 89.76143288612366
+        },
+        "evaluate-target": {
+          "closed_session_seconds": 118.5033643245697,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 118.5033643245697
         }
       }
     },
@@ -235,8 +308,8 @@
       "smoke_optimizer_steps_reserved": 20,
       "formal_invocations": 1,
       "formal_retry_count": 0,
-      "diagnostics_complete": false,
-      "target_evaluated": false,
+      "diagnostics_complete": true,
+      "target_evaluated": true,
       "best_status": "retained_local",
       "selected_best_epoch": 4,
       "completed_training_epochs": 9,
@@ -253,22 +326,34 @@
           "active_seconds_estimate": 0.0,
           "closed_session_count": 1,
           "total_seconds_including_active_estimate": 10749.642051696777
+        },
+        "diagnose": {
+          "closed_session_seconds": 88.52850079536438,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 88.52850079536438
+        },
+        "evaluate-target": {
+          "closed_session_seconds": 117.0682098865509,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 117.0682098865509
         }
       }
     },
     {
       "run_id": "issue-3_en3_covid_D_s2021_r01",
-      "formal_status": "running",
+      "formal_status": "completed",
       "smoke_passed": true,
       "smoke_optimizer_steps_reserved": 20,
       "formal_invocations": 1,
       "formal_retry_count": 0,
-      "diagnostics_complete": false,
-      "target_evaluated": false,
-      "best_status": "not_created",
-      "selected_best_epoch": null,
-      "completed_training_epochs": null,
-      "logged_completed_optimizer_updates_including_replay": 17,
+      "diagnostics_complete": true,
+      "target_evaluated": true,
+      "best_status": "retained_local",
+      "selected_best_epoch": 5,
+      "completed_training_epochs": 10,
+      "logged_completed_optimizer_updates_including_replay": 5100,
       "budget_seconds_by_stage": {
         "smoke": {
           "closed_session_seconds": 34.82741618156433,
@@ -277,10 +362,22 @@
           "total_seconds_including_active_estimate": 34.82741618156433
         },
         "train": {
-          "closed_session_seconds": 0.0,
-          "active_seconds_estimate": 57.71547842025757,
-          "closed_session_count": 0,
-          "total_seconds_including_active_estimate": 57.71547842025757
+          "closed_session_seconds": 13684.15197300911,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 13684.15197300911
+        },
+        "diagnose": {
+          "closed_session_seconds": 91.1597044467926,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 91.1597044467926
+        },
+        "evaluate-target": {
+          "closed_session_seconds": 118.57232022285461,
+          "active_seconds_estimate": 0.0,
+          "closed_session_count": 1,
+          "total_seconds_including_active_estimate": 118.57232022285461
         }
       }
     }
@@ -300,7 +397,7 @@
     }
   },
   "base_commit": "c483208d46bef1f2e6d46e8f4fa29020b446d766",
-  "local_code_head": "91ccef5f9c0d8f206a57911023d5eb3ea6908d98",
+  "local_code_head": "9801a3c3baa93a391a71b6718a35d39ab16a76ff",
   "local_execution_files_dirty": false,
   "plan_status": "locked",
   "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",

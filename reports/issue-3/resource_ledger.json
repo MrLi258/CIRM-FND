@@ -1,7 +1,7 @@
 {
   "attempt_id": "issue-3",
   "gpu_seconds_cap": 172800,
-  "gpu_seconds_used": 35128.55687570572,
+  "gpu_seconds_used": 49876.6092209816,
   "sessions": [
     {
       "stage": "smoke",
@@ -182,21 +182,217 @@
       "status": "completed",
       "ended_at": "2026-11-17T22:21:15.208731+08:00",
       "seconds": 10749.642051696777
+    },
+    {
+      "stage": "train",
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "pid": 35728,
+      "process_created": 1794925276.4599965,
+      "started_at": "2026-11-17T22:21:21.487485+08:00",
+      "started_unix": 1794925281.4874856,
+      "deadline_unix": 1795062952.93061,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:09:25.639458+08:00",
+      "seconds": 13684.15197300911
+    },
+    {
+      "stage": "diagnose",
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "pid": 7420,
+      "process_created": 1794938966.7835758,
+      "started_at": "2026-11-18T02:09:29.287985+08:00",
+      "started_unix": 1794938969.2879858,
+      "deadline_unix": 1795062956.579137,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:10:14.616044+08:00",
+      "seconds": 45.32805824279785
+    },
+    {
+      "stage": "diagnose",
+      "run_id": "issue-3_weibo21_disasters_B_s2021_r01",
+      "pid": 21556,
+      "process_created": 1794939015.4737966,
+      "started_at": "2026-11-18T02:10:17.742007+08:00",
+      "started_unix": 1794939017.7415068,
+      "deadline_unix": 1795062959.7045999,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:11:00.448052+08:00",
+      "seconds": 42.70654606819153
+    },
+    {
+      "stage": "diagnose",
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "pid": 15668,
+      "process_created": 1794939061.332552,
+      "started_at": "2026-11-18T02:11:03.600069+08:00",
+      "started_unix": 1794939063.6000695,
+      "deadline_unix": 1795062962.8566165,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:11:47.080429+08:00",
+      "seconds": 43.48036003112793
+    },
+    {
+      "stage": "diagnose",
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "pid": 35920,
+      "process_created": 1794939107.9433215,
+      "started_at": "2026-11-18T02:11:50.181026+08:00",
+      "started_unix": 1794939110.1810267,
+      "deadline_unix": 1795062965.9572136,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:12:34.585592+08:00",
+      "seconds": 44.404566049575806
+    },
+    {
+      "stage": "diagnose",
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "pid": 21572,
+      "process_created": 1794939155.481158,
+      "started_at": "2026-11-18T02:12:37.695973+08:00",
+      "started_unix": 1794939157.6959732,
+      "deadline_unix": 1795062969.067594,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:14:07.275605+08:00",
+      "seconds": 89.57963228225708
+    },
+    {
+      "stage": "diagnose",
+      "run_id": "issue-3_en3_covid_B_s2021_r01",
+      "pid": 23520,
+      "process_created": 1794939248.177855,
+      "started_at": "2026-11-18T02:14:10.444319+08:00",
+      "started_unix": 1794939250.444319,
+      "deadline_unix": 1795062972.2363076,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:15:40.205751+08:00",
+      "seconds": 89.76143288612366
+    },
+    {
+      "stage": "diagnose",
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "pid": 26628,
+      "process_created": 1794939341.1170814,
+      "started_at": "2026-11-18T02:15:43.380752+08:00",
+      "started_unix": 1794939343.3807523,
+      "deadline_unix": 1795062975.411308,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:17:11.909253+08:00",
+      "seconds": 88.52850079536438
+    },
+    {
+      "stage": "diagnose",
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "pid": 8504,
+      "process_created": 1794939432.9341445,
+      "started_at": "2026-11-18T02:17:15.193834+08:00",
+      "started_unix": 1794939435.1938345,
+      "deadline_unix": 1795062978.6958895,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:18:46.353539+08:00",
+      "seconds": 91.1597044467926
+    },
+    {
+      "stage": "evaluate-target",
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "pid": 15240,
+      "process_created": 1794939531.4213889,
+      "started_at": "2026-11-18T02:18:53.667884+08:00",
+      "started_unix": 1794939533.6678846,
+      "deadline_unix": 1795062986.010235,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:19:09.970311+08:00",
+      "seconds": 16.30242657661438
+    },
+    {
+      "stage": "evaluate-target",
+      "run_id": "issue-3_weibo21_disasters_B_s2021_r01",
+      "pid": 15240,
+      "process_created": 1794939531.4213889,
+      "started_at": "2026-11-18T02:19:10.537147+08:00",
+      "started_unix": 1794939550.5371468,
+      "deadline_unix": 1795062986.5770707,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:19:23.883503+08:00",
+      "seconds": 13.346356630325317
+    },
+    {
+      "stage": "evaluate-target",
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "pid": 15240,
+      "process_created": 1794939531.4213889,
+      "started_at": "2026-11-18T02:19:24.538281+08:00",
+      "started_unix": 1794939564.5377817,
+      "deadline_unix": 1795062987.231349,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:19:37.859176+08:00",
+      "seconds": 13.321394681930542
+    },
+    {
+      "stage": "evaluate-target",
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "pid": 15240,
+      "process_created": 1794939531.4213889,
+      "started_at": "2026-11-18T02:19:38.506970+08:00",
+      "started_unix": 1794939578.5069704,
+      "deadline_unix": 1795062987.879143,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:19:51.828089+08:00",
+      "seconds": 13.321118593215942
+    },
+    {
+      "stage": "evaluate-target",
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "pid": 15240,
+      "process_created": 1794939531.4213889,
+      "started_at": "2026-11-18T02:19:52.476878+08:00",
+      "started_unix": 1794939592.476879,
+      "deadline_unix": 1795062988.527933,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:21:50.993259+08:00",
+      "seconds": 118.51638054847717
+    },
+    {
+      "stage": "evaluate-target",
+      "run_id": "issue-3_en3_covid_B_s2021_r01",
+      "pid": 15240,
+      "process_created": 1794939531.4213889,
+      "started_at": "2026-11-18T02:21:51.584209+08:00",
+      "started_unix": 1794939711.5842097,
+      "deadline_unix": 1795062989.1188831,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:23:50.087574+08:00",
+      "seconds": 118.5033643245697
+    },
+    {
+      "stage": "evaluate-target",
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "pid": 15240,
+      "process_created": 1794939531.4213889,
+      "started_at": "2026-11-18T02:23:50.668238+08:00",
+      "started_unix": 1794939830.6682384,
+      "deadline_unix": 1795062989.6995475,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:25:47.736448+08:00",
+      "seconds": 117.0682098865509
+    },
+    {
+      "stage": "evaluate-target",
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "pid": 15240,
+      "process_created": 1794939531.4213889,
+      "started_at": "2026-11-18T02:25:48.319602+08:00",
+      "started_unix": 1794939948.3196025,
+      "deadline_unix": 1795062990.2827017,
+      "status": "completed",
+      "ended_at": "2026-11-18T02:27:46.891922+08:00",
+      "seconds": 118.57232022285461
     }
   ],
-  "active": {
-    "stage": "train",
-    "run_id": "issue-3_en3_covid_D_s2021_r01",
-    "pid": 35728,
-    "process_created": 1794925276.4599965,
-    "started_at": "2026-11-17T22:21:21.487485+08:00",
-    "started_unix": 1794925281.4874856,
-    "deadline_unix": 1795062952.93061
-  },
+  "active": null,
   "accounting": "conservative_session_wall_time_including_cpu_and_checkpoint_IO",
   "storage": {
-    "asset_bytes": 3531150293,
-    "free_bytes": 89485090816,
+    "asset_bytes": 4605583918,
+    "free_bytes": 88031121408,
     "cap_bytes": 21474836480
   }
 }
