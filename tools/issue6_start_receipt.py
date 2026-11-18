@@ -187,7 +187,7 @@ def observe(plan, plan_hash, launch):
                     "best":OUT/run_id/"best.pt","last":OUT/run_id/"last.pt","gpu_ledger":OUT/"gpu_ledger.json",
                     "smoke":rd/"smoke.json","offline_assets":REPORT/"offline_assets.json",
                     "performance_lock":REPORT/"performance_lock.json","plan":REPORT/"run_plan.json"}.items()},
-                checkpoint_observation="Paths reserved for source-selected best and recoverable last; startup verified from completed optimizer step, before first epoch checkpoint.")
+                checkpoint_observation="Paths for source-selected best and recoverable last. Startup was verified from the recorded optimizer step. Smoke validated save/reload of both roles. Formal checkpoint contents were not read by the observer.")
 
 
 def main():
