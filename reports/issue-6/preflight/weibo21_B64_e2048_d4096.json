@@ -1,0 +1,2151 @@
+{
+  "status": "passed",
+  "steps": [
+    {
+      "kind": "warmup",
+      "seconds": 0.875538599997526,
+      "sample_ids": [
+        "weibo21:released_v1:val:166",
+        "weibo21:released_v1:train:3851",
+        "weibo21:released_v1:train:2390",
+        "weibo21:released_v1:test:589",
+        "weibo21:released_v1:test:91",
+        "weibo21:released_v1:train:1126",
+        "weibo21:released_v1:test:21",
+        "weibo21:released_v1:train:4515",
+        "weibo21:released_v1:train:487",
+        "weibo21:released_v1:train:3534",
+        "weibo21:released_v1:train:2227",
+        "weibo21:released_v1:train:1901",
+        "weibo21:released_v1:val:111",
+        "weibo21:released_v1:train:1281",
+        "weibo21:released_v1:train:50",
+        "weibo21:released_v1:train:4935",
+        "weibo21:released_v1:train:431",
+        "weibo21:released_v1:train:3036",
+        "weibo21:released_v1:train:2963",
+        "weibo21:released_v1:train:2195",
+        "weibo21:released_v1:train:147",
+        "weibo21:released_v1:train:1434",
+        "weibo21:released_v1:train:15",
+        "weibo21:released_v1:train:5048",
+        "weibo21:released_v1:train:423",
+        "weibo21:released_v1:val:1290",
+        "weibo21:released_v1:train:2397",
+        "weibo21:released_v1:test:724",
+        "weibo21:released_v1:train:163",
+        "weibo21:released_v1:val:432",
+        "weibo21:released_v1:train:114",
+        "weibo21:released_v1:train:4326",
+        "weibo21:released_v1:train:425",
+        "weibo21:released_v1:val:1088",
+        "weibo21:released_v1:train:2860",
+        "weibo21:released_v1:train:1646",
+        "weibo21:released_v1:train:339",
+        "weibo21:released_v1:train:1375",
+        "weibo21:released_v1:train:110",
+        "weibo21:released_v1:val:1491",
+        "weibo21:released_v1:test:172",
+        "weibo21:released_v1:train:3681",
+        "weibo21:released_v1:val:810",
+        "weibo21:released_v1:test:649",
+        "weibo21:released_v1:train:180",
+        "weibo21:released_v1:train:1411",
+        "weibo21:released_v1:test:39",
+        "weibo21:released_v1:train:4105",
+        "weibo21:released_v1:test:204",
+        "weibo21:released_v1:train:3468",
+        "weibo21:released_v1:val:909",
+        "weibo21:released_v1:train:2187",
+        "weibo21:released_v1:train:149",
+        "weibo21:released_v1:train:1451",
+        "weibo21:released_v1:train:98",
+        "weibo21:released_v1:test:1575",
+        "weibo21:released_v1:test:205",
+        "weibo21:released_v1:train:3146",
+        "weibo21:released_v1:train:2950",
+        "weibo21:released_v1:train:1969",
+        "weibo21:released_v1:test:94",
+        "weibo21:released_v1:train:1583",
+        "weibo21:released_v1:train:47",
+        "weibo21:released_v1:val:1628"
+      ],
+      "scheduled_sample_count": 64,
+      "body_tokens": 6310,
+      "input_length_quantiles": [
+        14.0,
+        109.5,
+        142.7,
+        187.4399999999997,
+        258.0
+      ],
+      "cpu_input_seconds": 0.0065642000117804855,
+      "encoder_window_tokens": 6438,
+      "encoder_padded_tokens": 8260,
+      "peak_allocated": 2049655296,
+      "peak_reserved": 2287992832,
+      "observed_free": 13568573440,
+      "cls": 0.6998609304428101,
+      "domain_specific": 2.1004722118377686,
+      "weighted_domain_specific": 0.21004723012447357,
+      "mmd_c": 0.2691168189048767,
+      "raw_mmd_c": 0.2691168189048767,
+      "mmd_e_all": 0.2609037756919861,
+      "raw_mmd_e_all": 0.2609037756919861,
+      "mmd_z": 0.2585986256599426,
+      "raw_mmd_z": 0.2585986256599426,
+      "mmd": 0.2628730833530426,
+      "weighted_mmd": 0.02628730796277523,
+      "total": 0.9361954927444458,
+      "loss": 0.9361954927444458,
+      "gradient_norm": 0.8501164317131042,
+      "groups": {
+        "groups": {
+          "0:0": {
+            "positions": 2,
+            "unique_ids": 2,
+            "duplicate_rate": 0.0
+          },
+          "0:1": {
+            "positions": 8,
+            "unique_ids": 8,
+            "duplicate_rate": 0.0
+          },
+          "0:2": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          },
+          "0:3": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "0:4": {
+            "positions": 2,
+            "unique_ids": 2,
+            "duplicate_rate": 0.0
+          },
+          "0:5": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "0:6": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "0:7": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          },
+          "1:0": {
+            "positions": 6,
+            "unique_ids": 6,
+            "duplicate_rate": 0.0
+          },
+          "1:1": {
+            "positions": 0,
+            "unique_ids": 0,
+            "duplicate_rate": null
+          },
+          "1:2": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "1:3": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          },
+          "1:4": {
+            "positions": 6,
+            "unique_ids": 6,
+            "duplicate_rate": 0.0
+          },
+          "1:5": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          },
+          "1:6": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:7": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          }
+        },
+        "valid_domains": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "valid_pairs": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        "valid_pair_count": [
+          28,
+          21
+        ],
+        "missing_pair_count": [
+          0,
+          7
+        ],
+        "positions": 64,
+        "unique_ids": 64,
+        "duplicate_rate": 0.0,
+        "zero_step": false
+      },
+      "gradient_audit": null,
+      "equivalence": null,
+      "samples": 64,
+      "unique_ids": 64,
+      "tokens": 6310,
+      "model_tokens": 6438,
+      "longest": 260
+    },
+    {
+      "kind": "normal",
+      "seconds": 0.617211300006602,
+      "sample_ids": [
+        "weibo21:released_v1:val:162",
+        "weibo21:released_v1:train:3457",
+        "weibo21:released_v1:train:2490",
+        "weibo21:released_v1:train:2166",
+        "weibo21:released_v1:train:279",
+        "weibo21:released_v1:train:1595",
+        "weibo21:released_v1:train:29",
+        "weibo21:released_v1:val:1337",
+        "weibo21:released_v1:val:116",
+        "weibo21:released_v1:val:1101",
+        "weibo21:released_v1:train:2659",
+        "weibo21:released_v1:train:1747",
+        "weibo21:released_v1:val:93",
+        "weibo21:released_v1:train:1610",
+        "weibo21:released_v1:train:134",
+        "weibo21:released_v1:val:1534",
+        "weibo21:released_v1:train:395",
+        "weibo21:released_v1:val:1055",
+        "weibo21:released_v1:test:855",
+        "weibo21:released_v1:val:688",
+        "weibo21:released_v1:val:97",
+        "weibo21:released_v1:train:1341",
+        "weibo21:released_v1:train:9",
+        "weibo21:released_v1:train:5188",
+        "weibo21:released_v1:train:397",
+        "weibo21:released_v1:train:3732",
+        "weibo21:released_v1:val:950",
+        "weibo21:released_v1:train:1980",
+        "weibo21:released_v1:train:151",
+        "weibo21:released_v1:test:519",
+        "weibo21:released_v1:test:25",
+        "weibo21:released_v1:train:4778",
+        "weibo21:released_v1:val:173",
+        "weibo21:released_v1:train:3717",
+        "weibo21:released_v1:train:2316",
+        "weibo21:released_v1:test:574",
+        "weibo21:released_v1:train:257",
+        "weibo21:released_v1:train:1491",
+        "weibo21:released_v1:train:93",
+        "weibo21:released_v1:train:4209",
+        "weibo21:released_v1:train:464",
+        "weibo21:released_v1:test:1225",
+        "weibo21:released_v1:val:797",
+        "weibo21:released_v1:val:583",
+        "weibo21:released_v1:train:155",
+        "weibo21:released_v1:test:540",
+        "weibo21:released_v1:train:19",
+        "weibo21:released_v1:val:1368",
+        "weibo21:released_v1:val:146",
+        "weibo21:released_v1:train:3655",
+        "weibo21:released_v1:train:2668",
+        "weibo21:released_v1:train:2185",
+        "weibo21:released_v1:train:161",
+        "weibo21:released_v1:train:1257",
+        "weibo21:released_v1:train:107",
+        "weibo21:released_v1:train:4003",
+        "weibo21:released_v1:train:414",
+        "weibo21:released_v1:train:3445",
+        "weibo21:released_v1:val:948",
+        "weibo21:released_v1:train:2096",
+        "weibo21:released_v1:train:269",
+        "weibo21:released_v1:val:375",
+        "weibo21:released_v1:train:22",
+        "weibo21:released_v1:test:1803"
+      ],
+      "scheduled_sample_count": 64,
+      "body_tokens": 8028,
+      "input_length_quantiles": [
+        10.0,
+        116.0,
+        167.90000000000003,
+        768.81,
+        777.0
+      ],
+      "cpu_input_seconds": 0.008907800016459078,
+      "encoder_window_tokens": 8160,
+      "encoder_padded_tokens": 10139,
+      "peak_allocated": 2967795200,
+      "peak_reserved": 3110076416,
+      "observed_free": 12744392704,
+      "cls": 0.837998628616333,
+      "domain_specific": 2.079904317855835,
+      "weighted_domain_specific": 0.20799043774604797,
+      "mmd_c": 0.2350362241268158,
+      "raw_mmd_c": 0.2350362241268158,
+      "mmd_e_all": 0.23613420128822327,
+      "raw_mmd_e_all": 0.23613420128822327,
+      "mmd_z": 0.2410978078842163,
+      "raw_mmd_z": 0.2410978078842163,
+      "mmd": 0.23742274940013885,
+      "weighted_mmd": 0.023742275312542915,
+      "total": 1.06973135471344,
+      "loss": 1.06973135471344,
+      "gradient_norm": 4.316120624542236,
+      "groups": {
+        "groups": {
+          "0:0": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          },
+          "0:1": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "0:2": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "0:3": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "0:4": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "0:5": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "0:6": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "0:7": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "1:0": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "1:1": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:2": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:3": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:4": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          },
+          "1:5": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:6": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:7": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          }
+        },
+        "valid_domains": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "valid_pairs": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        "valid_pair_count": [
+          28,
+          28
+        ],
+        "missing_pair_count": [
+          0,
+          0
+        ],
+        "positions": 64,
+        "unique_ids": 64,
+        "duplicate_rate": 0.0,
+        "zero_step": false
+      },
+      "gradient_audit": null,
+      "equivalence": null,
+      "samples": 64,
+      "unique_ids": 64,
+      "tokens": 8028,
+      "model_tokens": 8156,
+      "longest": 779
+    },
+    {
+      "kind": "normal",
+      "seconds": 0.5420347999897785,
+      "sample_ids": [
+        "weibo21:released_v1:train:636",
+        "weibo21:released_v1:train:3387",
+        "weibo21:released_v1:train:2642",
+        "weibo21:released_v1:train:1681",
+        "weibo21:released_v1:train:286",
+        "weibo21:released_v1:train:1473",
+        "weibo21:released_v1:train:71",
+        "weibo21:released_v1:train:5277",
+        "weibo21:released_v1:train:371",
+        "weibo21:released_v1:train:3804",
+        "weibo21:released_v1:train:2906",
+        "weibo21:released_v1:test:549",
+        "weibo21:released_v1:train:306",
+        "weibo21:released_v1:val:413",
+        "weibo21:released_v1:val:38",
+        "weibo21:released_v1:train:4334",
+        "weibo21:released_v1:test:156",
+        "weibo21:released_v1:train:3312",
+        "weibo21:released_v1:train:2303",
+        "weibo21:released_v1:train:1921",
+        "weibo21:released_v1:val:76",
+        "weibo21:released_v1:train:1377",
+        "weibo21:released_v1:train:57",
+        "weibo21:released_v1:train:4267",
+        "weibo21:released_v1:val:137",
+        "weibo21:released_v1:test:1060",
+        "weibo21:released_v1:val:786",
+        "weibo21:released_v1:train:1637",
+        "weibo21:released_v1:train:288",
+        "weibo21:released_v1:test:447",
+        "weibo21:released_v1:train:96",
+        "weibo21:released_v1:train:4841",
+        "weibo21:released_v1:train:442",
+        "weibo21:released_v1:train:3845",
+        "weibo21:released_v1:val:986",
+        "weibo21:released_v1:train:2017",
+        "weibo21:released_v1:test:110",
+        "weibo21:released_v1:val:438",
+        "weibo21:released_v1:test:17",
+        "weibo21:released_v1:train:4576",
+        "weibo21:released_v1:train:439",
+        "weibo21:released_v1:val:1061",
+        "weibo21:released_v1:train:2299",
+        "weibo21:released_v1:train:1712",
+        "weibo21:released_v1:train:169",
+        "weibo21:released_v1:test:427",
+        "weibo21:released_v1:val:42",
+        "weibo21:released_v1:train:4124",
+        "weibo21:released_v1:test:120",
+        "weibo21:released_v1:train:3638",
+        "weibo21:released_v1:test:987",
+        "weibo21:released_v1:train:1622",
+        "weibo21:released_v1:train:258",
+        "weibo21:released_v1:train:1204",
+        "weibo21:released_v1:test:7",
+        "weibo21:released_v1:train:4384",
+        "weibo21:released_v1:train:407",
+        "weibo21:released_v1:train:3522",
+        "weibo21:released_v1:test:777",
+        "weibo21:released_v1:train:1927",
+        "weibo21:released_v1:train:218",
+        "weibo21:released_v1:train:1211",
+        "weibo21:released_v1:val:15",
+        "weibo21:released_v1:train:3972"
+      ],
+      "scheduled_sample_count": 64,
+      "body_tokens": 9994,
+      "input_length_quantiles": [
+        24.0,
+        111.5,
+        145.0,
+        1430.3899999999935,
+        3035.0
+      ],
+      "cpu_input_seconds": 0.00915040000109002,
+      "encoder_window_tokens": 10132,
+      "encoder_padded_tokens": 11806,
+      "peak_allocated": 2995495424,
+      "peak_reserved": 3112173568,
+      "observed_free": 12742295552,
+      "cls": 0.6636093258857727,
+      "domain_specific": 2.0670464038848877,
+      "weighted_domain_specific": 0.20670464634895325,
+      "mmd_c": 0.21274247765541077,
+      "raw_mmd_c": 0.21274247765541077,
+      "mmd_e_all": 0.22409582138061523,
+      "raw_mmd_e_all": 0.22409582138061523,
+      "mmd_z": 0.22453047335147858,
+      "raw_mmd_z": 0.22453047335147858,
+      "mmd": 0.22045627236366272,
+      "weighted_mmd": 0.022045627236366272,
+      "total": 0.8923596143722534,
+      "loss": 0.8923596143722534,
+      "gradient_norm": 1.2022048234939575,
+      "groups": {
+        "groups": {
+          "0:0": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "0:1": {
+            "positions": 7,
+            "unique_ids": 7,
+            "duplicate_rate": 0.0
+          },
+          "0:2": {
+            "positions": 6,
+            "unique_ids": 6,
+            "duplicate_rate": 0.0
+          },
+          "0:3": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "0:4": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "0:5": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "0:6": {
+            "positions": 7,
+            "unique_ids": 7,
+            "duplicate_rate": 0.0
+          },
+          "0:7": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "1:0": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:1": {
+            "positions": 1,
+            "unique_ids": 1,
+            "duplicate_rate": 0.0
+          },
+          "1:2": {
+            "positions": 2,
+            "unique_ids": 2,
+            "duplicate_rate": 0.0
+          },
+          "1:3": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          },
+          "1:4": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:5": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:6": {
+            "positions": 1,
+            "unique_ids": 1,
+            "duplicate_rate": 0.0
+          },
+          "1:7": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          }
+        },
+        "valid_domains": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        ],
+        "valid_pairs": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ]
+        ],
+        "valid_pair_count": [
+          28,
+          15
+        ],
+        "missing_pair_count": [
+          0,
+          13
+        ],
+        "positions": 64,
+        "unique_ids": 64,
+        "duplicate_rate": 0.0,
+        "zero_step": false
+      },
+      "gradient_audit": null,
+      "equivalence": null,
+      "samples": 64,
+      "unique_ids": 64,
+      "tokens": 9994,
+      "model_tokens": 10122,
+      "longest": 3037
+    },
+    {
+      "kind": "normal",
+      "seconds": 0.4695166000165045,
+      "sample_ids": [
+        "weibo21:released_v1:train:443",
+        "weibo21:released_v1:val:1240",
+        "weibo21:released_v1:val:835",
+        "weibo21:released_v1:train:1690",
+        "weibo21:released_v1:train:275",
+        "weibo21:released_v1:train:1563",
+        "weibo21:released_v1:train:111",
+        "weibo21:released_v1:train:4525",
+        "weibo21:released_v1:train:509",
+        "weibo21:released_v1:val:1109",
+        "weibo21:released_v1:train:2449",
+        "weibo21:released_v1:train:2104",
+        "weibo21:released_v1:test:108",
+        "weibo21:released_v1:train:1495",
+        "weibo21:released_v1:test:19",
+        "weibo21:released_v1:val:1590",
+        "weibo21:released_v1:train:420",
+        "weibo21:released_v1:train:3190",
+        "weibo21:released_v1:train:2711",
+        "weibo21:released_v1:train:1767",
+        "weibo21:released_v1:train:281",
+        "weibo21:released_v1:train:1605",
+        "weibo21:released_v1:train:116",
+        "weibo21:released_v1:val:1698",
+        "weibo21:released_v1:train:620",
+        "weibo21:released_v1:test:1226",
+        "weibo21:released_v1:train:3007",
+        "weibo21:released_v1:test:563",
+        "weibo21:released_v1:train:296",
+        "weibo21:released_v1:test:375",
+        "weibo21:released_v1:train:35",
+        "weibo21:released_v1:train:5265",
+        "weibo21:released_v1:train:467",
+        "weibo21:released_v1:train:3554",
+        "weibo21:released_v1:train:2387",
+        "weibo21:released_v1:train:1845",
+        "weibo21:released_v1:val:113",
+        "weibo21:released_v1:val:371",
+        "weibo21:released_v1:train:121",
+        "weibo21:released_v1:test:1484",
+        "weibo21:released_v1:train:490",
+        "weibo21:released_v1:val:1275",
+        "weibo21:released_v1:val:887",
+        "weibo21:released_v1:train:2029",
+        "weibo21:released_v1:train:259",
+        "weibo21:released_v1:test:504",
+        "weibo21:released_v1:train:139",
+        "weibo21:released_v1:train:4909",
+        "weibo21:released_v1:train:386",
+        "weibo21:released_v1:train:3087",
+        "weibo21:released_v1:train:2960",
+        "weibo21:released_v1:train:2163",
+        "weibo21:released_v1:val:68",
+        "weibo21:released_v1:train:1266",
+        "weibo21:released_v1:train:126",
+        "weibo21:released_v1:train:5023",
+        "weibo21:released_v1:train:543",
+        "weibo21:released_v1:val:1131",
+        "weibo21:released_v1:train:2847",
+        "weibo21:released_v1:val:699",
+        "weibo21:released_v1:train:236",
+        "weibo21:released_v1:test:476",
+        "weibo21:released_v1:train:75",
+        "weibo21:released_v1:train:4182"
+      ],
+      "scheduled_sample_count": 64,
+      "body_tokens": 7985,
+      "input_length_quantiles": [
+        14.0,
+        133.5,
+        210.30000000000013,
+        443.11,
+        445.0
+      ],
+      "cpu_input_seconds": 0.007837100012693554,
+      "encoder_window_tokens": 8113,
+      "encoder_padded_tokens": 9870,
+      "peak_allocated": 2995495424,
+      "peak_reserved": 3112173568,
+      "observed_free": 12742295552,
+      "cls": 0.8548882007598877,
+      "domain_specific": 2.0534567832946777,
+      "weighted_domain_specific": 0.20534567534923553,
+      "mmd_c": 0.23138779401779175,
+      "raw_mmd_c": 0.23138779401779175,
+      "mmd_e_all": 0.23182746767997742,
+      "raw_mmd_e_all": 0.23182746767997742,
+      "mmd_z": 0.22591079771518707,
+      "raw_mmd_z": 0.22591079771518707,
+      "mmd": 0.22970867156982422,
+      "weighted_mmd": 0.02297086827456951,
+      "total": 1.083204746246338,
+      "loss": 1.083204746246338,
+      "gradient_norm": 4.215861797332764,
+      "groups": {
+        "groups": {
+          "0:0": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "0:1": {
+            "positions": 8,
+            "unique_ids": 8,
+            "duplicate_rate": 0.0
+          },
+          "0:2": {
+            "positions": 6,
+            "unique_ids": 6,
+            "duplicate_rate": 0.0
+          },
+          "0:3": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          },
+          "0:4": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "0:5": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          },
+          "0:6": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "0:7": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "1:0": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:1": {
+            "positions": 0,
+            "unique_ids": 0,
+            "duplicate_rate": null
+          },
+          "1:2": {
+            "positions": 2,
+            "unique_ids": 2,
+            "duplicate_rate": 0.0
+          },
+          "1:3": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "1:4": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          },
+          "1:5": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "1:6": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:7": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          }
+        },
+        "valid_domains": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "valid_pairs": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        "valid_pair_count": [
+          28,
+          21
+        ],
+        "missing_pair_count": [
+          0,
+          7
+        ],
+        "positions": 64,
+        "unique_ids": 64,
+        "duplicate_rate": 0.0,
+        "zero_step": false
+      },
+      "gradient_audit": null,
+      "equivalence": null,
+      "samples": 64,
+      "unique_ids": 64,
+      "tokens": 7985,
+      "model_tokens": 8113,
+      "longest": 447
+    },
+    {
+      "kind": "longest_source",
+      "seconds": 0.5897799999802373,
+      "sample_ids": [
+        "weibo21:released_v1:train:3972",
+        "weibo21:released_v1:train:3178",
+        "weibo21:released_v1:train:2985",
+        "weibo21:released_v1:val:664",
+        "weibo21:released_v1:test:92",
+        "weibo21:released_v1:test:438",
+        "weibo21:released_v1:val:40",
+        "weibo21:released_v1:val:1316",
+        "weibo21:released_v1:train:587",
+        "weibo21:released_v1:test:1096",
+        "weibo21:released_v1:test:894",
+        "weibo21:released_v1:val:734",
+        "weibo21:released_v1:train:324",
+        "weibo21:released_v1:train:1507",
+        "weibo21:released_v1:train:11",
+        "weibo21:released_v1:test:1804",
+        "weibo21:released_v1:train:584",
+        "weibo21:released_v1:train:3625",
+        "weibo21:released_v1:train:2291",
+        "weibo21:released_v1:train:2158",
+        "weibo21:released_v1:train:291",
+        "weibo21:released_v1:train:1461",
+        "weibo21:released_v1:test:32",
+        "weibo21:released_v1:train:5276",
+        "weibo21:released_v1:train:527",
+        "weibo21:released_v1:train:3392",
+        "weibo21:released_v1:train:2489",
+        "weibo21:released_v1:test:678",
+        "weibo21:released_v1:val:48",
+        "weibo21:released_v1:train:1534",
+        "weibo21:released_v1:train:23",
+        "weibo21:released_v1:train:4352",
+        "weibo21:released_v1:train:377",
+        "weibo21:released_v1:val:1082",
+        "weibo21:released_v1:train:2585",
+        "weibo21:released_v1:train:1820",
+        "weibo21:released_v1:train:336",
+        "weibo21:released_v1:test:509",
+        "weibo21:released_v1:val:22",
+        "weibo21:released_v1:train:4721",
+        "weibo21:released_v1:train:601",
+        "weibo21:released_v1:train:3822",
+        "weibo21:released_v1:train:2615",
+        "weibo21:released_v1:train:2001",
+        "weibo21:released_v1:train:190",
+        "weibo21:released_v1:train:1354",
+        "weibo21:released_v1:val:23",
+        "weibo21:released_v1:train:4027",
+        "weibo21:released_v1:train:612",
+        "weibo21:released_v1:train:3809",
+        "weibo21:released_v1:train:2870",
+        "weibo21:released_v1:train:1763",
+        "weibo21:released_v1:train:293",
+        "weibo21:released_v1:train:1265",
+        "weibo21:released_v1:test:40",
+        "weibo21:released_v1:train:5345",
+        "weibo21:released_v1:train:365",
+        "weibo21:released_v1:test:1185",
+        "weibo21:released_v1:train:2420",
+        "weibo21:released_v1:test:597",
+        "weibo21:released_v1:test:81",
+        "weibo21:released_v1:test:419",
+        "weibo21:released_v1:train:138",
+        "weibo21:released_v1:train:4743"
+      ],
+      "scheduled_sample_count": 64,
+      "body_tokens": 9871,
+      "input_length_quantiles": [
+        8.0,
+        129.0,
+        173.10000000000002,
+        1282.3399999999929,
+        3035.0
+      ],
+      "cpu_input_seconds": 0.008694599993759766,
+      "encoder_window_tokens": 10009,
+      "encoder_padded_tokens": 12028,
+      "peak_allocated": 2995495424,
+      "peak_reserved": 3112173568,
+      "observed_free": 12742295552,
+      "cls": 1.130486249923706,
+      "domain_specific": 2.0538723468780518,
+      "weighted_domain_specific": 0.20538723468780518,
+      "mmd_c": 0.23859187960624695,
+      "raw_mmd_c": 0.23859187960624695,
+      "mmd_e_all": 0.24157454073429108,
+      "raw_mmd_e_all": 0.24157454073429108,
+      "mmd_z": 0.23977968096733093,
+      "raw_mmd_z": 0.23977968096733093,
+      "mmd": 0.23998203873634338,
+      "weighted_mmd": 0.023998204618692398,
+      "total": 1.359871745109558,
+      "loss": 1.359871745109558,
+      "gradient_norm": 6.487081050872803,
+      "groups": {
+        "groups": {
+          "0:0": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "0:1": {
+            "positions": 7,
+            "unique_ids": 7,
+            "duplicate_rate": 0.0
+          },
+          "0:2": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "0:3": {
+            "positions": 2,
+            "unique_ids": 2,
+            "duplicate_rate": 0.0
+          },
+          "0:4": {
+            "positions": 2,
+            "unique_ids": 2,
+            "duplicate_rate": 0.0
+          },
+          "0:5": {
+            "positions": 2,
+            "unique_ids": 2,
+            "duplicate_rate": 0.0
+          },
+          "0:6": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          },
+          "0:7": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:0": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:1": {
+            "positions": 1,
+            "unique_ids": 1,
+            "duplicate_rate": 0.0
+          },
+          "1:2": {
+            "positions": 4,
+            "unique_ids": 4,
+            "duplicate_rate": 0.0
+          },
+          "1:3": {
+            "positions": 6,
+            "unique_ids": 6,
+            "duplicate_rate": 0.0
+          },
+          "1:4": {
+            "positions": 6,
+            "unique_ids": 6,
+            "duplicate_rate": 0.0
+          },
+          "1:5": {
+            "positions": 6,
+            "unique_ids": 6,
+            "duplicate_rate": 0.0
+          },
+          "1:6": {
+            "positions": 3,
+            "unique_ids": 3,
+            "duplicate_rate": 0.0
+          },
+          "1:7": {
+            "positions": 5,
+            "unique_ids": 5,
+            "duplicate_rate": 0.0
+          }
+        },
+        "valid_domains": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "valid_pairs": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        ],
+        "valid_pair_count": [
+          28,
+          21
+        ],
+        "missing_pair_count": [
+          0,
+          7
+        ],
+        "positions": 64,
+        "unique_ids": 64,
+        "duplicate_rate": 0.0,
+        "zero_step": false
+      },
+      "gradient_audit": null,
+      "equivalence": null,
+      "samples": 64,
+      "unique_ids": 64,
+      "tokens": 9871,
+      "model_tokens": 9999,
+      "longest": 3037
+    }
+  ],
+  "batch": 64,
+  "encoder_token_budget": 2048,
+  "downstream_token_budget": 4096,
+  "logical_objective": "R3_scale_1",
+  "checkpoint": "encoder_and_downstream",
+  "cpu_workers": 0,
+  "prefetch": false,
+  "pinned_memory": false,
+  "concurrent_jobs": 1,
+  "normal_samples_per_second": 117.88089204061531,
+  "normal_body_tokens_per_second": 15967.33520468897,
+  "min_device_free_bytes": 12742295552,
+  "configured_pressure_margin_bytes": 2147483648,
+  "step_wall_seconds": 3.1025916000071447,
+  "normal_step_seconds": 0.542920900004295,
+  "peak_allocated_bytes": 2995495424,
+  "peak_reserved_bytes": 3112173568
+}

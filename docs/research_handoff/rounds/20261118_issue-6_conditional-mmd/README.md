@@ -1,6 +1,6 @@
 # Issue #6 接续：类别条件MMD替换GRL
 
-状态：task_revision 1 / ready / awaiting_local_codex_pickup。网页端已定稿任务，尚未本地执行。
+状态：task_revision 1。7 项新训练和 1 项旧 R1 复用已经锁定。实际启动状态见 [启动回执](response.md)。以下保留网页端定稿时的交接范围。
 
 - [Issue #6](https://github.com/MrLi258/CIRM-FND/issues/6) 保存任务修订和实际回执。
 - [完整任务契约](../../../../reports/issue-6/task_contract.md) 是本轮数学/梯度/配方/预算/诊断/验收的固定正文；完整提交SHA由Issue交付回执给出。

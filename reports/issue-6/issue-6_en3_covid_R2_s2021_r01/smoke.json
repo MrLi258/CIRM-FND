@@ -1,0 +1,192 @@
+{
+  "optimizer_steps_reserved": 3,
+  "attempts": [
+    {
+      "at": "2026-11-18T17:31:36.452650+08:00",
+      "status": "passed",
+      "identity": "7d3fa92d8d3e424f218916be4e99ae50b9e5b7a835c6a6a0821ee6b0ab78b608",
+      "at_end": "2026-11-18T17:32:09.841802+08:00"
+    }
+  ],
+  "passed": true,
+  "identity": "7d3fa92d8d3e424f218916be4e99ae50b9e5b7a835c6a6a0821ee6b0ab78b608",
+  "started_at": "2026-11-18T17:31:36.447152+08:00",
+  "worker": {
+    "pid": 12368,
+    "created_unix": 1794994294.2584076,
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-u",
+      "-m",
+      "issue6.runner",
+      "worker",
+      "--stage",
+      "smoke",
+      "--claim",
+      "013705f1c59f7b474432a5fe89d725ff93dcae7b4b0fd5bb"
+    ],
+    "parent_pid": 12096
+  },
+  "sample_ids": [
+    "en3:released_v1:train:1727",
+    "en3:released_v1:test:1167",
+    "en3:released_v1:train:10352",
+    "en3:released_v1:test:3950",
+    "en3:released_v1:test:4377",
+    "en3:released_v1:train:13479",
+    "en3:released_v1:train:13528",
+    "en3:released_v1:train:13728",
+    "en3:released_v1:test:1",
+    "en3:released_v1:test:100",
+    "en3:released_v1:test:1000",
+    "en3:released_v1:test:1001",
+    "en3:released_v1:test:1002",
+    "en3:released_v1:test:1003",
+    "en3:released_v1:test:1004",
+    "en3:released_v1:test:1005",
+    "en3:released_v1:test:1006",
+    "en3:released_v1:test:1007",
+    "en3:released_v1:test:1008",
+    "en3:released_v1:test:1009",
+    "en3:released_v1:test:1010",
+    "en3:released_v1:test:1011",
+    "en3:released_v1:test:1013",
+    "en3:released_v1:test:1017",
+    "en3:released_v1:test:1018",
+    "en3:released_v1:test:1019",
+    "en3:released_v1:test:1020",
+    "en3:released_v1:test:1021",
+    "en3:released_v1:test:1022",
+    "en3:released_v1:test:1023",
+    "en3:released_v1:test:1024",
+    "en3:released_v1:test:1025"
+  ],
+  "val_ids": [
+    "en3:released_v1:test:0",
+    "en3:released_v1:test:10",
+    "en3:released_v1:test:3362",
+    "en3:released_v1:test:3365",
+    "en3:released_v1:test:4343",
+    "en3:released_v1:test:4350",
+    "en3:released_v1:test:4447",
+    "en3:released_v1:test:4449"
+  ],
+  "training_rng": {
+    "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+    "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+    "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+    "cuda": [
+      "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+    ]
+  },
+  "validation_seconds": 0.07800000000861473,
+  "validation_samples": 8,
+  "best_bytes": 523286633,
+  "last_bytes": 1568298299,
+  "checkpoint_save_seconds": 1.3589999999967404,
+  "best_reload": {
+    "max_abs_delta": 0.0,
+    "sha256": "4001f53fbc281cf3967089b13c649155eb6119db8f912cc07dfa24ee3b8b8175",
+    "metrics": {
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "domain_macro_f1": 0.3333333333333333,
+      "per_domain_macro_f1": {
+        "gossipcop": 0.3333333333333333,
+        "politifact": 0.3333333333333333
+      },
+      "precision": [
+        0.5,
+        0.0
+      ],
+      "recall": [
+        1.0,
+        0.0
+      ],
+      "f1": [
+        0.6666666666666666,
+        0.0
+      ],
+      "bce": 1.3473006265195824,
+      "auroc": 0.125,
+      "true_news_false_positive_rate": 0.0,
+      "fake_news_recall": 0.0,
+      "predicted_fake_fraction": 0.0,
+      "real_false_positive_rate": 0.0,
+      "fake_recall": 0.0,
+      "predicted_fake_ratio": 0.0
+    }
+  },
+  "last_reload": {
+    "max_abs_delta": 0.0,
+    "sha256": "cf48a2f912d19d8f791451041d8fa21814cc92c38d68d6015fb6fae5172ef4b6",
+    "metrics": {
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "domain_macro_f1": 0.3333333333333333,
+      "per_domain_macro_f1": {
+        "gossipcop": 0.3333333333333333,
+        "politifact": 0.3333333333333333
+      },
+      "precision": [
+        0.5,
+        0.0
+      ],
+      "recall": [
+        1.0,
+        0.0
+      ],
+      "f1": [
+        0.6666666666666666,
+        0.0
+      ],
+      "bce": 1.3473006265195824,
+      "auroc": 0.125,
+      "true_news_false_positive_rate": 0.0,
+      "fake_news_recall": 0.0,
+      "predicted_fake_fraction": 0.0,
+      "real_false_positive_rate": 0.0,
+      "fake_recall": 0.0,
+      "predicted_fake_ratio": 0.0
+    }
+  },
+  "verified_oom_budgets": {
+    "encoder_token_budget": 1024,
+    "downstream_token_budget": 2048
+  },
+  "source_validation": {
+    "n": 8,
+    "accuracy": 0.5,
+    "macro_f1": 0.3333333333333333,
+    "domain_macro_f1": 0.3333333333333333,
+    "per_domain_macro_f1": {
+      "gossipcop": 0.3333333333333333,
+      "politifact": 0.3333333333333333
+    },
+    "precision": [
+      0.5,
+      0.0
+    ],
+    "recall": [
+      1.0,
+      0.0
+    ],
+    "f1": [
+      0.6666666666666666,
+      0.0
+    ],
+    "bce": 1.3473006265195824,
+    "auroc": 0.125,
+    "true_news_false_positive_rate": 0.0,
+    "fake_news_recall": 0.0,
+    "predicted_fake_fraction": 0.0,
+    "real_false_positive_rate": 0.0,
+    "fake_recall": 0.0,
+    "predicted_fake_ratio": 0.0
+  },
+  "elapsed_seconds": 33.39000000001397,
+  "initialization_reused_for_formal": false
+}

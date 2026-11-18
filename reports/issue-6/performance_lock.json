@@ -1,0 +1,623 @@
+{
+  "candidate_selection": "min projected total fold worker time including matched R1 and all 20 epochs; no scores read",
+  "plan_execution_code_ref": "5149c196545cdde4729bc75669444a07c4fad653",
+  "measurement_execution_code_ref": "3075c77a1b8c135ed780f08f54254f4bf7566a0d",
+  "folds": {
+    "weibo21": {
+      "selected": {
+        "key": "weibo21_B256_e4096_d8192",
+        "dataset": "weibo21",
+        "stage": "candidate",
+        "candidate": [
+          256,
+          4096,
+          8192
+        ],
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\weibo21_B256_e4096_d8192.json",
+        "started_at": "2026-11-18T17:17:40.069825+08:00",
+        "start_unix": 1794993460.0698256,
+        "deadline": 1794993645.0698256,
+        "seconds": 13.390835762023926,
+        "status": "passed",
+        "ended_at": "2026-11-18T17:17:53.460661+08:00",
+        "return_code": 0,
+        "normal_samples_per_second": 160.61094395388142,
+        "normal_body_tokens_per_second": 20010.701540587364,
+        "normal_step_seconds": 1.5939138000054907,
+        "min_device_free_bytes": 11439964160
+      },
+      "charged_seconds": 65.11461210250854,
+      "candidates": [
+        {
+          "key": "weibo21_B32_e2048_d4096",
+          "dataset": "weibo21",
+          "stage": "candidate",
+          "candidate": [
+            32,
+            2048,
+            4096
+          ],
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\weibo21_B32_e2048_d4096.json",
+          "started_at": "2026-11-18T17:17:01.859209+08:00",
+          "start_unix": 1794993421.85921,
+          "deadline": 1794993606.85921,
+          "seconds": 7.151929140090942,
+          "status": "passed",
+          "ended_at": "2026-11-18T17:17:09.011139+08:00",
+          "return_code": 0,
+          "normal_samples_per_second": 102.8604858263626,
+          "normal_body_tokens_per_second": 12226.46878921483,
+          "normal_step_seconds": 0.3111009999896244,
+          "min_device_free_bytes": 12775849984
+        },
+        {
+          "key": "weibo21_B64_e2048_d4096",
+          "dataset": "weibo21",
+          "stage": "candidate",
+          "candidate": [
+            64,
+            2048,
+            4096
+          ],
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\weibo21_B64_e2048_d4096.json",
+          "started_at": "2026-11-18T17:17:09.015639+08:00",
+          "start_unix": 1794993429.0156393,
+          "deadline": 1794993614.0156393,
+          "seconds": 7.969082832336426,
+          "status": "passed",
+          "ended_at": "2026-11-18T17:17:16.984722+08:00",
+          "return_code": 0,
+          "normal_samples_per_second": 117.88089204061531,
+          "normal_body_tokens_per_second": 15967.33520468897,
+          "normal_step_seconds": 0.542920900004295,
+          "min_device_free_bytes": 12742295552
+        },
+        {
+          "key": "weibo21_B128_e2048_d4096",
+          "dataset": "weibo21",
+          "stage": "candidate",
+          "candidate": [
+            128,
+            2048,
+            4096
+          ],
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\weibo21_B128_e2048_d4096.json",
+          "started_at": "2026-11-18T17:17:16.989725+08:00",
+          "start_unix": 1794993436.989725,
+          "deadline": 1794993621.989725,
+          "seconds": 9.741082906723022,
+          "status": "passed",
+          "ended_at": "2026-11-18T17:17:26.730808+08:00",
+          "return_code": 0,
+          "normal_samples_per_second": 138.86453937765438,
+          "normal_body_tokens_per_second": 18100.848057315397,
+          "normal_step_seconds": 0.9217615999999301,
+          "min_device_free_bytes": 12547260416
+        },
+        {
+          "key": "weibo21_B256_e2048_d4096",
+          "dataset": "weibo21",
+          "stage": "candidate",
+          "candidate": [
+            256,
+            2048,
+            4096
+          ],
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\weibo21_B256_e2048_d4096.json",
+          "started_at": "2026-11-18T17:17:26.735307+08:00",
+          "start_unix": 1794993446.735307,
+          "deadline": 1794993631.735307,
+          "seconds": 13.328519105911255,
+          "status": "passed",
+          "ended_at": "2026-11-18T17:17:40.063826+08:00",
+          "return_code": 0,
+          "normal_samples_per_second": 159.75836214984565,
+          "normal_body_tokens_per_second": 19904.4773967059,
+          "normal_step_seconds": 1.6024200333243546,
+          "min_device_free_bytes": 12452888576
+        },
+        {
+          "key": "weibo21_B256_e4096_d8192",
+          "dataset": "weibo21",
+          "stage": "candidate",
+          "candidate": [
+            256,
+            4096,
+            8192
+          ],
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\weibo21_B256_e4096_d8192.json",
+          "started_at": "2026-11-18T17:17:40.069825+08:00",
+          "start_unix": 1794993460.0698256,
+          "deadline": 1794993645.0698256,
+          "seconds": 13.390835762023926,
+          "status": "passed",
+          "ended_at": "2026-11-18T17:17:53.460661+08:00",
+          "return_code": 0,
+          "normal_samples_per_second": 160.61094395388142,
+          "normal_body_tokens_per_second": 20010.701540587364,
+          "normal_step_seconds": 1.5939138000054907,
+          "min_device_free_bytes": 11439964160
+        },
+        {
+          "key": "weibo21_B32_e4096_d8192",
+          "dataset": "weibo21",
+          "stage": "candidate",
+          "candidate": [
+            32,
+            4096,
+            8192
+          ],
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\weibo21_B32_e4096_d8192.json",
+          "started_at": "2026-11-18T17:17:53.470162+08:00",
+          "start_unix": 1794993473.4701624,
+          "deadline": 1794993658.4701624,
+          "seconds": 7.0767130851745605,
+          "status": "passed",
+          "ended_at": "2026-11-18T17:18:00.546875+08:00",
+          "return_code": 0,
+          "normal_samples_per_second": 92.6589946314762,
+          "normal_body_tokens_per_second": 11013.872788955989,
+          "normal_step_seconds": 0.34535233333008364,
+          "min_device_free_bytes": 11700011008
+        }
+      ],
+      "projections": {
+        "weibo21_B32_e2048_d4096": {
+          "training_jobs": 3,
+          "r1_reused": true,
+          "train_seconds_per_run_20_epochs": 1387.7737630154813,
+          "validation_seconds_per_epoch": 9.36375122343771,
+          "save_seconds_per_epoch": 15,
+          "max_20epoch_fold_seconds": 5895.146362452707,
+          "typical_10epoch_fold_seconds": 3082.5731812263534,
+          "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+        },
+        "weibo21_B64_e2048_d4096": {
+          "training_jobs": 4,
+          "r1_reused": false,
+          "train_seconds_per_run_20_epochs": 1194.4259800094492,
+          "validation_seconds_per_epoch": 8.170620219502139,
+          "save_seconds_per_epoch": 15,
+          "max_20epoch_fold_seconds": 6991.353537597968,
+          "typical_10epoch_fold_seconds": 3675.676768798984,
+          "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+        },
+        "weibo21_B128_e2048_d4096": {
+          "training_jobs": 4,
+          "r1_reused": false,
+          "train_seconds_per_run_20_epochs": 1013.9377599999232,
+          "validation_seconds_per_epoch": 6.935967989499475,
+          "save_seconds_per_epoch": 15,
+          "max_20epoch_fold_seconds": 6170.628479159651,
+          "typical_10epoch_fold_seconds": 3265.3142395798254,
+          "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+        },
+        "weibo21_B256_e2048_d4096": {
+          "training_jobs": 4,
+          "r1_reused": false,
+          "train_seconds_per_run_20_epochs": 881.3310183283951,
+          "validation_seconds_per_epoch": 6.028854997252679,
+          "save_seconds_per_epoch": 15,
+          "max_20epoch_fold_seconds": 5567.632473093795,
+          "typical_10epoch_fold_seconds": 2963.8162365468975,
+          "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+        },
+        "weibo21_B256_e4096_d8192": {
+          "training_jobs": 4,
+          "r1_reused": false,
+          "train_seconds_per_run_20_epochs": 876.6525900030199,
+          "validation_seconds_per_epoch": 5.996851623489409,
+          "save_seconds_per_epoch": 15,
+          "max_20epoch_fold_seconds": 5546.358489891232,
+          "typical_10epoch_fold_seconds": 2953.179244945616,
+          "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+        },
+        "weibo21_B32_e4096_d8192": {
+          "training_jobs": 4,
+          "r1_reused": false,
+          "train_seconds_per_run_20_epochs": 1540.5636986305128,
+          "validation_seconds_per_epoch": 10.394673542818856,
+          "save_seconds_per_epoch": 15,
+          "max_20epoch_fold_seconds": 8553.82867794756,
+          "typical_10epoch_fold_seconds": 4456.91433897378,
+          "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+        }
+      },
+      "r1_decision": "train_matched",
+      "r1_reason": "New fold recipe differs from historical B32 logical batch or execution grouping, or a necessary reuse identity is missing",
+      "oom_fallback": {
+        "key": "weibo21_B256_e2048_d4096",
+        "dataset": "weibo21",
+        "stage": "candidate",
+        "candidate": [
+          256,
+          2048,
+          4096
+        ],
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\weibo21_B256_e2048_d4096.json",
+        "started_at": "2026-11-18T17:17:26.735307+08:00",
+        "start_unix": 1794993446.735307,
+        "deadline": 1794993631.735307,
+        "seconds": 13.328519105911255,
+        "status": "passed",
+        "ended_at": "2026-11-18T17:17:40.063826+08:00",
+        "return_code": 0,
+        "normal_samples_per_second": 159.75836214984565,
+        "normal_body_tokens_per_second": 19904.4773967059,
+        "normal_step_seconds": 1.6024200333243546,
+        "min_device_free_bytes": 12452888576
+      },
+      "oom_policy": "one matched half-budget recovery",
+      "source_train_pressure": 3035,
+      "coverage": {
+        "active_steps": 475,
+        "active_fraction": [
+          1.0,
+          1.0
+        ],
+        "pair_step_counts": {
+          "0": {
+            "education|entertainment": 475,
+            "education|finance": 475,
+            "education|health": 475,
+            "education|military": 475,
+            "education|politics": 475,
+            "education|science": 475,
+            "education|society": 475,
+            "entertainment|finance": 475,
+            "entertainment|health": 475,
+            "entertainment|military": 475,
+            "entertainment|politics": 475,
+            "entertainment|science": 475,
+            "entertainment|society": 475,
+            "finance|health": 475,
+            "finance|military": 475,
+            "finance|politics": 475,
+            "finance|science": 475,
+            "finance|society": 475,
+            "health|military": 475,
+            "health|politics": 475,
+            "health|science": 475,
+            "health|society": 475,
+            "military|politics": 475,
+            "military|science": 475,
+            "military|society": 475,
+            "politics|science": 475,
+            "politics|society": 475,
+            "science|society": 475
+          },
+          "1": {
+            "education|entertainment": 474,
+            "education|finance": 474,
+            "education|health": 475,
+            "education|military": 475,
+            "education|politics": 475,
+            "education|science": 475,
+            "education|society": 475,
+            "entertainment|finance": 473,
+            "entertainment|health": 474,
+            "entertainment|military": 474,
+            "entertainment|politics": 474,
+            "entertainment|science": 474,
+            "entertainment|society": 474,
+            "finance|health": 474,
+            "finance|military": 474,
+            "finance|politics": 474,
+            "finance|science": 474,
+            "finance|society": 474,
+            "health|military": 475,
+            "health|politics": 475,
+            "health|science": 475,
+            "health|society": 475,
+            "military|politics": 475,
+            "military|science": 475,
+            "military|society": 475,
+            "politics|science": 475,
+            "politics|society": 475,
+            "science|society": 475
+          }
+        },
+        "passed": true
+      },
+      "selected_final_projection": {
+        "training_jobs": 4,
+        "r1_reused": false,
+        "train_seconds_per_run_20_epochs": 876.6525900030199,
+        "validation_seconds_per_epoch": 5.996851623489409,
+        "save_seconds_per_epoch": 15.0,
+        "max_20epoch_fold_seconds": 5546.358489891232,
+        "typical_10epoch_fold_seconds": 2953.179244945616,
+        "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+      }
+    },
+    "en3": {
+      "selected": {
+        "key": "en3_B32_e2048_d4096",
+        "dataset": "en3",
+        "stage": "candidate",
+        "candidate": [
+          32,
+          2048,
+          4096
+        ],
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\en3_B32_e2048_d4096.json",
+        "started_at": "2026-11-18T17:18:07.378101+08:00",
+        "start_unix": 1794993487.3781013,
+        "deadline": 1794993672.3781013,
+        "seconds": 16.19213104248047,
+        "status": "passed",
+        "ended_at": "2026-11-18T17:18:23.570232+08:00",
+        "return_code": 0,
+        "normal_samples_per_second": 15.878095130793536,
+        "normal_body_tokens_per_second": 21035.995095937247,
+        "normal_step_seconds": 2.0153550999918175,
+        "min_device_free_bytes": 10313793536
+      },
+      "charged_seconds": 218.31964325904846,
+      "candidates": [
+        {
+          "key": "en3_B32_e2048_d4096",
+          "dataset": "en3",
+          "stage": "candidate",
+          "candidate": [
+            32,
+            2048,
+            4096
+          ],
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\en3_B32_e2048_d4096.json",
+          "started_at": "2026-11-18T17:18:07.378101+08:00",
+          "start_unix": 1794993487.3781013,
+          "deadline": 1794993672.3781013,
+          "seconds": 16.19213104248047,
+          "status": "passed",
+          "ended_at": "2026-11-18T17:18:23.570232+08:00",
+          "return_code": 0,
+          "normal_samples_per_second": 15.878095130793536,
+          "normal_body_tokens_per_second": 21035.995095937247,
+          "normal_step_seconds": 2.0153550999918175,
+          "min_device_free_bytes": 10313793536
+        },
+        {
+          "key": "en3_B64_e2048_d4096",
+          "dataset": "en3",
+          "stage": "candidate",
+          "candidate": [
+            64,
+            2048,
+            4096
+          ],
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\en3_B64_e2048_d4096.json",
+          "started_at": "2026-11-18T17:18:23.575735+08:00",
+          "start_unix": 1794993503.5757353,
+          "deadline": 1794993688.5757353,
+          "seconds": 24.925633192062378,
+          "status": "passed",
+          "ended_at": "2026-11-18T17:18:48.501368+08:00",
+          "return_code": 0,
+          "normal_samples_per_second": 17.15530208911321,
+          "normal_body_tokens_per_second": 21361.567720087656,
+          "normal_step_seconds": 3.730625066673383,
+          "min_device_free_bytes": 8835301376
+        },
+        {
+          "key": "en3_B128_e2048_d4096",
+          "dataset": "en3",
+          "stage": "candidate",
+          "candidate": [
+            128,
+            2048,
+            4096
+          ],
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\en3_B128_e2048_d4096.json",
+          "started_at": "2026-11-18T17:18:48.507368+08:00",
+          "start_unix": 1794993528.5073678,
+          "deadline": 1794993713.5073678,
+          "seconds": 44.2277557849884,
+          "status": "passed",
+          "ended_at": "2026-11-18T17:19:32.735123+08:00",
+          "return_code": 0,
+          "normal_samples_per_second": 15.920715896201795,
+          "normal_body_tokens_per_second": 22070.258251900323,
+          "normal_step_seconds": 8.039839466674797,
+          "min_device_free_bytes": 7463763968
+        },
+        {
+          "key": "en3_B256_e2048_d4096",
+          "dataset": "en3",
+          "stage": "candidate",
+          "candidate": [
+            256,
+            2048,
+            4096
+          ],
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\en3_B256_e2048_d4096.json",
+          "started_at": "2026-11-18T17:19:32.741624+08:00",
+          "start_unix": 1794993572.7416246,
+          "deadline": 1794993757.7416246,
+          "seconds": 90.6603798866272,
+          "status": "passed",
+          "ended_at": "2026-11-18T17:21:03.402004+08:00",
+          "return_code": 0,
+          "normal_samples_per_second": 15.147696072110055,
+          "normal_body_tokens_per_second": 22235.772485040085,
+          "normal_step_seconds": 16.90025986667024,
+          "min_device_free_bytes": 2890518528
+        },
+        {
+          "key": "en3_B32_e4096_d8192",
+          "dataset": "en3",
+          "stage": "candidate",
+          "candidate": [
+            32,
+            4096,
+            8192
+          ],
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\en3_B32_e4096_d8192.json",
+          "started_at": "2026-11-18T17:21:03.411501+08:00",
+          "start_unix": 1794993663.4115016,
+          "deadline": 1794993848.4115016,
+          "seconds": 15.948029518127441,
+          "status": "passed",
+          "ended_at": "2026-11-18T17:21:19.359531+08:00",
+          "return_code": 0,
+          "normal_samples_per_second": 16.458700696658905,
+          "normal_body_tokens_per_second": 21805.206751089197,
+          "normal_step_seconds": 1.9442604000020463,
+          "min_device_free_bytes": 9397338112
+        },
+        {
+          "key": "en3_B32_e1024_d2048",
+          "dataset": "en3",
+          "stage": "candidate",
+          "candidate": [
+            32,
+            1024,
+            2048
+          ],
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\en3_B32_e1024_d2048.json",
+          "started_at": "2026-11-18T17:21:19.369530+08:00",
+          "start_unix": 1794993679.369531,
+          "deadline": 1794993864.369531,
+          "seconds": 19.54499077796936,
+          "status": "passed",
+          "ended_at": "2026-11-18T17:21:38.914521+08:00",
+          "return_code": 0,
+          "normal_samples_per_second": 12.133703554526884,
+          "normal_body_tokens_per_second": 16075.261318567726,
+          "normal_step_seconds": 2.6372821666688346,
+          "min_device_free_bytes": 10743709696
+        }
+      ],
+      "projections": {
+        "en3_B32_e2048_d4096": {
+          "training_jobs": 3,
+          "r1_reused": true,
+          "train_seconds_per_run_20_epochs": 25586.59706590025,
+          "validation_seconds_per_epoch": 155.26893998882275,
+          "save_seconds_per_epoch": 15,
+          "max_20epoch_fold_seconds": 87245.92759703011,
+          "typical_10epoch_fold_seconds": 43757.963798515055,
+          "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+        },
+        "en3_B64_e2048_d4096": {
+          "training_jobs": 4,
+          "r1_reused": false,
+          "train_seconds_per_run_20_epochs": 25196.630577532884,
+          "validation_seconds_per_epoch": 143.70921521484206,
+          "save_seconds_per_epoch": 15,
+          "max_20epoch_fold_seconds": 113843.2595273189,
+          "typical_10epoch_fold_seconds": 57101.62976365945,
+          "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+        },
+        "en3_B128_e2048_d4096": {
+          "training_jobs": 4,
+          "r1_reused": false,
+          "train_seconds_per_run_20_epochs": 24483.878590476972,
+          "validation_seconds_per_epoch": 154.8532751965108,
+          "save_seconds_per_epoch": 15,
+          "max_20epoch_fold_seconds": 111883.77637762875,
+          "typical_10epoch_fold_seconds": 56121.88818881437,
+          "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+        },
+        "en3_B256_e2048_d4096": {
+          "training_jobs": 4,
+          "r1_reused": false,
+          "train_seconds_per_run_20_epochs": 24301.630350982876,
+          "validation_seconds_per_epoch": 162.7557740968443,
+          "save_seconds_per_epoch": 15,
+          "max_20epoch_fold_seconds": 111786.98333167905,
+          "typical_10epoch_fold_seconds": 56073.49166583952,
+          "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+        },
+        "en3_B32_e4096_d8192": {
+          "training_jobs": 4,
+          "r1_reused": false,
+          "train_seconds_per_run_20_epochs": 24683.991146890377,
+          "validation_seconds_per_epoch": 149.79159323922016,
+          "save_seconds_per_epoch": 15,
+          "max_20epoch_fold_seconds": 112279.29204669912,
+          "typical_10epoch_fold_seconds": 56319.64602334956,
+          "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+        },
+        "en3_B32_e1024_d2048": {
+          "training_jobs": 4,
+          "r1_reused": false,
+          "train_seconds_per_run_20_epochs": 33482.47470032146,
+          "validation_seconds_per_epoch": 203.18404755159935,
+          "save_seconds_per_epoch": 15,
+          "max_20epoch_fold_seconds": 151744.62260541378,
+          "typical_10epoch_fold_seconds": 76052.31130270689,
+          "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+        }
+      },
+      "r1_decision": "reuse",
+      "r1_reason": "Verified original B32, untrained initialization, full schedule, train RNG, identical token grouping and selected best state",
+      "oom_fallback": {
+        "key": "en3_B32_e1024_d2048",
+        "dataset": "en3",
+        "stage": "candidate",
+        "candidate": [
+          32,
+          1024,
+          2048
+        ],
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\preflight\\en3_B32_e1024_d2048.json",
+        "started_at": "2026-11-18T17:21:19.369530+08:00",
+        "start_unix": 1794993679.369531,
+        "deadline": 1794993864.369531,
+        "seconds": 19.54499077796936,
+        "status": "passed",
+        "ended_at": "2026-11-18T17:21:38.914521+08:00",
+        "return_code": 0,
+        "normal_samples_per_second": 12.133703554526884,
+        "normal_body_tokens_per_second": 16075.261318567726,
+        "normal_step_seconds": 2.6372821666688346,
+        "min_device_free_bytes": 10743709696
+      },
+      "oom_policy": "one matched half-budget recovery",
+      "source_train_pressure": 43411,
+      "coverage": {
+        "active_steps": 9690,
+        "active_fraction": [
+          0.9995872033023736,
+          0.8984520123839009
+        ],
+        "pair_step_counts": {
+          "0": {
+            "gossipcop|politifact": 9686
+          },
+          "1": {
+            "gossipcop|politifact": 8706
+          }
+        },
+        "passed": true
+      },
+      "historical_training_rng_verified_in_all_fresh_smokes": true,
+      "selected_final_projection": {
+        "training_jobs": 3,
+        "r1_reused": true,
+        "train_seconds_per_run_20_epochs": 25586.59706590025,
+        "validation_seconds_per_epoch": 155.26893998882275,
+        "save_seconds_per_epoch": 15.0,
+        "max_20epoch_fold_seconds": 87245.92759703011,
+        "typical_10epoch_fold_seconds": 43757.963798515055,
+        "baseline_estimate_notes": "10% train margin; R3(scale=1) measured ordinary batch rate; conservative maximum of sample & actual scheduled body-token exposure; separate measured longest-source gate; 20 full source validations + best/last saves; 90s/job startup and final reload. Historical typical estimate assumes 10 epochs."
+      }
+    }
+  },
+  "feasibility": {
+    "projected_20epoch_seconds": 92792.28608692135,
+    "charged_before_launch_seconds": 510.25073862075806,
+    "closeout_margin_seconds": 900,
+    "remaining_after_projection_seconds": 64197.463174457895,
+    "typical_10epoch_seconds": 46711.143043460674,
+    "storage": {
+      "used": 166290394,
+      "minimum_free": 26843545600,
+      "free": 88194772992,
+      "measured_peak": 2257867787,
+      "margin": 2296381440
+    },
+    "passed": true
+  }
+}
