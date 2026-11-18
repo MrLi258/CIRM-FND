@@ -1,5 +1,14 @@
 # 研究交接维护日志
 
+## 2026-11-18：新MMD研究Issue #6与固定任务契约
+
+- 按用户本次直接授权创建Issue #6并定稿task_revision 1；基准与指定提示词均为c88f7bf306ea63ae93adf4cf850f369a8cf957d9。旧Issue #3实际closed/completed，PR #4 merged，归档SHA 99b34a6d4ca3fdb36b8f9ba3453abb619527813d；只引用原证据，不重启。
+- 已读取最新规则/科学接续、原证据快照173f30d34a2badfb033baf883913fc771f27cd6f中的计划/两个D manifest/探针协议/回传，并核对旧D源码及实际执行c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0；原评审仍绑定70933389e2a4da39a58e8cfc381ec36aa8808218。
+- 新增reports/issue-6/task_contract.md及本轮接续入口；明确五带宽固定核、完整逻辑批MMD、480预声明探针槽、两折至多8新训练、全部GPU48小时与CPU8小时、吞吐优先和启动即交还。不以代理字段制造授权，不自动合并/晋升。
+- 这次仅GitHub研究任务/文档发布；没有本机GPU访问、训练启动、运行测试或当前权重存在性核验。CURRENT_STATE、HANDOFF_CURRENT、原evidence及历史实验/源码/权重索引保持原样。新契约固定提交和PR及远端全文读回结果在Issue #6交付回执记录，不在本文件预填自身提交SHA。
+- 本地Codex由用户之后以Issue #6显式唤起，继续同一任务分支和主要研究PR；没有建立自动监视、轮询或同步服务。
+
+
 ## 2026-11-18：执行偏好落地与新会话指令更新
 
 - 用户要求实验阶段尽可能提速，以及Codex启动独立训练后停止在线监督、待用户再次唤起收尾。新增EXECUTION_POLICY与SESSION_PROMPTS，协作规范升级v0.3并同步AGENTS、两个模板及入口。
