@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-11-18T17:27:30.412432+08:00",
+  "rows": [
+    {
+      "new_comparison_row": "issue-6_en3_covid_R1_s2021_r01",
+      "reused_from": "issue-3_en3_covid_D_s2021_r01",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "evidence_ref": "173f30d34a2badfb033baf883913fc771f27cd6f",
+      "readback_files": {
+        "predictions_target_test.jsonl": "e8d2930c25235b2ae3376184ddd58888fd9cb5527a653716862d81c753fd2a1d",
+        "predictions_source_val.jsonl": "f1ea62f9f428650db22e82b57b52befcd31a3f7a707dcb271ee35568741607a9",
+        "target_result.json": "1e05836038acdf1a7084cbdc0b8422af571e6da3892d56e1ef93281a98396601",
+        "run_manifest.json": "3bb7651d82b7c04680c0cb3b2798b8c84fe68340eb2af9bd2e44713230be9daa"
+      },
+      "best_sha256": "2867171d71111bd1d4db47630132baa2de1d5a1c8b8e267f63cde3c456228ca4",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_D_s2021_r01\\best.pt",
+      "paired_config_keys": [
+        "dataset",
+        "protocol",
+        "target_domain",
+        "seed",
+        "split_seed",
+        "batch_size",
+        "num_domains",
+        "encoder_id",
+        "encoder_revision",
+        "encoder_trainable",
+        "full_text",
+        "encoder_token_budget",
+        "downstream_token_budget",
+        "encoder_dtype",
+        "downstream_dtype",
+        "encoder_lr",
+        "lr",
+        "weight_decay",
+        "clip",
+        "max_epochs",
+        "patience",
+        "threshold",
+        "warmup_epochs",
+        "ramp_epochs",
+        "loss",
+        "counterfactual"
+      ],
+      "matched": true,
+      "encoder_rng_source": {
+        "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+        "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+        "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+        "cuda": [
+          "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+        ]
+      },
+      "target_records_parsed": false,
+      "selection": "source_val_domain_macro_f1_then_lower_sample_mean_bce_then_earlier_checkpoint",
+      "backend": {
+        "encoder_precision": "CUDA_BF16_autocast",
+        "head_precision": "FP32",
+        "encoder_dropout": "train_on_eval_off",
+        "optimizer": "AdamW",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "fused": true,
+        "scheduler": null,
+        "encoder_token_budget": 2048,
+        "downstream_token_budget": 4096
+      },
+      "old_selected_step": 2550
+    }
+  ]
+}

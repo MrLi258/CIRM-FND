@@ -130,22 +130,32 @@ class Model(nn.Module):
 
 def update(model,data,indices,device,opt,scale,q,*,epoch_end=False,audit=False):
     """One loss and one optimizer step on the fully restored logical batch."""
-    from cirm_attempts.issue6_methods import objective, gradient_audit
+    from cirm_attempts.issue6_methods import objective
     if data.part != "source_train":
         raise ValueError("Only source_train records may enter optimizer updates")
     model.train()
     opt.zero_grad(set_to_none=True)
+    audit_result, reference = None, None
+    if audit:
+        from cirm_attempts.issue6_methods import replay_gradient_audit
+        audit_ids = [data.records[i]["sample_id"] for i in indices]
+        def forward_parts():
+            audit_docs, audit_y, audit_d = data.batch(indices,device,model.encoder)
+            audit_output = model.output(audit_docs)
+            _, components, _ = objective(model.head,audit_output,audit_y,audit_d,audit_ids,scale,q,epoch_end=epoch_end)
+            return audit_output, components
+        audit_result, reference = replay_gradient_audit(model,forward_parts)
     docs,y,d = data.batch(indices,device,model.encoder)
     sample_ids = [data.records[i]["sample_id"] for i in indices]
     output = model.output(docs)
     loss, parts, counts = objective(model.head,output,y,d,sample_ids,scale,q,epoch_end=epoch_end)
     if not torch.isfinite(loss):
         raise FloatingPointError("Nonfinite training objective")
-    audit_result, numerical = None, None
+    numerical = None
     if audit:
-        from cirm_attempts.issue6_methods import smoke_equivalence
+        from cirm_attempts.issue6_methods import compare_audit_forward, smoke_equivalence
+        compare_audit_forward(output,parts,reference)
         numerical = smoke_equivalence(model,docs,output,parts,y,d,sample_ids,q)
-        audit_result = gradient_audit(parts,model)
     loss.backward()
     norm = torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
     opt.step()

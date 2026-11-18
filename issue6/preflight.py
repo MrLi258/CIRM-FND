@@ -402,8 +402,14 @@ def build_plan():
                     closeout_margin_minutes=15,probe_cpu_hours=8,probe_fits=480,new_asset_gib=20,
                     free_disk_floor_gib=25,atomic_save_reserve="at least max(1GiB,best+last)",
                     max_retries_per_run=1,smoke_steps_per_run=20,max_scientific_slots=8))
+    measured=read_json(OUT/"preflight_identity.json")["identity"]
+    if measured["offline_assets_sha256"]!=sha(ASSETS) or measured["cpu_preflight_sha256"]!=sha(CPU):
+        raise ValueError("Offline/source sampler inputs differ from original measurement")
+    plan["measurement_execution_code_ref"]=measured["execution_code_ref"]
+    plan["previous_smoke_attempts"]={p.parent.name:read_json(p)["attempts"]
+                                      for p in OUT.glob("issue-6_*/smoke.json")}
     perf={"candidate_selection":"min projected total fold worker time including matched R1 and all 20 epochs; no scores read",
-          "execution_code_ref":head,"folds":{}}
+          "plan_execution_code_ref":head,"measurement_execution_code_ref":measured["execution_code_ref"],"folds":{}}
     for dataset in FOLDS:
         cal=read_json(OUT/"preflight"/f"{dataset}_calibration.json")
         if cal["status"]!="passed":
@@ -470,6 +476,11 @@ def lock():
             if not r["passed"] or not 2<=r["optimizer_steps_reserved"]<=20 or r.get("verified_oom_budgets")!=job.get("oom_budgets"):
                 raise ValueError("Science configuration smoke/fallback unverified")
         fold=perf["folds"][dataset]
+        if fold["r1_decision"]=="reuse":
+            old_rng=off["r1_reuse"][dataset]["training_rng"]
+            if any(r["training_rng"]!=old_rng for r in smokes):
+                raise RuntimeError("Historical B32 training RNG differs; reuse not strictly admissible")
+            fold["historical_training_rng_verified_in_all_fresh_smokes"]=True
         est=fold["projections"][fold["selected"]["key"]]
         # Smoke validation is a small full-text source_val subset. Prefer
         # token-exposure timing to sample extrapolation where lengths differ.
@@ -492,7 +503,8 @@ def lock():
     write_json(OUT/"performance_lock.json",perf)
     plan["feasibility"]=perf["feasibility"]
     plan["locked_files"]={p.relative_to(ROOT.code).as_posix():sha(p) for p in
-        (ASSETS,CPU,LOG,OUT/"preflight_identity.json",OUT/"performance_lock.json",OUT/"kernel_calibration.json")}
+        (ASSETS,CPU,LOG,OUT/"preflight_identity.json",OUT/"performance_lock.json",OUT/"kernel_calibration.json",
+         OUT/"reuse_identity.json",OUT/"probe_protocol.json",OUT/"implementation_checks.json")}
     plan.update(status="locked" if feasible else "budget_stopped",locked_at=now())
     write_json(OUT/"run_plan.json",plan)
     if not feasible:

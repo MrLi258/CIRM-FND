@@ -13,6 +13,7 @@ from cirm_attempts.components import objective as legacy_objective
 from cirm_attempts.issue6_methods import (
     ALPHAS, _conditional_mmd, _kernel, _squared_distances, calibration_indices,
     group_plan, kernel_scales, load_head, objective, representations, smoke_equivalence,
+    replay_gradient_audit, compare_audit_forward,
 )
 from cirm_attempts.loader import make_initialization
 from finetune_fulltext.encoding import Documents
@@ -192,3 +193,42 @@ def test_real_smoke_reference_path_on_cpu(init):
     assert record["downstream_checkpoint_replay"]["bce"]["max_abs"] == 0.
     assert all(p.grad is None for p in model.head.parameters())
     loss.backward()
+
+
+def test_replayed_full_logical_gradients_and_dropout_stream(init):
+    h,a,y,d,ids = logical_batch()
+    model = torch.nn.Module()
+    model.head = load_head("R3",3,init,h=8)
+    model.encoder = torch.nn.Module()
+    model.encoder.encoder = torch.nn.Module()
+    model.encoder.encoder.encoder = torch.nn.Module()
+    last = torch.nn.Sequential(torch.nn.Linear(8,8),torch.nn.Dropout(.2))
+    model.encoder.encoder.encoder.layer=torch.nn.ModuleList([last])
+    q = dict(c=2.,e_all=50.,z=3.)
+    def forward_parts():
+        out=model.head(last(h),a,return_aux=True)
+        _, parts, _=objective(model.head,out,y,d,ids,1.,q)
+        return out, parts
+    state = torch.get_rng_state()
+    norms,reference = replay_gradient_audit(model,forward_parts)
+    assert torch.equal(torch.get_rng_state(),state)
+    assert all(p.grad is None for p in model.parameters())
+    out,parts=forward_parts()
+    assert compare_audit_forward(out,parts,reference) == {}
+    after_once=torch.get_rng_state().clone()
+    losses={k:parts[k] for k in ("cls","domain_specific","mmd_c","mmd_e_all","mmd_z")}
+    losses["weighted_aux"]=parts["weighted_domain_specific"]+parts["weighted_mmd"]
+    for component, loss in losses.items():
+        for name, block in {"encoder_last":last,"content_mapping":model.head.content_mapping,
+                           "router":model.head.router,"expert_0":model.head.experts[0]}.items():
+            grads=torch.autograd.grad(loss,tuple(block.parameters()),retain_graph=True,allow_unused=True)
+            active=[g.norm() for g in grads if g is not None]
+            if active:
+                assert norms[component][name] == pytest.approx(torch.stack(active).norm().item(),abs=1e-6)
+            else:
+                assert name not in norms[component]
+    parts["total"].backward()
+    assert torch.equal(torch.get_rng_state(),after_once)
+    with pytest.raises(RuntimeError,match="dropout"):
+        out2,parts2=forward_parts()
+        compare_audit_forward(out2,parts2,reference)

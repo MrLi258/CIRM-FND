@@ -221,35 +221,94 @@ def objective(head, output, y, d, sample_ids, scale, q, epoch_end=False):
     return total, parts, plan
 
 
-def gradient_audit(loss_parts, model):
-    """Smoke/best only. Preserve the graph and leave parameter .grad untouched."""
+def _gradient_blocks(model):
     head = model.head
     blocks = {"encoder_last": model.encoder.encoder.encoder.layer[-1],
               "content_mapping": head.content_mapping, "domain_mapping": head.domain_mapping,
               "router": head.router, "specific": head.specific,
               "invariant": head.invariant, "classifier": head.classifier}
     blocks.update({f"expert_{i}": expert for i, expert in enumerate(head.experts)})
-    names, params = [], []
-    for name, module in blocks.items():
-        for p in module.parameters():
-            if p.requires_grad:
-                names.append(name)
-                params.append(p)
-    losses = {k: v for k, v in loss_parts.items()
-              if k in ("cls", "domain_specific", "domain_adv", "mmd_c", "mmd_e_all", "mmd_z")}
-    losses["weighted_aux"] = sum(v for k, v in loss_parts.items() if k.startswith("weighted_"))
+    return blocks
+
+
+def _audit_fingerprint(output, parts):
+    # Byte equality of every main-chain quantity (including per-expert outputs)
+    # detects accidental resampling or advance of the encoder's dropout stream.
+    tensors = {"logits":output.logits, **output.aux}
+    hashes = {k: hashlib.sha256(v.detach().float().cpu().contiguous().numpy().tobytes()).hexdigest()
+              for k,v in tensors.items()}
+    return {"tensor_sha256":hashes, "loss_parts":{k:float(v.detach()) for k,v in parts.items()}}
+
+
+def compare_audit_forward(output, parts, reference):
+    actual = _audit_fingerprint(output, parts)
+    if actual["tensor_sha256"] != reference["tensor_sha256"]:
+        raise RuntimeError("Smoke gradient replay changed dropout, logits or main-chain representations")
+    differences = {}
+    for key, value in actual["loss_parts"].items():
+        expected = reference["loss_parts"][key]
+        difference = abs(value-expected)
+        if difference == 0:
+            continue
+        # CUDA group index_add uses unordered FP32 sums. Keep the unchanged
+        # section 6 FP32 bound only for quantities derived from that sum; BCE,
+        # domain CE, weights and every representation must agree bit-for-bit.
+        kernel_dependent = "mmd" in key or key=="total" and "mmd" in parts
+        if not kernel_dependent or not math.isclose(value, expected, rel_tol=1e-4, abs_tol=1e-5):
+            raise RuntimeError(f"Smoke gradient replay changed {key}: {value} vs {expected}")
+        differences[key] = difference
+    return differences
+
+
+def replay_gradient_audit(model, forward_parts):
+    """Measure gradients of the same counted logical batch without retaining its graph.
+
+    Recreate the graph per loss with the current pre-step torch RNG. Each ordinary
+    backward frees checkpointed activations as in training. No optimizer step,
+    sampler draw, parameter update or advancement of training RNG occurs here.
+    """
+    blocks = _gradient_blocks(model)
+    device = next(model.parameters()).device
+    fork_devices = [device.index] if device.type=="cuda" else []
+    keys = ["cls", "domain_specific"]
+    if model.head.cell == "R1":
+        keys.append("domain_adv")
+    keys.extend("mmd_"+name for name in LOCATIONS[model.head.cell])
+    keys.append("weighted_aux")
+    reference = {}
     result = {}
-    for key, value in losses.items():
-        gradients = torch.autograd.grad(value, params, retain_graph=True, allow_unused=True)
-        by_block = defaultdict(list)
-        for name, grad in zip(names, gradients, strict=True):
-            if grad is not None:
-                by_block[name].append(grad.detach().float().norm())
-        result[key] = {name: torch.stack(norms).norm().item() for name, norms in by_block.items()}
+
+    def measure_component(key):
+        # This local scope drops the entire per-component graph before the next
+        # replay. An unused branch may otherwise keep checkpoint closures live.
+        output, parts = forward_parts()
+        if not reference:
+            reference.update(_audit_fingerprint(output, parts))
+            reference["replays"] = {}
+        reference["replays"][key] = compare_audit_forward(output, parts, reference)
+        value = (sum(v for k,v in parts.items() if k.startswith("weighted_"))
+                 if key=="weighted_aux" else parts[key])
+        value.backward()
+        norms = {}
+        for name, block in blocks.items():
+            grads = [p.grad.detach().float().norm() for p in block.parameters() if p.grad is not None]
+            if grads:
+                norms[name] = torch.stack(grads).norm().item()
+        return norms
+
+    for key in keys:
+        model.zero_grad(set_to_none=True)
+        try:
+            # The source records, frozen sampler indices and tokenizer are fixed.
+            # Train-mode stochasticity in this network is exclusively torch RNG.
+            with torch.random.fork_rng(devices=fork_devices):
+                result[key] = measure_component(key)
+        finally:
+            model.zero_grad(set_to_none=True)
     result["weighted_aux_to_bce_norm_ratio"] = {
         name: result["weighted_aux"].get(name, 0.)/base if base > 0 else None
         for name, base in result["cls"].items()}
-    return result
+    return result, reference
 
 
 def _reference_alignment(rep, y, d, sample_ids, n_domains, q):
