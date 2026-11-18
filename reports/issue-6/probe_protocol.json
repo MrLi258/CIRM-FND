@@ -1,0 +1,508 @@
+{
+  "protocol_id": "issue-6-source-probes-v1",
+  "attempt_id": "issue-6",
+  "task_revision": 1,
+  "contract_commit": "4ece8b6068bd1d6127cfbae1edca2c8b34f8fba4",
+  "contract_git_blob": "c93d288077db75e2a2f0ec15d39692c637d662e4",
+  "contract_sections": [
+    "7",
+    "8"
+  ],
+  "stage": "frozen_specification_before_training",
+  "requires_user_resume": true,
+  "checkpoint": {
+    "selection": "source_validation_best",
+    "mode": "eval",
+    "update": false,
+    "verify_identity_before_and_after_gradient_diagnostics": true,
+    "include_matching_reused_R1": true,
+    "reuse_cache_requires_identical": [
+      "checkpoint_sha256",
+      "sample_ids",
+      "schema",
+      "precision"
+    ]
+  },
+  "folds": [
+    {
+      "id": "weibo21_disasters",
+      "source_domains": 8,
+      "chance_ba": 0.125
+    },
+    {
+      "id": "en3_covid",
+      "source_domains": 2,
+      "chance_ba": 0.5
+    }
+  ],
+  "cell_order": [
+    "R0",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "train_seed": 2021,
+  "split_seed": 2021,
+  "representations_order": [
+    "c",
+    "u",
+    "hc_summary",
+    "e_0",
+    "e_1",
+    "e_2",
+    "e_3",
+    "e_4",
+    "e_all",
+    "z",
+    "g",
+    "expert_logit_0",
+    "expert_logit_1",
+    "expert_logit_2",
+    "expert_logit_3",
+    "expert_logit_4",
+    "final_logit"
+  ],
+  "core_representations": [
+    "c",
+    "e_all",
+    "z"
+  ],
+  "representation_notes": {
+    "hc_summary": [
+      "masked_mean_Hc",
+      "masked_max_Hc"
+    ],
+    "e_all": "Concatenate 5 experts in model order. Identical layout to e_concat.",
+    "expert_logit_i": "Shared classifier applied individually to e_i."
+  },
+  "cache": {
+    "dtype": "float32",
+    "source_train": "fixed_selected_IDs",
+    "source_val": "full",
+    "include_target": false,
+    "store_token_hidden_states": false,
+    "store_raw_text": false
+  },
+  "sample_roles": {
+    "strata": [
+      "source_domain",
+      "class_id"
+    ],
+    "select_prefix": "2021|select|",
+    "tune_prefix": "2021|tune|",
+    "sort": "ascending_sha256_of_UTF8_prefix_plus_sample_id",
+    "select_max_per_stratum": 128,
+    "tune_count": "n >= 2 ? max(1, floor(0.25 * n)) : 0",
+    "tune_role": "first_by_tune_sort",
+    "fit_role": "remaining_selected",
+    "share_ids_and_roles_across_cells": true,
+    "replacement": false
+  },
+  "standardization": {
+    "fit_source": "probe_fit_only",
+    "ddof": 0,
+    "std_below": 1e-12,
+    "replace_std_with": 1,
+    "refit_after_tune": false
+  },
+  "fit_matrix": {
+    "complete_bests": 8,
+    "slots_per_best": 60,
+    "linear_domain": {
+      "representations": [
+        "c",
+        "u",
+        "hc_summary",
+        "e_0",
+        "e_1",
+        "e_2",
+        "e_3",
+        "e_4",
+        "e_all",
+        "z",
+        "g",
+        "expert_logit_0",
+        "expert_logit_1",
+        "expert_logit_2",
+        "expert_logit_3",
+        "expert_logit_4",
+        "final_logit"
+      ],
+      "class_filters": [
+        "all",
+        "y0",
+        "y1"
+      ],
+      "required_all_expected_domains_in": [
+        "probe_fit",
+        "source_val"
+      ],
+      "max_slots": 408
+    },
+    "mlp_domain": {
+      "representations": [
+        "c",
+        "e_all",
+        "z"
+      ],
+      "class_filters": [
+        "y0",
+        "y1"
+      ],
+      "required_all_expected_domains_in": [
+        "probe_fit",
+        "probe_tune",
+        "source_val"
+      ],
+      "max_slots": 48
+    },
+    "linear_task": {
+      "representations": [
+        "c",
+        "e_all",
+        "z"
+      ],
+      "class_filters": [
+        "all"
+      ],
+      "required_both_labels_in": [
+        "probe_fit",
+        "source_val"
+      ],
+      "max_slots": 24
+    },
+    "test_split": "all applicable source_val",
+    "missing_group": "unavailable",
+    "priority": [
+      {
+        "fold_order": [
+          "weibo21_disasters",
+          "en3_covid"
+        ],
+        "cell_order": [
+          "R0",
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "representation_order": [
+          "c",
+          "e_all",
+          "z"
+        ],
+        "slots_per_rep": [
+          "linear_domain.y0",
+          "linear_domain.y1",
+          "mlp_domain.y0",
+          "mlp_domain.y1",
+          "linear_task.all"
+        ]
+      },
+      {
+        "fold_order": [
+          "weibo21_disasters",
+          "en3_covid"
+        ],
+        "cell_order": [
+          "R0",
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "representation_order": [
+          "c",
+          "u",
+          "hc_summary",
+          "e_0",
+          "e_1",
+          "e_2",
+          "e_3",
+          "e_4",
+          "e_all",
+          "z",
+          "g",
+          "expert_logit_0",
+          "expert_logit_1",
+          "expert_logit_2",
+          "expert_logit_3",
+          "expert_logit_4",
+          "final_logit"
+        ],
+        "slots_per_rep": [
+          "linear_domain.all",
+          "linear_domain.y0",
+          "linear_domain.y1"
+        ],
+        "exclude_already_claimed": true
+      }
+    ]
+  },
+  "linear": {
+    "implementation": "sklearn.linear_model.LogisticRegression",
+    "dtype": "float64",
+    "C": 1,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "max_iter": 1000,
+    "class_weight": null,
+    "random_state": 2021,
+    "converged_requires": [
+      "normal_return",
+      "all_parameters_finite",
+      "no_ConvergenceWarning",
+      "max(n_iter_) < 1000"
+    ],
+    "tune_selection": false,
+    "max_seconds_per_slot": 45
+  },
+  "mlp": {
+    "device": "cpu",
+    "dtype": "float32",
+    "layers": [
+      "Linear(input_dim,128)",
+      "ReLU",
+      "Linear(128,D_s)"
+    ],
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch": 64,
+    "seed": 2021,
+    "dropout": 0,
+    "scheduler": null,
+    "max_epochs": 200,
+    "patience": 15,
+    "strict_best": "strictly lower sample-mean probe_tune CE; earlier on ties",
+    "stale_rule": "Reset stale and update a separate significant-improvement reference only on decrease >= 1e-4 versus that reference. Otherwise increment stale.",
+    "significant_improvement": 0.0001,
+    "converged_requires": [
+      "validation_patience_stop",
+      "all_parameters_finite"
+    ],
+    "max_seconds_per_slot": 120
+  },
+  "budget": {
+    "authorized_slot_ceiling": 512,
+    "enabled_slots": 480,
+    "inactive_slots": 32,
+    "linear_slots": 432,
+    "mlp_slots": 48,
+    "fit_seconds": 25200,
+    "total_cpu_seconds": 28800,
+    "cpu_other_seconds": 3600,
+    "shutdown_reserve_seconds": 300,
+    "per_fit_thread_limit": 4,
+    "default_concurrency": 1,
+    "charge": "wall_seconds including subprocess launch, standardization, fit, prediction, writes; concurrent worker times summed",
+    "claim_before_run": true,
+    "failed_timeout_interrupted_consume_slot": true,
+    "retry_fit": false,
+    "exact_idempotent_completed_reuse": true,
+    "postprocess_GPU_seconds": 14400,
+    "include_GPU_and_CPU_phase_overlap_in_both": true
+  },
+  "diagnostics": {
+    "all_representations": {
+      "on": [
+        "fixed_source_train_subset",
+        "all_source_val"
+      ],
+      "measures": [
+        "norm",
+        "variance",
+        "within_class_variance",
+        "class_center_distances"
+      ]
+    },
+    "kernel": {
+      "on": [
+        "c",
+        "e_all",
+        "z"
+      ],
+      "train": "fixed_source_train_subset",
+      "val_select_hash_prefix": "2021|mmd-diagnostic|",
+      "val_cap_per_stratum": 128,
+      "save_both_id_lists": true,
+      "max_distance_block": [
+        256,
+        256
+      ],
+      "scale_ratio": "median strictly positive off-diagonal squared distances / frozen q",
+      "zero_positive_distances": {
+        "ratio": 0,
+        "flag": "constant_representation"
+      },
+      "nonfinite_action": "fail_record_evidence",
+      "drift_ratio_lt": 0.001,
+      "drift_ratio_gt": 1000,
+      "low_lt": 0.0001,
+      "high_gt": 0.9999,
+      "report_extremes_for": [
+        "each_of_five_bandwidths",
+        "five_kernel_mean"
+      ],
+      "extreme_fraction_gt": 0.95,
+      "training": "each epoch final logical batch, existing outputs only; three consecutive flags per representation define sustained saturation",
+      "best": "one extreme observation on fixed subset is a diagnostic warning"
+    },
+    "gradient": {
+      "source_batches_per_best_max": 3,
+      "model_mode": "eval",
+      "s": 1,
+      "optimizer_steps": 0,
+      "hash_weights_before_and_after": true
+    },
+    "router": {
+      "on": "all_source_val",
+      "reports": [
+        "mean_gate",
+        "top1_fraction",
+        "mean_entropy"
+      ],
+      "also_groupby": [
+        "source_domain",
+        "class_id"
+      ]
+    },
+    "expert": {
+      "on": "all_source_val",
+      "interventions": [
+        "actual",
+        "equal_weight",
+        "top_1",
+        "single_0",
+        "single_1",
+        "single_2",
+        "single_3",
+        "single_4",
+        "remove_0",
+        "remove_1",
+        "remove_2",
+        "remove_3",
+        "remove_4",
+        "oracle_min_bce_uses_true_y"
+      ],
+      "rows": 112,
+      "unordered_pairs_per_best": 10,
+      "pair_rows": 80,
+      "pair_metrics": [
+        "logit_correlation",
+        "error_set_jaccard"
+      ],
+      "remove_min_residual_mass_strictly_gt": 1e-12,
+      "constant_correlation_or_empty_error_union": null,
+      "oracle": "Label-assisted BCE diagnostic only."
+    }
+  },
+  "mechanism": {
+    "scope": "each fold and each prespecified contrast separately",
+    "quantity": "conditional BA = arithmetic mean of BA_y0 and BA_y1; BA equal-weights recall over all expected source domains; report both labels; missing class makes aggregate unavailable",
+    "delta": "old conditional BA minus new conditional BA",
+    "coverage_for_mmd": "actual active steps up to and including selected_step only; each label has >=50% active steps with a valid pair and all expected unordered domain pairs observed for each label; no active steps is inconclusive",
+    "requires": {
+      "all_required_slots_evaluable_and_operationally_converged": true,
+      "linear_baseline_strictly_above_chance_plus": 0.03,
+      "linear_delta_at_least": 0.03,
+      "mlp_delta_strictly_positive": true,
+      "formal_source_equal_domain_macro_f1_max_drop": 0.01,
+      "all_core_task_probe_pooled_source_val_macro_f1_max_drop": 0.01,
+      "all_core_task_probe_pooled_source_val_auroc_max_drop": 0.01,
+      "task_f1_threshold": 0.5,
+      "task_auroc_scores": "continuous decision_function or P(y=1)"
+    },
+    "comparisons": [
+      {
+        "old": "R1",
+        "new": "R2",
+        "all_domain_gates": [
+          "c"
+        ],
+        "report_core_all": true
+      },
+      {
+        "old": "R2",
+        "new": "R3",
+        "all_domain_gates": [
+          "e_all",
+          "z"
+        ],
+        "c_BA_max_increase_for_both_linear_and_mlp": 0.01,
+        "comparison": "fixed total weight with changed coverage and reallocation"
+      },
+      {
+        "old": "R0",
+        "new": "R3",
+        "all_domain_gates": [
+          "c",
+          "e_all",
+          "z"
+        ]
+      }
+    ],
+    "additional_ordered_differences": [
+      "R3-R1",
+      "R2-R0",
+      "R1-R0"
+    ],
+    "verdicts": [
+      "exploratory_support",
+      "not_supported",
+      "task_retention_failed",
+      "inconclusive"
+    ],
+    "inconclusive": [
+      "missing required group",
+      "nonconvergence",
+      "near_chance",
+      "insufficient exposure",
+      "negative MLP delta / conflict"
+    ],
+    "mlp_zero_delta": "not_supported if evaluable",
+    "scope_limitations": [
+      "single training seed",
+      "source validation reused for checkpoint selection",
+      "historically observed targets",
+      "engineering gates without inferential significance or equivalence guarantee"
+    ]
+  },
+  "target_evaluation": {
+    "before_first_access": [
+      "user_resume",
+      "verify all source-selected best identities",
+      "verify prespecified diagnostics",
+      "freeze target_evaluation_lock.json"
+    ],
+    "lock_contains": [
+      "fold",
+      "cell",
+      "best_sha256",
+      "configuration",
+      "prediction_provenance",
+      "threshold",
+      "evaluation_code_sha256",
+      "metrics"
+    ],
+    "threshold": 0.5,
+    "one_evaluation_per_new_best": true,
+    "reused_R1": "verify old best and prediction hash and reuse original evaluation",
+    "idempotent_technical_retry": "only if no valid results produced; persist reason; same checkpoint and threshold",
+    "metrics": [
+      "macro_f1",
+      "auroc",
+      "accuracy",
+      "true_news_false_positive_rate",
+      "fake_news_recall",
+      "predicted_fake_fraction",
+      "n",
+      "confusion_matrix"
+    ],
+    "target_use_in_mechanism_gate": false
+  },
+  "promotion": "not_in_scope"
+}

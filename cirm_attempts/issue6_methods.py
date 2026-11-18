@@ -1,0 +1,252 @@
+"""Issue #6 task revision 1. All groups and losses refer to a complete source batch."""
+
+import hashlib
+import importlib.util
+import itertools
+import math
+from collections import defaultdict
+
+import torch
+from torch.nn import functional as F
+
+from .components import CIRMHead
+from .loader import CODE_ROOT, initialization_summary, load_variant, make_initialization
+
+
+VARIANTS = {
+    "R0": "cirm_dual_noalign_v1",
+    "R1": "cirm_dual_cond_v1",
+    "R2": "cirm_dual_cmmd_c_v1",
+    "R3": "cirm_dual_cmmd_cez_v1",
+}
+LOCATIONS = {"R0": (), "R1": (), "R2": ("c",), "R3": ("c", "e_all", "z")}
+ALPHAS = (0.25, 0.5, 1.0, 2.0, 4.0)
+
+
+class AlignmentHead(CIRMHead):
+    """Keep D's exact initialization keys, including its dormant adversary."""
+
+    def __init__(self, cell, num_domains=8, h=768, **kwargs):
+        super().__init__(VARIANTS["R1"], num_domains=num_domains, h=h, **kwargs)
+        self.cell = cell
+        self.variant_id = VARIANTS[cell]
+
+
+def load_head(cell, num_domains, initialization=None, h=768, seed=2021):
+    if cell == "R1":
+        head = load_variant(VARIANTS[cell], num_domains, initialization, h, seed)
+        head.cell = cell
+        return head
+    path = CODE_ROOT / "CIRM-FND/variants" / VARIANTS[cell] / "model.py"
+    spec = importlib.util.spec_from_file_location("cirm_attempts._issue6_" + cell, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(seed)
+        head = module.Model(num_domains=num_domains, h=h)
+    if initialization is None:
+        initialization = make_initialization(num_domains, seed, h)
+    if (initialization["num_domains"], initialization["h"]) != (num_domains, h):
+        raise ValueError("Incompatible untrained D initialization")
+    head.load_state_dict({**initialization["common"], **initialization["dual"]}, strict=True)
+    head.actual_module_file = str(path.resolve())
+    head.initialization_identity = initialization_summary(initialization)
+    return head
+
+
+def representations(output):
+    return dict(c=output.aux["c"], e_all=output.aux["e"].flatten(1), z=output.aux["z"])
+
+
+def calibration_indices(sample_ids, labels, domains):
+    groups = defaultdict(dict)
+    for i, (sid, label, domain) in enumerate(zip(sample_ids, labels, domains, strict=True)):
+        if label not in (0, 1):
+            raise ValueError("Expected binary source labels in calibration")
+        groups[domain, int(label)].setdefault(str(sid), i)
+    def key(sid):
+        return hashlib.sha256(("2021|mmd-calibration|" + sid).encode("utf-8")).digest(), sid
+    return [members[sid] for _, members in sorted(groups.items()) for sid in sorted(members, key=key)[:16]]
+
+
+def _squared_distances(x):
+    if x.ndim != 2 or not 1 <= len(x) <= 256:
+        raise ValueError("Expected one logical batch/calibration block of up to 256 vectors")
+    if not torch.isfinite(x).all():
+        raise FloatingPointError("Nonfinite representation before kernel computation")
+    # Direct FP32 Euclidean differences avoid TF32 matmul and cancellation in
+    # norms-minus-dot Gram formulas. torch.cdist does not materialize B x B x dim.
+    x = x.float()
+    distances = torch.cdist(x, x, p=2, compute_mode="donot_use_mm_for_euclid_dist").square()
+    if not torch.isfinite(distances).all():
+        raise FloatingPointError("Nonfinite squared Euclidean distance")
+    return distances
+
+
+def _off_diagonal(matrix):
+    lower = torch.tril_indices(len(matrix), len(matrix), offset=-1, device=matrix.device)
+    return matrix[lower[0], lower[1]]
+
+
+@torch.no_grad()
+def kernel_scales(representations):
+    result = {}
+    for name in ("c", "e_all", "z"):
+        values = _off_diagonal(_squared_distances(representations[name]))
+        positive = values[values > 0]
+        if not len(positive):
+            raise ValueError(f"Calibration has no positive off-diagonal distance for {name}")
+        quantiles = torch.quantile(positive, positive.new_tensor([0., .25, .5, .75, 1.])).tolist()
+        q = quantiles[2]
+        if q <= 1e-12 or not math.isfinite(q):
+            raise ValueError(f"Invalid frozen scale for {name}: {q}")
+        result[name] = dict(q=q, positive_fraction=len(positive)/len(values),
+                            zero_fraction=1-len(positive)/len(values), unordered_pairs=len(values),
+                            positive_quantiles=dict(zip(("min","p25","median","p75","max"), quantiles)),
+                            alphas=list(ALPHAS), sigma_squared=[alpha*q for alpha in ALPHAS])
+    return result
+
+
+def group_plan(labels, domains, sample_ids, num_domains):
+    """Build group membership once for all three representations and expose coverage."""
+    groups = defaultdict(list)
+    for i, (y, d, sid) in enumerate(zip(labels, domains, sample_ids, strict=True)):
+        if y not in (0, 1) or d not in range(num_domains):
+            raise ValueError("Logical batch requires binary labels and valid mapped source domains")
+        groups[int(y), int(d)].append(sid)
+    valid = [[], []]
+    counts = {}
+    for y in range(2):
+        for d in range(num_domains):
+            ids = groups[y, d]
+            unique = len(set(ids))
+            counts[f"{y}:{d}"] = dict(positions=len(ids), unique_ids=unique,
+                                       duplicate_rate=(1 - unique/len(ids)) if ids else None)
+            if unique >= 2:
+                valid[y].append(d)
+    pairs = [list(itertools.combinations(v, 2)) for v in valid]
+    return dict(groups=counts, valid_domains=valid, valid_pairs=pairs,
+                valid_pair_count=[len(p) for p in pairs],
+                missing_pair_count=[math.comb(num_domains, 2)-len(p) for p in pairs],
+                positions=len(sample_ids), unique_ids=len(set(sample_ids)),
+                duplicate_rate=1-len(set(sample_ids))/len(sample_ids), zero_step=not any(pairs))
+
+
+def _kernel(distances, q):
+    q = float(q)
+    if not math.isfinite(q) or q <= 1e-12:
+        raise ValueError("Expected positive calibrated q > 1e-12")
+    widths = distances.new_tensor(ALPHAS).view(-1, 1, 1)
+    bands = torch.exp((-0.5 / q) * distances.unsqueeze(0) / widths)
+    return bands.mean(0), bands
+
+
+@torch.no_grad()
+def _kernel_stats(distances, kernel, bands, q):
+    positive = _off_diagonal(distances)
+    positive = positive[positive > 0]
+    ratio = (float(torch.quantile(positive, .5)) / q) if len(positive) else 0.
+    def extremes(k):
+        values = _off_diagonal(k)
+        if not len(values):
+            return dict(low=None, high=None, either=None)
+        low, high = (values < 1e-4).float().mean().item(), (values > .9999).float().mean().item()
+        return dict(low=low, high=high, either=low+high)
+    mean = extremes(kernel)
+    return dict(scale_ratio=ratio, scale_drift=ratio < 1e-3 or ratio > 1e3,
+                constant_representation=not len(positive), kernel_mean=mean,
+                saturated=mean["either"] is not None and mean["either"] > .95,
+                kernels={str(a): extremes(k) for a, k in zip(ALPHAS, bands, strict=True)})
+
+
+def _conditional_mmd(kernel, rep, plan, membership, n_domains):
+    # Sum by row and column group, dividing by both empirical group sizes.
+    n_groups = 2 * n_domains
+    sums = kernel.new_zeros(n_groups, len(kernel)).index_add(0, membership, kernel)
+    sums = kernel.new_zeros(n_groups, n_groups).index_add(1, membership, sums)
+    counts = torch.bincount(membership, minlength=n_groups).to(kernel.dtype).clamp_min(1)
+    means = sums / counts[:, None] / counts[None, :]
+    label_values = []
+    raw_values = []
+    for label, pairs in enumerate(plan["valid_pairs"]):
+        if not pairs:
+            continue
+        idx = torch.tensor(pairs, device=kernel.device) + label * n_domains
+        a, b = idx.unbind(1)
+        raw = means[a, a] + means[b, b] - 2 * means[a, b]
+        if not torch.isfinite(raw).all() or (raw < -1e-6).any():
+            raise FloatingPointError(f"Invalid raw MMD for label {label}: {raw.detach().tolist()}")
+        raw_values.append(raw.detach().mean())
+        label_values.append(raw.clamp_min(0).mean())
+    if not label_values:
+        zero = rep.sum() * 0
+        return zero, zero.detach()
+    return torch.stack(label_values).mean(), torch.stack(raw_values).mean()
+
+
+def objective(head, output, y, d, sample_ids, scale, q, epoch_end=False):
+    if not len(y) or y.shape != output.logits.shape or y.shape != d.shape or len(y) != len(sample_ids):
+        raise ValueError("Expected matching nonempty complete logical batch")
+    if not 0 <= scale <= 1:
+        raise ValueError("Invalid auxiliary warmup")
+    cell = head.cell
+    plan = group_plan(y.detach().tolist(), d.detach().tolist(), list(sample_ids), head.num_domains)
+    parts = {"cls": F.binary_cross_entropy_with_logits(output.logits.float(), y.float()),
+             "domain_specific": F.cross_entropy(head.specific(output.aux["u"]).float(), d.long())}
+    weighted_s = .1 * scale * parts["domain_specific"]
+    parts["weighted_domain_specific"] = weighted_s
+    total = parts["cls"] + weighted_s
+    if cell == "R1":
+        parts["domain_adv"] = F.cross_entropy(head.invariant(output.aux["c"], y).float(), d.long())
+        parts["weighted_domain_adv"] = .1 * scale * parts["domain_adv"]
+        total = total + parts["weighted_domain_adv"]
+    reps = representations(output)
+    active = LOCATIONS[cell]
+    membership = y.long() * head.num_domains + d.long()
+    for name in reps if epoch_end else active:
+        rep = reps[name] if name in active else reps[name].detach()
+        distances = _squared_distances(rep)
+        kernel, bands = _kernel(distances, q[name])
+        if name in active:
+            val, raw = _conditional_mmd(kernel, rep, plan, membership, head.num_domains)
+            parts["mmd_" + name] = val
+            parts["raw_mmd_" + name] = raw
+        if epoch_end:
+            plan.setdefault("kernel", {})[name] = _kernel_stats(distances, kernel, bands, q[name])
+    if active:
+        parts["mmd"] = torch.stack([parts["mmd_" + name] for name in active]).mean()
+        parts["weighted_mmd"] = .1 * scale * parts["mmd"]
+        total = total + parts["weighted_mmd"]
+    parts["total"] = total
+    return total, parts, plan
+
+
+def gradient_audit(loss_parts, model):
+    """Smoke/best only. Preserve the graph and leave parameter .grad untouched."""
+    head = model.head
+    blocks = {"encoder_last": model.encoder.encoder.encoder.layer[-1],
+              "content_mapping": head.content_mapping, "domain_mapping": head.domain_mapping,
+              "router": head.router, "specific": head.specific,
+              "invariant": head.invariant, "classifier": head.classifier}
+    blocks.update({f"expert_{i}": expert for i, expert in enumerate(head.experts)})
+    names, params = [], []
+    for name, module in blocks.items():
+        for p in module.parameters():
+            if p.requires_grad:
+                names.append(name)
+                params.append(p)
+    losses = {k: v for k, v in loss_parts.items()
+              if k in ("cls", "domain_specific", "domain_adv", "mmd_c", "mmd_e_all", "mmd_z")}
+    losses["weighted_aux"] = sum(v for k, v in loss_parts.items() if k.startswith("weighted_"))
+    result = {}
+    for key, value in losses.items():
+        gradients = torch.autograd.grad(value, params, retain_graph=True, allow_unused=True)
+        by_block = defaultdict(list)
+        for name, grad in zip(names, gradients, strict=True):
+            if grad is not None:
+                by_block[name].append(grad.detach().float().norm())
+        result[key] = {name: torch.stack(norms).norm().item() for name, norms in by_block.items()}
+    result["weighted_aux_to_bce_norm_ratio"] = {
+        name: result["weighted_aux"].get(name, 0.)/base if base > 0 else None
+        for name, base in result["cls"].items()}
+    return result

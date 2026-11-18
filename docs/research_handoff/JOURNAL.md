@@ -76,3 +76,7 @@
 - 本地刷新脚本实际执行成功；已核验四组协议标签、文档链接、UTF-8、证据哈希和 ZIP CRC。没有修改训练代码、配置或运行终端。
 
 - 用户询问回复可见性时，已通过原生 read_thread 取回本轮完整评审，确认发送内容出现在目标会话，状态 completed。评审存入 rounds/20261116_initial_handoff/review.md，等待本地逐项核验；未采纳为事实或启动训练。
+
+## 2026-11-18　Issue #6 本地接手
+
+本地 Codex 按用户直接指令接续 task_revision 1，固定契约提交为 `4ece8b6068bd1d6127cfbae1edca2c8b34f8fba4`，基准规则为 `c88f7bf306ea63ae93adf4cf850f369a8cf957d9`。首次读取时 Issue 为 open、评论数为 0，PR #7 为 Draft。接手回执已在 Issue 读回（评论 6973540069）。新 worktree 为 `cirm-issue-6`。两折源资产和本地 encoder、旧 D 初始化和最佳权重的实测记录见 `reports/issue-6/offline_assets.json`。Explorer 独立窗口的无训练试验见同目录 `console_independence_probe.json`。正式训练状态以当轮回执为准。

@@ -1,0 +1,379 @@
+{
+  "attempt_id": "issue-6",
+  "task_revision": 1,
+  "contract_ref": "4ece8b6068bd1d6127cfbae1edca2c8b34f8fba4",
+  "old_evidence_ref": "173f30d34a2badfb033baf883913fc771f27cd6f",
+  "checked_at": "2026-11-18T16:48:35.149473+08:00",
+  "python": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+  "environment": {
+    "torch": "2.7.1+cu128",
+    "transformers": "4.57.6",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "psutil": "7.2.2",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2"
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cuda_build": "12.8",
+  "offline": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "WANDB_MODE": "disabled",
+    "WANDB_DISABLED": "true",
+    "HF_HOME": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\cache\\hf",
+    "TORCH_HOME": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\cache\\torch",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TOKENIZERS_PARALLELISM": "false"
+  },
+  "inputs": {
+    "weibo21": {
+      "split_path": "data/splits/weibo21/weibo21_lodo_v1/disasters",
+      "split": {
+        "manifest.json": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792",
+        "source_domain_mapping.json": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+        "source_train.ids": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+        "source_train.jsonl": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+        "source_val.ids": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+        "source_val.jsonl": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+        "target_test.ids": "ad978f999757da2cac5e8439739b18927ff8936bb97585c8937385149bdbf15d",
+        "target_test.jsonl": "b977143a89b65ed89a84a76224a84a58ea83a7b3df7e88a33450e147f2b567b2"
+      },
+      "manifest": {
+        "dataset": "weibo21",
+        "protocol": "weibo21_lodo_v1",
+        "target": "disasters",
+        "source_domains": [
+          "education",
+          "entertainment",
+          "finance",
+          "health",
+          "military",
+          "politics",
+          "science",
+          "society"
+        ],
+        "split_seed": 2021,
+        "data_view": "dg_records",
+        "data_hash": "39e0f230fce07514b790a9759d3acb93aedbd6647b1b1069a4af1c4f858d11b9",
+        "label_mapping_hash": "846608118be348b4647db2f6fa2938fad2c2ce530741d581841bfba46d37c349",
+        "cleaning": "nfc_newline_strip_v1",
+        "group_rule": "exact_normalized_text_sha256",
+        "id_hashes": {
+          "source_train": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+          "source_val": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+          "target_test": "ad978f999757da2cac5e8439739b18927ff8936bb97585c8937385149bdbf15d"
+        }
+      },
+      "encoder": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      }
+    },
+    "en3": {
+      "split_path": "data/splits/en3/en3_m3fend_lodo_v1/covid",
+      "split": {
+        "manifest.json": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8",
+        "source_domain_mapping.json": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+        "source_train.ids": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+        "source_train.jsonl": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+        "source_val.ids": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+        "source_val.jsonl": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+        "target_test.ids": "561c256f00e41be59881a97c7133ab0eaa9cc79f9d63c8f49cf33aeaa87c4e5a",
+        "target_test.jsonl": "bc52fee5cb62e7e3aa8e1f4e57383336ac0619cb788436800e0e81c5a7d5c71c"
+      },
+      "manifest": {
+        "dataset": "en3",
+        "protocol": "en3_m3fend_lodo_v1",
+        "target": "covid",
+        "source_domains": [
+          "gossipcop",
+          "politifact"
+        ],
+        "split_seed": 2021,
+        "data_view": "dg_records",
+        "data_hash": "8bc73b6ca8c495bc733a43bbdd313dfa6c2e87a818a3fbf6d7c3570e2f8188af",
+        "label_mapping_hash": "e7117876832f8c80b2867d2dacc6906e0c10177fe775abed8eb41a78fb9c3bdf",
+        "cleaning": "nfc_newline_strip_v1",
+        "group_rule": "exact_normalized_text_sha256",
+        "id_hashes": {
+          "source_train": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+          "source_val": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+          "target_test": "561c256f00e41be59881a97c7133ab0eaa9cc79f9d63c8f49cf33aeaa87c4e5a"
+        }
+      },
+      "encoder": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      }
+    }
+  },
+  "initialization": {
+    "weibo21": {
+      "seed": 2021,
+      "num_domains": 8,
+      "h": 768,
+      "sha256": {
+        "common": "6755290987972616b5b090fb22124e995239771e985b9a064b8ea1b41cc7960e",
+        "mask": "80522e3f6e744e43d726ae8b6dd1a4da31a88c7c0c40bf1667b5cb0815c0e90f",
+        "dual": "e292ea708d48b0e229356aaf5a8b1e4d8f1a383eea80d76a1af398765a114169"
+      },
+      "shared_domain_input_affines": true,
+      "trained": false,
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\weibo21_head.pt",
+      "file_sha256": "cb59bb6e0bb5f4b2fb9448c30c4b24425c40153dfaf9f4ffe25e8c3e79c78865",
+      "encoder_source": {
+        "repo": "hfl/chinese-roberta-wwm-ext",
+        "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "path": "pretrained\\zh",
+        "assets": {
+          "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+          "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+          "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+          "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+          "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+          "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+        }
+      },
+      "encoder_not_copied": true
+    },
+    "en3": {
+      "seed": 2021,
+      "num_domains": 2,
+      "h": 768,
+      "sha256": {
+        "common": "dd0a4d06b64c6a2ed194c6d6e55724a9d08899437f5bf791b7033fb2dfdb6d57",
+        "mask": "80522e3f6e744e43d726ae8b6dd1a4da31a88c7c0c40bf1667b5cb0815c0e90f",
+        "dual": "7938c2b7892828a448ee19202dba3a60399a2d0e10b964c4de6402282605258b"
+      },
+      "shared_domain_input_affines": true,
+      "trained": false,
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\en3_head.pt",
+      "file_sha256": "71a794d1067478981a7364ff8e3aa3421e571c63001b45ee750f87fbdababc77",
+      "encoder_source": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      },
+      "encoder_not_copied": true
+    }
+  },
+  "r1_reuse": {
+    "weibo21": {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\best.pt",
+      "sha256": "6728a3570b61b6f064f780f93d95bf99ed4270c33571087dc59fef2698a2fab3",
+      "eligible": true,
+      "reason": "B32 candidate only; requires matching locked recipe, schedule, initialization and R1 execution semantics",
+      "strict_cpu_reload": true,
+      "selected_step": 1600,
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "config": {
+        "attempt_id": "issue-3",
+        "task_revision": 1,
+        "variant_id": "cirm_dual_cond_v1",
+        "parent_variant": "proposed_v1",
+        "cell": "D",
+        "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+        "dataset": "weibo21",
+        "target_domain": "disasters",
+        "protocol": "weibo21_lodo_v1",
+        "seed": 2021,
+        "split_seed": 2021,
+        "batch_size": 32,
+        "num_domains": 8,
+        "encoder_id": "hfl/chinese-roberta-wwm-ext",
+        "encoder_revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+        "encoder_trainable": true,
+        "full_text": true,
+        "encoder_token_budget": 2048,
+        "downstream_token_budget": 4096,
+        "encoder_dtype": "bfloat16",
+        "downstream_dtype": "float32",
+        "encoder_lr": 2e-05,
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "clip": 1,
+        "max_epochs": 20,
+        "patience": 5,
+        "threshold": 0.5,
+        "warmup_epochs": 1,
+        "ramp_epochs": 2,
+        "loss": {
+          "domain_specific": 0.1,
+          "domain_adv": 0.1,
+          "route": 0,
+          "prediction": 0,
+          "specialization": 0
+        },
+        "counterfactual": false
+      },
+      "runtime": {
+        "encoder_precision": "CUDA_BF16_autocast",
+        "head_precision": "FP32",
+        "encoder_dropout": "train_on_eval_off",
+        "optimizer": "AdamW",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "fused": true,
+        "scheduler": null,
+        "encoder_token_budget": 2048,
+        "downstream_token_budget": 4096
+      },
+      "training_rng": {
+        "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+        "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+        "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+        "cuda": [
+          "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+        ]
+      },
+      "import_paths": {
+        "model": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_dual_cond_v1\\model.py",
+        "loss": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\components.py",
+        "shared": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\components.py",
+        "adapter": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\adapter.py",
+        "encoder": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\finetune_fulltext\\encoding.py",
+        "runner": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\runner.py"
+      },
+      "sampling_sha256": "88c796cdb93ce6bef837049a894b5d05c9ec6bbe50645d32428575a5f7a24b94"
+    },
+    "en3": {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_D_s2021_r01\\best.pt",
+      "sha256": "2867171d71111bd1d4db47630132baa2de1d5a1c8b8e267f63cde3c456228ca4",
+      "eligible": true,
+      "reason": "B32 candidate only; requires matching locked recipe, schedule, initialization and R1 execution semantics",
+      "strict_cpu_reload": true,
+      "selected_step": 2550,
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "config": {
+        "attempt_id": "issue-3",
+        "task_revision": 1,
+        "variant_id": "cirm_dual_cond_v1",
+        "parent_variant": "proposed_v1",
+        "cell": "D",
+        "run_id": "issue-3_en3_covid_D_s2021_r01",
+        "dataset": "en3",
+        "target_domain": "covid",
+        "protocol": "en3_m3fend_lodo_v1",
+        "seed": 2021,
+        "split_seed": 2021,
+        "batch_size": 32,
+        "num_domains": 2,
+        "encoder_id": "FacebookAI/roberta-base",
+        "encoder_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "encoder_trainable": true,
+        "full_text": true,
+        "encoder_token_budget": 2048,
+        "downstream_token_budget": 4096,
+        "encoder_dtype": "bfloat16",
+        "downstream_dtype": "float32",
+        "encoder_lr": 2e-05,
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "clip": 1,
+        "max_epochs": 20,
+        "patience": 5,
+        "threshold": 0.5,
+        "warmup_epochs": 1,
+        "ramp_epochs": 2,
+        "loss": {
+          "domain_specific": 0.1,
+          "domain_adv": 0.1,
+          "route": 0,
+          "prediction": 0,
+          "specialization": 0
+        },
+        "counterfactual": false
+      },
+      "runtime": {
+        "encoder_precision": "CUDA_BF16_autocast",
+        "head_precision": "FP32",
+        "encoder_dropout": "train_on_eval_off",
+        "optimizer": "AdamW",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "fused": true,
+        "scheduler": null,
+        "encoder_token_budget": 2048,
+        "downstream_token_budget": 4096
+      },
+      "training_rng": {
+        "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+        "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+        "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+        "cuda": [
+          "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+        ]
+      },
+      "import_paths": {
+        "model": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_dual_cond_v1\\model.py",
+        "loss": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\components.py",
+        "shared": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\components.py",
+        "adapter": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\adapter.py",
+        "encoder": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\finetune_fulltext\\encoding.py",
+        "runner": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\runner.py"
+      },
+      "sampling_sha256": "7f21c756d64cb1b8d4e493a57549fb17a8aff76105362af4495c751fdcafedab"
+    }
+  },
+  "source_partitions": {
+    "weibo21": {
+      "source_train": 6372,
+      "source_val": 1592
+    },
+    "en3": {
+      "source_train": 16298,
+      "source_val": 4075
+    }
+  },
+  "old_manifest_sha256": {
+    "weibo21": "c01426b3f4cc50b1406a35b20317ca8c2b9d180b66651e1d548b1f1c50c4e306",
+    "en3": "3bb7651d82b7c04680c0cb3b2798b8c84fe68340eb2af9bd2e44713230be9daa"
+  },
+  "r0_reuse": {
+    "eligible": false,
+    "reason": "Registered old four-cell matrix always uses a content adversary."
+  },
+  "device": "cpu",
+  "target_records_parsed": false,
+  "passed": true,
+  "completed_at": "2026-11-18T16:48:40.635801+08:00",
+  "cuda_context_created": false,
+  "free_disk_bytes": 88185786368
+}
