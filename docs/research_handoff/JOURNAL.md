@@ -80,3 +80,7 @@
 ## 2026-11-18　Issue #6 本地接手
 
 本地 Codex 按用户直接指令接续 task_revision 1，固定契约提交为 `4ece8b6068bd1d6127cfbae1edca2c8b34f8fba4`，基准规则为 `c88f7bf306ea63ae93adf4cf850f369a8cf957d9`。首次读取时 Issue 为 open、评论数为 0，PR #7 为 Draft。接手回执已在 Issue 读回（评论 6973540069）。新 worktree 为 `cirm-issue-6`。两折源资产和本地 encoder、旧 D 初始化和最佳权重的实测记录见 `reports/issue-6/offline_assets.json`。Explorer 独立窗口的无训练试验见同目录 `console_independence_probe.json`。正式训练状态以当轮回执为准。
+
+## 2026-11-18　Issue #6 中文 R1 状态文件中断与恢复核验
+
+17:49:31 的本机日志记录 Windows 拒绝将 live.json.tmp 原子替换成 live.json。R0 已完成，R1 的首次尝试完成了 74 个有限优化步；第 50 步的 last/best 和 AdamW、采样、早停、RNG 身份已在 CPU 核验。原失败和账本保存在 reports/issue-6/recovery_r1/before。用户在终端结束后再次唤起，本轮按原契约 9.3 使用 R1 的一次同配置恢复。运行层提交 cc5141680f050e0958589099e584fc839a23a1fd 处理 Windows 状态发布冲突；训练数学、配方、原执行与计划身份固定。实际重启状态以本轮独立回执为准。
