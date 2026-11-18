@@ -106,8 +106,18 @@ def verify_console(evidence, queue, worker, launch):
     user.GetWindowThreadProcessId.argtypes = (wintypes.HWND,ctypes.POINTER(wintypes.DWORD))
     window_pid = wintypes.DWORD()
     user.GetWindowThreadProcessId(evidence["hwnd"],ctypes.byref(window_pid))
-    check(user.IsWindowVisible(evidence["hwnd"]) and window_pid.value==host["pid"],
-          "Visible launch HWND and current conhost PID disagree")
+    # A classic console can attribute its HWND to the client cmd.exe launched
+    # directly by conhost. Check both the live chain and the captured incarnation.
+    owner = psutil.Process(window_pid.value)
+    captured = any(a["pid"] == owner.pid and a["created_unix"] == owner.create_time() for a in chain)
+    title = ctypes.create_unicode_buffer(512)
+    user.GetWindowTextW(evidence["hwnd"], title, len(title))
+    client = owner.name().lower()=="cmd.exe" and owner.ppid()==host["pid"] and any(
+        "START_ISSUE6.cmd" in arg for arg in owner.cmdline())
+    check(user.IsWindowVisible(evidence["hwnd"]) and captured and title.value==TITLE
+          and (owner.pid==host["pid"] or client), "Visible console HWND does not belong to its verified host/client")
+    evidence = dict(evidence, hwnd_owner={"pid":owner.pid,"created_unix":owner.create_time(),
+                                        "command":owner.cmdline(),"title":title.value})
     kernel.OpenProcess.argtypes=(wintypes.DWORD,wintypes.BOOL,wintypes.DWORD)
     kernel.OpenProcess.restype=wintypes.HANDLE
     kernel.IsProcessInJob.argtypes=(wintypes.HANDLE,wintypes.HANDLE,ctypes.POINTER(wintypes.BOOL))
