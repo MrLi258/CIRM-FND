@@ -1,5 +1,9 @@
 # CIRM-FND 研究档案与 GitHub 协作
 
+## 最新接续：Issue #3 收尾与 MMD 下一会话（2026-11-18）
+
+旧四格尝试已通过研究归档验收。用户要求先处理旧 Issue/PR，下一会话再处理类别条件 MMD 新 Issue。请先读[收尾与下一会话入口](rounds/20261118_issue-3_closeout/NEXT_SESSION.md)，再读 [Issue #3 最新回执](https://github.com/MrLi258/CIRM-FND/issues/3) 和 [PR #4](https://github.com/MrLi258/CIRM-FND/pull/4) 的实际状态。归档合并不代表默认模型晋升；R1优先复用，MMD的新矩阵和预算尚待新任务定稿。以下旧阶段记录和生成快照保留原证据时间。
+
 Codex 和网页版 ChatGPT 后续通过 [MrLi258/CIRM-FND](https://github.com/MrLi258/CIRM-FND) 交接任务、代码、研究证据和评审。默认分支为 `main`，每轮用**远端已核验的提交 SHA 及该提交内的文件路径**定位资料。
 
 ## 新会话从哪里开始

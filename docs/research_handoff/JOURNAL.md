@@ -1,5 +1,13 @@
 # 研究交接维护日志
 
+## 2026-11-18：研究评审后的归档收尾与新会话交接
+
+- 用户要求先处理旧Issue #3/PR #4，将MMD新Issue留到下一会话。ChatGPT按最新收尾指令准备归档合并、完成关闭与交接导航；最终实际状态和完整SHA在Issue/PR收尾回执远端读回后记录，不预填未来SHA。
+- 已读取PR与Issue当前状态、全部评审及讨论入口；研究评审覆盖70933389，证据173f30d3、实际执行c6a344cc。归档通过、无必须补算项，默认不晋升；不重启已完成计算。
+- 收尾前只读比对显示原champion、CIRM model/loss、finetune_fulltext/common/封存依赖及原启动入口未改；未返回CI/check运行，不称CI通过。当前未见未解决inline review。
+- 新增[下一会话入口](rounds/20261118_issue-3_closeout/NEXT_SESSION.md)，更新README/DECISIONS/OPEN_QUESTIONS人工维护导航。仅补文档，原代码、配置、manifest、预测、归档标签、旧response与生成CURRENT_STATE/HANDOFF_CURRENT/evidence均保留。
+- 新Issue尚未创建。保存类别条件MMD候选公式、R0–R3、R1复用、文献与待定预算；不把方向认可或原预算余量转为新训练许可。本次未访问本地GPU/权重/终端，不宣称新实时状态。
+
 ## 2026 年 11 月 18 日
 
 - **最终证据远端读回**：`173f30d34a2badfb033baf883913fc771f27cd6f` 已推送；6个完整目录树834个blob逐路径匹配，29关键文件全文读取，4个arch标签仍为24a，PR head匹配、draft未合并。准确路径/hash见 `reports/issue-3/remote_readback_final_evidence.json`；后续delivery提交与最终Issue回执见[交付记录](rounds/20261117_issue-3_dual_conditional/delivery.md)，不把报告提交当执行c6。
