@@ -2,6 +2,7 @@
 
 import hashlib
 import itertools
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -11,7 +12,7 @@ from cirm_attempts.adapter import forward_documents
 from cirm_attempts.components import objective as legacy_objective
 from cirm_attempts.issue6_methods import (
     ALPHAS, _conditional_mmd, _kernel, _squared_distances, calibration_indices,
-    group_plan, kernel_scales, load_head, objective, representations,
+    group_plan, kernel_scales, load_head, objective, representations, smoke_equivalence,
 )
 from cirm_attempts.loader import make_initialization
 from finetune_fulltext.encoding import Documents
@@ -177,3 +178,17 @@ def test_microbatch_preserves_full_loss_and_parameter_gradients(init):
             torch.testing.assert_close(a_grad,b_grad,atol=1e-5,rtol=1e-4)
     # Every execution microbatch in this test has one document/zero valid pairs.
     assert align(full.aux["c"], y,d,ids).item() > 1e-5
+
+
+def test_real_smoke_reference_path_on_cpu(init):
+    h,a,y,d,ids = logical_batch()
+    model = SimpleNamespace(head=load_head("R3",3,init,h=8))
+    docs = Documents([row[mask] for row,mask in zip(h,a,strict=True)])
+    out = forward_documents(model.head,docs,token_budget=14)
+    q = dict(c=2.,e_all=50.,z=3.)
+    loss,parts,_ = objective(model.head,out,y,d,ids,1.,q)
+    record = smoke_equivalence(model,docs,out,parts,y,d,ids,q)
+    assert set(record["full_logical_mmd"]) == set(q)
+    assert record["downstream_checkpoint_replay"]["bce"]["max_abs"] == 0.
+    assert all(p.grad is None for p in model.head.parameters())
+    loss.backward()

@@ -250,3 +250,99 @@ def gradient_audit(loss_parts, model):
         name: result["weighted_aux"].get(name, 0.)/base if base > 0 else None
         for name, base in result["cls"].items()}
     return result
+
+
+def _reference_alignment(rep, y, d, sample_ids, n_domains, q):
+    """Independent CPU FP64 scalar and analytic gradient, just for real smoke evidence."""
+    x = rep.detach().cpu().reshape(len(rep), -1).double()
+    squared = x.square().sum(1)
+    distance = (squared[:, None] + squared[None, :] - 2 * (x @ x.T)).clamp_min_(0)
+    distance.fill_diagonal_(0)
+    bands = torch.stack([torch.exp(-distance / (2*a*q)) for a in ALPHAS])
+    kernel = bands.mean(0)
+    # K_ij' = -mean_alpha(K_ij^(alpha)/(2*alpha*q)) w.r.t. squared distance.
+    derivative = -torch.stack([k/(2*a*q) for a,k in zip(ALPHAS,bands,strict=True)]).mean(0)
+    values, matrices = [], []
+    for label in (0,1):
+        idx = [[i for i in range(len(x)) if y[i] == label and d[i] == domain] for domain in range(n_domains)]
+        idx = [ix for ix in idx if len({sample_ids[i] for i in ix}) >= 2]
+        pairs = list(itertools.combinations(idx,2))
+        if not pairs:
+            continue
+        matrix = torch.zeros_like(distance)
+        cls_total = 0.
+        for a,b in pairs:
+            # Biased empirical kernel means evaluated directly by indexing each block.
+            raw = kernel[a][:,a].mean() + kernel[b][:,b].mean() - 2*kernel[a][:,b].mean()
+            if raw.item() < -1e-8:
+                raise FloatingPointError(f"Negative empirical MMD in FP64 reference: {raw.item()}")
+            if raw >= 0:
+                coeff = x.new_zeros(len(x))
+                coeff[a], coeff[b] = 1/len(a), -1/len(b)
+                matrix += torch.outer(coeff,coeff)
+                cls_total += raw.item()
+        values.append(cls_total/len(pairs))
+        matrices.append(matrix/len(pairs))
+    if not values:
+        return 0., torch.zeros_like(x)
+    pair_derivative = torch.stack(matrices).mean(0) * derivative
+    gradient = 4 * (x * pair_derivative.sum(1,keepdim=True) - pair_derivative @ x)
+    return sum(values)/len(values), gradient
+
+
+def _error(observed, expected):
+    expected = expected.detach().double().cpu()
+    observed = observed.detach().double().cpu()
+    difference = observed - expected
+    torch.testing.assert_close(observed, expected, rtol=1e-4, atol=1e-5)
+    return {"max_abs": difference.abs().max().item(), "l2": difference.norm().item(),
+            "reference_l2": expected.norm().item()}
+
+
+def smoke_equivalence(model, docs, output, parts, y, d, sample_ids, q):
+    """One already-counted s=1 batch. No new encoder calls, RNG draws or optimizer steps."""
+    from torch.nn.utils.rnn import pad_sequence
+    from torch.utils.checkpoint import checkpoint
+
+    head = model.head
+    count = len(y)
+    result = {"source_batch_size": count, "backend": str(output.logits.device),
+              "atol": 1e-5, "rtol": 1e-4, "full_logical_mmd": {},
+              "scope": "BF16-encoder-origin activations, FP32 downstream; identical already-encoded hidden states and dropout realization; separate CPU regression checks full-batch assembly. No second encoder pass."}
+    labels, domains = y.tolist(), d.tolist()
+    for name in LOCATIONS[head.cell]:
+        rep = output.aux["e" if name == "e_all" else name]
+        actual = parts["mmd_"+name]
+        grad, = torch.autograd.grad(actual, rep, retain_graph=True)
+        ref, ref_grad = _reference_alignment(rep, labels, domains, sample_ids, head.num_domains, q[name])
+        result["full_logical_mmd"][name] = {
+            "objective": _error(actual, torch.tensor(ref,dtype=torch.float64)),
+            "representation_gradient": _error(grad.reshape(count,-1), ref_grad)}
+    # Direct and checkpointed copies of the same small downstream block share the
+    # very same source activations. Shortest whole documents keep this comparison
+    # bounded even when the real logical batch contains a very long document.
+    rows = sorted(range(count), key=lambda i: (len(docs.tokens[i]),i))[:2]
+    hidden = pad_sequence([docs.tokens[i].detach() for i in rows], batch_first=True).requires_grad_()
+    mask = torch.arange(hidden.shape[1],device=hidden.device)[None] < torch.tensor(
+        [len(docs.tokens[i]) for i in rows], device=hidden.device)[:,None]
+    def logits(x,m):
+        return head.forward_from_hidden(x,m).logits
+    plain = logits(hidden,mask)
+    checked = checkpoint(logits,hidden,mask,use_reentrant=False,preserve_rng_state=True)
+    labels_subset = y[rows].float()
+    inputs = (hidden, *head.parameters())
+    plain_loss = F.binary_cross_entropy_with_logits(plain,labels_subset)
+    recomputed_loss = F.binary_cross_entropy_with_logits(checked,labels_subset)
+    direct_grads = torch.autograd.grad(plain_loss,inputs,allow_unused=True)
+    replay_grads = torch.autograd.grad(recomputed_loss,inputs,allow_unused=True)
+    errors = {}
+    keys = ["encoder_output", *(key for key,_ in head.named_parameters())]
+    for key, a, b in zip(keys,replay_grads,direct_grads,strict=True):
+        if (a is None) != (b is None):
+            raise RuntimeError("Recomputation changed the direct gradient path to " + key)
+        if a is not None:
+            errors[key] = _error(a,b)
+    result["downstream_checkpoint_replay"] = {
+        "whole_document_ids":[sample_ids[i] for i in rows], "lengths":[len(docs.tokens[i]) for i in rows],
+        "logits":_error(checked,plain), "bce":_error(recomputed_loss,plain_loss), "gradient_errors":errors}
+    return result

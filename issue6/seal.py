@@ -2,7 +2,6 @@
 import hashlib
 import subprocess
 
-
 from .intake import CODE, CONTRACT, REPORT, execution_sources, git_bytes
 from cirm_attempts.assets import digest, now, read_json, sha, write_json
 
@@ -27,7 +26,7 @@ def main():
             cfg = job["cfg"]
             expected = digest({"config": cfg, "source": plan["source"], "q": plan["calibration"][cfg["dataset"]]["q"],
                                "init": plan["initialization"][cfg["dataset"]], "fallback": job.get("oom_budgets")})
-            if smoke["identity"] != expected:
+            if smoke["identity"] != expected or smoke.get("verified_oom_budgets") != job.get("oom_budgets"):
                 raise ValueError("Smoke identity differs from the recipe and source lock: " + job["id"])
             if not smoke["passed"] or not 1 <= smoke["optimizer_steps_reserved"] <= 20:
                 raise ValueError("Real-data smoke incomplete: " + job["id"])

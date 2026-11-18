@@ -30,11 +30,12 @@ from cirm_attempts.assets import bind_archive, now, read_json, sha, verify_input
 
 
 def execution_sources():
-    paths = {CODE / "finetune_fulltext/encoding.py", CODE / "requirements-lock.txt",
+    paths = {CODE / "finetune_fulltext/__init__.py", CODE / "finetune_fulltext/encoding.py", CODE / "requirements-lock.txt",
              REPORT / "task_contract.md", CODE / "START_ISSUE6.cmd"}
     for folder, pattern in ((CODE / "issue6", "*.py"), (CODE / "cirm_attempts", "*.py"),
                             (ARCHIVE / "common", "*.py"), (CODE / "scripts", "*issue6*"),
-                            (CODE / "CIRM-FND/variants", "cirm_dual*/*.py")):
+                            (CODE / "CIRM-FND/variants", "cirm_dual*/*.py"),
+                            (CODE / "CIRM-FND/variants", "cirm_dual*/configs/*.json")):
         paths.update(folder.glob(pattern))
     return {path.relative_to(CODE).as_posix(): sha(path) for path in sorted(paths) if path.is_file()}
 
