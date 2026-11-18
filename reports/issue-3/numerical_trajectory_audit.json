@@ -1,0 +1,497 @@
+{
+  "attempt_id": "issue-3",
+  "task_revision": 1,
+  "audit_kind": "bounded_read_only_saved_first_epoch_numerical_trajectory",
+  "observed_at": "2026-11-17T19:49:49.712418+08:00",
+  "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+  "review_worktree": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3",
+  "review_worktree_head": "91ccef5f9c0d8f206a57911023d5eb3ea6908d98",
+  "published_reporting_head_reference": "91ccef5f9c0d8f206a57911023d5eb3ea6908d98",
+  "published_reference_basis": {
+    "saved_receipt_path": "reports/issue-3/remote_readback_six_runs.json",
+    "saved_receipt_sha256": "a1106929dfd15fd5b8d2b7b7e19f251ab7c48ebee2cd07269a56689be1091298",
+    "receipt_recorded_at_utc": "2026-11-17 11:29:38 UTC",
+    "remote_access_repeated_in_this_audit": false,
+    "limitation": "This previously verified six-run reporting commit does not claim to contain this new audit or the later C first-epoch prefix."
+  },
+  "scope": {
+    "dataset": "en3",
+    "target_fold_identifier_only": "covid",
+    "cells": [
+      "A",
+      "C"
+    ],
+    "epoch": 1,
+    "saved_steps": [
+      1,
+      510
+    ],
+    "C_observed_status": "running",
+    "C_final_result": false,
+    "model_or_checkpoint_deserialized": false,
+    "tensor_payload_loaded": false,
+    "torch_imported": false,
+    "new_forward_backward_or_training": false,
+    "new_tests_run": false,
+    "gpu_access": false,
+    "target_records_or_results_read": false,
+    "only_file_written": "reports/issue-3/numerical_trajectory_audit.json"
+  },
+  "evidence": {
+    "A": {
+      "train_log_prefix": {
+        "path": "reports/issue-3/issue-3_en3_covid_A_s2021_r01/train_log.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 654338,
+        "byte_count": 654338,
+        "record_range_1_based_inclusive": [
+          1,
+          510
+        ],
+        "complete_newline_terminated_records": 510,
+        "sha256": "cadfd8d43a6f931368b2cbe07b35c4531c782708a9cedce37dd2f4fc9fd18ca9",
+        "whole_growing_file_hashed": false
+      },
+      "learning_curve_prefix": {
+        "path": "reports/issue-3/issue-3_en3_covid_A_s2021_r01/learning_curve.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 762,
+        "byte_count": 762,
+        "record_range_1_based_inclusive": [
+          1,
+          1
+        ],
+        "complete_newline_terminated_records": 1,
+        "sha256": "fca145f86f776b55cab383c258b35df33808cae445008703d8c09fee0c6ac470",
+        "whole_growing_file_hashed": false
+      },
+      "manifest_stable_fields": {
+        "path": "reports/issue-3/issue-3_en3_covid_A_s2021_r01/run_manifest.json",
+        "whole_mutable_manifest_hashed": false,
+        "stable_field_selection_sha256": "5148284a77c666a6549e595d378a1e372850bf0106c395aa320ed017bc5f069b",
+        "selected_json_fields": [
+          "identity",
+          "cfg",
+          "initial_rng_summary",
+          "execution_budgets",
+          "runtime"
+        ],
+        "per_field_canonical_sha256": {
+          "identity": "c8ead026e910e43db0cc1e837d1578fda7f852201b60910684858ccb330549bb",
+          "cfg": "4c7198095d58802d56e367af52731f974e6cb2892dc3f13da7b8838d9d0f2b7d",
+          "initial_rng_summary": "b7411b82ff59d78a8c4e89ad3ee053f1f003164008cced5c8afcae69d2a30add",
+          "execution_budgets": "92d0dacdf0c85e209a2a7466b6a07a917e65e3df609cfd0886c9bbb853693ac1",
+          "runtime": "16bbc78197ad6afcda19d62b723ce190e94c5788ec246be73673b5c8a1466883"
+        },
+        "canonicalization": "UTF-8 JSON, ensure_ascii=false, sort_keys=true, separators=(comma,colon), allow_nan=false; no trailing newline",
+        "observed_status": "completed",
+        "observed_retry_count": 0
+      }
+    },
+    "C": {
+      "train_log_prefix": {
+        "path": "reports/issue-3/issue-3_en3_covid_C_s2021_r01/train_log.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 654371,
+        "byte_count": 654371,
+        "record_range_1_based_inclusive": [
+          1,
+          510
+        ],
+        "complete_newline_terminated_records": 510,
+        "sha256": "8bfdc93ce8621e11890dd1d4c5f20b58b7d007f958046780222345021364f8a3",
+        "whole_growing_file_hashed": false
+      },
+      "learning_curve_prefix": {
+        "path": "reports/issue-3/issue-3_en3_covid_C_s2021_r01/learning_curve.jsonl",
+        "algorithm": "SHA-256",
+        "scope": "raw byte prefix only; original line endings retained",
+        "byte_range_start_inclusive": 0,
+        "byte_range_end_exclusive": 766,
+        "byte_count": 766,
+        "record_range_1_based_inclusive": [
+          1,
+          1
+        ],
+        "complete_newline_terminated_records": 1,
+        "sha256": "440209256a058a4cb97b5efcd0d1558511e7e5961b9585110d647c08e1439b90",
+        "whole_growing_file_hashed": false
+      },
+      "manifest_stable_fields": {
+        "path": "reports/issue-3/issue-3_en3_covid_C_s2021_r01/run_manifest.json",
+        "whole_mutable_manifest_hashed": false,
+        "stable_field_selection_sha256": "204e7f8369b82340a84f9a95c92fb25efca17502a9f6d81fba6c946b5be924aa",
+        "selected_json_fields": [
+          "identity",
+          "cfg",
+          "initial_rng_summary",
+          "execution_budgets",
+          "runtime"
+        ],
+        "per_field_canonical_sha256": {
+          "identity": "f4e3ca8b78cc6563a2212fd6e2ed688f0967f02e0cb4d7ebd06a554c5a8bfe2b",
+          "cfg": "ee40a51e0770c8b55b0b7ce91fff476126a977768b2d1841f69b129ee28c33fc",
+          "initial_rng_summary": "b7411b82ff59d78a8c4e89ad3ee053f1f003164008cced5c8afcae69d2a30add",
+          "execution_budgets": "92d0dacdf0c85e209a2a7466b6a07a917e65e3df609cfd0886c9bbb853693ac1",
+          "runtime": "16bbc78197ad6afcda19d62b723ce190e94c5788ec246be73673b5c8a1466883"
+        },
+        "canonicalization": "UTF-8 JSON, ensure_ascii=false, sort_keys=true, separators=(comma,colon), allow_nan=false; no trailing newline",
+        "observed_status": "running",
+        "observed_retry_count": 0
+      }
+    }
+  },
+  "paired_setup": {
+    "identity_fields_equal": {
+      "source": true,
+      "input_identity": true,
+      "initialization": true,
+      "sampling": true
+    },
+    "scientific_configuration_differences": {
+      "cell": [
+        "A",
+        "C"
+      ],
+      "run_id": [
+        "issue-3_en3_covid_A_s2021_r01",
+        "issue-3_en3_covid_C_s2021_r01"
+      ],
+      "variant_id": [
+        "cirm_mask_uncond_v1",
+        "cirm_mask_cond_v1"
+      ]
+    },
+    "initial_rng_summaries_equal": true,
+    "initial_rng_summaries": {
+      "A": {
+        "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+        "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+        "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+        "cuda": [
+          "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+        ]
+      },
+      "C": {
+        "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+        "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+        "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+        "cuda": [
+          "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+        ]
+      }
+    },
+    "initialization": {
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\en3_head.pt",
+      "recorded_file_sha256": "71a794d1067478981a7364ff8e3aa3421e571c63001b45ee750f87fbdababc77",
+      "recorded_tensor_group_sha256": {
+        "common": "dd0a4d06b64c6a2ed194c6d6e55724a9d08899437f5bf791b7033fb2dfdb6d57",
+        "mask": "80522e3f6e744e43d726ae8b6dd1a4da31a88c7c0c40bf1667b5cb0815c0e90f",
+        "dual": "7938c2b7892828a448ee19202dba3a60399a2d0e10b964c4de6402282605258b"
+      },
+      "trained": false,
+      "shared_domain_input_affines": true,
+      "encoder_source_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "identity_canonical_sha256": "c7ddb8096652bbd22b3a86e55852bfd9cf24ca4b50967f94ccd0fa86a6ff4451",
+      "tensor_or_checkpoint_payload_opened_in_this_audit": false
+    },
+    "sampling": {
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\en3_sample_order.npy",
+      "sha256": "7f21c756d64cb1b8d4e493a57549fb17a8aff76105362af4495c751fdcafedab",
+      "steps_per_epoch": 510,
+      "max_steps": 10200,
+      "logical_batch": 32,
+      "source_train_order_sha256": "efbb89a95746e29ef3789de5a7bd7729ea4f7bd7321d35c6a7977c58c4620bd8",
+      "sampler": "archived common.data.BalancedSampler",
+      "sampler_seed": 2021,
+      "full_sample_id_order_sha256": "7f969437a4b4d5bb1e78aef49c864fe8610eca993aad444885b168d175631ad9"
+    },
+    "saved_first_epoch_sample_ids_per_step_equal": true,
+    "first_epoch_sample_ids_nested_list_canonical_sha256": {
+      "A": "24dc506fdff05df098347238abdc810e6007de33269c7fe7163c67d65b819538",
+      "C": "24dc506fdff05df098347238abdc810e6007de33269c7fe7163c67d65b819538"
+    },
+    "saved_first_epoch_tokens_and_longest_equal": true,
+    "recorded_runtime_equal": true,
+    "recorded_runtime": {
+      "encoder_precision": "CUDA_BF16_autocast",
+      "head_precision": "FP32",
+      "encoder_dropout": "train_on_eval_off",
+      "optimizer": "AdamW",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "fused": true,
+      "scheduler": null,
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096
+    },
+    "execution_budgets": {
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096
+    },
+    "recovery_sources": {
+      "A": "paired_untrained_initialization",
+      "C": "paired_untrained_initialization"
+    }
+  },
+  "observed_first_epoch": {
+    "learning_curve_records": {
+      "A": {
+        "step": 510,
+        "epoch": 1,
+        "retry_id": 0,
+        "improved": true,
+        "stale_epochs": 0,
+        "n": 4075,
+        "accuracy": 0.8630674846625767,
+        "macro_f1": 0.793163465128007,
+        "domain_macro_f1": 0.7803403369414605,
+        "per_domain_macro_f1": {
+          "gossipcop": 0.7925182807205279,
+          "politifact": 0.7681623931623931
+        },
+        "precision": [
+          0.888050694025347,
+          0.7542706964520368
+        ],
+        "recall": [
+          0.9402555910543131,
+          0.6074074074074074
+        ],
+        "f1": [
+          0.9134078212290503,
+          0.6729191090269636
+        ],
+        "bce": 0.3487167044546825,
+        "auroc": 0.8946092601044677,
+        "true_news_false_positive_rate": 0.0597444089456869,
+        "fake_news_recall": 0.6074074074074074,
+        "predicted_fake_fraction": 0.18674846625766872,
+        "real_false_positive_rate": 0.0597444089456869,
+        "fake_recall": 0.6074074074074074,
+        "predicted_fake_ratio": 0.18674846625766872
+      },
+      "C": {
+        "step": 510,
+        "epoch": 1,
+        "retry_id": 0,
+        "improved": true,
+        "stale_epochs": 0,
+        "n": 4075,
+        "accuracy": 0.8674846625766871,
+        "macro_f1": 0.8046587880376077,
+        "domain_macro_f1": 0.790152181291151,
+        "per_domain_macro_f1": {
+          "gossipcop": 0.8044757720232125,
+          "politifact": 0.7758285905590894
+        },
+        "precision": [
+          0.8977272727272727,
+          0.7472527472527473
+        ],
+        "recall": [
+          0.9338658146964857,
+          0.6476190476190476
+        ],
+        "f1": [
+          0.9154400250548074,
+          0.6938775510204082
+        ],
+        "bce": 0.32519593013975756,
+        "auroc": 0.9041242794597427,
+        "true_news_false_positive_rate": 0.06613418530351438,
+        "fake_news_recall": 0.6476190476190476,
+        "predicted_fake_fraction": 0.20098159509202454,
+        "real_false_positive_rate": 0.06613418530351438,
+        "fake_recall": 0.6476190476190476,
+        "predicted_fake_ratio": 0.20098159509202454
+      }
+    },
+    "domain_macro_f1_C_minus_A_pp": 0.9811844349690402,
+    "all_1020_auxiliary_scales_zero": true,
+    "all_2040_weighted_auxiliary_loss_values_zero": true,
+    "all_1020_total_values_equal_cls": true,
+    "first_step_saved_scalars": {
+      "A": {
+        "step": 1,
+        "retry_id": 0,
+        "auxiliary_scale": 0.0,
+        "cls": 0.682334303855896,
+        "domain_specific": 0.6948469877243042,
+        "domain_adv": 0.6886060833930969,
+        "weighted_domain_specific": 0.0,
+        "weighted_domain_adv": 0.0,
+        "total": 0.682334303855896,
+        "gradient_norm": 1.3761467933654785,
+        "tokens": 60983,
+        "longest": 23072
+      },
+      "C": {
+        "step": 1,
+        "retry_id": 0,
+        "auxiliary_scale": 0.0,
+        "cls": 0.682334303855896,
+        "domain_specific": 0.6948469877243042,
+        "domain_adv": 0.6886060833930969,
+        "weighted_domain_specific": 0.0,
+        "weighted_domain_adv": 0.0,
+        "total": 0.682334303855896,
+        "gradient_norm": 1.3761506080627441,
+        "tokens": 60983,
+        "longest": 23072
+      }
+    },
+    "first_step_gradient_norm_delta_C_minus_A": 3.814697265625e-06,
+    "saved_field_differences": {
+      "cls": {
+        "differing_saved_steps": 509,
+        "first_differing_step": 2,
+        "first_A_value": 0.6572946906089783,
+        "first_C_value": 0.6572507619857788
+      },
+      "domain_specific": {
+        "differing_saved_steps": 509,
+        "first_differing_step": 2,
+        "first_A_value": 0.6945308446884155,
+        "first_C_value": 0.6945262551307678
+      },
+      "domain_adv": {
+        "differing_saved_steps": 509,
+        "first_differing_step": 2,
+        "first_A_value": 0.6913232803344727,
+        "first_C_value": 0.6913087964057922
+      },
+      "total": {
+        "differing_saved_steps": 509,
+        "first_differing_step": 2,
+        "first_A_value": 0.6572946906089783,
+        "first_C_value": 0.6572507619857788
+      },
+      "gradient_norm": {
+        "differing_saved_steps": 510,
+        "first_differing_step": 1,
+        "first_A_value": 1.3761467933654785,
+        "first_C_value": 1.3761506080627441
+      }
+    },
+    "scalar_equality_limit": "Equal aggregate forward losses do not establish bitwise equality of every logit, hidden tensor or gradient."
+  },
+  "frozen_source_byte_checks": [
+    {
+      "path": "cirm_attempts/components.py",
+      "observed_sha256": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+      "A_recorded_sha256": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+      "C_recorded_sha256": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+      "matches_both_recorded_sources": true
+    },
+    {
+      "path": "cirm_attempts/loader.py",
+      "observed_sha256": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+      "A_recorded_sha256": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+      "C_recorded_sha256": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+      "matches_both_recorded_sources": true
+    },
+    {
+      "path": "cirm_attempts/runner.py",
+      "observed_sha256": "8e2c734ced8c936c13b1b59833a8e06d609d6988181de1d6979b4ff5676bd4f9",
+      "A_recorded_sha256": "8e2c734ced8c936c13b1b59833a8e06d609d6988181de1d6979b4ff5676bd4f9",
+      "C_recorded_sha256": "8e2c734ced8c936c13b1b59833a8e06d609d6988181de1d6979b4ff5676bd4f9",
+      "matches_both_recorded_sources": true
+    },
+    {
+      "path": "cirm_attempts/adapter.py",
+      "observed_sha256": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+      "A_recorded_sha256": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+      "C_recorded_sha256": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+      "matches_both_recorded_sources": true
+    },
+    {
+      "path": "finetune_fulltext/encoding.py",
+      "observed_sha256": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351",
+      "A_recorded_sha256": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351",
+      "C_recorded_sha256": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351",
+      "matches_both_recorded_sources": true
+    },
+    {
+      "path": "CIRM-FND/variants/cirm_mask_uncond_v1/model.py",
+      "observed_sha256": "f60eb441614aef13ddf8ebc3696a0e34e8bd422cef595f3d5c92ddfe1a520910",
+      "A_recorded_sha256": "f60eb441614aef13ddf8ebc3696a0e34e8bd422cef595f3d5c92ddfe1a520910",
+      "C_recorded_sha256": "f60eb441614aef13ddf8ebc3696a0e34e8bd422cef595f3d5c92ddfe1a520910",
+      "matches_both_recorded_sources": true
+    },
+    {
+      "path": "CIRM-FND/variants/cirm_mask_cond_v1/model.py",
+      "observed_sha256": "f2819c3daa70f78d1001b959a0245a56a711ffa07e038e744850f67b141f04e0",
+      "A_recorded_sha256": "f2819c3daa70f78d1001b959a0245a56a711ffa07e038e744850f67b141f04e0",
+      "C_recorded_sha256": "f2819c3daa70f78d1001b959a0245a56a711ffa07e038e744850f67b141f04e0",
+      "matches_both_recorded_sources": true
+    }
+  ],
+  "static_execution_findings": [
+    {
+      "claim": "The truth-classification forward chain consumes hidden states and padding mask only; y/d enter the separate training objective.",
+      "evidence": "cirm_attempts/components.py:104-117; runner.py:201-206",
+      "kind": "static_code_fact"
+    },
+    {
+      "claim": "A and C register the same modules and parameter shapes in the same order. The conditional flag is a Python boolean, not a parameter. Both input affines execute in both variants.",
+      "evidence": "cirm_attempts/components.py:36-77",
+      "kind": "static_code_fact",
+      "runtime_gradient_list_equality_measured": false
+    },
+    {
+      "claim": "The difference is constant (1,0) selection versus true-y one-hot selection in the content-domain adversary. Zero scale retains both auxiliary computation graphs; it does not skip their forward/backward paths.",
+      "evidence": "cirm_attempts/components.py:45-55,120-135",
+      "kind": "static_code_fact"
+    },
+    {
+      "claim": "Finite auxiliary losses multiplied by zero contribute zero analytical loss gradients. A zero gradient tensor is different from grad=None: optimizer/clip membership and AdamW decay must not be inferred from a zero coefficient alone. No A/C gradient-list difference is established by the available evidence.",
+      "evidence": "cirm_attempts/components.py:132-133; runner.py:42-55,201-212",
+      "kind": "static_derivation_with_unmeasured_runtime_detail"
+    },
+    {
+      "claim": "The head loads the same common+mask initialization with strict=True. Training resets Python/NumPy/torch/CUDA RNG after model and optimizer construction and uses the saved sample-order array.",
+      "evidence": "cirm_attempts/loader.py:28-65; runner.py:393-403",
+      "kind": "static_code_fact_supported_by_saved_identity_and_RNG_hashes"
+    },
+    {
+      "claim": "gradient_norm is computed by clip_grad_norm_ after backward and before opt.step. Its first-step difference therefore predates the first fused AdamW update. Fused AdamW cannot be identified as the cause of that first saved difference; later clipping and optimization can propagate numerical differences.",
+      "evidence": "cirm_attempts/runner.py:201-212; train_log first-record prefixes",
+      "kind": "execution_order_fact_and_limited_inference"
+    },
+    {
+      "claim": "The plan already disclaims bitwise determinism. The runner sets cuDNN deterministic=True and benchmark=False, but does not enable torch.use_deterministic_algorithms(True) in seed_all. The encoder requests SDPA and CUDA BF16; global clipping and fused AdamW remain in the frozen protocol.",
+      "evidence": "reports/issue-3/run_plan.json:813; cirm_attempts/runner.py:30-55; finetune_fulltext/encoding.py:36-40,72-75",
+      "kind": "static_code_fact"
+    }
+  ],
+  "interpretation": {
+    "assessment": "No initialization, sample-order, scientific-configuration or label-leakage protocol discrepancy was identified within this bounded read-only review.",
+    "first_located_saved_divergence": "Step 1 pre-update global gradient norm; classification loss differs from step 2 onward.",
+    "source_of_divergence": "unresolved",
+    "unknowns": [
+      "No per-parameter gradient/grad-None snapshots, intermediate activations, full per-step RNG traces or kernel traces are saved in the inspected evidence.",
+      "The exact contributing gradient operator, numerical reduction or execution-layout effect cannot be determined from these scalar logs.",
+      "Saved initial RNG equality does not itself certify every later CUDA operation as bitwise deterministic.",
+      "The observed epoch-one gap is not a measured variance distribution or proof that a particular CUDA operator caused it."
+    ],
+    "not_supported_conclusions": [
+      "The zero-scale first-epoch gap demonstrates an effect of the class-conditional adversarial objective.",
+      "The gap alone proves an implementation bug or a changed seed.",
+      "Fused AdamW caused the first recorded gradient-norm divergence.",
+      "A and C had different runtime gradient-list membership; this was not measured.",
+      "C is a final winner or its final checkpoint/results are known."
+    ],
+    "reporting_recommendation": "Retain the predeclared CUDA non-bitwise-determinism limitation plus this concrete bounded observation and unresolved origin. Do not label the gap seed variance or attribute it to conditional adversarial training.",
+    "execution_recommendation": "Continue the already locked matrix; this audit does not authorize interruption, runtime modification, extra seeds, new forward passes, tests or reruns."
+  }
+}

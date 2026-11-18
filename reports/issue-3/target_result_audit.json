@@ -1,0 +1,944 @@
+{
+  "audit_status": "passed",
+  "observed_at": "2026-11-18T08:48:03.095314+08:00",
+  "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+  "threshold": 0.5,
+  "fixed_formal_runs": 8,
+  "locked_target_runs": 8,
+  "passed_target_runs": 8,
+  "partial_reason": null,
+  "runs": [
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "variant_id": "cirm_mask_uncond_v1",
+      "formal_status": "completed",
+      "target_lock_member": true,
+      "status": "passed",
+      "recomputed_target_metrics": {
+        "n": 749,
+        "accuracy": 0.8277703604806409,
+        "macro_f1": 0.7898981684232957,
+        "domain_macro_f1": 0.7898981684232957,
+        "per_domain_macro_f1": {
+          "disasters": 0.7898981684232957
+        },
+        "precision": [
+          0.601593625498008,
+          0.9417670682730924
+        ],
+        "recall": [
+          0.8388888888888889,
+          0.8242530755711776
+        ],
+        "f1": [
+          0.7006960556844548,
+          0.8791002811621368
+        ],
+        "bce": 0.9006760251829851,
+        "auroc": 0.9214508884983402,
+        "true_news_false_positive_rate": 0.16111111111111112,
+        "fake_news_recall": 0.8242530755711776,
+        "predicted_fake_fraction": 0.664886515353805,
+        "real_false_positive_rate": 0.16111111111111112,
+        "fake_recall": 0.8242530755711776,
+        "predicted_fake_ratio": 0.664886515353805
+      },
+      "target_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+      "prediction_count": 749,
+      "target_jsonl_count": 749,
+      "target_ids_count": 749,
+      "unique_prediction_ids": 749,
+      "metadata_fields_retained": [
+        "sample_id",
+        "class_id",
+        "domain"
+      ],
+      "checkpoint_sha256": "c7b4ff9cab2e1212910fca42c00f6a642fa22973486fe0df964282dbdd150cab",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "maximum_probability_absolute_difference": 8.036998588867306e-08,
+      "optional_metrics_file_present": false,
+      "metric_authority": "target_result.json:target_metrics",
+      "threshold": 0.5
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_B_s2021_r01",
+      "variant_id": "cirm_dual_uncond_v1",
+      "formal_status": "completed",
+      "target_lock_member": true,
+      "status": "passed",
+      "recomputed_target_metrics": {
+        "n": 749,
+        "accuracy": 0.8758344459279038,
+        "macro_f1": 0.8315612569369718,
+        "domain_macro_f1": 0.8315612569369718,
+        "per_domain_macro_f1": {
+          "disasters": 0.8315612569369718
+        },
+        "precision": [
+          0.7351351351351352,
+          0.9219858156028369
+        ],
+        "recall": [
+          0.7555555555555555,
+          0.9138840070298769
+        ],
+        "f1": [
+          0.7452054794520548,
+          0.9179170344218888
+        ],
+        "bce": 1.6610791003829457,
+        "auroc": 0.885295840656122,
+        "true_news_false_positive_rate": 0.24444444444444444,
+        "fake_news_recall": 0.9138840070298769,
+        "predicted_fake_fraction": 0.753004005340454,
+        "real_false_positive_rate": 0.24444444444444444,
+        "fake_recall": 0.9138840070298769,
+        "predicted_fake_ratio": 0.753004005340454
+      },
+      "target_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+      "prediction_count": 749,
+      "target_jsonl_count": 749,
+      "target_ids_count": 749,
+      "unique_prediction_ids": 749,
+      "metadata_fields_retained": [
+        "sample_id",
+        "class_id",
+        "domain"
+      ],
+      "checkpoint_sha256": "d213b7ea4f3ec2da8cd52b40c2f88f75d1fdfa1a4bfdf7fb52e66f145ac58c7e",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "maximum_probability_absolute_difference": 8.33601186966959e-08,
+      "optional_metrics_file_present": false,
+      "metric_authority": "target_result.json:target_metrics",
+      "threshold": 0.5
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "formal_status": "completed",
+      "target_lock_member": true,
+      "status": "passed",
+      "recomputed_target_metrics": {
+        "n": 749,
+        "accuracy": 0.8451268357810414,
+        "macro_f1": 0.8058163028124945,
+        "domain_macro_f1": 0.8058163028124945,
+        "per_domain_macro_f1": {
+          "disasters": 0.8058163028124945
+        },
+        "precision": [
+          0.6379310344827587,
+          0.9381044487427466
+        ],
+        "recall": [
+          0.8222222222222222,
+          0.8523725834797891
+        ],
+        "f1": [
+          0.7184466019417476,
+          0.8931860036832413
+        ],
+        "bce": 0.9823758703899185,
+        "auroc": 0.9059558679945323,
+        "true_news_false_positive_rate": 0.17777777777777778,
+        "fake_news_recall": 0.8523725834797891,
+        "predicted_fake_fraction": 0.6902536715620827,
+        "real_false_positive_rate": 0.17777777777777778,
+        "fake_recall": 0.8523725834797891,
+        "predicted_fake_ratio": 0.6902536715620827
+      },
+      "target_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+      "prediction_count": 749,
+      "target_jsonl_count": 749,
+      "target_ids_count": 749,
+      "unique_prediction_ids": 749,
+      "metadata_fields_retained": [
+        "sample_id",
+        "class_id",
+        "domain"
+      ],
+      "checkpoint_sha256": "56de6aa0aede18a4940ff5a66cc4b0b393e7930d19fad5787b2c5691db9514d4",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "maximum_probability_absolute_difference": 8.433949982844524e-08,
+      "optional_metrics_file_present": false,
+      "metric_authority": "target_result.json:target_metrics",
+      "threshold": 0.5
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "variant_id": "cirm_dual_cond_v1",
+      "formal_status": "completed",
+      "target_lock_member": true,
+      "status": "passed",
+      "recomputed_target_metrics": {
+        "n": 749,
+        "accuracy": 0.8638184245660881,
+        "macro_f1": 0.8254956601187757,
+        "domain_macro_f1": 0.8254956601187757,
+        "per_domain_macro_f1": {
+          "disasters": 0.8254956601187757
+        },
+        "precision": [
+          0.6788990825688074,
+          0.9397363465160076
+        ],
+        "recall": [
+          0.8222222222222222,
+          0.8769771528998243
+        ],
+        "f1": [
+          0.7437185929648241,
+          0.9072727272727272
+        ],
+        "bce": 1.3918544165359958,
+        "auroc": 0.9269576254637765,
+        "true_news_false_positive_rate": 0.17777777777777778,
+        "fake_news_recall": 0.8769771528998243,
+        "predicted_fake_fraction": 0.7089452603471295,
+        "real_false_positive_rate": 0.17777777777777778,
+        "fake_recall": 0.8769771528998243,
+        "predicted_fake_ratio": 0.7089452603471295
+      },
+      "target_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+      "prediction_count": 749,
+      "target_jsonl_count": 749,
+      "target_ids_count": 749,
+      "unique_prediction_ids": 749,
+      "metadata_fields_retained": [
+        "sample_id",
+        "class_id",
+        "domain"
+      ],
+      "checkpoint_sha256": "6728a3570b61b6f064f780f93d95bf99ed4270c33571087dc59fef2698a2fab3",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "maximum_probability_absolute_difference": 8.246855687232824e-08,
+      "optional_metrics_file_present": false,
+      "metric_authority": "target_result.json:target_metrics",
+      "threshold": 0.5
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "variant_id": "cirm_mask_uncond_v1",
+      "formal_status": "completed",
+      "target_lock_member": true,
+      "status": "passed",
+      "recomputed_target_metrics": {
+        "n": 5968,
+        "accuracy": 0.7298927613941019,
+        "macro_f1": 0.6743889336556541,
+        "domain_macro_f1": 0.6743889336556541,
+        "per_domain_macro_f1": {
+          "covid": 0.6743889336556541
+        },
+        "precision": [
+          0.9193852790509571,
+          0.41876936697653827
+        ],
+        "recall": [
+          0.7219987296210036,
+          0.7598393574297189
+        ],
+        "f1": [
+          0.8088235294117647,
+          0.5399543378995434
+        ],
+        "bce": 0.8112865750661106,
+        "auroc": 0.8096045413923318,
+        "true_news_false_positive_rate": 0.2780012703789964,
+        "fake_news_recall": 0.7598393574297189,
+        "predicted_fake_fraction": 0.3785187667560322,
+        "real_false_positive_rate": 0.2780012703789964,
+        "fake_recall": 0.7598393574297189,
+        "predicted_fake_ratio": 0.3785187667560322
+      },
+      "target_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid",
+      "prediction_count": 5968,
+      "target_jsonl_count": 5968,
+      "target_ids_count": 5968,
+      "unique_prediction_ids": 5968,
+      "metadata_fields_retained": [
+        "sample_id",
+        "class_id",
+        "domain"
+      ],
+      "checkpoint_sha256": "6663d0d55aebc2c50ef0e5a71406ea9de3beedc486610167c9135f39baedbfe2",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "maximum_probability_absolute_difference": 8.618883318156634e-08,
+      "optional_metrics_file_present": false,
+      "metric_authority": "target_result.json:target_metrics",
+      "threshold": 0.5
+    },
+    {
+      "run_id": "issue-3_en3_covid_B_s2021_r01",
+      "variant_id": "cirm_dual_uncond_v1",
+      "formal_status": "completed",
+      "target_lock_member": true,
+      "status": "passed",
+      "recomputed_target_metrics": {
+        "n": 5968,
+        "accuracy": 0.8108243967828418,
+        "macro_f1": 0.676576953706953,
+        "domain_macro_f1": 0.676576953706953,
+        "per_domain_macro_f1": {
+          "covid": 0.676576953706953
+        },
+        "precision": [
+          0.8530451866404715,
+          0.5660592255125285
+        ],
+        "recall": [
+          0.9193309337285623,
+          0.39919678714859436
+        ],
+        "f1": [
+          0.8849485376541323,
+          0.4682053697597739
+        ],
+        "bce": 0.6597004603765592,
+        "auroc": 0.8139240000442166,
+        "true_news_false_positive_rate": 0.08066906627143765,
+        "fake_news_recall": 0.39919678714859436,
+        "predicted_fake_fraction": 0.14711796246648792,
+        "real_false_positive_rate": 0.08066906627143765,
+        "fake_recall": 0.39919678714859436,
+        "predicted_fake_ratio": 0.14711796246648792
+      },
+      "target_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid",
+      "prediction_count": 5968,
+      "target_jsonl_count": 5968,
+      "target_ids_count": 5968,
+      "unique_prediction_ids": 5968,
+      "metadata_fields_retained": [
+        "sample_id",
+        "class_id",
+        "domain"
+      ],
+      "checkpoint_sha256": "65c96ed9a934234d7d4f3379a620f16885a4eef11110b590232f6c84b575673b",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "maximum_probability_absolute_difference": 8.681672736265966e-08,
+      "optional_metrics_file_present": false,
+      "metric_authority": "target_result.json:target_metrics",
+      "threshold": 0.5
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "formal_status": "completed",
+      "target_lock_member": true,
+      "status": "passed",
+      "recomputed_target_metrics": {
+        "n": 5968,
+        "accuracy": 0.7045911528150134,
+        "macro_f1": 0.6545722901065323,
+        "domain_macro_f1": 0.6545722901065323,
+        "per_domain_macro_f1": {
+          "covid": 0.6545722901065323
+        },
+        "precision": [
+          0.9209328782707622,
+          0.3943719412724307
+        ],
+        "recall": [
+          0.6855811983908533,
+          0.7767068273092369
+        ],
+        "f1": [
+          0.7860177205971598,
+          0.5231268596159048
+        ],
+        "bce": 1.589521225157343,
+        "auroc": 0.7693082726842156,
+        "true_news_false_positive_rate": 0.3144188016091467,
+        "fake_news_recall": 0.7767068273092369,
+        "predicted_fake_fraction": 0.410857908847185,
+        "real_false_positive_rate": 0.3144188016091467,
+        "fake_recall": 0.7767068273092369,
+        "predicted_fake_ratio": 0.410857908847185
+      },
+      "target_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid",
+      "prediction_count": 5968,
+      "target_jsonl_count": 5968,
+      "target_ids_count": 5968,
+      "unique_prediction_ids": 5968,
+      "metadata_fields_retained": [
+        "sample_id",
+        "class_id",
+        "domain"
+      ],
+      "checkpoint_sha256": "f8d515e277f94e48cf7f5b351c3f7739d14b16effac6270db60dbd5a23248847",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "maximum_probability_absolute_difference": 8.765050718562151e-08,
+      "optional_metrics_file_present": false,
+      "metric_authority": "target_result.json:target_metrics",
+      "threshold": 0.5
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "variant_id": "cirm_dual_cond_v1",
+      "formal_status": "completed",
+      "target_lock_member": true,
+      "status": "passed",
+      "recomputed_target_metrics": {
+        "n": 5968,
+        "accuracy": 0.7742962466487936,
+        "macro_f1": 0.6884310056049425,
+        "domain_macro_f1": 0.6884310056049425,
+        "per_domain_macro_f1": {
+          "covid": 0.6884310056049425
+        },
+        "precision": [
+          0.8855641845591594,
+          0.4679245283018868
+        ],
+        "recall": [
+          0.8208765615075164,
+          0.5975903614457831
+        ],
+        "f1": [
+          0.8519942863421602,
+          0.5248677248677248
+        ],
+        "bce": 0.7408904944204486,
+        "auroc": 0.7850280648318448,
+        "true_news_false_positive_rate": 0.17912343849248358,
+        "fake_news_recall": 0.5975903614457831,
+        "predicted_fake_fraction": 0.2664209115281501,
+        "real_false_positive_rate": 0.17912343849248358,
+        "fake_recall": 0.5975903614457831,
+        "predicted_fake_ratio": 0.2664209115281501
+      },
+      "target_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid",
+      "prediction_count": 5968,
+      "target_jsonl_count": 5968,
+      "target_ids_count": 5968,
+      "unique_prediction_ids": 5968,
+      "metadata_fields_retained": [
+        "sample_id",
+        "class_id",
+        "domain"
+      ],
+      "checkpoint_sha256": "2867171d71111bd1d4db47630132baa2de1d5a1c8b8e267f63cde3c456228ca4",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "maximum_probability_absolute_difference": 8.378856453106209e-08,
+      "optional_metrics_file_present": false,
+      "metric_authority": "target_result.json:target_metrics",
+      "threshold": 0.5
+    }
+  ],
+  "errors": [],
+  "incomplete_or_unverified": [],
+  "source_sha256": {
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\scripts\\audit_issue3_targets.py": "805b6d42c5730ac7934ba03469d9cac583dd1918e268ac0283bcf20241162db2",
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\scripts\\audit_issue3_completed_sources.py": "ed3006ad0fcf64daa40a12424ebd2d9ae660bf1db981a27327f508003aab7e08",
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\scripts\\audit_issue3_diagnostics.py": "e74fccd54ad0b53a5704a2e145cff308041220ba5e1333ddbf1dfe7b07c90873"
+  },
+  "input_files": {
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\run_plan.json": {
+      "sha256": "d3259083b5c74d0a42f826ca8f635c64fe4b86b0bcd0db40e9fe49fa340a1f16",
+      "bytes": 36902,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\resource_ledger.json": {
+      "sha256": "cfd4f2765ec17bbd80fe662caa28c0a9da6349e90e96c239587f0810edce97b7",
+      "bytes": 14071,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\console_status.json": {
+      "sha256": "e408ff9f1c6a7b0af102990bb13cab777451bd3cc9635752c0ef2d79369e9bf1",
+      "bytes": 1151,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\console_workflow_result.json": {
+      "sha256": "476b0f63da294f9435369a0d3eb65777868ee883da01ae09439b2c290c674f7b",
+      "bytes": 9024,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\target_evaluation_lock.json": {
+      "sha256": "a88cec7eea998ac5964bc4bd24082e3e12868b0e18346e30a819365488857497",
+      "bytes": 2520,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\probe_protocol.json": {
+      "sha256": "777c5fa94d71a2c0ac20c41830cf922140c1e95fa1f92206145421319e237b7a",
+      "bytes": 2903,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_A_s2021_r01\\run_manifest.json": {
+      "sha256": "c6af918d0804ffc5278ce369e2f5eb5ffd16e2a55117f318fb77f207909ad395",
+      "bytes": 24431,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_B_s2021_r01\\run_manifest.json": {
+      "sha256": "c11a0c5fc59c650d5499493ec7cf1ab335703b0ab51a2cad32291a2ab805c5f9",
+      "bytes": 24440,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_C_s2021_r01\\run_manifest.json": {
+      "sha256": "22f1b1a9dcd6ce30a0afd94a742c143af2ec7f0016270bf12e69c0b6c52e7bdf",
+      "bytes": 24424,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\run_manifest.json": {
+      "sha256": "c01426b3f4cc50b1406a35b20317ca8c2b9d180b66651e1d548b1f1c50c4e306",
+      "bytes": 24425,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_A_s2021_r01\\run_manifest.json": {
+      "sha256": "09cf7d4285c6576dd218aed7b88bf0950745edb93e481e5c7d1dfacb6ddb4144",
+      "bytes": 23519,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_B_s2021_r01\\run_manifest.json": {
+      "sha256": "4c6f6a119b89fe0c2b79937b1adfe522cc3dc0ebb5ee7547570bdb292ff729d0",
+      "bytes": 23516,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_C_s2021_r01\\run_manifest.json": {
+      "sha256": "962cdb67e9f91a330f6475770987ebc12e3cfa57ad94424c80ec3a3a36f39c4f",
+      "bytes": 23512,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_D_s2021_r01\\run_manifest.json": {
+      "sha256": "3bb7651d82b7c04680c0cb3b2798b8c84fe68340eb2af9bd2e44713230be9daa",
+      "bytes": 23511,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\adapter.py": {
+      "sha256": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+      "bytes": 1296,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\analysis.py": {
+      "sha256": "9e81bbfefe894ecc8c91b2a99b6ca58fd3dcdbc09a2675359e5be851446c8fdd",
+      "bytes": 10335,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\assets.py": {
+      "sha256": "768c0fc0f4b4ffafba9763f79cc534a04c89b6f37ca27c7d4bcdb29d5960ef18",
+      "bytes": 7361,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\components.py": {
+      "sha256": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+      "bytes": 6467,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\diagnostics.py": {
+      "sha256": "5dd5d09e92807f47ffdbb88cfaf9ed6c18965818418c3860a42bc1918fcaa0f1",
+      "bytes": 26436,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\loader.py": {
+      "sha256": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+      "bytes": 4320,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\plan.py": {
+      "sha256": "db4ca6d6289280e7a2e461ca80fbdde54f282a39fc997865c4b9a694fdf58f09",
+      "bytes": 10573,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\resources.py": {
+      "sha256": "8d0ec8ea683f77cd76712cd481775524831eac8208ecfd2520644e6ab3001701",
+      "bytes": 8905,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\cirm_attempts\\runner.py": {
+      "sha256": "8e2c734ced8c936c13b1b59833a8e06d609d6988181de1d6979b4ff5676bd4f9",
+      "bytes": 39315,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\finetune_fulltext\\encoding.py": {
+      "sha256": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351",
+      "bytes": 4594,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\checkpoint.py": {
+      "sha256": "28ecad44d01dee6c0ade2cf1fb6126ec0365d1b8b712d4ceb8934d94eb26c993",
+      "bytes": 1587,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\data.py": {
+      "sha256": "76827a2ff6953a04f223fe194977d57df9b548f5075861f5c1ca98ae24850723",
+      "bytes": 10457,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\evaluation.py": {
+      "sha256": "4351b6e6d87f294b952c50f149b3003920f4359f5c672fc8c5e5ba6da5ccdc91",
+      "bytes": 6973,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\inference.py": {
+      "sha256": "5487e4b0beb50d17d49c5001c49acf173931c8c27af87a80688761db74e26b35",
+      "bytes": 1863,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\io.py": {
+      "sha256": "b12f32ff8514c2b5d970b05d8ea4a03a74031d0ad18084d915be87a0888367de",
+      "bytes": 4915,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\losses.py": {
+      "sha256": "5cbabc092324763a78c9e22290914147be8cf2e67b7d24d2e2c12486db41af22",
+      "bytes": 1167,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\metrics.py": {
+      "sha256": "e651a13aa05ebc15b6d0ce58c86cd8cd93c36cbde429fbafd24ab5690818a464",
+      "bytes": 1264,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\modules.py": {
+      "sha256": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+      "bytes": 5903,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\multistage.py": {
+      "sha256": "7de2b26f3f14beee1ba30d840d822366680cdf7b30afc6f3e186a04332bf193e",
+      "bytes": 15219,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\objectives.py": {
+      "sha256": "df6a181f42099125ffd101ef901648acf572aeb2376c636139850a0aeacc0f26",
+      "bytes": 847,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\reference.py": {
+      "sha256": "36341e86abc003cddaae464b58860fe8ee16cc761dbbb5652e2341c55ada4340",
+      "bytes": 1044,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\registry.py": {
+      "sha256": "fc26c3612926130bc9f77397801a53ce66c75cfa1a98e73dfa5a445cab1feb4e",
+      "bytes": 1212,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\runtime_locks.py": {
+      "sha256": "1a9b49903c924f11686813df52514e5ef5f642848a466617ac10863b09607718",
+      "bytes": 1376,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\dual_domain_20261112\\runtime_source\\common\\training.py": {
+      "sha256": "813771dce22c2eac8ebabe6854e3c4c6699f789ea8a77673982fccd499844514",
+      "bytes": 19073,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_mask_uncond_v1\\loss.py": {
+      "sha256": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "bytes": 158,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_mask_uncond_v1\\model.py": {
+      "sha256": "f60eb441614aef13ddf8ebc3696a0e34e8bd422cef595f3d5c92ddfe1a520910",
+      "bytes": 287,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_dual_uncond_v1\\loss.py": {
+      "sha256": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "bytes": 158,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_dual_uncond_v1\\model.py": {
+      "sha256": "cbca62cd4ade26aed034d648bf3bcb1a7bd5b9833806fb5fbf8e8d2d79cf7ba5",
+      "bytes": 298,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_mask_cond_v1\\loss.py": {
+      "sha256": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "bytes": 158,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_mask_cond_v1\\model.py": {
+      "sha256": "f2819c3daa70f78d1001b959a0245a56a711ffa07e038e744850f67b141f04e0",
+      "bytes": 289,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_dual_cond_v1\\loss.py": {
+      "sha256": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "bytes": 158,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\CIRM-FND\\variants\\cirm_dual_cond_v1\\model.py": {
+      "sha256": "f4b90d259e29fa286f4931d4e97487d0b58c8278abdb258cb653c9427d513e1d",
+      "bytes": 300,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_A_s2021_r01\\target_result.json": {
+      "sha256": "4de96ecf994cd39b1c279507b957616ecba7cfc8a448d6d00df60b62cf924de1",
+      "bytes": 1276,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_A_s2021_r01\\target_evaluation_started.json": {
+      "sha256": "cf00df2d78fd9d7d52ec01119ad3ff788cb38307d63f3b1384fd9f7874983c48",
+      "bytes": 144,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_A_s2021_r01\\best.pt": {
+      "sha256": "c7b4ff9cab2e1212910fca42c00f6a642fa22973486fe0df964282dbdd150cab",
+      "bytes": 429665577,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_A_s2021_r01\\diagnostics_complete.json": {
+      "sha256": "ee775846c9fb6dead6ca7bd7e2ae3e5b4db6cea6251049fc0b450c3633df580b",
+      "bytes": 1477,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters\\target_test.jsonl": {
+      "sha256": "b977143a89b65ed89a84a76224a84a58ea83a7b3df7e88a33450e147f2b567b2",
+      "bytes": 531447,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters\\target_test.ids": {
+      "sha256": "ad978f999757da2cac5e8439739b18927ff8936bb97585c8937385149bdbf15d",
+      "bytes": 22880,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters\\manifest.json": {
+      "sha256": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792",
+      "bytes": 858,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_A_s2021_r01\\predictions_target_test.jsonl": {
+      "sha256": "119a5c1bbb99afbaeb571d6b9c0afb981fcc56e02fff9352d6d30d0a956f21b6",
+      "bytes": 132870,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_B_s2021_r01\\target_result.json": {
+      "sha256": "eb2fab2b161dbf21d19c43cdd65a7cb026549e62abb94bf3e10f76ea89793f96",
+      "bytes": 1276,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_B_s2021_r01\\target_evaluation_started.json": {
+      "sha256": "83f48801bb2dec5c5e3640930723eef81ceaa2c8455d03a49d8ad66d1f5942c2",
+      "bytes": 144,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_B_s2021_r01\\best.pt": {
+      "sha256": "d213b7ea4f3ec2da8cd52b40c2f88f75d1fdfa1a4bfdf7fb52e66f145ac58c7e",
+      "bytes": 433995945,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_B_s2021_r01\\diagnostics_complete.json": {
+      "sha256": "dff5f385eb2a5958b21287c78367f5b1fa336b143c4e463ccaee49f61b278342",
+      "bytes": 1480,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_B_s2021_r01\\predictions_target_test.jsonl": {
+      "sha256": "5dc607e255f2c03ba89d69d0614d7cf0e8a6c51cb19d5d0d0ab3676f00b18100",
+      "bytes": 127278,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_C_s2021_r01\\target_result.json": {
+      "sha256": "897dfef4da64ee9058c8d5ad6e0da719a51097384c454ccdb9bf05af2a6cda8d",
+      "bytes": 1277,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_C_s2021_r01\\target_evaluation_started.json": {
+      "sha256": "aa87e68d2a69ca0093c90bc4aa26c6bd62640f9939b630a078c2a59d44b4566c",
+      "bytes": 144,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_C_s2021_r01\\best.pt": {
+      "sha256": "56de6aa0aede18a4940ff5a66cc4b0b393e7930d19fad5787b2c5691db9514d4",
+      "bytes": 429665577,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_C_s2021_r01\\diagnostics_complete.json": {
+      "sha256": "abb152112038289b3dddd2827a67fc12c24e30fffad9e6230c1c52e7e2e34969",
+      "bytes": 1477,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_C_s2021_r01\\predictions_target_test.jsonl": {
+      "sha256": "d960361246e2993d1d42708f5f8ab6bf38d32cd5a4467ac57e4fbba397339528",
+      "bytes": 132758,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\target_result.json": {
+      "sha256": "08d3c95b9ece2c69b502b7cc51c9c6ceed705269285cbe58c042232b516f586b",
+      "bytes": 1277,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\target_evaluation_started.json": {
+      "sha256": "6abb79f6871ab011f0762460f9431ca24dacd755c52ce43974004435215ac111",
+      "bytes": 144,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\best.pt": {
+      "sha256": "6728a3570b61b6f064f780f93d95bf99ed4270c33571087dc59fef2698a2fab3",
+      "bytes": 433995945,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\diagnostics_complete.json": {
+      "sha256": "ca53e97131f347217eb292ee0caa16c9c742661478df99e0f50189567b01f68c",
+      "bytes": 1473,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\predictions_target_test.jsonl": {
+      "sha256": "9b4597338650d08a21058a62169eb4abd5b8c945f4261fb2d148c1849ff9ecb4",
+      "bytes": 132656,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_A_s2021_r01\\target_result.json": {
+      "sha256": "dea282a28132ee1fa3fbcc3de1f25285eaa9af24e2ed0cc0ba3d3e7df977602c",
+      "bytes": 1267,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_A_s2021_r01\\target_evaluation_started.json": {
+      "sha256": "1edf4643877024f70e026e9831c4476e7736f3b65e2a3c7db48b8da2039f16ae",
+      "bytes": 144,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_A_s2021_r01\\best.pt": {
+      "sha256": "6663d0d55aebc2c50ef0e5a71406ea9de3beedc486610167c9135f39baedbfe2",
+      "bytes": 519470953,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_A_s2021_r01\\diagnostics_complete.json": {
+      "sha256": "acb0b3038207289aaa73aad92562218bb484d281f0cf467c49d7877da3ec02b3",
+      "bytes": 1264,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid\\target_test.jsonl": {
+      "sha256": "bc52fee5cb62e7e3aa8e1f4e57383336ac0619cb788436800e0e81c5a7d5c71c",
+      "bytes": 11622817,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid\\target_test.ids": {
+      "sha256": "561c256f00e41be59881a97c7133ab0eaa9cc79f9d63c8f49cf33aeaa87c4e5a",
+      "bytes": 167000,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid\\manifest.json": {
+      "sha256": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8",
+      "bytes": 753,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_A_s2021_r01\\predictions_target_test.jsonl": {
+      "sha256": "75dd36f04aaf4a1c07575f96f1b05b50990e65b6b9048a7b07765f518e69da3a",
+      "bytes": 1022185,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_B_s2021_r01\\target_result.json": {
+      "sha256": "90e0f2b1e4f4b6f4c295f31e571526deffeb5c437e7f20d56d0161a89f0ca8c6",
+      "bytes": 1270,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_B_s2021_r01\\target_evaluation_started.json": {
+      "sha256": "8a22b28b8d0af5435df7704853dcb3fc4f07ad51905d5c35ca211bdf8eed1d19",
+      "bytes": 144,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_B_s2021_r01\\best.pt": {
+      "sha256": "65c96ed9a934234d7d4f3379a620f16885a4eef11110b590232f6c84b575673b",
+      "bytes": 523801321,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_B_s2021_r01\\diagnostics_complete.json": {
+      "sha256": "23c849725cb79cbddbb14b9bc7d760de8ed402b56834e94d8a9c12a83344f81c",
+      "bytes": 1261,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_B_s2021_r01\\predictions_target_test.jsonl": {
+      "sha256": "b7a80f4c04118e5d0d7f8877c1316228bb122a165802767909e3094122f5b577",
+      "bytes": 1027994,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_C_s2021_r01\\target_result.json": {
+      "sha256": "4fb6ba239119bbcbfccb8fcefd056a6ec75663e97a68ce3286051daa6a6beacc",
+      "bytes": 1261,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_C_s2021_r01\\target_evaluation_started.json": {
+      "sha256": "7d69aec2ab63fc5a13770306128325381686c39dbbe85bc2bc652c03d279bfd0",
+      "bytes": 144,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_C_s2021_r01\\best.pt": {
+      "sha256": "f8d515e277f94e48cf7f5b351c3f7739d14b16effac6270db60dbd5a23248847",
+      "bytes": 519470953,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_C_s2021_r01\\diagnostics_complete.json": {
+      "sha256": "0740da9c51b9c2feeb5bfc4363bc0c84f179cce9131730bdcbb42864446c40c8",
+      "bytes": 1262,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_C_s2021_r01\\predictions_target_test.jsonl": {
+      "sha256": "d4917e4f54adfb69edca893613abe8baab05c698acf8dec4c8398fbec1be0ebf",
+      "bytes": 1020934,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_D_s2021_r01\\target_result.json": {
+      "sha256": "1e05836038acdf1a7084cbdc0b8422af571e6da3892d56e1ef93281a98396601",
+      "bytes": 1266,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_D_s2021_r01\\target_evaluation_started.json": {
+      "sha256": "1e5d0c6d1ef3214c29b6f699a55ad985179294a247405f1e43fb11dded624584",
+      "bytes": 144,
+      "read_mode": "json_metadata"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_D_s2021_r01\\best.pt": {
+      "sha256": "2867171d71111bd1d4db47630132baa2de1d5a1c8b8e267f63cde3c456228ca4",
+      "bytes": 523801321,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_D_s2021_r01\\diagnostics_complete.json": {
+      "sha256": "379cd39d5159677200eacdc9f9614498717dd0a83db7a62b44b847e2d1e54fae",
+      "bytes": 1261,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\issue-3_en3_covid_D_s2021_r01\\predictions_target_test.jsonl": {
+      "sha256": "e8d2930c25235b2ae3376184ddd58888fd9cb5527a653716862d81c753fd2a1d",
+      "bytes": 1025637,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\scripts\\audit_issue3_targets.py": {
+      "sha256": "805b6d42c5730ac7934ba03469d9cac583dd1918e268ac0283bcf20241162db2",
+      "bytes": 21492,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\scripts\\audit_issue3_completed_sources.py": {
+      "sha256": "ed3006ad0fcf64daa40a12424ebd2d9ae660bf1db981a27327f508003aab7e08",
+      "bytes": 22821,
+      "read_mode": "sha256_only"
+    },
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\scripts\\audit_issue3_diagnostics.py": {
+      "sha256": "e74fccd54ad0b53a5704a2e145cff308041220ba5e1333ddbf1dfe7b07c90873",
+      "bytes": 53946,
+      "read_mode": "sha256_only"
+    }
+  },
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1"
+  },
+  "scope": {
+    "terminal_gate_passed": true,
+    "original_target_fields_retained": [
+      "sample_id",
+      "class_id",
+      "domain"
+    ],
+    "article_content_output": false,
+    "weights_deserialized": false,
+    "model_forward": false,
+    "fitting_or_selection": false,
+    "torch_or_cuda_called": false,
+    "saved_runtime_evidence_modified": false
+  },
+  "limitations": [
+    "Recomputed from existing saved predictions; no new target forward pass or checkpoint selection.",
+    "Checkpoint byte hashes establish retention; checkpoint payloads are never loaded.",
+    "target_result has no execution_code_ref field: code identity is linked through its best SHA, target lock, formal manifest and frozen plan source hashes.",
+    "Frozen runner has no separate target metrics file; target_result.target_metrics is authoritative. Missing optional metrics_target_test.json is normal.",
+    "This audit verifies scores and identities; once-only evaluation ledger history is covered by audit_issue3_diagnostics.py.",
+    "Missing/uncompleted results and undefined single-class AUROC/recall remain null, never zero-filled."
+  ]
+}

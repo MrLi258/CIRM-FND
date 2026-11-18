@@ -1,0 +1,2930 @@
+{
+  "identity": {
+    "run_id": "issue-3_en3_covid_C_s2021_r01",
+    "variant_id": "cirm_mask_cond_v1",
+    "checkpoint_role": "best",
+    "checkpoint_sha256": "f8d515e277f94e48cf7f5b351c3f7739d14b16effac6270db60dbd5a23248847",
+    "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+  },
+  "protocol_sha256": "9d36e4d70df0bec2c40a786fa5614b1fcf1b619f7ad5faecaad32a4e8ccbc2b3",
+  "cache_identity": {
+    "train_sha256": "609fc208ea4199a4609c8e328d2774f6aa22f2b715d63c73fd6b6d9e06fa215b",
+    "val_sha256": "702361515081383499658c41104cb7603952daa5aa61e48acd38de31c82e3dd9",
+    "best": {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "checkpoint_role": "best",
+      "checkpoint_sha256": "f8d515e277f94e48cf7f5b351c3f7739d14b16effac6270db60dbd5a23248847",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+    }
+  },
+  "results": [
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "c",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8719627942293091,
+      "domain_recall": {
+        "0": 0.9939255884586181,
+        "1": 0.75
+      },
+      "iterations": [
+        79
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.04642759999842383
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "c",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.9062160694896851,
+      "domain_recall": {
+        "0": 0.9957654723127036,
+        "1": 0.8166666666666667
+      },
+      "iterations": [
+        35
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.016024000011384487
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "c",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.7839546679909194,
+      "domain_recall": {
+        "0": 0.9897843359818388,
+        "1": 0.578125
+      },
+      "iterations": [
+        45
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.011890199995832518
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "u",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8683101868861293,
+      "domain_recall": {
+        "0": 0.9946848899012908,
+        "1": 0.7419354838709677
+      },
+      "iterations": [
+        75
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.025556700013112277
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "u",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.923371335504886,
+      "domain_recall": {
+        "0": 0.996742671009772,
+        "1": 0.85
+      },
+      "iterations": [
+        70
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.019792000006418675
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "u",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.7990121311010215,
+      "domain_recall": {
+        "0": 0.9886492622020431,
+        "1": 0.609375
+      },
+      "iterations": [
+        64
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.013096100010443479
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "hc_summary",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.863392077138495,
+      "domain_recall": {
+        "0": 0.9929131865350544,
+        "1": 0.7338709677419355
+      },
+      "iterations": [
+        83
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.04512399999657646
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "hc_summary",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8893865363735071,
+      "domain_recall": {
+        "0": 0.9954397394136808,
+        "1": 0.7833333333333333
+      },
+      "iterations": [
+        41
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.027902000001631677
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "hc_summary",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8090947786606129,
+      "domain_recall": {
+        "0": 0.9931895573212258,
+        "1": 0.625
+      },
+      "iterations": [
+        59
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.01806829997804016
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_0",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8727047460422432,
+      "domain_recall": {
+        "0": 0.9873449759554543,
+        "1": 0.7580645161290323
+      },
+      "iterations": [
+        51
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.012233299989020452
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_0",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.9188110749185667,
+      "domain_recall": {
+        "0": 0.9876221498371336,
+        "1": 0.85
+      },
+      "iterations": [
+        25
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.008456800016574562
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_0",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.7900645573212259,
+      "domain_recall": {
+        "0": 0.9863791146424518,
+        "1": 0.59375
+      },
+      "iterations": [
+        37
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.007090700004482642
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_1",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8728312962826887,
+      "domain_recall": {
+        "0": 0.9875980764363452,
+        "1": 0.7580645161290323
+      },
+      "iterations": [
+        45
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.011833299999125302
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_1",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.9191368078175896,
+      "domain_recall": {
+        "0": 0.9882736156351791,
+        "1": 0.85
+      },
+      "iterations": [
+        38
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.009344599995529279
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_1",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.7917671679909194,
+      "domain_recall": {
+        "0": 0.9897843359818388,
+        "1": 0.59375
+      },
+      "iterations": [
+        36
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.0068678999959956855
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_2",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8690521386990635,
+      "domain_recall": {
+        "0": 0.988104277398127,
+        "1": 0.75
+      },
+      "iterations": [
+        44
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.011376999987987801
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_2",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.9037730727470141,
+      "domain_recall": {
+        "0": 0.9908794788273616,
+        "1": 0.8166666666666667
+      },
+      "iterations": [
+        53
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.010560499998973683
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_2",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.7906320942111238,
+      "domain_recall": {
+        "0": 0.9875141884222475,
+        "1": 0.59375
+      },
+      "iterations": [
+        42
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.007357900001807138
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_3",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8802630612094937,
+      "domain_recall": {
+        "0": 0.9863325740318907,
+        "1": 0.7741935483870968
+      },
+      "iterations": [
+        45
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.011681099975248799
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_3",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8952768729641694,
+      "domain_recall": {
+        "0": 0.9905537459283388,
+        "1": 0.8
+      },
+      "iterations": [
+        49
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.010289199999533594
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_3",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8146371311010215,
+      "domain_recall": {
+        "0": 0.9886492622020431,
+        "1": 0.640625
+      },
+      "iterations": [
+        38
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.006945300003280863
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_4",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8994119496085107,
+      "domain_recall": {
+        "0": 0.9843077701847633,
+        "1": 0.8145161290322581
+      },
+      "iterations": [
+        47
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.011839300015708432
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_4",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.9037730727470141,
+      "domain_recall": {
+        "0": 0.9908794788273616,
+        "1": 0.8166666666666667
+      },
+      "iterations": [
+        32
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.008473699999740347
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_4",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8123669835414302,
+      "domain_recall": {
+        "0": 0.9841089670828603,
+        "1": 0.640625
+      },
+      "iterations": [
+        28
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.006193300010636449
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_concat",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8757246021831957,
+      "domain_recall": {
+        "0": 0.985320172108327,
+        "1": 0.7661290322580645
+      },
+      "iterations": [
+        70
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.04498559999046847
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_concat",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.89185667752443,
+      "domain_recall": {
+        "0": 0.9837133550488599,
+        "1": 0.8
+      },
+      "iterations": [
+        31
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.02704939999966882
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "e_concat",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.7906320942111238,
+      "domain_recall": {
+        "0": 0.9875141884222475,
+        "1": 0.59375
+      },
+      "iterations": [
+        66
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.018673400016268715
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "z",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.867786636294609,
+      "domain_recall": {
+        "0": 0.9855732725892179,
+        "1": 0.75
+      },
+      "iterations": [
+        57
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.013528799987398088
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "z",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8969055374592834,
+      "domain_recall": {
+        "0": 0.9938110749185668,
+        "1": 0.8
+      },
+      "iterations": [
+        38
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.010545500001171604
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "z",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.7995796679909194,
+      "domain_recall": {
+        "0": 0.9897843359818388,
+        "1": 0.609375
+      },
+      "iterations": [
+        38
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.006871300021884963
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "g",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8452484466978551,
+      "domain_recall": {
+        "0": 0.8759807643634523,
+        "1": 0.8145161290322581
+      },
+      "iterations": [
+        12
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.003635400003986433
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "g",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8970684039087948,
+      "domain_recall": {
+        "0": 0.9941368078175896,
+        "1": 0.8
+      },
+      "iterations": [
+        11
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.003419699991354719
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "g",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6505214245175936,
+      "domain_recall": {
+        "0": 0.5822928490351873,
+        "1": 0.71875
+      },
+      "iterations": [
+        11
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.0033903000003192574
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_0",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6521195124141703,
+      "domain_recall": {
+        "0": 0.8364970893444698,
+        "1": 0.46774193548387094
+      },
+      "iterations": [
+        4
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.0029609999910462648
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_0",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8235613463626493,
+      "domain_recall": {
+        "0": 0.780456026058632,
+        "1": 0.8666666666666667
+      },
+      "iterations": [
+        4
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.003048999991733581
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_0",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6641423098751419,
+      "domain_recall": {
+        "0": 0.6095346197502838,
+        "1": 0.71875
+      },
+      "iterations": [
+        8
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.0034565000096336007
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_1",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6091097802924536,
+      "domain_recall": {
+        "0": 0.7585421412300684,
+        "1": 0.4596774193548387
+      },
+      "iterations": [
+        2
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.002849999989848584
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_1",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6428610206297503,
+      "domain_recall": {
+        "0": 0.6690553745928339,
+        "1": 0.6166666666666667
+      },
+      "iterations": [
+        2
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.0027945000038016587
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_1",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6124255107832008,
+      "domain_recall": {
+        "0": 0.6311010215664018,
+        "1": 0.59375
+      },
+      "iterations": [
+        7
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.0031479999888688326
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_2",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6182040479747879,
+      "domain_recall": {
+        "0": 0.7686661604657049,
+        "1": 0.46774193548387094
+      },
+      "iterations": [
+        2
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.002857600018614903
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_2",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8935124864277959,
+      "domain_recall": {
+        "0": 0.970358306188925,
+        "1": 0.8166666666666667
+      },
+      "iterations": [
+        8
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.003213899995898828
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_2",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6405363223609535,
+      "domain_recall": {
+        "0": 0.656072644721907,
+        "1": 0.625
+      },
+      "iterations": [
+        7
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.0032614000083412975
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_3",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6569457711808362,
+      "domain_recall": {
+        "0": 0.8542141230068337,
+        "1": 0.4596774193548387
+      },
+      "iterations": [
+        4
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.002914699987741187
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_3",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6048317046688382,
+      "domain_recall": {
+        "0": 0.5429967426710097,
+        "1": 0.6666666666666666
+      },
+      "iterations": [
+        5
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.003038900002138689
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_3",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6894154370034052,
+      "domain_recall": {
+        "0": 0.6288308740068105,
+        "1": 0.75
+      },
+      "iterations": [
+        7
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.0031943999929353595
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_4",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.626809464325079,
+      "domain_recall": {
+        "0": 0.785876993166287,
+        "1": 0.46774193548387094
+      },
+      "iterations": [
+        2
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.002830699988408014
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_4",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.8438653637350706,
+      "domain_recall": {
+        "0": 0.8543973941368078,
+        "1": 0.8333333333333334
+      },
+      "iterations": [
+        7
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.0031381000007968396
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "expert_logit_4",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6257803632236095,
+      "domain_recall": {
+        "0": 0.626560726447219,
+        "1": 0.625
+      },
+      "iterations": [
+        6
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.0032770000107120723
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "final_logit",
+      "condition": "all",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 96
+          },
+          "1": {
+            "0": 96,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 32
+          },
+          "1": {
+            "0": 32,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 881
+          },
+          "1": {
+            "0": 60,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 384,
+      "n_tune": 128,
+      "n_val": 4075,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6388490867971359,
+      "domain_recall": {
+        "0": 0.8180207542394331,
+        "1": 0.4596774193548387
+      },
+      "iterations": [
+        2
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ead66366af84d3eb3a83d71c3b176da01035a9b570c95e9f9403083791cccf8d",
+      "seconds": 0.0030015000083949417
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "final_logit",
+      "condition": "y=0",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 96,
+            "1": 0
+          },
+          "1": {
+            "0": 96,
+            "1": 0
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 32,
+            "1": 0
+          },
+          "1": {
+            "0": 32,
+            "1": 0
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 3070,
+            "1": 0
+          },
+          "1": {
+            "0": 60,
+            "1": 0
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 3130,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.893213897937025,
+      "domain_recall": {
+        "0": 0.9530944625407166,
+        "1": 0.8333333333333334
+      },
+      "iterations": [
+        7
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "0980929f4ea4980bd9835d8092477dfeb304b782a0b2143f1706816b7b268545",
+      "seconds": 0.0035920999944210052
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "representation": "final_logit",
+      "condition": "y=1",
+      "kind": "linear",
+      "counts": {
+        "probe_fit": {
+          "0": {
+            "0": 0,
+            "1": 96
+          },
+          "1": {
+            "0": 0,
+            "1": 96
+          }
+        },
+        "probe_tune": {
+          "0": {
+            "0": 0,
+            "1": 32
+          },
+          "1": {
+            "0": 0,
+            "1": 32
+          }
+        },
+        "source_val": {
+          "0": {
+            "0": 0,
+            "1": 881
+          },
+          "1": {
+            "0": 0,
+            "1": 64
+          }
+        }
+      },
+      "n_fit": 192,
+      "n_tune": 64,
+      "n_val": 945,
+      "expected_domains": 2,
+      "effective_domains": 2,
+      "chance_reference": 0.5,
+      "status": "ok",
+      "balanced_accuracy": 0.6269154370034052,
+      "domain_recall": {
+        "0": 0.6288308740068105,
+        "1": 0.625
+      },
+      "iterations": [
+        6
+      ],
+      "warnings": [],
+      "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+      "seconds": 0.003417800005991012
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "attempt_id": "issue-3",
+  "created_at": "2026-11-18T00:53:12.489113+00:00",
+  "script_sha256": "d88d10f44d88afcdb5f281eab9f824e0222201527c6e20032f7707fa78df4059",
+  "input_directory": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3",
+  "input_sha256": {
+    "normalized_results.json": "96d4b3a7b7912df32526056140233fc9b693de9a1d7b5161172a1f112600cb16",
+    "attempt_status.json": "adaa40ea3dde61d29ed1aa762ccc9b62a44412d17a023c5edb7dd5f09be625c9",
+    "source_result_audit.json": "1caca2de9ac4a0bf568a1bd8d25001522000dafae4a975e96b6d59978cae6eab",
+    "diagnostics_result_audit.json": "a2564829b7fbebb3a89274e8b04c6f57eaa03556b6049f1eb4f4d9be4853819c"
+  },
+  "python": "3.11.15 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+  "matplotlib": "3.11.2",
+  "caption": "Single training seed (2021); exploratory. Checkpoints selected by source-validation domain-equal Macro-F1; fixed decision threshold 0.5. No cross-seed uncertainty is estimated.",
+  "partial": false,
+  "formal_completed": 8,
+  "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+  "report_observed_at": "2026-11-18T08:48:14.976722+08:00",
+  "points": [
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "fold_label": "Weibo21 / disasters",
+      "cell": "A",
+      "source": 0.9014255725163232,
+      "target": 0.7898981684232957,
+      "checkpoint_sha256": "c7b4ff9cab2e1212910fca42c00f6a642fa22973486fe0df964282dbdd150cab"
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_B_s2021_r01",
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "fold_label": "Weibo21 / disasters",
+      "cell": "B",
+      "source": 0.9181643791529548,
+      "target": 0.8315612569369718,
+      "checkpoint_sha256": "d213b7ea4f3ec2da8cd52b40c2f88f75d1fdfa1a4bfdf7fb52e66f145ac58c7e"
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "fold_label": "Weibo21 / disasters",
+      "cell": "C",
+      "source": 0.9144659876077557,
+      "target": 0.8058163028124945,
+      "checkpoint_sha256": "56de6aa0aede18a4940ff5a66cc4b0b393e7930d19fad5787b2c5691db9514d4"
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "fold_label": "Weibo21 / disasters",
+      "cell": "D",
+      "source": 0.907222612938537,
+      "target": 0.8254956601187757,
+      "checkpoint_sha256": "6728a3570b61b6f064f780f93d95bf99ed4270c33571087dc59fef2698a2fab3"
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "fold_label": "En3 / covid",
+      "cell": "A",
+      "source": 0.8195420428961684,
+      "target": 0.6743889336556541,
+      "checkpoint_sha256": "6663d0d55aebc2c50ef0e5a71406ea9de3beedc486610167c9135f39baedbfe2"
+    },
+    {
+      "run_id": "issue-3_en3_covid_B_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "fold_label": "En3 / covid",
+      "cell": "B",
+      "source": 0.8321255199727855,
+      "target": 0.676576953706953,
+      "checkpoint_sha256": "65c96ed9a934234d7d4f3379a620f16885a4eef11110b590232f6c84b575673b"
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "fold_label": "En3 / covid",
+      "cell": "C",
+      "source": 0.8422665456225815,
+      "target": 0.6545722901065323,
+      "checkpoint_sha256": "f8d515e277f94e48cf7f5b351c3f7739d14b16effac6270db60dbd5a23248847"
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "fold_label": "En3 / covid",
+      "cell": "D",
+      "source": 0.8437150164998755,
+      "target": 0.6884310056049425,
+      "checkpoint_sha256": "2867171d71111bd1d4db47630132baa2de1d5a1c8b8e267f63cde3c456228ca4"
+    }
+  ],
+  "probes": [
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "A",
+      "representation": "e_concat",
+      "condition": "y=0",
+      "kind": "linear",
+      "balanced_accuracy": 0.4513467025266543,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "A",
+      "representation": "e_concat",
+      "condition": "y=0",
+      "kind": "mlp",
+      "balanced_accuracy": 0.43568218845055884,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "A",
+      "representation": "e_concat",
+      "condition": "y=1",
+      "kind": "linear",
+      "balanced_accuracy": 0.3551563349691103,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "A",
+      "representation": "e_concat",
+      "condition": "y=1",
+      "kind": "mlp",
+      "balanced_accuracy": 0.2972322099083325,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "A",
+      "representation": "z",
+      "condition": "y=0",
+      "kind": "linear",
+      "balanced_accuracy": 0.3642911996107811,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "A",
+      "representation": "z",
+      "condition": "y=0",
+      "kind": "mlp",
+      "balanced_accuracy": 0.2935592891056813,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "A",
+      "representation": "z",
+      "condition": "y=1",
+      "kind": "linear",
+      "balanced_accuracy": 0.29911959884969685,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "A",
+      "representation": "z",
+      "condition": "y=1",
+      "kind": "mlp",
+      "balanced_accuracy": 0.2242838894125987,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "D",
+      "representation": "e_concat",
+      "condition": "y=0",
+      "kind": "linear",
+      "balanced_accuracy": 0.7759849873469595,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "D",
+      "representation": "e_concat",
+      "condition": "y=0",
+      "kind": "mlp",
+      "balanced_accuracy": 0.7332240301241636,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "D",
+      "representation": "e_concat",
+      "condition": "y=1",
+      "kind": "linear",
+      "balanced_accuracy": 0.7313720151393728,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "D",
+      "representation": "e_concat",
+      "condition": "y=1",
+      "kind": "mlp",
+      "balanced_accuracy": 0.7221547873648798,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "D",
+      "representation": "z",
+      "condition": "y=0",
+      "kind": "linear",
+      "balanced_accuracy": 0.7538288504445356,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "D",
+      "representation": "z",
+      "condition": "y=0",
+      "kind": "mlp",
+      "balanced_accuracy": 0.727536864856086,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "D",
+      "representation": "z",
+      "condition": "y=1",
+      "kind": "linear",
+      "balanced_accuracy": 0.7348600768217768,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "dataset": "weibo21",
+      "cell": "D",
+      "representation": "z",
+      "condition": "y=1",
+      "kind": "mlp",
+      "balanced_accuracy": 0.7155767999224838,
+      "chance_reference": 0.125,
+      "effective_domains": 8,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "dataset": "en3",
+      "cell": "A",
+      "representation": "e_concat",
+      "condition": "y=0",
+      "kind": "linear",
+      "balanced_accuracy": 0.9359663409337676,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "dataset": "en3",
+      "cell": "A",
+      "representation": "e_concat",
+      "condition": "y=0",
+      "kind": "mlp",
+      "balanced_accuracy": 0.9596634093376765,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "dataset": "en3",
+      "cell": "A",
+      "representation": "e_concat",
+      "condition": "y=1",
+      "kind": "linear",
+      "balanced_accuracy": 0.8145041146424518,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "dataset": "en3",
+      "cell": "A",
+      "representation": "e_concat",
+      "condition": "y=1",
+      "kind": "mlp",
+      "balanced_accuracy": 0.7843891884222474,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "dataset": "en3",
+      "cell": "A",
+      "representation": "z",
+      "condition": "y=0",
+      "kind": "linear",
+      "balanced_accuracy": 0.9108034744842562,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "dataset": "en3",
+      "cell": "A",
+      "representation": "z",
+      "condition": "y=0",
+      "kind": "mlp",
+      "balanced_accuracy": 0.8862920738327904,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "dataset": "en3",
+      "cell": "A",
+      "representation": "z",
+      "condition": "y=1",
+      "kind": "linear",
+      "balanced_accuracy": 0.813369040862656,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "dataset": "en3",
+      "cell": "A",
+      "representation": "z",
+      "condition": "y=1",
+      "kind": "mlp",
+      "balanced_accuracy": 0.8172087826333712,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "dataset": "en3",
+      "cell": "D",
+      "representation": "e_concat",
+      "condition": "y=0",
+      "kind": "linear",
+      "balanced_accuracy": 0.8537730727470141,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "dataset": "en3",
+      "cell": "D",
+      "representation": "e_concat",
+      "condition": "y=0",
+      "kind": "mlp",
+      "balanced_accuracy": 0.8598262757871877,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "dataset": "en3",
+      "cell": "D",
+      "representation": "e_concat",
+      "condition": "y=1",
+      "kind": "linear",
+      "balanced_accuracy": 0.7231572786606129,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "dataset": "en3",
+      "cell": "D",
+      "representation": "e_concat",
+      "condition": "y=1",
+      "kind": "mlp",
+      "balanced_accuracy": 0.7727369466515324,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "dataset": "en3",
+      "cell": "D",
+      "representation": "z",
+      "condition": "y=0",
+      "kind": "linear",
+      "balanced_accuracy": 0.8650651465798045,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "dataset": "en3",
+      "cell": "D",
+      "representation": "z",
+      "condition": "y=0",
+      "kind": "mlp",
+      "balanced_accuracy": 0.8340119435396308,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "dataset": "en3",
+      "cell": "D",
+      "representation": "z",
+      "condition": "y=1",
+      "kind": "linear",
+      "balanced_accuracy": 0.7027614216799092,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "dataset": "en3",
+      "cell": "D",
+      "representation": "z",
+      "condition": "y=1",
+      "kind": "mlp",
+      "balanced_accuracy": 0.6138177497162316,
+      "chance_reference": 0.5,
+      "effective_domains": 2,
+      "reason": null
+    }
+  ],
+  "unavailable": [],
+  "source_audit_observed_at": "2026-11-18T08:48:04.967155+08:00",
+  "diagnostic_audit_observed_at": "2026-11-18T08:48:03.924498+08:00",
+  "artifacts": [
+    {
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\figures\\task_macro_f1.png",
+      "sha256": "07737a9786e334db28ff854dc788b2de833e80ab235066b46802c423e2075656"
+    },
+    {
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\figures\\task_macro_f1.pdf",
+      "sha256": "356e4787af577e2a168bd42a297639273e34f361b3da144a5a1f471de5bf23ec"
+    },
+    {
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\figures\\conditional_domain_probes.png",
+      "sha256": "ccb5f08165eead0f163bfedc3124c66d38479ddfbe6b4a83df3b19e094529265"
+    },
+    {
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\figures\\conditional_domain_probes.pdf",
+      "sha256": "08058c580dd5daea3a99c8398528d665729020bd5d26db902960944b5cab7a1d"
+    }
+  ],
+  "limits": [
+    "No model, torch, raw news, prediction rows or cache tensor payloads were loaded.",
+    "Plots do not add experiment evidence, uncertainty estimates or semantic expert labels."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "contract": {
+    "cache_identity": {
+      "train_sha256": "b4e3ef06493530fc410dff1a0b76185f072ebfc3b9461c8ea17d82d06582845a",
+      "val_sha256": "f1fa30eb905531c259c07ff657483fb66f8e7bebab0965ed640486a82a852405",
+      "best": {
+        "run_id": "issue-3_en3_covid_D_s2021_r01",
+        "variant_id": "cirm_dual_cond_v1",
+        "checkpoint_role": "best",
+        "checkpoint_sha256": "2867171d71111bd1d4db47630132baa2de1d5a1c8b8e267f63cde3c456228ca4",
+        "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+      }
+    },
+    "protocol_sha256": "9d36e4d70df0bec2c40a786fa5614b1fcf1b619f7ad5faecaad32a4e8ccbc2b3",
+    "representation": "e_concat",
+    "condition": "y=1",
+    "kind": "mlp",
+    "expected_domains": [
+      0,
+      1
+    ]
+  },
+  "status": "complete",
+  "result": {
+    "representation": "e_concat",
+    "condition": "y=1",
+    "kind": "mlp",
+    "counts": {
+      "probe_fit": {
+        "0": {
+          "0": 0,
+          "1": 96
+        },
+        "1": {
+          "0": 0,
+          "1": 96
+        }
+      },
+      "probe_tune": {
+        "0": {
+          "0": 0,
+          "1": 32
+        },
+        "1": {
+          "0": 0,
+          "1": 32
+        }
+      },
+      "source_val": {
+        "0": {
+          "0": 0,
+          "1": 881
+        },
+        "1": {
+          "0": 0,
+          "1": 64
+        }
+      }
+    },
+    "n_fit": 192,
+    "n_tune": 64,
+    "n_val": 945,
+    "expected_domains": 2,
+    "effective_domains": 2,
+    "chance_reference": 0.5,
+    "status": "ok",
+    "balanced_accuracy": 0.7727369466515324,
+    "domain_recall": {
+      "0": 0.9829738933030647,
+      "1": 0.5625
+    },
+    "epochs": 20,
+    "best_epoch": 10,
+    "best_tune_ce": 0.19028906524181366,
+    "tune_ce_history": [
+      0.42343026399612427,
+      0.3092651069164276,
+      0.2679142355918884,
+      0.2353443056344986,
+      0.21896541118621826,
+      0.20933423936367035,
+      0.20553474128246307,
+      0.20045806467533112,
+      0.19400431215763092,
+      0.19028906524181366,
+      0.19143658876419067,
+      0.19484101235866547,
+      0.20162364840507507,
+      0.2152247577905655,
+      0.22549749910831451,
+      0.242807537317276,
+      0.26025649905204773,
+      0.28083741664886475,
+      0.2996137738227844,
+      0.32489651441574097
+    ],
+    "standardization_fit_ids_sha256": "ee42d3270df88c8a220f610c6b45e505b608882dfa4a590bd233525e289fcd2a",
+    "seconds": 0.056193399999756366
+  }
+}

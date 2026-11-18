@@ -1,0 +1,45 @@
+{
+  "run_id": "issue-3_en3_covid_B_s2021_r01",
+  "variant_id": "cirm_dual_uncond_v1",
+  "dataset": "en3",
+  "target_domain": "covid",
+  "best_sha256": "65c96ed9a934234d7d4f3379a620f16885a4eef11110b590232f6c84b575673b",
+  "target_metrics": {
+    "n": 5968,
+    "accuracy": 0.8108243967828418,
+    "macro_f1": 0.676576953706953,
+    "domain_macro_f1": 0.676576953706953,
+    "per_domain_macro_f1": {
+      "covid": 0.676576953706953
+    },
+    "precision": [
+      0.8530451866404715,
+      0.5660592255125285
+    ],
+    "recall": [
+      0.9193309337285623,
+      0.39919678714859436
+    ],
+    "f1": [
+      0.8849485376541323,
+      0.4682053697597739
+    ],
+    "bce": 0.6597004603765592,
+    "auroc": 0.8139240000442166,
+    "true_news_false_positive_rate": 0.08066906627143765,
+    "fake_news_recall": 0.39919678714859436,
+    "predicted_fake_fraction": 0.14711796246648792,
+    "real_false_positive_rate": 0.08066906627143765,
+    "fake_recall": 0.39919678714859436,
+    "predicted_fake_ratio": 0.14711796246648792
+  },
+  "coverage": {
+    "n": 5968,
+    "tokens": 2271957,
+    "longest": 27002,
+    "over_window": 1218,
+    "truncated": 0
+  },
+  "completed_at": "2026-11-18T02:23:50.069070+08:00",
+  "threshold": 0.5
+}

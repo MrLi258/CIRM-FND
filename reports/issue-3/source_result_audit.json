@@ -1,0 +1,2187 @@
+{
+  "attempt_id": "issue-3",
+  "recorded_at": "2026-11-18T08:48:04.967155+08:00",
+  "audit_kind": "read_only_cpu_saved_source_results",
+  "audited_completed_count": 8,
+  "not_completed_count": 0,
+  "not_selected_completed_count": 0,
+  "all_eight_completed_and_audited": true,
+  "audited_checks_passed": true,
+  "scope": {
+    "target_data_or_results_read": false,
+    "weights_deserialized": false,
+    "cuda_called": false,
+    "runtime_or_manifests_modified": false,
+    "torch_imported": false,
+    "output_is_the_only_write": "reports/issue-3/source_result_audit.json"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "cpu_thread_limit": 2
+  },
+  "metric_atol": 1e-12,
+  "probability_atol": 2e-07,
+  "script_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\scripts\\audit_issue3_completed_sources.py",
+  "script_sha256": "ed3006ad0fcf64daa40a12424ebd2d9ae660bf1db981a27327f508003aab7e08",
+  "command": [
+    "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+    "scripts/audit_issue3_completed_sources.py"
+  ],
+  "plan_sha256": "d3259083b5c74d0a42f826ca8f635c64fe4b86b0bcd0db40e9fe49fa340a1f16",
+  "runs": [
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "variant_id": "cirm_mask_uncond_v1",
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+            "source_train.jsonl": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+            "source_val.ids": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+            "source_val.jsonl": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+            "source_domain_mapping.json": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+            "manifest.json": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 6372,
+          "source_val_n": 1592
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "education",
+            "entertainment",
+            "finance",
+            "health",
+            "military",
+            "politics",
+            "science",
+            "society"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.578865062780494e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 3,
+          "recomputed_step": 600,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 200,
+          "final_epoch": 8,
+          "selected_epoch": 3,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "curve_stale_epochs": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 1.0,
+          "phase": "full_strength",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_A_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 3,
+            "retry_id": 0,
+            "step": 600,
+            "epoch": 3
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_A_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              600
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 1592,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 1600,
+          "schedule_final_step": 1600,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 1600,
+              "reported_updates": 1600,
+              "steps_contiguous": true,
+              "reported_tokens": 6274827,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 4
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 6274827
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_A_s2021_r01\\best.pt",
+          "sha256": "c7b4ff9cab2e1212910fca42c00f6a642fa22973486fe0df964282dbdd150cab",
+          "bytes": 429665577,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_A_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_A_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 1592,
+        "accuracy": 0.914572864321608,
+        "macro_f1": 0.9135875196163419,
+        "domain_macro_f1": 0.9014255725163232,
+        "per_domain_macro_f1": {
+          "education": 0.9573696145124717,
+          "entertainment": 0.892077922077922,
+          "finance": 0.8795066413662238,
+          "health": 0.9319073083778966,
+          "military": 0.9143239625167336,
+          "politics": 0.8568739770867431,
+          "science": 0.8545258620689655,
+          "society": 0.9248192921236291
+        },
+        "precision": [
+          0.9134831460674158,
+          0.915954415954416
+        ],
+        "recall": [
+          0.9323394495412844,
+          0.8930555555555556
+        ],
+        "f1": [
+          0.9228149829738933,
+          0.9043600562587905
+        ],
+        "bce": 0.37016548417601514,
+        "auroc": 0.9697534403669724,
+        "true_news_false_positive_rate": 0.0676605504587156,
+        "fake_news_recall": 0.8930555555555556,
+        "predicted_fake_fraction": 0.44095477386934673,
+        "real_false_positive_rate": 0.0676605504587156,
+        "fake_recall": 0.8930555555555556,
+        "predicted_fake_ratio": 0.44095477386934673
+      },
+      "selected_checkpoint_auxiliary_scale": 1.0,
+      "selected_checkpoint_auxiliary_phase": "full_strength",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 1.0,
+        "phase": "full_strength",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_A_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 3,
+          "retry_id": 0,
+          "step": 600,
+          "epoch": 3
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_A_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            600
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "c6af918d0804ffc5278ce369e2f5eb5ffd16e2a55117f318fb77f207909ad395",
+        "predictions_source_val.jsonl": "eece6f9cbb425173336694eb5788070e482e951367d822bbef0bdd44dc3e88a6",
+        "metrics_source_val.json": "4347c8abfe2333314116ea837a13195bfeff1dc391505bcaa42b1e7cdcbe81ed",
+        "learning_curve.jsonl": "07549e3d9e6e89fa096e730bc83ac3a17ac4d52d2ee43c0b91e815ebf420cd2f",
+        "train_log.jsonl": "32e5c837a38e0cbcde5292bb9d54879dbde280ce9ac79050e39ac902ec87958e"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_B_s2021_r01",
+      "variant_id": "cirm_dual_uncond_v1",
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+            "source_train.jsonl": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+            "source_val.ids": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+            "source_val.jsonl": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+            "source_domain_mapping.json": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+            "manifest.json": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 6372,
+          "source_val_n": 1592
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "education",
+            "entertainment",
+            "finance",
+            "health",
+            "military",
+            "politics",
+            "science",
+            "society"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.341257995425622e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 6,
+          "recomputed_step": 1200,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 200,
+          "final_epoch": 11,
+          "selected_epoch": 6,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "curve_stale_epochs": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 1.0,
+          "phase": "full_strength",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_B_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 6,
+            "retry_id": 0,
+            "step": 1200,
+            "epoch": 6
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_B_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              1200
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 1592,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 2200,
+          "schedule_final_step": 2200,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 2200,
+              "reported_updates": 2200,
+              "steps_contiguous": true,
+              "reported_tokens": 8633636,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 4
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 8633636
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_B_s2021_r01\\best.pt",
+          "sha256": "d213b7ea4f3ec2da8cd52b40c2f88f75d1fdfa1a4bfdf7fb52e66f145ac58c7e",
+          "bytes": 433995945,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_B_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_B_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 1592,
+        "accuracy": 0.9227386934673367,
+        "macro_f1": 0.9224387571727395,
+        "domain_macro_f1": 0.9181643791529548,
+        "per_domain_macro_f1": {
+          "education": 0.9254559873116575,
+          "entertainment": 0.8713153201756357,
+          "finance": 0.8855855855855856,
+          "health": 0.9528330360817671,
+          "military": 0.9307359307359306,
+          "politics": 0.9132860678776692,
+          "science": 0.9298701298701298,
+          "society": 0.9362329755852633
+        },
+        "precision": [
+          0.9572649572649573,
+          0.8861578266494179
+        ],
+        "recall": [
+          0.8990825688073395,
+          0.9513888888888888
+        ],
+        "f1": [
+          0.9272619751626257,
+          0.9176155391828533
+        ],
+        "bce": 0.6672369632055457,
+        "auroc": 0.9752978465851173,
+        "true_news_false_positive_rate": 0.10091743119266056,
+        "fake_news_recall": 0.9513888888888888,
+        "predicted_fake_fraction": 0.48555276381909546,
+        "real_false_positive_rate": 0.10091743119266056,
+        "fake_recall": 0.9513888888888888,
+        "predicted_fake_ratio": 0.48555276381909546
+      },
+      "selected_checkpoint_auxiliary_scale": 1.0,
+      "selected_checkpoint_auxiliary_phase": "full_strength",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 1.0,
+        "phase": "full_strength",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_B_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 6,
+          "retry_id": 0,
+          "step": 1200,
+          "epoch": 6
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_B_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            1200
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "c11a0c5fc59c650d5499493ec7cf1ab335703b0ab51a2cad32291a2ab805c5f9",
+        "predictions_source_val.jsonl": "18a5af2edd20c8d4e69fac4d2d6d45516847bc8bbcdb8d096f363cbb380fa7b8",
+        "metrics_source_val.json": "38da0b70200df0e105584403fa609595b6823410c22d734f252917cb600a9d9c",
+        "learning_curve.jsonl": "c84af5307b5be8c275fd95e7a21130d8af358a45f2e21c516995742333a66ec5",
+        "train_log.jsonl": "7b95280c4fea6a627f5da32b9742233de1a2760e67ac561015c2afa49c67c8ec"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+            "source_train.jsonl": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+            "source_val.ids": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+            "source_val.jsonl": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+            "source_domain_mapping.json": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+            "manifest.json": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 6372,
+          "source_val_n": 1592
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "education",
+            "entertainment",
+            "finance",
+            "health",
+            "military",
+            "politics",
+            "science",
+            "society"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.816216034990276e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 10,
+          "recomputed_step": 2000,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 200,
+          "final_epoch": 15,
+          "selected_epoch": 10,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "curve_stale_epochs": [
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            2,
+            3,
+            4,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 1.0,
+          "phase": "full_strength",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_C_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 10,
+            "retry_id": 0,
+            "step": 2000,
+            "epoch": 10
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_C_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              2000
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 1592,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 3000,
+          "schedule_final_step": 3000,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 3000,
+              "reported_updates": 3000,
+              "steps_contiguous": true,
+              "reported_tokens": 11761015,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 4
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 11761015
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_C_s2021_r01\\best.pt",
+          "sha256": "56de6aa0aede18a4940ff5a66cc4b0b393e7930d19fad5787b2c5691db9514d4",
+          "bytes": 429665577,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_C_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_C_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 1592,
+        "accuracy": 0.9277638190954773,
+        "macro_f1": 0.9271080554994838,
+        "domain_macro_f1": 0.9144659876077557,
+        "per_domain_macro_f1": {
+          "education": 0.9042444821731749,
+          "entertainment": 0.9000360880548539,
+          "finance": 0.9112577639751553,
+          "health": 0.9266995614035087,
+          "military": 0.9321314952279958,
+          "politics": 0.925628268911851,
+          "science": 0.8769819573537452,
+          "society": 0.9387482837617609
+        },
+        "precision": [
+          0.9345579793340988,
+          0.9195561719833565
+        ],
+        "recall": [
+          0.9334862385321101,
+          0.9208333333333333
+        ],
+        "f1": [
+          0.934021801491681,
+          0.9201943095072866
+        ],
+        "bce": 0.439358015714414,
+        "auroc": 0.9637296126401631,
+        "true_news_false_positive_rate": 0.06651376146788991,
+        "fake_news_recall": 0.9208333333333333,
+        "predicted_fake_fraction": 0.4528894472361809,
+        "real_false_positive_rate": 0.06651376146788991,
+        "fake_recall": 0.9208333333333333,
+        "predicted_fake_ratio": 0.4528894472361809
+      },
+      "selected_checkpoint_auxiliary_scale": 1.0,
+      "selected_checkpoint_auxiliary_phase": "full_strength",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 1.0,
+        "phase": "full_strength",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_C_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 10,
+          "retry_id": 0,
+          "step": 2000,
+          "epoch": 10
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_C_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            2000
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "22f1b1a9dcd6ce30a0afd94a742c143af2ec7f0016270bf12e69c0b6c52e7bdf",
+        "predictions_source_val.jsonl": "a0684cd155b76a884d9d6445bd5d0daac1d368bb206ad2ae45f223fb5f56cc13",
+        "metrics_source_val.json": "c79996172c868f8705b34f8505a708eef8aecf9ef79f3400d89a330b6102bbdb",
+        "learning_curve.jsonl": "d2682e1a7feb05fc5bdf05742a00c4c7cf42ab879f1df625645296dd37327834",
+        "train_log.jsonl": "16a81ef3d82cd792c0288b6d89432c1f520a4f0ad824626201ac393a4b1debd9"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "variant_id": "cirm_dual_cond_v1",
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+            "source_train.jsonl": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+            "source_val.ids": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+            "source_val.jsonl": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+            "source_domain_mapping.json": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+            "manifest.json": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 6372,
+          "source_val_n": 1592
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "education",
+            "entertainment",
+            "finance",
+            "health",
+            "military",
+            "politics",
+            "science",
+            "society"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.120998029603754e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 8,
+          "recomputed_step": 1600,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 200,
+          "final_epoch": 13,
+          "selected_epoch": 8,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "curve_stale_epochs": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 1.0,
+          "phase": "full_strength",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_D_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 8,
+            "retry_id": 0,
+            "step": 1600,
+            "epoch": 8
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_weibo21_disasters_D_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              1600
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 1592,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 2600,
+          "schedule_final_step": 2600,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 2600,
+              "reported_updates": 2600,
+              "steps_contiguous": true,
+              "reported_tokens": 10192502,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 4
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 10192502
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\best.pt",
+          "sha256": "6728a3570b61b6f064f780f93d95bf99ed4270c33571087dc59fef2698a2fab3",
+          "bytes": 433995945,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_weibo21_disasters_D_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 1592,
+        "accuracy": 0.925251256281407,
+        "macro_f1": 0.9244593573494904,
+        "domain_macro_f1": 0.907222612938537,
+        "per_domain_macro_f1": {
+          "education": 0.8928408572731419,
+          "entertainment": 0.8953136810279667,
+          "finance": 0.9142488332836858,
+          "health": 0.9424083769633508,
+          "military": 0.9143239625167336,
+          "politics": 0.90746591286997,
+          "science": 0.8545258620689655,
+          "society": 0.9366534175044814
+        },
+        "precision": [
+          0.9263873159682899,
+          0.923836389280677
+        ],
+        "recall": [
+          0.9380733944954128,
+          0.9097222222222222
+        ],
+        "f1": [
+          0.9321937321937321,
+          0.9167249825052485
+        ],
+        "bce": 0.5531365189085219,
+        "auroc": 0.9747770132517839,
+        "true_news_false_positive_rate": 0.06192660550458716,
+        "fake_news_recall": 0.9097222222222222,
+        "predicted_fake_fraction": 0.4453517587939699,
+        "real_false_positive_rate": 0.06192660550458716,
+        "fake_recall": 0.9097222222222222,
+        "predicted_fake_ratio": 0.4453517587939699
+      },
+      "selected_checkpoint_auxiliary_scale": 1.0,
+      "selected_checkpoint_auxiliary_phase": "full_strength",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 1.0,
+        "phase": "full_strength",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_D_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 8,
+          "retry_id": 0,
+          "step": 1600,
+          "epoch": 8
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_weibo21_disasters_D_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            1600
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "c01426b3f4cc50b1406a35b20317ca8c2b9d180b66651e1d548b1f1c50c4e306",
+        "predictions_source_val.jsonl": "0a541d1ed42d5534d6c6ec314893762d87ad25ec89088b56826fb87cb8819bad",
+        "metrics_source_val.json": "a0d1827603d765a65ff2dbd55cc8108df69b8ff064912d32e1660c5b62f0b12c",
+        "learning_curve.jsonl": "e56cd91e3456b90c49b830761a17e86000077f197be4290dbc422de82d71d05f",
+        "train_log.jsonl": "b705d870c44d03aa8bc5ca087b5df4c2008b96a85127ea65ff4ebb0332874123"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
+    },
+    {
+      "run_id": "issue-3_en3_covid_A_s2021_r01",
+      "variant_id": "cirm_mask_uncond_v1",
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+            "source_train.jsonl": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+            "source_val.ids": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+            "source_val.jsonl": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+            "source_domain_mapping.json": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+            "manifest.json": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 16298,
+          "source_val_n": 4075
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "gossipcop",
+            "politifact"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.262082007437499e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 2,
+          "recomputed_step": 1020,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 510,
+          "final_epoch": 7,
+          "selected_epoch": 2,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "curve_stale_epochs": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 0.5,
+          "phase": "ramping",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_en3_covid_A_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 2,
+            "retry_id": 0,
+            "step": 1020,
+            "epoch": 2
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_en3_covid_A_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              1020
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 4075,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 3570,
+          "schedule_final_step": 3570,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 3570,
+              "reported_updates": 3570,
+              "steps_contiguous": true,
+              "reported_tokens": 171582557,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 16
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 171582557
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_A_s2021_r01\\best.pt",
+          "sha256": "6663d0d55aebc2c50ef0e5a71406ea9de3beedc486610167c9135f39baedbfe2",
+          "bytes": 519470953,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_A_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_A_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 4075,
+        "accuracy": 0.8792638036809816,
+        "macro_f1": 0.820092433132066,
+        "domain_macro_f1": 0.8195420428961684,
+        "per_domain_macro_f1": {
+          "gossipcop": 0.8166882524590034,
+          "politifact": 0.8223958333333333
+        },
+        "precision": [
+          0.9018890920170628,
+          0.78562421185372
+        ],
+        "recall": [
+          0.9456869009584664,
+          0.6592592592592592
+        ],
+        "f1": [
+          0.9232688708671242,
+          0.716915995397008
+        ],
+        "bce": 0.3065836776439464,
+        "auroc": 0.913455381442602,
+        "true_news_false_positive_rate": 0.054313099041533544,
+        "fake_news_recall": 0.6592592592592592,
+        "predicted_fake_fraction": 0.19460122699386503,
+        "real_false_positive_rate": 0.054313099041533544,
+        "fake_recall": 0.6592592592592592,
+        "predicted_fake_ratio": 0.19460122699386503
+      },
+      "selected_checkpoint_auxiliary_scale": 0.5,
+      "selected_checkpoint_auxiliary_phase": "ramping",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 0.5,
+        "phase": "ramping",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_en3_covid_A_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 2,
+          "retry_id": 0,
+          "step": 1020,
+          "epoch": 2
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_en3_covid_A_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            1020
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "09cf7d4285c6576dd218aed7b88bf0950745edb93e481e5c7d1dfacb6ddb4144",
+        "predictions_source_val.jsonl": "448205bd1af2061bc506ba0fcc50eab03c1926cf907a56b1b08f09b6d946611f",
+        "metrics_source_val.json": "9239d447efe1181e65edf69b2b632053240c08ca2ddde5a5c22e9daef93d402c",
+        "learning_curve.jsonl": "115916b612ff95a03480523fb38341ece277f16b5edc80bdf300a80695bc801b",
+        "train_log.jsonl": "421a6b48a633568306c24b383ad1123c9d0f7f01fcd60bccd1c02c12651feb51"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
+    },
+    {
+      "run_id": "issue-3_en3_covid_B_s2021_r01",
+      "variant_id": "cirm_dual_uncond_v1",
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+            "source_train.jsonl": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+            "source_val.ids": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+            "source_val.jsonl": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+            "source_domain_mapping.json": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+            "manifest.json": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 16298,
+          "source_val_n": 4075
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "gossipcop",
+            "politifact"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.618930324999496e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 6,
+          "recomputed_step": 3060,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 510,
+          "final_epoch": 11,
+          "selected_epoch": 6,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "curve_stale_epochs": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 1.0,
+          "phase": "full_strength",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_en3_covid_B_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 6,
+            "retry_id": 0,
+            "step": 3060,
+            "epoch": 6
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_en3_covid_B_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              3060
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 4075,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 5610,
+          "schedule_final_step": 5610,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 5610,
+              "reported_updates": 5610,
+              "steps_contiguous": true,
+              "reported_tokens": 269505510,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 16
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 269505510
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_B_s2021_r01\\best.pt",
+          "sha256": "65c96ed9a934234d7d4f3379a620f16885a4eef11110b590232f6c84b575673b",
+          "bytes": 523801321,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_B_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_B_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 4075,
+        "accuracy": 0.8861349693251533,
+        "macro_f1": 0.829758882106135,
+        "domain_macro_f1": 0.8321255199727855,
+        "per_domain_macro_f1": {
+          "gossipcop": 0.8276238989706038,
+          "politifact": 0.836627140974967
+        },
+        "precision": [
+          0.9051671732522797,
+          0.8063694267515924
+        ],
+        "recall": [
+          0.9514376996805112,
+          0.6698412698412698
+        ],
+        "f1": [
+          0.9277258566978193,
+          0.7317919075144509
+        ],
+        "bce": 0.3832406751904293,
+        "auroc": 0.9033683249657692,
+        "true_news_false_positive_rate": 0.04856230031948882,
+        "fake_news_recall": 0.6698412698412698,
+        "predicted_fake_fraction": 0.19263803680981595,
+        "real_false_positive_rate": 0.04856230031948882,
+        "fake_recall": 0.6698412698412698,
+        "predicted_fake_ratio": 0.19263803680981595
+      },
+      "selected_checkpoint_auxiliary_scale": 1.0,
+      "selected_checkpoint_auxiliary_phase": "full_strength",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 1.0,
+        "phase": "full_strength",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_en3_covid_B_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 6,
+          "retry_id": 0,
+          "step": 3060,
+          "epoch": 6
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_en3_covid_B_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            3060
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "4c6f6a119b89fe0c2b79937b1adfe522cc3dc0ebb5ee7547570bdb292ff729d0",
+        "predictions_source_val.jsonl": "40cbbfd90b140b2aee338120ea8cc77d646ce2b5e449a5a31b35e9eeca56992d",
+        "metrics_source_val.json": "e0f696dbee4aa35d5b2267b5881813c5d2a0ed3ec534fe4c37ebf389b7eb3728",
+        "learning_curve.jsonl": "ce095810836fca025ef3abdb805b9431411560111b80174f649a859e130da43f",
+        "train_log.jsonl": "0c7a0ef18c29bda991c3714fe66787d5ed3163c75b126de12d53d3f4042ecd8c"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
+    },
+    {
+      "run_id": "issue-3_en3_covid_C_s2021_r01",
+      "variant_id": "cirm_mask_cond_v1",
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+            "source_train.jsonl": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+            "source_val.ids": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+            "source_val.jsonl": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+            "source_domain_mapping.json": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+            "manifest.json": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 16298,
+          "source_val_n": 4075
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "gossipcop",
+            "politifact"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.56939251780986e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 4,
+          "recomputed_step": 2040,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 510,
+          "final_epoch": 9,
+          "selected_epoch": 4,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "curve_stale_epochs": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 1.0,
+          "phase": "full_strength",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_en3_covid_C_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 4,
+            "retry_id": 0,
+            "step": 2040,
+            "epoch": 4
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_en3_covid_C_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              2040
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 4075,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 4590,
+          "schedule_final_step": 4590,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 4590,
+              "reported_updates": 4590,
+              "steps_contiguous": true,
+              "reported_tokens": 220437165,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 16
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 220437165
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_C_s2021_r01\\best.pt",
+          "sha256": "f8d515e277f94e48cf7f5b351c3f7739d14b16effac6270db60dbd5a23248847",
+          "bytes": 519470953,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_C_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_C_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 4075,
+        "accuracy": 0.8606134969325153,
+        "macro_f1": 0.8106662949685954,
+        "domain_macro_f1": 0.8422665456225815,
+        "per_domain_macro_f1": {
+          "gossipcop": 0.8055087010012607,
+          "politifact": 0.8790243902439024
+        },
+        "precision": [
+          0.9216589861751152,
+          0.6817743490838959
+        ],
+        "recall": [
+          0.8945686900958466,
+          0.7481481481481481
+        ],
+        "f1": [
+          0.9079118028534371,
+          0.7134207870837538
+        ],
+        "bce": 0.38529584113548565,
+        "auroc": 0.90082559967544,
+        "true_news_false_positive_rate": 0.10543130990415335,
+        "fake_news_recall": 0.7481481481481481,
+        "predicted_fake_fraction": 0.25447852760736195,
+        "real_false_positive_rate": 0.10543130990415335,
+        "fake_recall": 0.7481481481481481,
+        "predicted_fake_ratio": 0.25447852760736195
+      },
+      "selected_checkpoint_auxiliary_scale": 1.0,
+      "selected_checkpoint_auxiliary_phase": "full_strength",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 1.0,
+        "phase": "full_strength",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_en3_covid_C_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 4,
+          "retry_id": 0,
+          "step": 2040,
+          "epoch": 4
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_en3_covid_C_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            2040
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "962cdb67e9f91a330f6475770987ebc12e3cfa57ad94424c80ec3a3a36f39c4f",
+        "predictions_source_val.jsonl": "6709b5eea0b54d33c93e8f41b85da33365d68d6553dcb50aa4baff953c1acb1d",
+        "metrics_source_val.json": "05e225ffee7ae7160d644f30777024db1a7b294b048e1553bcfe3c4058d15689",
+        "learning_curve.jsonl": "618e98e12abca655e2407eb777c446ced6c9c05e06443f133f7ee991fb175e5b",
+        "train_log.jsonl": "30cc8b436f7d3ca47061e357f57141f988b4a823ac3adcc4d4b7ba15e07af06c"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
+    },
+    {
+      "run_id": "issue-3_en3_covid_D_s2021_r01",
+      "variant_id": "cirm_dual_cond_v1",
+      "training_status": "completed",
+      "audit_status": "passed",
+      "passed": true,
+      "checks": [
+        {
+          "name": "run_and_config_identity",
+          "passed": true,
+          "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+        },
+        {
+          "name": "declared_source_selection",
+          "passed": true
+        },
+        {
+          "name": "source_input_hashes",
+          "passed": true,
+          "actual": {
+            "source_train.ids": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+            "source_train.jsonl": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+            "source_val.ids": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+            "source_val.jsonl": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+            "source_domain_mapping.json": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+            "manifest.json": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8"
+          }
+        },
+        {
+          "name": "source_ids_complete_unique_disjoint",
+          "passed": true,
+          "source_train_n": 16298,
+          "source_val_n": 4075
+        },
+        {
+          "name": "source_domains_exclude_holdout",
+          "passed": true,
+          "source_domains": [
+            "gossipcop",
+            "politifact"
+          ]
+        },
+        {
+          "name": "prediction_source_coverage_and_labels",
+          "passed": true
+        },
+        {
+          "name": "fixed_threshold_and_probability",
+          "passed": true,
+          "max_fp32_probability_difference": 8.484578140066645e-08,
+          "probability_atol": 2e-07
+        },
+        {
+          "name": "recomputed_metrics_match_manifest",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "recomputed_metrics_match_metrics_file",
+          "passed": true,
+          "differences": []
+        },
+        {
+          "name": "source_selected_best",
+          "passed": true,
+          "recomputed_epoch": 5,
+          "recomputed_step": 2550,
+          "selected_curve_differences": []
+        },
+        {
+          "name": "epoch_and_early_stopping",
+          "passed": true,
+          "steps_per_epoch": 510,
+          "final_epoch": 10,
+          "selected_epoch": 5,
+          "curve_epochs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "curve_stale_epochs": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "selected_best_auxiliary_scale_traceable",
+          "passed": true,
+          "scale": 1.0,
+          "phase": "full_strength",
+          "matching_completed_update_count": 1,
+          "reason_if_unknown": null,
+          "learning_curve_source": {
+            "path": "reports/issue-3/issue-3_en3_covid_D_s2021_r01/learning_curve.jsonl",
+            "record_index_1based": 5,
+            "retry_id": 0,
+            "step": 2550,
+            "epoch": 5
+          },
+          "train_log_source": {
+            "path": "reports/issue-3/issue-3_en3_covid_D_s2021_r01/train_log.jsonl",
+            "matching_record_indices_1based": [
+              2550
+            ],
+            "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+          },
+          "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+        },
+        {
+          "name": "learning_curve_selection_and_stale_transitions",
+          "passed": true,
+          "source_val_n_each_epoch": 4075,
+          "note": "A missing validation-curve row after a crash is reported as an audit gap; it is not invented."
+        },
+        {
+          "name": "steps_and_retry_budget",
+          "passed": true,
+          "confirmed_updates_including_replay": 5100,
+          "schedule_final_step": 5100,
+          "attempts": [
+            {
+              "retry_id": 0,
+              "status": "completed",
+              "recovery_step": 0,
+              "confirmed_logged_updates": 5100,
+              "reported_updates": 5100,
+              "steps_contiguous": true,
+              "reported_tokens": 245001612,
+              "token_total_matches": true,
+              "interrupted_counts_absent": false
+            }
+          ]
+        },
+        {
+          "name": "training_source_membership_and_logical_batches",
+          "passed": true,
+          "batch_sizes": [
+            32
+          ],
+          "per_domain_per_batch": 16
+        },
+        {
+          "name": "logged_token_total",
+          "passed": true,
+          "tokens_including_replay": 245001612
+        },
+        {
+          "name": "auxiliary_warmup_ramp",
+          "passed": true,
+          "first_epoch_zero": true,
+          "following_ramp_epochs": 2
+        },
+        {
+          "name": "best_actual_retention_and_hash",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_D_s2021_r01\\best.pt",
+          "sha256": "2867171d71111bd1d4db47630132baa2de1d5a1c8b8e267f63cde3c456228ca4",
+          "bytes": 523801321,
+          "declared_backed_up": false,
+          "weights_deserialized": false
+        },
+        {
+          "name": "last_cleanup_matches_policy",
+          "passed": true,
+          "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_D_s2021_r01\\last.pt",
+          "exists": false,
+          "declared": {
+            "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_D_s2021_r01\\last.pt",
+            "status": "not_retained",
+            "reason": "completed_best_reload_verified"
+          }
+        },
+        {
+          "name": "recorded_reload_check",
+          "passed": true,
+          "recorded_max_abs_delta": 0.0,
+          "independently_reloaded_by_this_audit": false
+        }
+      ],
+      "recomputed_source_metrics": {
+        "n": 4075,
+        "accuracy": 0.8851533742331288,
+        "macro_f1": 0.8220207822537053,
+        "domain_macro_f1": 0.8437150164998755,
+        "per_domain_macro_f1": {
+          "gossipcop": 0.8170016108471909,
+          "politifact": 0.87042842215256
+        },
+        "precision": [
+          0.8947212336892052,
+          0.8392603129445235
+        ],
+        "recall": [
+          0.9638977635782747,
+          0.6243386243386243
+        ],
+        "f1": [
+          0.9280221470316825,
+          0.7160194174757282
+        ],
+        "bce": 0.3770215369904689,
+        "auroc": 0.9082813530097876,
+        "true_news_false_positive_rate": 0.03610223642172524,
+        "fake_news_recall": 0.6243386243386243,
+        "predicted_fake_fraction": 0.17251533742331288,
+        "real_false_positive_rate": 0.03610223642172524,
+        "fake_recall": 0.6243386243386243,
+        "predicted_fake_ratio": 0.17251533742331288
+      },
+      "selected_checkpoint_auxiliary_scale": 1.0,
+      "selected_checkpoint_auxiliary_phase": "full_strength",
+      "selected_checkpoint_auxiliary_trace": {
+        "scale": 1.0,
+        "phase": "full_strength",
+        "matching_completed_update_count": 1,
+        "reason_if_unknown": null,
+        "learning_curve_source": {
+          "path": "reports/issue-3/issue-3_en3_covid_D_s2021_r01/learning_curve.jsonl",
+          "record_index_1based": 5,
+          "retry_id": 0,
+          "step": 2550,
+          "epoch": 5
+        },
+        "train_log_source": {
+          "path": "reports/issue-3/issue-3_en3_covid_D_s2021_r01/train_log.jsonl",
+          "matching_record_indices_1based": [
+            2550
+          ],
+          "record_semantics": "Appended only after a completed optimizer update in the frozen runner."
+        },
+        "interpretation": "Observed s(t) only at the final logged optimizer update producing the selected best. It is neither cumulative exposure nor a constant coefficient throughout that checkpoint's training history. The full_strength phase labels that update only and does not establish prolonged full-weight training; comparison must retain selected epoch/step and schedule phase."
+      },
+      "evidence_sha256": {
+        "run_manifest.json": "3bb7651d82b7c04680c0cb3b2798b8c84fe68340eb2af9bd2e44713230be9daa",
+        "predictions_source_val.jsonl": "f1ea62f9f428650db22e82b57b52befcd31a3f7a707dcb271ee35568741607a9",
+        "metrics_source_val.json": "22019accc343c0dbec878524f56fbbdcf7f9288809bb2dc6a9e12c6e48b98da1",
+        "learning_curve.jsonl": "7702a1022d5cb403ca2b0f00c1de874f0674f1a43d40e701ecc76db1346759e2",
+        "train_log.jsonl": "ee2c827e0b39f32be5600be86fe9470e9f46d69e64e5ad04a14ac2637dce2a36"
+      },
+      "source_split_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\en3\\en3_m3fend_lodo_v1\\covid",
+      "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+      "limitations": [
+        "Byte hashing does not deserialize or independently forward the best checkpoint.",
+        "Recorded reload delta belongs to the original runner; this audit does not repeat GPU inference.",
+        "Source IDs and results are audited; artifact consistency alone cannot prove absence of every possible external data access."
+      ]
+    }
+  ]
+}

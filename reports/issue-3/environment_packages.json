@@ -1,0 +1,91 @@
+{
+  "attempt_id": "issue-3",
+  "task_revision": 1,
+  "observed_at": "2026-11-17T12:48:42.338911+08:00",
+  "observation_method": "importlib.metadata.distribution; no package imports or CUDA calls",
+  "purpose": "Supplement environment.json with actual installed package versions; does not change runtime or manifests.",
+  "python": {
+    "version": "3.11.15",
+    "full_version": "3.11.15 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+    "implementation": "CPython",
+    "executable": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+    "prefix": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv",
+    "base_prefix": "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none"
+  },
+  "operating_system": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "system": "Windows",
+    "release": "10",
+    "version": "10.0.26300",
+    "machine": ""
+  },
+  "packages": {
+    "torch": {
+      "version": "2.7.1+cu128",
+      "distribution_name": "torch",
+      "location": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Lib\\site-packages",
+      "status": "installed"
+    },
+    "transformers": {
+      "version": "4.57.6",
+      "distribution_name": "transformers",
+      "location": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Lib\\site-packages",
+      "status": "installed"
+    },
+    "tokenizers": {
+      "version": "0.22.2",
+      "distribution_name": "tokenizers",
+      "location": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Lib\\site-packages",
+      "status": "installed"
+    },
+    "numpy": {
+      "version": "2.4.6",
+      "distribution_name": "numpy",
+      "location": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Lib\\site-packages",
+      "status": "installed"
+    },
+    "scipy": {
+      "version": "1.17.1",
+      "distribution_name": "scipy",
+      "location": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Lib\\site-packages",
+      "status": "installed"
+    },
+    "scikit-learn": {
+      "version": "1.9.1",
+      "distribution_name": "scikit-learn",
+      "location": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Lib\\site-packages",
+      "status": "installed"
+    },
+    "safetensors": {
+      "version": "0.8.0",
+      "distribution_name": "safetensors",
+      "location": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Lib\\site-packages",
+      "status": "installed"
+    },
+    "PyYAML": {
+      "version": "6.0.3",
+      "distribution_name": "PyYAML",
+      "location": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Lib\\site-packages",
+      "status": "installed"
+    },
+    "psutil": {
+      "version": "7.2.2",
+      "distribution_name": "psutil",
+      "location": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Lib\\site-packages",
+      "status": "installed"
+    },
+    "pytest": {
+      "version": "9.2.0",
+      "distribution_name": "pytest",
+      "location": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Lib\\site-packages",
+      "status": "installed"
+    }
+  },
+  "cuda_access": false,
+  "training_started": false,
+  "runtime_edited": false,
+  "limitations": [
+    "Installed distribution metadata, not proof of every package imported by each run.",
+    "CUDA driver and device were not queried; use separately timestamped resource_release.json for the earlier GPU observation."
+  ]
+}

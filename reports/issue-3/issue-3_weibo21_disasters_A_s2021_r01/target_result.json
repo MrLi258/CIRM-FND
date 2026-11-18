@@ -1,0 +1,45 @@
+{
+  "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+  "variant_id": "cirm_mask_uncond_v1",
+  "dataset": "weibo21",
+  "target_domain": "disasters",
+  "best_sha256": "c7b4ff9cab2e1212910fca42c00f6a642fa22973486fe0df964282dbdd150cab",
+  "target_metrics": {
+    "n": 749,
+    "accuracy": 0.8277703604806409,
+    "macro_f1": 0.7898981684232957,
+    "domain_macro_f1": 0.7898981684232957,
+    "per_domain_macro_f1": {
+      "disasters": 0.7898981684232957
+    },
+    "precision": [
+      0.601593625498008,
+      0.9417670682730924
+    ],
+    "recall": [
+      0.8388888888888889,
+      0.8242530755711776
+    ],
+    "f1": [
+      0.7006960556844548,
+      0.8791002811621368
+    ],
+    "bce": 0.9006760251829851,
+    "auroc": 0.9214508884983402,
+    "true_news_false_positive_rate": 0.16111111111111112,
+    "fake_news_recall": 0.8242530755711776,
+    "predicted_fake_fraction": 0.664886515353805,
+    "real_false_positive_rate": 0.16111111111111112,
+    "fake_recall": 0.8242530755711776,
+    "predicted_fake_ratio": 0.664886515353805
+  },
+  "coverage": {
+    "n": 749,
+    "tokens": 68910,
+    "longest": 443,
+    "over_window": 0,
+    "truncated": 0
+  },
+  "completed_at": "2026-11-18T02:19:09.968313+08:00",
+  "threshold": 0.5
+}

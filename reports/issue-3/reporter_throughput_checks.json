@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "observed_at": "2026-11-17T15:38:24.949079+08:00",
+  "scope": "reporter-only throughput helper checks using four completed Chinese manifests/logs and closed train ledger sessions; summarize() not called",
+  "script": "scripts/report_issue3.py",
+  "script_sha256": "cdecb2d6ccae48f8b1f4594bf021ac3df1f61a81939afd689d7ba79d775c34df",
+  "previous_reporter_check": {
+    "path": "reports/issue-3/reporter_checks.json",
+    "sha256": "a40d465634f6acadd1b98f48903eeeb7c75815b69aa78c9428e9b508caa440c3",
+    "preserved_unchanged": true
+  },
+  "commands": [
+    "python -m py_compile scripts/report_issue3.py",
+    "Python importlib: training_progress + stage_seconds + training_session_throughput; four saved completed Chinese runs"
+  ],
+  "assertions": [
+    "exact recorded replay-inclusive tokens and updates divided by closed train-session seconds",
+    "smoke/diagnose/target stage times excluded from throughput denominator",
+    "active train session, unfinished run, missing counts or missing train time yield null rates",
+    "frozen runtime source hashes unchanged",
+    "previous reporter check record preserved"
+  ],
+  "actual_run_observations": [
+    {
+      "run_id": "issue-3_weibo21_disasters_A_s2021_r01",
+      "source_manifest_sha256": "c6af918d0804ffc5278ce369e2f5eb5ffd16e2a55117f318fb77f207909ad395",
+      "tokens_including_replay": 6274827,
+      "logged_completed_optimizer_updates_including_replay": 1600,
+      "train_session_tokens_per_second": 12163.567572139727,
+      "train_session_optimizer_updates_per_second": 3.1015529377022766,
+      "train_session_closed_seconds": 515.8706080913544,
+      "train_session_throughput_scope": "recorded completed tokens/updates including recovery replay divided by closed train-session wall seconds; includes training CPU, source validation and checkpoint IO; excludes smoke/diagnose/target-evaluation sessions; not pure GPU kernel throughput",
+      "train_session_throughput_status": "available",
+      "train_session_throughput_reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_B_s2021_r01",
+      "source_manifest_sha256": "c11a0c5fc59c650d5499493ec7cf1ab335703b0ab51a2cad32291a2ab805c5f9",
+      "tokens_including_replay": 8633636,
+      "logged_completed_optimizer_updates_including_replay": 2200,
+      "train_session_tokens_per_second": 12351.78504322746,
+      "train_session_optimizer_updates_per_second": 3.1474487799926254,
+      "train_session_closed_seconds": 698.9788091182709,
+      "train_session_throughput_scope": "recorded completed tokens/updates including recovery replay divided by closed train-session wall seconds; includes training CPU, source validation and checkpoint IO; excludes smoke/diagnose/target-evaluation sessions; not pure GPU kernel throughput",
+      "train_session_throughput_status": "available",
+      "train_session_throughput_reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_C_s2021_r01",
+      "source_manifest_sha256": "22f1b1a9dcd6ce30a0afd94a742c143af2ec7f0016270bf12e69c0b6c52e7bdf",
+      "tokens_including_replay": 11761015,
+      "logged_completed_optimizer_updates_including_replay": 3000,
+      "train_session_tokens_per_second": 12636.292457568716,
+      "train_session_optimizer_updates_per_second": 3.223265795741791,
+      "train_session_closed_seconds": 930.7330484390259,
+      "train_session_throughput_scope": "recorded completed tokens/updates including recovery replay divided by closed train-session wall seconds; includes training CPU, source validation and checkpoint IO; excludes smoke/diagnose/target-evaluation sessions; not pure GPU kernel throughput",
+      "train_session_throughput_status": "available",
+      "train_session_throughput_reason": null
+    },
+    {
+      "run_id": "issue-3_weibo21_disasters_D_s2021_r01",
+      "source_manifest_sha256": "c01426b3f4cc50b1406a35b20317ca8c2b9d180b66651e1d548b1f1c50c4e306",
+      "tokens_including_replay": 10192502,
+      "logged_completed_optimizer_updates_including_replay": 2600,
+      "train_session_tokens_per_second": 12289.56925143066,
+      "train_session_optimizer_updates_per_second": 3.1349397874751177,
+      "train_session_closed_seconds": 829.3620216846466,
+      "train_session_throughput_scope": "recorded completed tokens/updates including recovery replay divided by closed train-session wall seconds; includes training CPU, source validation and checkpoint IO; excludes smoke/diagnose/target-evaluation sessions; not pure GPU kernel throughput",
+      "train_session_throughput_status": "available",
+      "train_session_throughput_reason": null
+    }
+  ],
+  "in_memory_edge_checks_only": true,
+  "frozen_execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+  "did_run_full_report": false,
+  "did_write_active_reports": false,
+  "did_use_gpu": false,
+  "did_fit_probe": false,
+  "did_call_target_evaluation": false,
+  "did_modify_runtime_or_manifest": false
+}

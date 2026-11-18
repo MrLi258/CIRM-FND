@@ -1,0 +1,33 @@
+{
+  "recorded_at": "2026-11-18T02:14:07.144599+08:00",
+  "identity": {
+    "run_id": "issue-3_en3_covid_A_s2021_r01",
+    "variant_id": "cirm_mask_uncond_v1",
+    "checkpoint_role": "best",
+    "checkpoint_sha256": "6663d0d55aebc2c50ef0e5a71406ea9de3beedc486610167c9135f39baedbfe2",
+    "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0"
+  },
+  "source_metrics": {
+    "status": "ok",
+    "n": 4075,
+    "macro_f1": 0.820092433132066,
+    "domain_macro_f1": 0.8195420428961684,
+    "per_domain_macro_f1": {
+      "0": 0.8166882524590034,
+      "1": 0.8223958333333333
+    },
+    "auroc": 0.9134503101915243,
+    "accuracy": 0.8792638036809816,
+    "real_false_positive_rate": 0.054313099041533544,
+    "fake_recall": 0.6592592592592592,
+    "predicted_fake_ratio": 0.19460122699386503,
+    "bce": 0.3065914636573286
+  },
+  "probe_rows": 60,
+  "probe_ok": 60,
+  "probe_unavailable": 0,
+  "cache_paths": [
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_A_s2021_r01\\diagnostics\\cache\\source_train.npz",
+    "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_A_s2021_r01\\diagnostics\\cache\\source_val.npz"
+  ]
+}

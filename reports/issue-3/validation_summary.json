@@ -1,0 +1,168 @@
+{
+  "attempt_id": "issue-3",
+  "task_revision": 1,
+  "status": "passed_cpu_only",
+  "passed": true,
+  "recorded_date": "2026-11-17",
+  "timezone": "Asia/Shanghai",
+  "python": "D:/course_files/mentor_group/graduate_paper/experiments/.venv/Scripts/python.exe",
+  "commands": [
+    {
+      "arguments": "tests/test_cirm_attempt.py --report-dir reports/issue-3",
+      "test_count": 10,
+      "result": "OK",
+      "seconds": 1.441,
+      "exit_code": 0,
+      "source_hash_evidence": "reports/issue-3/implementation_checks.json"
+    },
+    {
+      "arguments": "-m pytest tests/test_issue3_runner.py tests/test_issue3_guards.py tests/test_issue3_budget_reserve.py tests/test_issue3_diagnostics.py -q --basetemp reports/issue-3/pytest_tmp_final",
+      "test_count": 31,
+      "result": "31 passed",
+      "seconds": 3.95,
+      "exit_code": 0
+    }
+  ],
+  "total_cases_in_final_validation": 41,
+  "final_source_note": "The model/gradient report was refreshed after the final runner failure-asset audit change; the agent reran 22 runner/resource/reserve tests after that change. The 9 diagnostics cases have unchanged diagnostic sources.",
+  "scope": "Synthetic CPU model, gradient, optimizer, ragged adapter, diagnostic, source-only gates, checkpoint identity/retry, time/storage isolation checks.",
+  "real_source_tokenization": "Separate smoke_selection.json; no encoder forward or optimizer update.",
+  "actual_gpu_smoke_completed": 8,
+  "post_cpu_smoke_evidence": "reports/issue-3/smoke_summary.json; user released GPU after earlier resource-gate rejection",
+  "actual_formal_runs_completed": 8,
+  "actual_best_probes_fitted": 8,
+  "actual_target_evaluations": 8,
+  "resource_gate": "CLI smoke reached protected-process guard and rejected before CUDA or smoke optimizer work; resource_wait.json and resource_gate.log.",
+  "limitations": [
+    "The historical 41 synthetic CPU cases were not rerun in this closeout; their encoder/precision and shape coverage remain as recorded in implementation_checks.json and gradient_checks.json.",
+    "Real training, selected-best extraction/probes and target evaluation completed with separate saved audit evidence. Passing structural/prediction audits is not independent model retraining or proof of the proposed mechanism.",
+    "59 Chinese linear probes reached the fixed iteration cap with warnings; ok result status does not guarantee a converged optimum. Counts and records are retained without automatic refitting.",
+    "Weibo21 D-versus-A mechanism screen is not_supported; En3 is exploratory_support. D is not the Chinese target-F1 leader and the English C negative result is retained.",
+    "Single training seed, capacity/optimization differences, source-best selection, previously observed targets and the unresolved numerical-trajectory divergence limit interpretation; no cross-seed variance, causal independence or semantic expert specialization is inferred."
+  ],
+  "observed_at": "2026-11-18T08:48:18.041456+08:00",
+  "observation_scope": "Terminal saved execution and real-audit snapshot; this metadata closeout did not rerun historical CPU tests, model inference, training or probe fitting.",
+  "actual_completed_run_ids": [
+    "issue-3_weibo21_disasters_A_s2021_r01",
+    "issue-3_weibo21_disasters_B_s2021_r01",
+    "issue-3_weibo21_disasters_C_s2021_r01",
+    "issue-3_weibo21_disasters_D_s2021_r01",
+    "issue-3_en3_covid_A_s2021_r01",
+    "issue-3_en3_covid_B_s2021_r01",
+    "issue-3_en3_covid_C_s2021_r01",
+    "issue-3_en3_covid_D_s2021_r01"
+  ],
+  "actual_current_stage": "archive",
+  "actual_in_progress_run_id": null,
+  "post_cpu_evidence_paths": [
+    "reports/issue-3/normalized_results.json",
+    "reports/issue-3/asset_status.json",
+    "reports/issue-3/attempt_status.json",
+    "reports/issue-3/source_result_audit.json",
+    "reports/issue-3/numerical_trajectory_audit.json",
+    "reports/issue-3/execution_ref_byte_audit.json",
+    "reports/issue-3/diagnostics_result_audit.json",
+    "reports/issue-3/target_result_audit.json",
+    "reports/issue-3/mechanism_screen.json",
+    "reports/issue-3/mechanism_result_analysis.md",
+    "docs/research_handoff/rounds/20261117_issue-3_dual_conditional/response.md"
+  ],
+  "post_cpu_formal_execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+  "cpu_checks_rerun_for_this_snapshot": false,
+  "post_cpu_snapshot_history": [
+    {
+      "observed_at": "2026-11-17T13:28:42.006188+08:00",
+      "actual_formal_runs_completed": 4,
+      "actual_best_probes_fitted": 0,
+      "actual_target_evaluations": 0,
+      "actual_in_progress_run_id": "issue-3_en3_covid_A_s2021_r01"
+    },
+    {
+      "observed_at": "2026-11-17T15:45:43.160442+08:00",
+      "actual_formal_runs_completed": 5,
+      "actual_best_probes_fitted": 0,
+      "actual_target_evaluations": 0,
+      "actual_in_progress_run_id": "issue-3_en3_covid_B_s2021_r01"
+    },
+    {
+      "observed_at": "2026-11-17T19:23:02.089757+08:00",
+      "actual_formal_runs_completed": 6,
+      "actual_best_probes_fitted": 0,
+      "actual_target_evaluations": 0,
+      "actual_in_progress_run_id": "issue-3_en3_covid_C_s2021_r01"
+    },
+    {
+      "observed_at": "2026-11-17T22:22:21.968196+08:00",
+      "actual_formal_runs_completed": 7,
+      "actual_best_probes_fitted": 0,
+      "actual_target_evaluations": 0,
+      "actual_in_progress_run_id": "issue-3_en3_covid_D_s2021_r01"
+    }
+  ],
+  "status_scope": "Top-level passed_cpu_only is the historical CPU check result; subsequent actual run counts are timestamped separately.",
+  "actual_best_probes_fitted_scope": "Compatibility field: number of completed best-checkpoint diagnostic runs, not the number of individual fitted probe slots.",
+  "actual_best_diagnostics_completed": 8,
+  "actual_workflow_status": "completed",
+  "actual_formal_retry_total": 0,
+  "actual_probe_slots": {
+    "linear": 408,
+    "mlp": 36,
+    "total": 444
+  },
+  "actual_probe_status_counts": {
+    "linear:ok": 408,
+    "mlp:ok": 36
+  },
+  "actual_probe_overlapping_warning_flags": {
+    "linear:with_warning": 59,
+    "linear:warning_message_count": 59,
+    "linear:linear_iteration_cap_reached": 59,
+    "mlp:with_warning": 0,
+    "mlp:warning_message_count": 0,
+    "mlp:linear_iteration_cap_reached": 0
+  },
+  "actual_probe_warning_scope": "59 of the 408 existing linear probe slots reached the fixed iteration cap, all in Weibo21; warnings overlap ok slots, are not extra fits, and do not certify convergence. No refit was launched for this closeout.",
+  "actual_expert_diagnostic_rows": 112,
+  "actual_expert_pair_rows": 80,
+  "actual_selected_bests_retained_local": 8,
+  "actual_selected_bests_backed_up": 0,
+  "actual_assets_observed_at": "2026-11-18T08:48:14.976722+08:00",
+  "actual_real_audits": {
+    "source": {
+      "path": "reports/issue-3/source_result_audit.json",
+      "observed_at": "2026-11-18T08:48:04.967155+08:00",
+      "passed": true,
+      "completed_runs": 8,
+      "checks_per_run": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "diagnostics": {
+      "path": "reports/issue-3/diagnostics_result_audit.json",
+      "observed_at": "2026-11-18T08:48:03.924498+08:00",
+      "audit_status": "passed",
+      "terminal_gate_passed": true,
+      "errors": []
+    },
+    "target": {
+      "path": "reports/issue-3/target_result_audit.json",
+      "observed_at": "2026-11-18T08:48:03.095314+08:00",
+      "audit_status": "passed",
+      "passed_target_runs": 8,
+      "errors": []
+    }
+  },
+  "scientific_mechanism_screen": {
+    "en3/covid": "exploratory_support",
+    "weibo21/disasters": "not_supported"
+  },
+  "scientific_mechanism_scope": "Predeclared D-versus-A exploratory screen, separate from implementation/audit success; source validation selected the CIRM checkpoints and this is not independent confirmation.",
+  "delivery_identity_scope": "Final evidence/delivery commit is not assigned in this file; it is recorded after remote readback in the execution response/Issue receipt."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "attempt_id": "issue-3",
+  "task_revision": 1,
+  "protocol_id": "issue-3-source-probes-v1",
+  "predeclared_before_fitting": true,
+  "checkpoint": "source-selected best only; frozen eval weights",
+  "cache_dtype": "float32",
+  "cache_splits": ["source_train", "source_val"],
+  "cache_excludes": ["raw text", "full token H", "target samples"],
+  "representations": ["c", "u", "hc_summary", "e_0", "e_1", "e_2", "e_3", "e_4", "e_concat", "z", "g", "expert_logit_0", "expert_logit_1", "expert_logit_2", "expert_logit_3", "expert_logit_4", "final_logit"],
+  "conditions": ["all", "y=0", "y=1"],
+  "selection": {
+    "seed": 2021,
+    "per_domain_class_max": 128,
+    "order": "ascending sha256('2021|select|' + sample_id), independently in each (domain,y) cell",
+    "tune_fraction": 0.25,
+    "tune_order": "ascending sha256('2021|tune|' + sample_id)",
+    "fit_tune_rule": "cell n>=2: first max(1,floor(n*0.25)) tune, rest fit; cell n<2: fit only, fitting requiring missing groups is unavailable",
+    "source_val": "all samples, never used to fit scaler or probe parameters or early stopping"
+  },
+  "standardization": "per-feature mean and population standard deviation fitted only on probe_fit; zero variance replaced by 1",
+  "linear": {"implementation": "sklearn.linear_model.LogisticRegression", "C": 1.0, "solver": "lbfgs", "max_iter": 200, "tol": 0.0001, "class_weight": null, "random_state": 2021, "fits_per_representation_condition": 1},
+  "mlp": {"variants": ["cirm_mask_uncond_v1", "cirm_dual_cond_v1"], "representations": ["c", "e_concat", "z"], "hidden": 128, "activation": "ReLU", "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "batch_size": 64, "max_epochs": 100, "patience": 10, "selection": "minimum probe_tune sample mean cross entropy; ties keep earlier epoch", "seed": 2021, "fits_per_representation_condition": 1, "device": "cpu"},
+  "metric": "mean recall over all expected source domains; report each recall, each split (d,y) count, effective domain count and 1/D chance",
+  "missing_group": "unavailable if any expected domain absent from fit/tune/validation as required; no zero filling",
+  "repeat_policy": "persistent per-fit claim keyed by protocol/cache identity; completed results reused; interrupted fitting is unavailable and not automatically repeated",
+  "conditional_summary": "equal mean of y=0 and y=1 balanced accuracy only if both are evaluable; report both separately",
+  "near_chance_rule": "A conditional accuracy <= 1/D + 0.03 is inconclusive for that representation",
+  "engineering_screen": {"D_vs_A_conditional_probe_drop": 0.03, "source_domain_macro_f1_max_drop": 0.01, "representations": ["e_concat", "z"], "mlp_challenge_must_be_reported": true},
+  "interpretation": "exploratory single seed; source_val participated in CIRM selection; low probe accuracy does not prove independence; no semantic names for experts"
+}

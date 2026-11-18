@@ -1,0 +1,142 @@
+{
+  "attempt_id": "issue-3",
+  "task_revision": 1,
+  "recorded_at": "2026-11-17T23:48:34.5239117+08:00",
+  "user_direction": "Stop repeated online assistant polling; let existing finite local computation continue; user will wake assistant later to finish audits, analysis and delivery",
+  "agent_polling": "ends_after_this_handoff_is_persisted_and_published",
+  "workflow_paused": false,
+  "driver_restarted": false,
+  "new_service_or_watchdog_installed": false,
+  "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+  "prior_verified_evidence_commit": "0ce4a44b92fa2247d476238ee2c305be92d389c1",
+  "worktree": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3",
+  "branch": "codex/issue-3-dual-conditional",
+  "exec_session_id": 94571,
+  "processes": [
+    {
+      "ProcessId": 32552,
+      "ParentProcessId": 10476,
+      "Name": "ChatGPT.exe",
+      "CreationDate": "2026-11-17T00:51:13.181927+08:00",
+      "CommandLine": "\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1111.2228.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe\" "
+    },
+    {
+      "ProcessId": 21884,
+      "ParentProcessId": 32552,
+      "Name": "codex.exe",
+      "CreationDate": "2026-11-17T00:51:15.137565+08:00",
+      "CommandLine": "\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1111.2228.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe\" -c features.code_mode_host=true app-server --analytics-default-enabled -c features.prefer_mxc=true -c plugins.codex-app-tools@openai-bundled.mcp_servers.codex_app.enabled=true -c features.windows_sandbox_service=true"
+    },
+    {
+      "ProcessId": 26616,
+      "ParentProcessId": 21884,
+      "Name": "pwsh.exe",
+      "CreationDate": "2026-11-17T12:38:35.482802+08:00",
+      "CommandLine": "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1112-611-0_26.1112.611.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe\" -Command \"try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File D:/course_files/mentor_group/graduate_paper/cirm-issue-3/scripts/run_issue3_console.ps1\""
+    },
+    {
+      "ProcessId": 24608,
+      "ParentProcessId": 26616,
+      "Name": "powershell.exe",
+      "CreationDate": "2026-11-17T12:38:35.722378+08:00",
+      "CommandLine": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoLogo -NoProfile -ExecutionPolicy Bypass -File D:/course_files/mentor_group/graduate_paper/cirm-issue-3/scripts/run_issue3_console.ps1"
+    },
+    {
+      "ProcessId": 33168,
+      "ParentProcessId": 24608,
+      "Name": "python.exe",
+      "CreationDate": "2026-11-17T22:21:16.452136+08:00",
+      "CommandLine": "\"D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe\" -u -m cirm_attempts.runner train --asset-root D:\\course_files\\mentor_group\\graduate_paper\\experiments --run-root D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3 --run-id issue-3_en3_covid_D_s2021_r01"
+    },
+    {
+      "ProcessId": 35728,
+      "ParentProcessId": 33168,
+      "Name": "python.exe",
+      "CreationDate": "2026-11-17T22:21:16.459996+08:00",
+      "CommandLine": "\"C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\"  -u -m cirm_attempts.runner train --asset-root D:\\course_files\\mentor_group\\graduate_paper\\experiments --run-root D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3 --run-id issue-3_en3_covid_D_s2021_r01"
+    }
+  ],
+  "console_status": {
+    "attempt_id": "issue-3",
+    "status": "running",
+    "stage": "train",
+    "run_id": "issue-3_en3_covid_D_s2021_r01",
+    "recorded_at": "2026-11-17T22:21:16.4394934+08:00",
+    "message": "Starting fresh worker: train",
+    "pid": 24608,
+    "code_root": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3",
+    "asset_root": "D:\\course_files\\mentor_group\\graduate_paper\\experiments",
+    "run_root": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3",
+    "script_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\scripts\\run_issue3_console.ps1",
+    "script_sha256": "f57eb8a7d1942833ab3a5543fe56ffff0ad32d14f71c027e64dd93586402eb7c",
+    "execution_code_ref": "c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0",
+    "log_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\console\\20261117_123835.log",
+    "events_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\reports\\issue-3\\console\\20261117_123835.jsonl"
+  },
+  "latest_training_record": {
+    "step": 1910,
+    "retry_id": 0,
+    "recorded_at": "2026-11-17T23:48:11.614209+08:00",
+    "cls": 0.2707279622554779,
+    "domain_specific": 0.03413981571793556,
+    "domain_adv": 0.7549359798431396,
+    "weighted_domain_specific": 0.0034139815252274275,
+    "weighted_domain_adv": 0.07549359649419785,
+    "total": 0.3496355414390564,
+    "gradient_norm": 54.06488037109375,
+    "tokens": 41584,
+    "longest": 13779
+  },
+  "latest_source_validation": {
+    "step": 1530,
+    "epoch": 3,
+    "retry_id": 0,
+    "improved": true,
+    "stale_epochs": 0,
+    "n": 4075,
+    "accuracy": 0.8640490797546012,
+    "macro_f1": 0.8079075825770634,
+    "domain_macro_f1": 0.8404871983420472,
+    "per_domain_macro_f1": {
+      "gossipcop": 0.801950006440192,
+      "politifact": 0.8790243902439024
+    },
+    "precision": [
+      0.909148665819568,
+      0.7108953613807982
+    ],
+    "recall": [
+      0.9143769968051119,
+      0.6973544973544974
+    ],
+    "f1": [
+      0.9117553360942976,
+      0.7040598290598291
+    ],
+    "bce": 0.39848401571492276,
+    "auroc": 0.8876836215494363,
+    "true_news_false_positive_rate": 0.08562300319488818,
+    "fake_news_recall": 0.6973544973544974,
+    "predicted_fake_fraction": 0.22748466257668712,
+    "real_false_positive_rate": 0.08562300319488818,
+    "fake_recall": 0.6973544973544974,
+    "predicted_fake_ratio": 0.22748466257668712
+  },
+  "formal_completed": 7,
+  "diagnostics_completed": 0,
+  "target_evaluated": 0,
+  "gpu_seconds_closed": 35128.55687570572,
+  "gpu_active_seconds_estimate": 5233,
+  "gpu_seconds_including_active_estimate": 40361.55687570572,
+  "new_asset_bytes": 5628229521.0,
+  "free_bytes": 87391121408,
+  "source_network_check": "Encoder and tokenizer load local paths with local_files_only=True (frozen finetune_fulltext/encoding.py lines 39-41); driver phases invoke only local Python and file IO, no online assistant decision step",
+  "process_lifecycle": "Driver is a descendant of the Codex app-server; no independence from application exit/host failure is claimed",
+  "power_setting_observed": {
+    "ac_standby_idle_seconds": 0,
+    "changed": false,
+    "dc_standby_idle_seconds": 600
+  },
+  "resume_document": "docs/research_handoff/rounds/20261117_issue-3_dual_conditional/OFFLINE_HANDOFF.md",
+  "overall_research_completed": false
+}

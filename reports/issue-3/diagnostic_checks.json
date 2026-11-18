@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "scope": "synthetic CPU software validation only, not real trained CIRM mechanism evidence",
+  "observed_at": "2026-11-17T12:19:06.940471+08:00",
+  "command": "D:/course_files/mentor_group/graduate_paper/experiments/.venv/Scripts/python.exe -m unittest discover -s tests -p test_issue3_diagnostics.py -v",
+  "latest_test_count": 9,
+  "latest_test_seconds": 1.656,
+  "exit_code": 0,
+  "synthetic_validation_invocations": 3,
+  "actual_best_checkpoints_evaluated": 0,
+  "real_source_probe_fits": 0,
+  "gpu_seconds": 0,
+  "coverage": [
+    "selection invariant to source row order and per-cell cap",
+    "immutable cache identity and target split rejection",
+    "prewrite storage reservation prevents artifact creation over budget",
+    "actual ragged adapter to fixed-dimension cache on synthetic CPU hidden states with frozen weights",
+    "once-only linear fit reuse on synthetic features",
+    "bounded MLP on synthetic features and missing group unavailable",
+    "protocol drift rejected before repeated fitting",
+    "expert mixture reconstruction, oracle labeling, degenerate correlation",
+    "eight not-run cells produce null metrics and unavailable contrasts"
+  ],
+  "not_validated": [
+    "real source data checkpoint extraction",
+    "BF16 CUDA execution or GPU memory/throughput",
+    "real selected best independent probes or target performance"
+  ],
+  "files": {
+    "cirm_attempts/diagnostics.py": "5dd5d09e92807f47ffdbb88cfaf9ed6c18965818418c3860a42bc1918fcaa0f1",
+    "cirm_attempts/analysis.py": "9e81bbfefe894ecc8c91b2a99b6ca58fd3dcdbc09a2675359e5be851446c8fdd",
+    "reports/issue-3/probe_protocol.json": "777c5fa94d71a2c0ac20c41830cf922140c1e95fa1f92206145421319e237b7a",
+    "tests/test_issue3_diagnostics.py": "dda1c989451c1a7040f7af0ef3e86feb6cc0c46a2cc4af4b96e7cdcba24689ae",
+    "scripts/report_issue3.py": "f3ffc2d0e3e2b24890f4c623be6c2f4292ff56c1afcdd4718f9c0ef47b345d26"
+  },
+  "report_script_validation": {
+    "command": "D:/course_files/mentor_group/graduate_paper/experiments/.venv/Scripts/python.exe scripts/report_issue3.py",
+    "exit_code": 0,
+    "data": "actual prepared run_plan and saved manifests; read-only process inspection",
+    "observed_status": "blocked",
+    "current_stage": "waiting_for_resource",
+    "formal_completed": 0,
+    "real_smoke_completed": 0,
+    "real_probes_fitted": 0,
+    "gpu_seconds_used": 0,
+    "writes": "summaries only; no manifest or resource ledger mutation"
+  }
+}

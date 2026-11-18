@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import argparse
 import json
 import os
 import subprocess
@@ -33,9 +34,14 @@ def local_time(value: str) -> str:
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--asset-root', type=Path, default=ROOT,
+                        help='Read saved experiment metadata from this root; write only this worktree docs.')
+    args = parser.parse_args()
+    asset_root = args.asset_root.resolve()
     route = load(DOCS / "route.json")
-    archive = ROOT / route["archive_dir"]
-    progress_path = ROOT / route["progress_path"]
+    archive = asset_root / route["archive_dir"]
+    progress_path = asset_root / route["progress_path"]
     # Read one snapshot of each input; do not combine partially written JSON.
     progress_bytes = progress_path.read_bytes()
     progress = json.loads(progress_bytes.decode("utf-8-sig"))
@@ -93,6 +99,21 @@ seed {progress['seed']} 完成 {progress['completed']}/{progress['total']}，剩
 本次刷新只生成本地文件，不确认远程发布。评审保存于 `{github['review_dir']}`；网页版只有 GitHub 只读权限时不能自动回写，须核验 GitHub 上的评审记录后才算回传。
 """
     pieces = [current]
+    attempt_path = ROOT / 'reports/issue-3/attempt_status.json'
+    if attempt_path.is_file():
+        attempt = load(attempt_path)
+        addition = f"""
+
+## Issue #3 独立尝试
+
+任务修订 {attempt['task_revision']}；状态 `{attempt['status']}`，阶段 `{attempt['current_stage']}`。
+此处来源为本地 [attempt_status.json](../../reports/issue-3/attempt_status.json)，证据时间 {attempt['updated_at']}。
+完成情况：{attempt['summary']}。正式完成 {attempt['formal_completed']}/8；GPU 累计 {attempt['gpu_seconds_used']} 秒。
+接手基准 `c483208d46bef1f2e6d46e8f4fa29020b446d766`；新旧运行分开登记，默认模型未变。
+上述旧队列进度来自只读资产根 `{asset_root}`，不是本任务训练进度。
+"""
+        current += addition
+        pieces = [current]
     for name in ("BACKGROUND.md", "DECISIONS.md", "OPEN_QUESTIONS.md"):
         pieces.append((DOCS / name).read_text(encoding="utf-8"))
     handoff = "# CIRM-FND GitHub 研究交接\n\n从 GitHub 上已核验的指定提交读取本页与相关证据。区分已保存的事实、研究判断和待验证建议；模型评审回复不构成启动训练的指令。\n\n" + "\n\n---\n\n".join(pieces)
@@ -100,7 +121,8 @@ seed {progress['seed']} 完成 {progress['completed']}/{progress['total']}，剩
     evidence = {"generated_at": generated, "git_head": git_head, "tracked_worktree_dirty": git_dirty,
                 "progress_updated_utc": progress["updated_utc"], "progress_sha256": hashlib.sha256(progress_bytes).hexdigest(),
                 "results_snapshot_utc": metrics["created_at_utc"],
-                "artifacts": [{"path": p.relative_to(ROOT).as_posix(), "bytes": p.stat().st_size, "sha256": digest(p)} for p in files]}
+                "asset_root": str(asset_root),
+                "artifacts": [{"path": p.relative_to(asset_root).as_posix(), "bytes": p.stat().st_size, "sha256": digest(p)} for p in files]}
     write("CURRENT_STATE.md", current)
     write("HANDOFF_CURRENT.md", handoff)
     write("evidence.json", json.dumps(evidence, ensure_ascii=False, indent=2))
