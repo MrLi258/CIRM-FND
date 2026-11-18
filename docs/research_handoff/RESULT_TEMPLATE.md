@@ -1,6 +1,6 @@
 # 执行回传与研究评审模板
 
-**适用规范：[COLLABORATION.md](COLLABORATION.md) v0.2；生效日期：2026-11-17。**
+**适用规范：[COLLABORATION.md](COLLABORATION.md) v0.3；生效日期：2026-11-18。**
 
 模板用于记录已实际发生的接手、执行、交付和审阅，不是新增运行授权。按任务范围填写，不适用写明，不造运行、证据或 SHA。角色前缀用于辨识发言用途；同账号下不能据此前缀判断用户批准。
 
@@ -41,7 +41,52 @@ Issue / task_revision / attempt_id：
 确需增加的范围与具体决定（没有则写无）：
 ```
 
-资源忙时记录 `waiting_for_resource`，不终止既有训练，不把旧日志计数说成实时状态。没有部署常驻服务时，不承诺离线后自动接续。
+资源忙时记录 `waiting_for_resource`，不终止既有训练，不把旧日志计数说成实时状态。未实际启动本地有限队列时，不承诺离线后自动接续。已验证启动的有限队列按其锁定清单运行，与助手后台轮询不同；只描述启动验收实际证明的独立性。
+
+### 2.1 训练启动后交还用户
+
+按 [EXECUTION_POLICY.md](EXECUTION_POLICY.md) 做有限启动验收后立即回传并结束本轮，不等待整轮结束。仍保留本 Issue 后续任务。
+
+~~~text
+[Codex 启动回执]
+Issue / task_revision / attempt_id：
+execution_mode：launch_and_handoff
+agent_state：handed_back_to_user
+awaiting_user_resume：true
+启动结论：verified_started / starting_unverified / ready_for_user_launch / blocked
+queue_state_at_observation / observed_at（含时区）：
+执行SHA、锁定计划摘要、工作树和Python环境：
+队列/worker PID、创建时间、命令行及身份核验：
+实际训练终端标题与角色（训练拥有者 / 仅查看器）：
+独立启动方式、验证覆盖及尚未验证边界：
+离线资产核验结果与日志：
+真实源数据optimizer步、有限loss与状态更新证据：
+逻辑batch / 执行微批 / precision / 吞吐试跑依据：
+R1复用或匹配新跑的决定及比较边界：
+有限队列清单、预算、失败/恢复与停止条件：
+日志 / 状态 / checkpoint / 完成或失败标记的绝对路径：
+本地离线阶段 / 再次唤起后阶段：
+远端回执已读回 / 本地待同步：
+用户下一步与可复制唤醒指令：
+本次只是启动或准备回执，尚未完成实验或得出研究结论。
+~~~
+
+窗口或PID存在不等于真实训练已开始；只读日志窗口不等于训练队列独立。无法验证时填写实际状态，必要时交付已准备好的用户本机一键启动器，不虚报成功。断网与电脑睡眠/重启/关闭训练终端的边界应简明说明。
+
+### 2.2 用户再次唤起时的接续回执
+
+~~~text
+[Codex 再接手]
+Issue / task_revision / attempt_id / 原启动回执：
+本次观察时间、真实进程/锁和清单状态：
+已完成/失败/未执行配置及产物身份：
+预算已用/剩余、恢复次数和是否需要恢复：
+若仍运行：本次仅回报后交还，无重复队列、无持续轮询。
+若已结束：原授权内继续的诊断/评价/分析/归档：
+新增范围的具体缺口（无则写无）：
+~~~
+
+后续结果仍使用第3节；研究评审保持第4节。不能因重新唤起而自动重训、重开旧Issue或扩大矩阵。
 
 ## 3. Codex 最终执行回传
 
@@ -59,6 +104,7 @@ variant_id / parent_variant / implementation_revision（适用时）：
 未执行部分及原因：
 实际命令 / run_id / retry_id：
 预算使用、失败与恢复：
+吞吐预检与锁定配方、启动/交接/再唤起记录：
 
 二、执行与输入身份
 base_commit：
