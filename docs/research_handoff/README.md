@@ -1,5 +1,12 @@
 # CIRM-FND 研究档案与 GitHub 协作
 
+## 2026-11-19：OpenResearch 协作接入（第二阶段规则）
+
+新增 [OpenResearch 接入补充规范](OPENRESEARCH_INTEGRATION.md)：以现有 GitHub 任务、历史结果、变体索引和真实 run manifest 为唯一权威研究交接，OpenResearch 的 ORX 本地实验树只作为辅助。当前阶段为规则文档接入，尚未在本机验收 ORX 自动计算、断网独立性、历史证据映射或分享边界，**不因本说明发布而运行实验**。
+
+已有 [PR #8](https://github.com/MrLi258/CIRM-FND/pull/8) 包含历史实验分析及索引；读取时先核验其当前分支／合并状态，未合并内容不得假定已在 `main`。若不同 PR 同时修改此目录，应按远端实际差异审阅后整合，不覆写另一项任务。
+
+
 ## 最新执行约定与直接接续（2026-11-18）
 
 用户新增要求已形成 [实验执行约定](EXECUTION_POLICY.md)：有限预检后选择实测更快的配置，独立可见终端启动验收后交还，用户再次唤起才做约定后处理。实际训练队列须独立，源验证/早停/保存自动运行，助手不实时监督。下一会话直接使用 [三段提示词](SESSION_PROMPTS.md)。本次只改规则/模板，未创建MMD新Issue、未启动计算。
@@ -25,6 +32,7 @@ Issue #3 已完成固定8项训练、8项最佳权重诊断与8项目标评价�
 | 内容 | 用途 |
 |---|---|
 | [正式协作规范](COLLABORATION.md) | 授权、完整尝试、执行边界、归档、晋升与远端验收 |
+| [OpenResearch 接入补充](OPENRESEARCH_INTEGRATION.md) | 第三方研究编排的只读接入、ORX 节点／run 映射、Git 安全与自动计算前置门槛 |
 | [执行约定](EXECUTION_POLICY.md) / [新会话提示词](SESSION_PROMPTS.md) | 有限吞吐预检、独立离线队列、启动后交接及再次唤起 |
 | [任务契约模板](TASK_TEMPLATE.md) | Issue 的目标、允许动作、运行清单、预算和停止条件 |
 | [结果与评审模板](RESULT_TEMPLATE.md) | 实际执行身份、证据、结论、失败、采纳与发布状态 |

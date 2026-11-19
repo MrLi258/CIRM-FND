@@ -189,3 +189,25 @@ evidence_snapshot_commit：
 长评审可按 `docs/research_handoff/rounds/<日期>_issue-<编号>_<主题>/review.md` 保存，执行答复用同轮 `response.md`；以上是命名格式，不表示已存在某轮任务。报告继续引用已有运行 manifest 与结果，不造平行数据总账。
 
 完成后在 Issue 保留可独立理解的摘要：本轮变更、执行范围、核心发现、验收、归档、默认是否改变、完整交付 SHA、关键证据及下一优先问题。按需要更新当前交接、决定和问题入口。归档完成但未达到晋升条件可以正常结束；输入不足则明确 partial／blocked 及剩余条件。
+
+## 7. OpenResearch 接入、审阅或运行的附加回执（适用时）
+
+使用 [OpenResearch 接入细则](OPENRESEARCH_INTEGRATION.md)，不改变本模板原有 Codex 启动／再接手／最终回传结构；没有真实 ORX 项目／节点／运行时无需虚构字段。OpenResearch 通过 Codex 工作时，执行者和外层编排层可共用一次任务授权，但不能把两个界面算成两次独立实验。
+
+```text
+[OpenResearch 参与回执]
+Issue / task_revision / attempt_id / 授权来源：
+本轮角色：只读研究 / 实验规划 / 已授权执行（明确适用者）：
+实际读取的 GitHub 基准提交、PR head 与证据路径：
+ORX 本地项目 ID / 实验节点 ID / ORX run ID（未核验写 not_verified）：
+ORX branch / worktree / 观察时状态与时间：
+原 variant_id / run_id / retry_id / execution_code_ref：
+历史证据复用 vs ORX 实际新运行（明确区分）：
+固定 run command / 环境身份（若实际执行）：
+比较协议、源验证选择、预算与独立终端启动验收（若实际执行）：
+本地日志／artifacts、GitHub 证据提交与发布状态：
+未访问的资产、尚未核验的机制／进程／checkpoint：
+评审结论与候选建议（不自动授权新实验）：
+```
+
+本地 ORX 结果只有真实运行且可与 manifest 匹配才登记运行交叉引用。成果提交仍使用任务分支／PR，标明 reviewed/executed/delivery SHA 并远端读回；无合并或共享授权不得自动合并、运行、上传或公开发布。历史实验导入、索引、图表与结论汇总只能标为“历史证据整理”，不声称 ORX 执行过这些训练。

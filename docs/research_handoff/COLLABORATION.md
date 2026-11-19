@@ -1,14 +1,15 @@
-# CIRM-FND：ChatGPT—Codex GitHub 协作规范
+# CIRM-FND：ChatGPT—Codex—OpenResearch GitHub 协作规范
 
 **版本：v0.3**  
 **生效日期：2026-11-18（Asia/Shanghai）**  
-**适用仓库：`MrLi258/CIRM-FND`；默认分支：`main`**
+**适用仓库：`MrLi258/CIRM-FND`；默认分支：`main`**  
+**OpenResearch 协作补充：2026-11-19；原 v0.3 训练与授权边界不变。**
 
 本规范按用户批准的协作设计生效。一次完整研究尝试可以在同一个 Issue 中完成实现、检查、诊断、训练、分析和归档；已授权阶段自主衔接；默认训练启动验收后交还用户，再次唤起后继续后处理。全部方法版本与失败尝试保留，归档和更新默认模型分别判定，可以在同一个 PR 中完成。
 
 **发布本规范不授权任何新增实验，不启动训练，不改变现有终端、队列、执行源码或环境。** 文中身份、路径和任务示例只说明规则，不是实际任务、实验结果或运行授权。
 
-任务填写见 [TASK_TEMPLATE.md](TASK_TEMPLATE.md)，接手、回传和评审见 [RESULT_TEMPLATE.md](RESULT_TEMPLATE.md)。研究入口见 [README.md](README.md)。吞吐、离线独立运行和阶段交接见 [EXECUTION_POLICY.md](EXECUTION_POLICY.md)，直接接续用 [SESSION_PROMPTS.md](SESSION_PROMPTS.md)。
+任务填写见 [TASK_TEMPLATE.md](TASK_TEMPLATE.md)，接手、回传和评审见 [RESULT_TEMPLATE.md](RESULT_TEMPLATE.md)。研究入口见 [README.md](README.md)。吞吐、离线独立运行和阶段交接见 [EXECUTION_POLICY.md](EXECUTION_POLICY.md)，直接接续用 [SESSION_PROMPTS.md](SESSION_PROMPTS.md)。OpenResearch 的本地实验树、身份映射及只读接入规则见 [OPENRESEARCH_INTEGRATION.md](OPENRESEARCH_INTEGRATION.md)。
 
 ## 1. 协作目标与信息入口
 
@@ -38,6 +39,7 @@ GitHub 是后续研究交接渠道。每项工作应能追溯：研究问题、�
 | 用户／项目负责人 | 确定目标、有限研究范围、资源预算和必要的合并／默认模型更新授权；可一次批准完整尝试或有限任务集合 |
 | ChatGPT／研究评审者 | 设计方法与判据，审查实际证据，区分支持与假设；建议不自动成为新训练授权 |
 | Codex／执行者 | 完成授权范围内实现、验证、指定实验和归档；发现设计矛盾时给出证据，不盲目采纳评审 |
+| OpenResearch／科研编排层 | 检索文献、核对历史证据、规划可证伪实验与记录 ORX 本地实验视图；初期不托管正式 GPU 训练、不自动扩大任务或分享资料 |
 | GitHub | 保存任务、讨论、变更和证据；不自动提供本机 GPU、数据访问或本地执行能力 |
 
 ### 2.1 授权来源
@@ -67,6 +69,12 @@ GitHub 是后续研究交接渠道。每项工作应能追溯：研究问题、�
 本地每轮源验证、早停、日志、checkpoint 和预算停止照常自动执行；不能把它们与助手轮询混淆。实际队列须独立，另开日志查看窗口不算。无法验证独立启动时准备一键启动器并准确交接，不虚称已运行。详细验收、离线准备、有限恢复和再次接手见 [执行约定](EXECUTION_POLICY.md)。
 
 这是一项持续有效的用户执行偏好，不是新训练预算。每个具体尝试仍按自己的有限清单执行；不因规则发布而启动旧任务或建立自动研究服务。
+
+### 2.5 OpenResearch 参与边界（2026-11-19 补充）
+
+OpenResearch 可在同一 CIRM-FND 项目中以 Codex 为底层 Agent 工作，但不构成独立的用户授权来源。初期仅按只读接入、历史证据审计和有限实验规划参与；不能因打开 ORX 项目、生成实验树或接到 Agent 建议就自行运行计算。ORX 节点、固定命令、冻结分支与运行日志遵循 [接入细则](OPENRESEARCH_INTEGRATION.md)，GitHub Issue／PR／variant／实际 run manifest 仍是权威任务和研究身份。旧实验索引不能冒充 ORX 实际新运行。
+
+任何由 OpenResearch 触发的正式实验都须满足原用户授权、固定清单／预算及本项目 `launch_and_handoff` 的真实独立终端验收；在确认兼容前仍由原 Codex 终端队列执行。ORX 分支不直接替代任务 PR，不对正在训练的工作树做 checkout／pull／reset，也不自动公开分享本地研究记录。
 
 ## 3. 接手、状态与沟通
 
@@ -187,6 +195,8 @@ best、last/live 末批、抽样诊断、全验证、CPU FP32、GPU BF16 的范�
 ## 10. 生效、历史与参考
 
 v0.3 根据 2026-11-18 用户新增要求，明确吞吐优先、有限预检、匹配对照与启动后交还；不改 v0.2 时期的历史授权和实验。数值预算模板仍需纳入实际任务，不自行扩大范围。
+
+2026-11-19 的 OpenResearch 补充仅扩展可选科研协作角色及 Git/ORX 身份边界，不追认本地接入、未核验训练或历史实验的 ORX 运行身份；具体执行及分享仍需原任务授权。
 
 本规范新增后由下一次任务接手确认实际读取；不假定运行中的会话自动刷新。旧运行 manifest、快照、执行协议及原授权不回溯改写。规则更新注明原因和生效版本，不通过静默修改文档扩大权限。首期无需 Issue Forms、Actions 或复杂看板；模板即可承载完整流程。
 

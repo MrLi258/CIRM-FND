@@ -19,7 +19,7 @@
   "maintenance": "on_material_research_work",
   "unattended_sync": false,
   "collaboration": {
-    "version": "v0.2",
+    "version": "v0.3",
     "effective_date": "2026-11-17",
     "policy_path": "docs/research_handoff/COLLABORATION.md",
     "task_template_path": "docs/research_handoff/TASK_TEMPLATE.md",
@@ -32,6 +32,20 @@
     "metadata_runtime_integration": false,
     "registration_issue": "https://github.com/MrLi258/CIRM-FND/issues/1",
     "snapshot_refresh_note": "GitHub-only documentation publication retains existing generated snapshot timestamps; refresh from verified local experiment metadata when available."
+  },
+  "openresearch": {
+    "status": "policy_documented_local_validation_pending",
+    "role": "optional_research_orchestration_and_evidence_review",
+    "policy_path": "docs/research_handoff/OPENRESEARCH_INTEGRATION.md",
+    "handoff_channel": "github",
+    "orx_project_id": null,
+    "orx_experiment_id": null,
+    "orx_run_id": null,
+    "historical_results_are_new_orx_runs": false,
+    "automatic_compute_authorized": false,
+    "automatic_monitoring_authorized": false,
+    "automatic_publication_authorized": false,
+    "live_compute_compatibility": "not_verified"
   },
   "historical_native": {
     "status": "retired",
