@@ -1,6 +1,6 @@
 # CIRM-FND 当前研究状态
 
-整理时间：2026-11-19T18:01:57+08:00。进度来源时间：2026-11-17 12:29:03 +0800。结果快照时间：2026-11-16 17:23:27 +0800。
+整理时间：2026-11-19T20:27:29+08:00。进度来源时间：2026-11-17 12:29:03 +0800。结果快照时间：2026-11-16 17:23:27 +0800。
 
 ## 已保存的实验进度
 
@@ -33,7 +33,7 @@ seed 2021 完成 183/226，剩余 43 项。
 
 ## 版本与证据
 
-- 本地 Git HEAD：`656eeff3ade3d056dc51fe4a9815d34aeab2712b`；已有跟踪文件改动：true。此 HEAD 只标识当前工作区基底，不代表各次训练实际源码。
+- 本地 Git HEAD：`93b01f19123ee201ca9f7091e210a09093132d09`；已有跟踪文件改动：true。此 HEAD 只标识当前工作区基底，不代表各次训练实际源码。
 - 实际训练版本以 run manifest、封存 runtime_source 和源码哈希为准。
 - 结果与诊断快照：`output/cirm_chatgpt_handoff_20261116`；证据 SHA-256 见 `evidence.json` 和原包 `manifest.json`。
 - 进度源：`reports/finetune_fulltext_20261113/progress_seed2021.json`；旧批次与新批次分别保留。
@@ -48,7 +48,7 @@ seed 2021 完成 183/226，剩余 43 项。
 此处来源为本地 [attempt_status.json](../../reports/issue-3/attempt_status.json)，证据时间 2026-11-18T08:48:18.041456+08:00。
 完成情况：固定四种方法；真实 smoke 8/8，正式训练 8/8，最佳权重诊断 8/8，目标评价 8/8。。正式完成 8/8；GPU 累计 49876.6092209816 秒。
 接手基准 `c483208d46bef1f2e6d46e8f4fa29020b446d766`；新旧运行分开登记，默认模型未变。
-上述旧队列进度来自只读资产根 `D:\course_files\mentor_group\graduate_paper\experiments`，不是本任务训练进度。
+上述旧队列进度来自只读资产根 `D:\course_files\mentor_group\graduate_paper\cirm-openresearch-audit-20261119`，不是本任务训练进度。
 
 ## Issue #6 类别条件 MMD
 

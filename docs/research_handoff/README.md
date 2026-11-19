@@ -1,5 +1,9 @@
 # CIRM-FND 研究档案与 GitHub 协作
 
+## 2026-11-19　模型与已运行实验总览
+
+[模型框架与实验全景](../../reports/openresearch_20261119/analysis.md)及[逐项索引](../../reports/openresearch_20261119/runs.csv)覆盖冻结与微调队列、Issue #3、Issue #6 和工程验证。Issue #6 的[第二次复审](https://github.com/MrLi258/CIRM-FND/pull/7#pullrequestreview-5974321549)已通过，归档合并提交为 `93b01f19123ee201ca9f7091e210a09093132d09`。
+
 ## 最新执行约定与直接接续（2026-11-18）
 
 用户新增要求已形成 [实验执行约定](EXECUTION_POLICY.md)：有限预检后选择实测更快的配置，独立可见终端启动验收后交还，用户再次唤起才做约定后处理。实际训练队列须独立，源验证/早停/保存自动运行，助手不实时监督。下一会话直接使用 [三段提示词](SESSION_PROMPTS.md)。本次只改规则/模板，未创建MMD新Issue、未启动计算。

@@ -1,0 +1,98 @@
+{
+  "job": "245_en3_bigru_gossipcop_2021",
+  "profile": "finetune_fulltext_v1",
+  "dataset": "en3",
+  "protocol": "en3_m3fend_lodo_v1",
+  "target": "gossipcop",
+  "seed": 2021,
+  "model": "bigru",
+  "ablation": null,
+  "training": {
+    "identity": {
+      "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+      "config_sha256": "88abe6f0d08049b6c5c6908b49f510bc03a3287c387cc34a09986355e8f50160",
+      "split": {
+        "manifest.json": "21b7685464252790e1b9ec990ccb8d7424413e9ce9e6b3dde938459f00604dce",
+        "source_domain_mapping.json": "3077df0b8ec506d51fa826de4aa80b1199f5487703234ab333520f761b796a31",
+        "source_train.ids": "2cf9874ac7184fc84891acc3641b014049a4a44aa8dff734737ba9765e1d543b",
+        "source_train.jsonl": "729bb9ae0249d0a530c9d5618c4553fdca34cb7afe0795c35e96418a400d9a79",
+        "source_val.ids": "790e8bdd0fbbae756e3867da1f2799b7422ab40910403447efba1115478bedd0",
+        "source_val.jsonl": "0e82db0c8a7a11c8971f105ed46f7b286730df532ebbde3bf1427319c304ec57",
+        "target_test.ids": "922cd4fc6d3b5b4af2c60176be6b76d012449f648e533d2855e71e5321b341f0",
+        "target_test.jsonl": "b649762346105d048bc9faed10de4a9c6a0558153b630fc21cfee5a5cb62add3"
+      },
+      "encoder": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      },
+      "run_id": "245_en3_bigru_gossipcop_2021"
+    },
+    "stages": [
+      "joint"
+    ],
+    "steps": 1650,
+    "encoder_max_abs_update": 0.003752671182155609,
+    "selected_encoder_max_abs_update": 0.0029734596610069275,
+    "selected_step": 825,
+    "elapsed_seconds": 7467.338015299989,
+    "peak_allocated_gib": 3.7519755363464355,
+    "peak_reserved_gib": 5.134765625,
+    "lineage": []
+  },
+  "reload_delta": 0.0,
+  "best_sha256": "a67efdc8421ddf888ef64044a2fa3146e81748995a9c2d8a5f250930015b4da9",
+  "retain_best": false,
+  "target_metrics": {
+    "n": 19756,
+    "accuracy": 0.47150232840656003,
+    "macro_f1": 0.4637656946961074,
+    "domain_macro_f1": 0.4637656946961074,
+    "per_domain_macro_f1": {
+      "gossipcop": 0.4637656946961074
+    },
+    "precision": [
+      0.8620740522200915,
+      0.2674732218540495
+    ],
+    "recall": [
+      0.38071661237785015,
+      0.7877893781207445
+    ],
+    "f1": [
+      0.528175697049121,
+      0.3993556923430938
+    ],
+    "bce": 3.0095283012858296,
+    "auroc": 0.6334616254707454
+  },
+  "target_token_coverage": {
+    "n": 19756,
+    "tokens": 15923012,
+    "longest": 26971,
+    "over_window": 9495,
+    "truncated": 0
+  },
+  "paired_frozen_runs": [
+    {
+      "campaign": "baselines_full_20261110",
+      "job": "245_en3_bigru_gossipcop_2021",
+      "variant": "bigru",
+      "config": "reports/baselines_full_20261110/configs/245_en3_bigru_gossipcop_2021.yaml",
+      "config_sha256": "f5d9f1d6ad5ce22c43dee8d1304aa8c8585949324fd5213b7a77b83e623da83f",
+      "archived_config_sha256": "f5d9f1d6ad5ce22c43dee8d1304aa8c8585949324fd5213b7a77b83e623da83f",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.3452621988256732,
+      "macro_f1": 0.34310931657499943
+    }
+  ]
+}
