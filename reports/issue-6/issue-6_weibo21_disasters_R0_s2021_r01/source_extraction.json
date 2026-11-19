@@ -1,0 +1,123 @@
+{
+  "run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+  "cell": "R0",
+  "dataset": "weibo21",
+  "target_domain": "disasters",
+  "selected_on": "source_val",
+  "best_sha256": "766e61819d0e9661571a0a852b3444f637e1cc81adf10b2ec175fb506b147d17",
+  "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_weibo21_disasters_R0_s2021_r01\\best.pt",
+  "variant_id": "cirm_dual_noalign_v1",
+  "selected_step": 275,
+  "selected_epoch": 11,
+  "training_execution_code_ref": "5149c196545cdde4729bc75669444a07c4fad653",
+  "training_run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+  "training_attempt_execution_refs": [
+    "5149c196545cdde4729bc75669444a07c4fad653"
+  ],
+  "manifest_sha256": "0354a5f8024c6ed4a8cc21b839cb64f833f9c9782378216c92d9049c92d73518",
+  "manifest_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R0_s2021_r01\\run_manifest.json",
+  "source_report_dir": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R0_s2021_r01",
+  "config_sha256": "8e6964020b8c4f48ebed9799b5404fb6d17c86b0690a7f24fd854f34a2bc158e",
+  "plan_sha256": "466c0bad0d0341d74afc084973a769f820a2ae952ee0d95c225abe79663a43ef",
+  "finished": true,
+  "observed_at": "2026-11-19T09:01:21.189370+08:00",
+  "source_metrics": {
+    "n": 1592,
+    "accuracy": 0.9227386934673367,
+    "macro_f1": 0.9217041353871991,
+    "domain_macro_f1": 0.903657046330792,
+    "per_domain_macro_f1": {
+      "education": 0.9037214066234209,
+      "entertainment": 0.8969843964750586,
+      "finance": 0.9013975155279503,
+      "health": 0.9161176987263944,
+      "military": 0.8981972428419936,
+      "politics": 0.8953947368421052,
+      "science": 0.8728094968908988,
+      "society": 0.9446338767185141
+    },
+    "precision": [
+      0.9147286821705426,
+      0.9332365747460087
+    ],
+    "recall": [
+      0.9472477064220184,
+      0.8930555555555556
+    ],
+    "f1": [
+      0.9307042253521127,
+      0.9127040454222853
+    ],
+    "bce": 0.469316864316558,
+    "auroc": 0.975049375637105,
+    "true_news_false_positive_rate": 0.052752293577981654,
+    "fake_news_recall": 0.8930555555555556,
+    "predicted_fake_fraction": 0.43278894472361806,
+    "confusion_matrix": [
+      [
+        826,
+        46
+      ],
+      [
+        77,
+        643
+      ]
+    ]
+  },
+  "source_predictions_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R0_s2021_r01\\predictions_source_val.jsonl",
+  "source_predictions_sha256": "2c5cdc5ac15d57a51e48b96dc661643c67c3e73f2d37302e6f092ce0ef91f238",
+  "checkpoint_vs_cache_max_abs_logit": 0.0,
+  "persisted_vs_cache_max_abs_logit": 0.0,
+  "source_train": {
+    "best_sha256": "766e61819d0e9661571a0a852b3444f637e1cc81adf10b2ec175fb506b147d17",
+    "run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+    "protocol_sha256": "9a9f1a2a532623529da82f3bc43226ec197200c60bb9d11b05ca8a3849cb9641",
+    "split": "source_train",
+    "n": 1936,
+    "domain_mapping": {
+      "education": 0,
+      "entertainment": 1,
+      "finance": 2,
+      "health": 3,
+      "military": 4,
+      "politics": 5,
+      "science": 6,
+      "society": 7
+    },
+    "id_sha256": "b5053a9667780cd237dec232b323ae118ce0e95ab06953e3acf61cffe7274ca3",
+    "role_sha256": "5fae9d2bbdd7f6a767c3b7fd45ee3538f89d1b0f71fcc7e736d4733dae3460c4",
+    "schema": "issue-6-source-representations-v1",
+    "precision": "CUDA BF16 encoder / FP32 head / eval",
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\post\\issue-6_weibo21_disasters_R0_s2021_r01\\source_train.npz",
+    "sha256": "1bf616fd161a522f078ea73c29a7da583ddd72a379b06acb616837e425f63bc4",
+    "bytes": 51635148
+  },
+  "source_val": {
+    "best_sha256": "766e61819d0e9661571a0a852b3444f637e1cc81adf10b2ec175fb506b147d17",
+    "run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+    "protocol_sha256": "9a9f1a2a532623529da82f3bc43226ec197200c60bb9d11b05ca8a3849cb9641",
+    "split": "source_val",
+    "n": 1592,
+    "domain_mapping": {
+      "education": 0,
+      "entertainment": 1,
+      "finance": 2,
+      "health": 3,
+      "military": 4,
+      "politics": 5,
+      "science": 6,
+      "society": 7
+    },
+    "id_sha256": "fd881ccedda43f48bb09807b3175700a0e07f630a6b24bfddb03283303620a98",
+    "role_sha256": "2a33b401ff94825596371c4bf5753453230d72f0a9ec81dcfaa66e92947a3ca6",
+    "schema": "issue-6-source-representations-v1",
+    "precision": "CUDA BF16 encoder / FP32 head / eval",
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\post\\issue-6_weibo21_disasters_R0_s2021_r01\\source_val.npz",
+    "sha256": "75a15584faeaca4f5c98a5baf61e43f4e2cc5af1f26f16aea303bff1771d8250",
+    "bytes": 42461356
+  },
+  "gradient_sha256": "4e03c4f7118a17e3d8b172b7a4fae3840f8ea7836b9190f66e4dd7686601722f",
+  "gradient_measured_batches": 3,
+  "post_execution_code_ref": "7d0e6236272118c5c097b2876d3f49b795daf963",
+  "target_read": false
+}

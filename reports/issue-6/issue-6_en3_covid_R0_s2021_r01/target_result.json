@@ -1,0 +1,66 @@
+{
+  "run_id": "issue-6_en3_covid_R0_s2021_r01",
+  "cell": "R0",
+  "dataset": "en3",
+  "target_domain": "covid",
+  "selected_on": "source_val",
+  "best_sha256": "f098e69b8eac18430c420745ba85e06d5e108e12149c86de9df2d7dd3c43dae3",
+  "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_en3_covid_R0_s2021_r01\\best.pt",
+  "variant_id": "cirm_dual_noalign_v1",
+  "selected_step": 1530,
+  "selected_epoch": 3,
+  "training_execution_code_ref": "5149c196545cdde4729bc75669444a07c4fad653",
+  "training_run_id": "issue-6_en3_covid_R0_s2021_r01",
+  "training_attempt_execution_refs": [
+    "cc5141680f050e0958589099e584fc839a23a1fd"
+  ],
+  "manifest_sha256": "56ad14613dc6d1f27a4c9f9730514ea37d4a93d9216359bc75ce361961beb67d",
+  "manifest_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_en3_covid_R0_s2021_r01\\run_manifest.json",
+  "source_report_dir": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_en3_covid_R0_s2021_r01",
+  "config_sha256": "38c1fc0827ab899f781877bad51359ec8565817c39b066b46426067fa7517f75",
+  "plan_sha256": "466c0bad0d0341d74afc084973a769f820a2ae952ee0d95c225abe79663a43ef",
+  "threshold": 0.5,
+  "target_lock_sha256": "4c2f56d7daa8d2c5e10aada47928a521c522f7e86c9eba3b4fcf4ae988ef05f3",
+  "prediction_source": "new_single_forward",
+  "predictions_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_en3_covid_R0_s2021_r01\\predictions_target_test.jsonl",
+  "predictions_sha256": "d3a092e9ff171f225ecc1d53e4d5e4b256c86074664461468d403e13426cdb46",
+  "target_metrics": {
+    "n": 5968,
+    "accuracy": 0.8505361930294906,
+    "macro_f1": 0.7619995936948305,
+    "domain_macro_f1": 0.7619995936948305,
+    "per_domain_macro_f1": {
+      "covid": 0.7619995936948305
+    },
+    "precision": [
+      0.8921187308085977,
+      0.6629732225300092
+    ],
+    "recall": [
+      0.9227186110522972,
+      0.576706827309237
+    ],
+    "f1": [
+      0.9071606994171524,
+      0.6168384879725086
+    ],
+    "bce": 0.5373400989945739,
+    "auroc": 0.8146000049318596,
+    "true_news_false_positive_rate": 0.07728138894770273,
+    "fake_news_recall": 0.576706827309237,
+    "predicted_fake_fraction": 0.18146782841823056,
+    "confusion_matrix": [
+      [
+        4358,
+        365
+      ],
+      [
+        527,
+        718
+      ]
+    ]
+  },
+  "historical_result_sha256": null,
+  "finished_at": "2026-11-19T09:24:13.502416+08:00",
+  "valid": true
+}

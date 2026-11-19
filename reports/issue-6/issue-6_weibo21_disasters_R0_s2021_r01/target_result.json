@@ -1,0 +1,66 @@
+{
+  "run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+  "cell": "R0",
+  "dataset": "weibo21",
+  "target_domain": "disasters",
+  "selected_on": "source_val",
+  "best_sha256": "766e61819d0e9661571a0a852b3444f637e1cc81adf10b2ec175fb506b147d17",
+  "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_weibo21_disasters_R0_s2021_r01\\best.pt",
+  "variant_id": "cirm_dual_noalign_v1",
+  "selected_step": 275,
+  "selected_epoch": 11,
+  "training_execution_code_ref": "5149c196545cdde4729bc75669444a07c4fad653",
+  "training_run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+  "training_attempt_execution_refs": [
+    "5149c196545cdde4729bc75669444a07c4fad653"
+  ],
+  "manifest_sha256": "0354a5f8024c6ed4a8cc21b839cb64f833f9c9782378216c92d9049c92d73518",
+  "manifest_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R0_s2021_r01\\run_manifest.json",
+  "source_report_dir": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R0_s2021_r01",
+  "config_sha256": "8e6964020b8c4f48ebed9799b5404fb6d17c86b0690a7f24fd854f34a2bc158e",
+  "plan_sha256": "466c0bad0d0341d74afc084973a769f820a2ae952ee0d95c225abe79663a43ef",
+  "threshold": 0.5,
+  "target_lock_sha256": "4c2f56d7daa8d2c5e10aada47928a521c522f7e86c9eba3b4fcf4ae988ef05f3",
+  "prediction_source": "new_single_forward",
+  "predictions_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R0_s2021_r01\\predictions_target_test.jsonl",
+  "predictions_sha256": "3a1c1829f0a266484941742f7c96624325d82fbd7300608f8ef062340bb30acf",
+  "target_metrics": {
+    "n": 749,
+    "accuracy": 0.8544726301735648,
+    "macro_f1": 0.8167022525768914,
+    "domain_macro_f1": 0.8167022525768914,
+    "per_domain_macro_f1": {
+      "disasters": 0.8167022525768914
+    },
+    "precision": [
+      0.6550218340611353,
+      0.9423076923076923
+    ],
+    "recall": [
+      0.8333333333333334,
+      0.8611599297012302
+    ],
+    "f1": [
+      0.7334963325183375,
+      0.8999081726354453
+    ],
+    "bce": 0.9560999763458018,
+    "auroc": 0.9324253075571177,
+    "true_news_false_positive_rate": 0.16666666666666666,
+    "fake_news_recall": 0.8611599297012302,
+    "predicted_fake_fraction": 0.6942590120160214,
+    "confusion_matrix": [
+      [
+        150,
+        30
+      ],
+      [
+        79,
+        490
+      ]
+    ]
+  },
+  "historical_result_sha256": null,
+  "finished_at": "2026-11-19T09:23:03.861390+08:00",
+  "valid": true
+}

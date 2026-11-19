@@ -1,0 +1,76 @@
+{
+  "slot_id": "weibo21_disasters__R3__mlp_domain__e_all__y1",
+  "ordinal": 54,
+  "run_id": "issue-6_weibo21_disasters_R3_s2021_r01",
+  "fold": "weibo21_disasters",
+  "cell": "R3",
+  "kind": "mlp_domain",
+  "condition": "y1",
+  "representation": "e_all",
+  "num_domains": 8,
+  "best_sha256": "9710b45273bb6280e8a8012136f4c80a4857502b32bf7fe7b4843235236c6e29",
+  "status": "completed",
+  "converged": true,
+  "evaluable": true,
+  "counts": {
+    "probe_fit": {
+      "0": 96,
+      "1": 96,
+      "2": 96,
+      "3": 96,
+      "4": 96,
+      "5": 96,
+      "6": 51,
+      "7": 96
+    },
+    "probe_tune": {
+      "0": 32,
+      "1": 32,
+      "2": 32,
+      "3": 32,
+      "4": 32,
+      "5": 32,
+      "6": 17,
+      "7": 32
+    },
+    "source_val": {
+      "0": 46,
+      "1": 80,
+      "2": 67,
+      "3": 98,
+      "4": 41,
+      "5": 99,
+      "6": 17,
+      "7": 272
+    }
+  },
+  "metrics": {
+    "balanced_accuracy": 0.5150811755931939,
+    "domain_recall": {
+      "0": 0.5869565217391305,
+      "1": 0.5125,
+      "2": 0.5074626865671642,
+      "3": 0.5102040816326531,
+      "4": 0.5609756097560976,
+      "5": 0.5050505050505051,
+      "6": 0.29411764705882354,
+      "7": 0.6433823529411765
+    },
+    "expected_domains": 8,
+    "chance": 0.125,
+    "n": 720
+  },
+  "fit": {
+    "stop": "patience",
+    "epochs": 26,
+    "best_epoch": 11,
+    "strict_best_tune_ce": 0.9787464141845703,
+    "curve_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\postprocess\\probes\\issue-6_weibo21_disasters_R3_s2021_r01\\slots\\weibo21_disasters__R3__mlp_domain__e_all__y1\\epochs.json"
+  },
+  "claim_sha256": "66247bd5de1116e5950e5d17775e2cb8f40ee1f3daccd5ff060c41c449676b86",
+  "finished_at": "2026-11-19T09:11:57.891923+08:00",
+  "finished_unix": 1795050717.8919234,
+  "worker_result_sha256": "58bd8f6cfe64145f7daa61c48836fb95cc84dc3fd04116ced3c710ffb1c98f1f",
+  "return_code": 0,
+  "charged_seconds": 3.709012508392334
+}

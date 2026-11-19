@@ -1,0 +1,76 @@
+{
+  "slot_id": "weibo21_disasters__R0__mlp_domain__e_all__y1",
+  "ordinal": 9,
+  "run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+  "fold": "weibo21_disasters",
+  "cell": "R0",
+  "kind": "mlp_domain",
+  "condition": "y1",
+  "representation": "e_all",
+  "num_domains": 8,
+  "best_sha256": "766e61819d0e9661571a0a852b3444f637e1cc81adf10b2ec175fb506b147d17",
+  "status": "completed",
+  "converged": true,
+  "evaluable": true,
+  "counts": {
+    "probe_fit": {
+      "0": 96,
+      "1": 96,
+      "2": 96,
+      "3": 96,
+      "4": 96,
+      "5": 96,
+      "6": 51,
+      "7": 96
+    },
+    "probe_tune": {
+      "0": 32,
+      "1": 32,
+      "2": 32,
+      "3": 32,
+      "4": 32,
+      "5": 32,
+      "6": 17,
+      "7": 32
+    },
+    "source_val": {
+      "0": 46,
+      "1": 80,
+      "2": 67,
+      "3": 98,
+      "4": 41,
+      "5": 99,
+      "6": 17,
+      "7": 272
+    }
+  },
+  "metrics": {
+    "balanced_accuracy": 0.7009469875715572,
+    "domain_recall": {
+      "0": 0.8913043478260869,
+      "1": 0.6625,
+      "2": 0.7313432835820896,
+      "3": 0.7857142857142857,
+      "4": 0.7073170731707317,
+      "5": 0.6161616161616161,
+      "6": 0.47058823529411764,
+      "7": 0.7426470588235294
+    },
+    "expected_domains": 8,
+    "chance": 0.125,
+    "n": 720
+  },
+  "fit": {
+    "stop": "patience",
+    "epochs": 27,
+    "best_epoch": 12,
+    "strict_best_tune_ce": 0.3637821078300476,
+    "curve_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\postprocess\\probes\\issue-6_weibo21_disasters_R0_s2021_r01\\slots\\weibo21_disasters__R0__mlp_domain__e_all__y1\\epochs.json"
+  },
+  "claim_sha256": "ddc6e0173971c3c1895c0f4fa38bdaf8e9dabe2361106367ae250cfcb24247af",
+  "finished_at": "2026-11-19T09:10:15.812917+08:00",
+  "finished_unix": 1795050615.8129175,
+  "worker_result_sha256": "56cc2108a7b49fc8cdd7002eb26172b19d2488ae0d327bae1ac578aec66e695e",
+  "return_code": 0,
+  "charged_seconds": 3.7323713302612305
+}

@@ -1,0 +1,52 @@
+{
+  "slot_id": "en3_covid__R0__mlp_domain__c__y0",
+  "ordinal": 63,
+  "run_id": "issue-6_en3_covid_R0_s2021_r01",
+  "fold": "en3_covid",
+  "cell": "R0",
+  "kind": "mlp_domain",
+  "condition": "y0",
+  "representation": "c",
+  "num_domains": 2,
+  "best_sha256": "f098e69b8eac18430c420745ba85e06d5e108e12149c86de9df2d7dd3c43dae3",
+  "status": "completed",
+  "converged": false,
+  "evaluable": true,
+  "counts": {
+    "probe_fit": {
+      "0": 96,
+      "1": 96
+    },
+    "probe_tune": {
+      "0": 32,
+      "1": 32
+    },
+    "source_val": {
+      "0": 3070,
+      "1": 60
+    }
+  },
+  "metrics": {
+    "balanced_accuracy": 0.9406894679695983,
+    "domain_recall": {
+      "0": 0.9980456026058632,
+      "1": 0.8833333333333333
+    },
+    "expected_domains": 2,
+    "chance": 0.5,
+    "n": 3130
+  },
+  "fit": {
+    "stop": "epoch_limit",
+    "epochs": 200,
+    "best_epoch": 200,
+    "strict_best_tune_ce": 0.006867119111120701,
+    "curve_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\postprocess\\probes\\issue-6_en3_covid_R0_s2021_r01\\slots\\en3_covid__R0__mlp_domain__c__y0\\epochs.json"
+  },
+  "claim_sha256": "65c42f1468787edf6a3adb5bb97f3b08da536dc3858f39537731a6a2b79ce5a6",
+  "finished_at": "2026-11-19T09:12:16.930864+08:00",
+  "finished_unix": 1795050736.930864,
+  "worker_result_sha256": "9d977ae983511784ad700790490fd6cc853256405dcc25f5a6e5f93c966bf111",
+  "return_code": 0,
+  "charged_seconds": 4.02576756477356
+}
