@@ -41,3 +41,14 @@
 
 agent_state=handed_back_to_user；awaiting_user_resume=true。
 用户看到终端结束后可唤起：“继续 Issue #6，读取启动回执与锁定计划，核验实际进程、标记及产物，按原契约和剩余预算完成后处理与归档。”
+
+<!-- issue6 generated results -->
+## 修订 1 的本地结果
+
+- weibo21_disasters · R2−R1 not_supported, R3−R2 not_supported, R3−R0 exploratory_support
+- en3_covid · R2−R1 inconclusive, R3−R2 inconclusive, R3−R0 inconclusive
+
+[逐折指标、收敛状态、解释限制与证据](../../../../reports/issue-6/final/report.md)。默认晋升为 `not_in_scope`。
+<!-- /issue6 generated results -->
+
+**最终回执 · 2026-11-19 10:14:23 +08:00。** 八格源诊断与锁定目标评价已完成。归档的首次报错及修复均可追溯，最终本机状态为 `POSTPROCESS_COMPLETE`。研究结果等待 PR 评审。见[发布定位与预算](delivery.md)。

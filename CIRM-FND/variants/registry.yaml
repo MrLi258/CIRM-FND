@@ -166,6 +166,12 @@ variants:
     checkpoint_status: both_selected_bests_retained_local_not_backed_up
     default_promotion: not_in_scope
   - variant_id: cirm_dual_cond_v1
+    issue6_comparison:
+      cell: R1
+      weibo21_disasters: matched_new_B256
+      en3_covid: strict_reuse_of_issue3_D_B32
+      results: reports/issue-6/final/results.json
+      checkpoint_inventory: reports/issue-6/postprocess/training_acceptance.json
     parent_variant: proposed_v1
     attempt_id: issue-3
     task_revision: 1
@@ -225,6 +231,8 @@ variants:
     method_document: CIRM-FND/variants/cirm_dual_noalign_v1/METHOD.md
     execution_code_ref: 5149c196545cdde4729bc75669444a07c4fad653
     archive_tag: arch/cirm_dual_noalign_v1-r1
+    comparison_results: reports/issue-6/final/results.json
+    conclusion: "R0 is the matched no-alignment reference. R3 versus R0 passes the exploratory full-path screen on Weibo21; En-3 is inconclusive."
     archive_tag_status: pushed_and_github_refs_read_back
     checkpoint_status: both_selected_bests_retained_local_not_backed_up
     training_evidence: reports/issue-6/postprocess/training_acceptance.json
@@ -249,6 +257,8 @@ variants:
     method_document: CIRM-FND/variants/cirm_dual_cmmd_c_v1/METHOD.md
     execution_code_ref: 5149c196545cdde4729bc75669444a07c4fad653
     archive_tag: arch/cirm_dual_cmmd_c_v1-r1
+    comparison_results: reports/issue-6/final/results.json
+    conclusion: "R2 versus matched R1 on c is not_supported for Weibo21 and inconclusive for En-3."
     archive_tag_status: pushed_and_github_refs_read_back
     checkpoint_status: both_selected_bests_retained_local_not_backed_up
     training_evidence: reports/issue-6/postprocess/training_acceptance.json
@@ -273,6 +283,8 @@ variants:
     method_document: CIRM-FND/variants/cirm_dual_cmmd_cez_v1/METHOD.md
     execution_code_ref: 5149c196545cdde4729bc75669444a07c4fad653
     archive_tag: arch/cirm_dual_cmmd_cez_v1-r1
+    comparison_results: reports/issue-6/final/results.json
+    conclusion: "R3 versus R2 is not_supported for Weibo21 and inconclusive for En-3. Only Weibo21 R3 versus R0 passes the exploratory screen."
     archive_tag_status: pushed_and_github_refs_read_back
     checkpoint_status: both_selected_bests_retained_local_not_backed_up
     training_evidence: reports/issue-6/postprocess/training_acceptance.json

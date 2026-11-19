@@ -1,6 +1,6 @@
 # Issue #6 接续：类别条件MMD替换GRL
 
-状态：task_revision 1。7 项新训练和 1 项旧 R1 复用已经锁定。实际启动状态见 [启动回执](response.md)。以下保留网页端定稿时的交接范围。
+修订 1 的最终状态为 `POSTPROCESS_COMPLETE`。七项新训练与一项严格复用组成八格比较，源诊断、目标指标复核与归档均已完成。[结果报告](../../../../reports/issue-6/final/report.md) · [终态和恢复记录](delivery.md)。以下为定稿时的执行范围。
 
 - [Issue #6](https://github.com/MrLi258/CIRM-FND/issues/6) 保存任务修订和实际回执。
 - [完整任务契约](../../../../reports/issue-6/task_contract.md) 是本轮数学/梯度/配方/预算/诊断/验收的固定正文；完整提交SHA由Issue交付回执给出。

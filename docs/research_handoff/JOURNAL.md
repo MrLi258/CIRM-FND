@@ -87,3 +87,6 @@
 ## 2026-11-19　Issue #6 正式训练结束
 
 用户再次唤起后核验了 03:41:07 +08:00 的终端完成标记、互斥锁、已退出的进程身份、关闭的 GPU 账本，以及八个源选 best 的文件 SHA-256。中文 R1 在首次状态写入中断后使用了一次恢复，七项新训练全部完成，英文 R1 复用已登记旧 D。预检至正式训练合计 34521.23 秒。八个源验证域等权 Macro-F1、入选 epoch/step 和权重路径保存在 `reports/issue-6/postprocess/training_acceptance.json`。后处理按修订 1 依次执行源诊断、固定目标评价和本机结果归档。
+## 2026-11-19　Issue #6 后处理终端归档恢复与收尾
+
+09:25:45 +08:00，前 18 个阶段正常关闭后，CPU 归档 worker 因缺少 `CIRM_ISSUE6_PLAN_SHA256` 停止。原状态、账本和堆栈已封存。依据锁定计划校验出的哈希，只重启 CPU 归档步骤，10:14:23 +08:00 写入 `POSTPROCESS_COMPLETE`。八份目标指标已按保存预测复核，480 个槽位均可评价，其中 478 个达到预声明收敛标准。详见[恢复身份](../../reports/issue-6/postprocess/archive_recovery/recovery_lock.json)、[逐折判定](../../reports/issue-6/final/report.md)和[交付位置](rounds/20261118_issue-6_conditional-mmd/delivery.md)。

@@ -869,6 +869,84 @@
       "error": "RuntimeError('archive worker exited 1, see D:\\\\course_files\\\\mentor_group\\\\graduate_paper\\\\cirm-issue-6\\\\outputs\\\\issue-6\\\\postprocess\\\\archive.log')",
       "seconds": 2.5255913734436035,
       "ended_at": "2026-11-19T09:25:45.018279+08:00"
+    },
+    {
+      "kind": "cpu",
+      "stage": "archive_recovery_intake",
+      "run_id": null,
+      "status": "completed",
+      "start": 1795054454.042523,
+      "ended_at": "2026-11-19T10:14:14.913816+08:00",
+      "seconds": 30.871293306350708,
+      "storage_at_start": {
+        "used": 4380267337,
+        "minimum_free": 26843545600,
+        "free": 83101265920,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "prelaunch_diagnosis_charge_seconds": 30.0,
+      "prelaunch_diagnosis_scope": "Read-only terminal, failure, phase and provenance checks during reintake"
+    },
+    {
+      "kind": "cpu",
+      "stage": "archive_recovery",
+      "run_id": null,
+      "entrypoint": [
+        "issue6_closeout.repair",
+        "worker"
+      ],
+      "claim": "c3453bb6cd7625be89d4b41a33e8a4dda084c164",
+      "start": 1795054455.0071304,
+      "started_at": "2026-11-19T10:14:15.007130+08:00",
+      "hard_deadline": 1795057737.750923,
+      "soft_deadline": 1795057437.750923,
+      "storage_at_start": {
+        "used": 4380308128,
+        "minimum_free": 26843545600,
+        "free": 83101216768,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3282.7437925338745,
+      "worker": {
+        "pid": 11512,
+        "created_unix": 1795054455.0165932,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "c3453bb6cd7625be89d4b41a33e8a4dda084c164"
+        ],
+        "parent_pid": 3528,
+        "claim": "c3453bb6cd7625be89d4b41a33e8a4dda084c164",
+        "created_at": "2026-11-19T10:14:15.143153+08:00"
+      },
+      "launcher_pid": 3528,
+      "status": "completed",
+      "seconds": 8.01635456085205,
+      "ended_at": "2026-11-19T10:14:23.023485+08:00"
+    },
+    {
+      "kind": "cpu",
+      "stage": "archive_recovery_finalize",
+      "run_id": null,
+      "status": "completed",
+      "start": 1795054463.023485,
+      "ended_at": "2026-11-19T10:14:23.117833+08:00",
+      "seconds": 3.094348192214966,
+      "storage_at_start": {
+        "used": 4380938497,
+        "minimum_free": 26843545600,
+        "free": 83100438528,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "publication_reserve_seconds": 3.0
     }
   ],
   "active": null

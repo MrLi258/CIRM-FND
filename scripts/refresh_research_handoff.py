@@ -122,6 +122,16 @@ seed {progress['seed']} 完成 {progress['completed']}/{progress['total']}，剩
                     f"{acceptance['training_gpu_seconds'] / 3600:.4f} 小时。"
                     "见[训练验收](../../reports/issue-6/postprocess/training_acceptance.json)"
                     "和[本轮交付](rounds/20261118_issue-6_conditional-mmd/delivery.md)。\n")
+        result_path = issue6_path.parents[1] / "final" / "results.json"
+        terminal_path = issue6_path.with_name("terminal_state.json")
+        if result_path.is_file() and terminal_path.is_file():
+            terminal = json.loads(terminal_path.read_text(encoding="utf-8"))
+            if terminal["status"] == "POSTPROCESS_COMPLETE":
+                result = json.loads(result_path.read_text(encoding="utf-8"))
+                current += (f"\n后处理于 {terminal['ended_at']} 完成，包括 {result['probe_evaluable']} 个可评价探针，"
+                            f"其中 {result['probe_converged']} 个达到预声明收敛条件。"
+                            "八格目标指标、逐折机制判断和归档恢复见[最终报告](../../reports/issue-6/final/report.md)"
+                            "与[关闭账本](../../reports/issue-6/postprocess/phase_ledger.json)。\n")
         pieces = [current]
     for name in ("BACKGROUND.md", "DECISIONS.md", "OPEN_QUESTIONS.md"):
         pieces.append((DOCS / name).read_text(encoding="utf-8"))

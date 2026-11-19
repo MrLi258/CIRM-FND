@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6_post\queue.py", line 213, in <module>
+    worker(args.claim)
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6_post\queue.py", line 46, in worker
+    runpy.run_module(mod, run_name="__main__", alter_sys=True)
+  File "<frozen runpy>", line 226, in run_module
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6_post\archive.py", line 257, in <module>
+    archive()
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6_post\archive.py", line 219, in archive
+    row = verified_row(plan,job,target,lock_sha,slots,summary,protocol)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6_post\archive.py", line 90, in verified_row
+    ident, m, reuse = verify_best(plan, job)
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6_post\evaluate.py", line 109, in verify_best
+    ident,manifest,reuse=discover(plan,job)
+                         ^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6_post\evaluate.py", line 91, in discover
+    if identity!=job_identity(plan,job):
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 304, in job_identity
+    plan_sha256=os.environ["CIRM_ISSUE6_PLAN_SHA256"])
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 679, in __getitem__
+KeyError: 'CIRM_ISSUE6_PLAN_SHA256'
