@@ -1,0 +1,49 @@
+{
+  "attempt_id": "issue-6",
+  "task_revision": 1,
+  "created_at": "2026-11-19T09:00:33.005396+08:00",
+  "contract_ref": "4ece8b6068bd1d6127cfbae1edca2c8b34f8fba4",
+  "execution_code_ref": "7d0e6236272118c5c097b2876d3f49b795daf963",
+  "sources": {
+    "issue6_post/archive.py": "569d3bf53e38e2a3a1d82971cb9a0d9f9b572a7db8a8dc78aa253dbe7ed2e37b",
+    "issue6_post/archive_report.py": "f4ff0e99a52bb295398269321daabd034cb21274bce4eb1e7bc60cdf2eb57508",
+    "issue6_post/archive_screen.py": "57cc547c43579d66cd9f1dc339d82c668e2025c98a0e6cee2e2906ccc2f21358",
+    "issue6_post/archive_verify.py": "1bb301abc0495d601c7579bc414775fc6b9c1a42502474eba582b11078e0534f",
+    "issue6_post/evaluate.py": "6eb18e77f5759cf264cf7a31b198fc0dc718c803d6e413698466208962f34739",
+    "issue6_post/guard.py": "23c9a904ae5daf5d63d706aebb04dc9db60ab4e473aadca99b491958dde125b1",
+    "issue6_post/probes.py": "3426ae680651b221920025c79d14ce099215455e30d8d6c999d02ac96e55e2b6",
+    "issue6_post/probes_fit.py": "b5d89a5e91da558c4e7f7c0961f59c7b5dc3c1b4ae9fdc2b6366e45e1a6344fd",
+    "issue6_post/probes_mechanism.py": "3eaa7dd6bd85d6a1365a3b35dc7f7f35bcb211990f380248c296ddba918568a9",
+    "issue6_post/queue.py": "339a993e9b8ac5cee5ee52ca14c78502f449d20f8064299ff149dff5204f62cf",
+    "issue6_post/verify.py": "d1c268ab9c53d59fd8af7d488781fd812df3eccadd5ef17d3435f7bb65bec3d0",
+    "issue6_post/winjob.py": "b70112d37d4eb1fd869cbb9485cc3adfd2991573502fefc4262556f94b61918f",
+    "START_ISSUE6_POST.cmd": "40b317e0fc7f23524388870f0cfb273aaa55b6e15fbcae4f32a02b00fa9ab218",
+    "tools/post_start_receipt.py": "f4db3de6e5f945154535059f18fec7227f2b415ada5044910e2dfb20677398ad",
+    "tools/start_post_console.ps1": "67aa6bf5f4394f03d6bce37ac82f6625cdb5a854427451055d66a146e97873dd"
+  },
+  "training_acceptance_sha256": "06f839ea3de980531cb9cca40c3bc238fe6c1a368bb6bb28c83317b41eb4a009",
+  "plan_sha256": "466c0bad0d0341d74afc084973a769f820a2ae952ee0d95c225abe79663a43ef",
+  "gpu_post_limit_seconds": 14400,
+  "cpu_limit_seconds": 28800,
+  "additional_prelaunch_cpu_charge": 60,
+  "prelaunch_cpu_note": "Conservative one-minute charge for source-only score/history cross-checks and validation before dispatch, in addition to the measured intake.",
+  "probe_fit_limit_seconds": 25200,
+  "probe_slots": 480,
+  "rows": [
+    "issue-6_weibo21_disasters_R0_s2021_r01",
+    "issue-6_weibo21_disasters_R1_s2021_r01",
+    "issue-6_weibo21_disasters_R2_s2021_r01",
+    "issue-6_weibo21_disasters_R3_s2021_r01",
+    "issue-6_en3_covid_R0_s2021_r01",
+    "issue-6_en3_covid_R1_s2021_r01",
+    "issue-6_en3_covid_R2_s2021_r01",
+    "issue-6_en3_covid_R3_s2021_r01"
+  ],
+  "order": [
+    "source x8",
+    "480 CPU probes and source diagnostics",
+    "freeze target lock",
+    "target x7 + historical English R1 reuse",
+    "analysis and local archive"
+  ]
+}
