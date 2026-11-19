@@ -1,0 +1,494 @@
+{
+  "step": 400,
+  "epoch": 16,
+  "source_split": "source_train",
+  "retry_id": 0,
+  "scale": 1.0,
+  "at": "2026-11-18T18:56:31.821900+08:00",
+  "seconds": 1.375,
+  "cls": 0.006108145695179701,
+  "domain_specific": 0.056594427675008774,
+  "weighted_domain_specific": 0.005659442860633135,
+  "mmd_c": 0.11941084265708923,
+  "raw_mmd_c": 0.11941084265708923,
+  "mmd_e_all": 0.09338542073965073,
+  "raw_mmd_e_all": 0.09338542073965073,
+  "mmd_z": 0.10210439562797546,
+  "raw_mmd_z": 0.10210439562797546,
+  "mmd": 0.1049668937921524,
+  "weighted_mmd": 0.010496689938008785,
+  "total": 0.022264279425144196,
+  "loss": 0.022264279425144196,
+  "gradient_norm": 2.5437984466552734,
+  "groups": {
+    "groups": {
+      "0:0": {
+        "positions": 18,
+        "unique_ids": 18,
+        "duplicate_rate": 0.0
+      },
+      "0:1": {
+        "positions": 22,
+        "unique_ids": 22,
+        "duplicate_rate": 0.0
+      },
+      "0:2": {
+        "positions": 23,
+        "unique_ids": 23,
+        "duplicate_rate": 0.0
+      },
+      "0:3": {
+        "positions": 22,
+        "unique_ids": 22,
+        "duplicate_rate": 0.0
+      },
+      "0:4": {
+        "positions": 11,
+        "unique_ids": 11,
+        "duplicate_rate": 0.0
+      },
+      "0:5": {
+        "positions": 12,
+        "unique_ids": 12,
+        "duplicate_rate": 0.0
+      },
+      "0:6": {
+        "positions": 23,
+        "unique_ids": 23,
+        "duplicate_rate": 0.0
+      },
+      "0:7": {
+        "positions": 10,
+        "unique_ids": 10,
+        "duplicate_rate": 0.0
+      },
+      "1:0": {
+        "positions": 14,
+        "unique_ids": 14,
+        "duplicate_rate": 0.0
+      },
+      "1:1": {
+        "positions": 10,
+        "unique_ids": 10,
+        "duplicate_rate": 0.0
+      },
+      "1:2": {
+        "positions": 9,
+        "unique_ids": 9,
+        "duplicate_rate": 0.0
+      },
+      "1:3": {
+        "positions": 10,
+        "unique_ids": 10,
+        "duplicate_rate": 0.0
+      },
+      "1:4": {
+        "positions": 21,
+        "unique_ids": 21,
+        "duplicate_rate": 0.0
+      },
+      "1:5": {
+        "positions": 20,
+        "unique_ids": 20,
+        "duplicate_rate": 0.0
+      },
+      "1:6": {
+        "positions": 9,
+        "unique_ids": 9,
+        "duplicate_rate": 0.0
+      },
+      "1:7": {
+        "positions": 22,
+        "unique_ids": 22,
+        "duplicate_rate": 0.0
+      }
+    },
+    "valid_domains": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "valid_pairs": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ]
+    ],
+    "valid_pair_count": [
+      28,
+      28
+    ],
+    "missing_pair_count": [
+      0,
+      0
+    ],
+    "positions": 256,
+    "unique_ids": 256,
+    "duplicate_rate": 0.0,
+    "zero_step": false,
+    "kernel": {
+      "c": {
+        "scale_ratio": 5.226921443938751,
+        "scale_drift": false,
+        "constant_representation": false,
+        "kernel_mean": {
+          "low": 0.0,
+          "high": 0.0,
+          "either": 0.0
+        },
+        "saturated": false,
+        "kernels": {
+          "0.25": {
+            "low": 0.5352635383605957,
+            "high": 0.0,
+            "either": 0.5352635383605957
+          },
+          "0.5": {
+            "low": 0.28363972902297974,
+            "high": 0.0,
+            "either": 0.28363972902297974
+          },
+          "1.0": {
+            "low": 0.01351103000342846,
+            "high": 0.0,
+            "either": 0.01351103000342846
+          },
+          "2.0": {
+            "low": 0.0,
+            "high": 0.0,
+            "either": 0.0
+          },
+          "4.0": {
+            "low": 0.0,
+            "high": 0.0,
+            "either": 0.0
+          }
+        }
+      },
+      "e_all": {
+        "scale_ratio": 41.95532348705543,
+        "scale_drift": false,
+        "constant_representation": false,
+        "kernel_mean": {
+          "low": 0.44806987047195435,
+          "high": 0.0,
+          "either": 0.44806987047195435
+        },
+        "saturated": false,
+        "kernels": {
+          "0.25": {
+            "low": 0.7283394932746887,
+            "high": 0.0,
+            "either": 0.7283394932746887
+          },
+          "0.5": {
+            "low": 0.6562806963920593,
+            "high": 0.0,
+            "either": 0.6562806963920593
+          },
+          "1.0": {
+            "low": 0.5817402601242065,
+            "high": 0.0,
+            "either": 0.5817402601242065
+          },
+          "2.0": {
+            "low": 0.5155637264251709,
+            "high": 0.0,
+            "either": 0.5155637264251709
+          },
+          "4.0": {
+            "low": 0.396323561668396,
+            "high": 0.0,
+            "either": 0.396323561668396
+          }
+        }
+      },
+      "z": {
+        "scale_ratio": 140.20165918792028,
+        "scale_drift": false,
+        "constant_representation": false,
+        "kernel_mean": {
+          "low": 0.5772058963775635,
+          "high": 0.0,
+          "either": 0.5772058963775635
+        },
+        "saturated": false,
+        "kernels": {
+          "0.25": {
+            "low": 0.8149816393852234,
+            "high": 0.0,
+            "either": 0.8149816393852234
+          },
+          "0.5": {
+            "low": 0.752573549747467,
+            "high": 0.0,
+            "either": 0.752573549747467
+          },
+          "1.0": {
+            "low": 0.6905637383460999,
+            "high": 0.0,
+            "either": 0.6905637383460999
+          },
+          "2.0": {
+            "low": 0.6266544461250305,
+            "high": 0.0,
+            "either": 0.6266544461250305
+          },
+          "4.0": {
+            "low": 0.5605698823928833,
+            "high": 0.0,
+            "either": 0.5605698823928833
+          }
+        }
+      }
+    }
+  },
+  "gradient_audit": null,
+  "equivalence": null,
+  "samples": 256,
+  "unique_ids": 256,
+  "tokens": 28107,
+  "model_tokens": 28619,
+  "longest": 618
+}

@@ -114,6 +114,15 @@ seed {progress['seed']} 完成 {progress['completed']}/{progress['total']}，剩
 """
         current += addition
         pieces = [current]
+    issue6_path = ROOT / 'reports/issue-6/postprocess/training_acceptance.json'
+    if issue6_path.is_file():
+        acceptance = json.loads(issue6_path.read_text(encoding="utf-8"))
+        current += (f"\n## Issue #6 类别条件 MMD\n\n源训练队列于 {acceptance['terminal_ended']} 完成。"
+                    f"已核验 {len(acceptance['rows'])} 个源选 best；预检至训练累计 GPU 阶段 "
+                    f"{acceptance['training_gpu_seconds'] / 3600:.4f} 小时。"
+                    "见[训练验收](../../reports/issue-6/postprocess/training_acceptance.json)"
+                    "和[本轮交付](rounds/20261118_issue-6_conditional-mmd/delivery.md)。\n")
+        pieces = [current]
     for name in ("BACKGROUND.md", "DECISIONS.md", "OPEN_QUESTIONS.md"):
         pieces.append((DOCS / name).read_text(encoding="utf-8"))
     handoff = "# CIRM-FND GitHub 研究交接\n\n从 GitHub 上已核验的指定提交读取本页与相关证据。区分已保存的事实、研究判断和待验证建议；模型评审回复不构成启动训练的指令。\n\n" + "\n\n---\n\n".join(pieces)

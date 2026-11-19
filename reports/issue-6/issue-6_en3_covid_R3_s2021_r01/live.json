@@ -1,0 +1,206 @@
+{
+  "step": 3570,
+  "epoch": 7,
+  "source_split": "source_train",
+  "retry_id": 0,
+  "scale": 1.0,
+  "at": "2026-11-19T03:39:47.242912+08:00",
+  "seconds": 3.2339999999967404,
+  "cls": 0.4322102665901184,
+  "domain_specific": 0.0006582788191735744,
+  "weighted_domain_specific": 6.582788046216592e-05,
+  "mmd_c": 0.342783123254776,
+  "raw_mmd_c": 0.342783123254776,
+  "mmd_e_all": 0.3322310745716095,
+  "raw_mmd_e_all": 0.3322310745716095,
+  "mmd_z": 0.33220741152763367,
+  "raw_mmd_z": 0.33220741152763367,
+  "mmd": 0.3357405364513397,
+  "weighted_mmd": 0.03357405588030815,
+  "total": 0.4658501446247101,
+  "loss": 0.4658501446247101,
+  "gradient_norm": 7.482522487640381,
+  "groups": {
+    "groups": {
+      "0:0": {
+        "positions": 13,
+        "unique_ids": 13,
+        "duplicate_rate": 0.0
+      },
+      "0:1": {
+        "positions": 9,
+        "unique_ids": 9,
+        "duplicate_rate": 0.0
+      },
+      "1:0": {
+        "positions": 3,
+        "unique_ids": 3,
+        "duplicate_rate": 0.0
+      },
+      "1:1": {
+        "positions": 7,
+        "unique_ids": 7,
+        "duplicate_rate": 0.0
+      }
+    },
+    "valid_domains": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "valid_pairs": [
+      [
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "valid_pair_count": [
+      1,
+      1
+    ],
+    "missing_pair_count": [
+      0,
+      0
+    ],
+    "positions": 32,
+    "unique_ids": 32,
+    "duplicate_rate": 0.0,
+    "zero_step": false,
+    "kernel": {
+      "c": {
+        "scale_ratio": 155.13496994983703,
+        "scale_drift": false,
+        "constant_representation": false,
+        "kernel_mean": {
+          "low": 0.7580645084381104,
+          "high": 0.0,
+          "either": 0.7580645084381104
+        },
+        "saturated": false,
+        "kernels": {
+          "0.25": {
+            "low": 1.0,
+            "high": 0.0,
+            "either": 1.0
+          },
+          "0.5": {
+            "low": 0.9939515590667725,
+            "high": 0.0,
+            "either": 0.9939515590667725
+          },
+          "1.0": {
+            "low": 0.9495967626571655,
+            "high": 0.0,
+            "either": 0.9495967626571655
+          },
+          "2.0": {
+            "low": 0.8669354319572449,
+            "high": 0.0,
+            "either": 0.8669354319572449
+          },
+          "4.0": {
+            "low": 0.6935483813285828,
+            "high": 0.0,
+            "either": 0.6935483813285828
+          }
+        }
+      },
+      "e_all": {
+        "scale_ratio": 3608.179159658892,
+        "scale_drift": true,
+        "constant_representation": false,
+        "kernel_mean": {
+          "low": 0.9858870506286621,
+          "high": 0.0,
+          "either": 0.9858870506286621
+        },
+        "saturated": true,
+        "kernels": {
+          "0.25": {
+            "low": 1.0,
+            "high": 0.0,
+            "either": 1.0
+          },
+          "0.5": {
+            "low": 1.0,
+            "high": 0.0,
+            "either": 1.0
+          },
+          "1.0": {
+            "low": 1.0,
+            "high": 0.0,
+            "either": 1.0
+          },
+          "2.0": {
+            "low": 0.9899193048477173,
+            "high": 0.0,
+            "either": 0.9899193048477173
+          },
+          "4.0": {
+            "low": 0.9838709235191345,
+            "high": 0.0,
+            "either": 0.9838709235191345
+          }
+        }
+      },
+      "z": {
+        "scale_ratio": 7819.993239161359,
+        "scale_drift": true,
+        "constant_representation": false,
+        "kernel_mean": {
+          "low": 0.9858870506286621,
+          "high": 0.0,
+          "either": 0.9858870506286621
+        },
+        "saturated": true,
+        "kernels": {
+          "0.25": {
+            "low": 1.0,
+            "high": 0.0,
+            "either": 1.0
+          },
+          "0.5": {
+            "low": 1.0,
+            "high": 0.0,
+            "either": 1.0
+          },
+          "1.0": {
+            "low": 1.0,
+            "high": 0.0,
+            "either": 1.0
+          },
+          "2.0": {
+            "low": 0.9899193048477173,
+            "high": 0.0,
+            "either": 0.9899193048477173
+          },
+          "4.0": {
+            "low": 0.9858870506286621,
+            "high": 0.0,
+            "either": 0.9858870506286621
+          }
+        }
+      }
+    }
+  },
+  "gradient_audit": null,
+  "equivalence": null,
+  "samples": 32,
+  "unique_ids": 32,
+  "tokens": 74490,
+  "model_tokens": 74554,
+  "longest": 20707
+}

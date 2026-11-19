@@ -1,0 +1,235 @@
+{
+  "task_revision": 1,
+  "contract_ref": "4ece8b6068bd1d6127cfbae1edca2c8b34f8fba4",
+  "verified_at": "2026-11-19T08:51:26.658620+08:00",
+  "terminal_ended": "2026-11-19T03:41:07.134516+08:00",
+  "queue": {
+    "pid": 21920,
+    "created_unix": 1794997659.9337626,
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-m",
+      "issue6.runner",
+      "queue",
+      "--resume-reviewed"
+    ],
+    "parent_pid": 24368
+  },
+  "last_worker": {
+    "pid": 13352,
+    "created_unix": 1795022684.8805397,
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-u",
+      "-m",
+      "issue6.runner",
+      "worker",
+      "--stage",
+      "train",
+      "--claim",
+      "7b8fc9bc8daa6b0fc4480369ed507d381d0cfcee2f98d1ac"
+    ],
+    "parent_pid": 6100,
+    "at": "2026-11-19T01:24:49.371481+08:00",
+    "claim": "7b8fc9bc8daa6b0fc4480369ed507d381d0cfcee2f98d1ac",
+    "run_id": "issue-6_en3_covid_R3_s2021_r01",
+    "code": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\issue6\\runner.py",
+    "output": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_en3_covid_R3_s2021_r01"
+  },
+  "training_identities_alive": false,
+  "queue_lock_available": true,
+  "training_gpu_seconds": 34521.226537942886,
+  "rows": [
+    {
+      "run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+      "action": "train",
+      "batch": 256,
+      "selected_step": 275,
+      "selected_epoch": 11,
+      "last_step": 400,
+      "source_domain_macro_f1": 0.903657046330792,
+      "best": {
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_weibo21_disasters_R0_s2021_r01\\best.pt",
+        "sha256": "766e61819d0e9661571a0a852b3444f637e1cc81adf10b2ec175fb506b147d17",
+        "status": "retained_local",
+        "backed_up": false
+      },
+      "attempts": [
+        "completed"
+      ]
+    },
+    {
+      "run_id": "issue-6_weibo21_disasters_R1_s2021_r01",
+      "action": "train",
+      "batch": 256,
+      "selected_step": 250,
+      "selected_epoch": 10,
+      "last_step": 375,
+      "source_domain_macro_f1": 0.8993937451573607,
+      "best": {
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\best.pt",
+        "sha256": "6fbae772d85811dc6ed967b9d8c896344c71b6a81b492ee8528a4eb8787e0683",
+        "status": "retained_local",
+        "backed_up": false
+      },
+      "attempts": [
+        "failed",
+        "completed"
+      ]
+    },
+    {
+      "run_id": "issue-6_weibo21_disasters_R2_s2021_r01",
+      "action": "train",
+      "batch": 256,
+      "selected_step": 150,
+      "selected_epoch": 6,
+      "last_step": 275,
+      "source_domain_macro_f1": 0.9097245101920415,
+      "best": {
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_weibo21_disasters_R2_s2021_r01\\best.pt",
+        "sha256": "8e13f8a998b2ae13dad794128d2a389e85e86df353458efd16addf75ae664fde",
+        "status": "retained_local",
+        "backed_up": false
+      },
+      "attempts": [
+        "completed"
+      ]
+    },
+    {
+      "run_id": "issue-6_weibo21_disasters_R3_s2021_r01",
+      "action": "train",
+      "batch": 256,
+      "selected_step": 275,
+      "selected_epoch": 11,
+      "last_step": 400,
+      "source_domain_macro_f1": 0.9021028999272791,
+      "best": {
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_weibo21_disasters_R3_s2021_r01\\best.pt",
+        "sha256": "9710b45273bb6280e8a8012136f4c80a4857502b32bf7fe7b4843235236c6e29",
+        "status": "retained_local",
+        "backed_up": false
+      },
+      "attempts": [
+        "completed"
+      ]
+    },
+    {
+      "run_id": "issue-6_en3_covid_R0_s2021_r01",
+      "action": "train",
+      "batch": 32,
+      "selected_step": 1530,
+      "selected_epoch": 3,
+      "last_step": 4080,
+      "source_domain_macro_f1": 0.8602129519837287,
+      "best": {
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_en3_covid_R0_s2021_r01\\best.pt",
+        "sha256": "f098e69b8eac18430c420745ba85e06d5e108e12149c86de9df2d7dd3c43dae3",
+        "status": "retained_local",
+        "backed_up": false
+      },
+      "attempts": [
+        "completed"
+      ]
+    },
+    {
+      "run_id": "issue-6_en3_covid_R1_s2021_r01",
+      "action": "reuse",
+      "batch": 32,
+      "selected_step": 2550,
+      "selected_epoch": 5,
+      "last_step": 5100,
+      "source_domain_macro_f1": 0.8437150164998755,
+      "best": {
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\issue-3_en3_covid_D_s2021_r01\\best.pt",
+        "sha256": "2867171d71111bd1d4db47630132baa2de1d5a1c8b8e267f63cde3c456228ca4",
+        "status": "retained_local",
+        "backed_up": false,
+        "execution_budgets": {
+          "encoder_token_budget": 2048,
+          "downstream_token_budget": 4096
+        }
+      },
+      "attempts": []
+    },
+    {
+      "run_id": "issue-6_en3_covid_R2_s2021_r01",
+      "action": "train",
+      "batch": 32,
+      "selected_step": 2550,
+      "selected_epoch": 5,
+      "last_step": 5100,
+      "source_domain_macro_f1": 0.8497376311297187,
+      "best": {
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_en3_covid_R2_s2021_r01\\best.pt",
+        "sha256": "6c75de09a14a6b9937328b3391895342d28ea36596980f0da06148272b7f09b5",
+        "status": "retained_local",
+        "backed_up": false
+      },
+      "attempts": [
+        "completed"
+      ]
+    },
+    {
+      "run_id": "issue-6_en3_covid_R3_s2021_r01",
+      "action": "train",
+      "batch": 32,
+      "selected_step": 1020,
+      "selected_epoch": 2,
+      "last_step": 3570,
+      "source_domain_macro_f1": 0.8363814918096223,
+      "best": {
+        "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_en3_covid_R3_s2021_r01\\best.pt",
+        "sha256": "55ad08de9a287db237553e1a31d5df965ec177891cba62949ef9046bcfebe7e8",
+        "status": "retained_local",
+        "backed_up": false
+      },
+      "attempts": [
+        "completed"
+      ]
+    }
+  ],
+  "storage": {
+    "used": 3495774575,
+    "minimum_free": 26843545600,
+    "free": 83964575744,
+    "measured_peak": 6631676631,
+    "margin": 2296381440
+  },
+  "files": {
+    "reports/issue-6/run_plan.json": "466c0bad0d0341d74afc084973a769f820a2ae952ee0d95c225abe79663a43ef",
+    "reports/issue-6/task_contract.md": "75ede82a21e50a025ee45ff5d6c94503e8d1c29101cb1f462413c0b661d622da",
+    "reports/issue-6/probe_protocol.json": "9a9f1a2a532623529da82f3bc43226ec197200c60bb9d11b05ca8a3849cb9641",
+    "reports/issue-6/reuse_identity.json": "0a4129f9b20fbf5de913778cf41f60ea898c0c41058cf6d74063bfda3a1e0d21",
+    "reports/issue-6/kernel_calibration.json": "c2fb52a1bf1fc10e523d9f8146c3c76fe100135547952be18941bb4e09f16fa2",
+    "reports/issue-6/launch_lock.json": "62250fbb76d17b2e75740201f1aa84b303eddca970af8caffc6a09e5d91f8059",
+    "reports/issue-6/recovery_r1/runtime_lock.json": "626076550303ea883b34711f50346fba00b7b53293602bfbf6261e3d8254a553",
+    "outputs/issue-6/gpu_ledger.json": "a52169433c3a9ee728a5e1703b4df4fabef6a23d672c0fb49e9f3a744bd5c92d",
+    "outputs/issue-6/TRAINING_COMPLETE": "bda98a1b992dd20ab8da93d6cfde04fc4fa4e3215e936cd50e1414fa9b3a60cb",
+    "outputs/issue-6/queue_state.json": "bda98a1b992dd20ab8da93d6cfde04fc4fa4e3215e936cd50e1414fa9b3a60cb",
+    "reports/issue-6/issue-6_weibo21_disasters_R0_s2021_r01/run_manifest.json": "0354a5f8024c6ed4a8cc21b839cb64f833f9c9782378216c92d9049c92d73518",
+    "reports/issue-6/issue-6_weibo21_disasters_R0_s2021_r01/predictions_source_val.jsonl": "2c5cdc5ac15d57a51e48b96dc661643c67c3e73f2d37302e6f092ce0ef91f238",
+    "reports/issue-6/issue-6_weibo21_disasters_R0_s2021_r01/metrics_source_val.json": "08436634e080140d3105658f0b56b740e4bc48ff5eaa971f680757da67ab67a2",
+    "reports/issue-6/issue-6_weibo21_disasters_R1_s2021_r01/run_manifest.json": "396c8813c489cf7a464aa3ef3ec1d5abe8093b642b699886ffe83809d6030495",
+    "reports/issue-6/issue-6_weibo21_disasters_R1_s2021_r01/predictions_source_val.jsonl": "e9c3bde25ac317ca040683271b6f76cb6cc3bf496a95bab0d762b3c854a08cab",
+    "reports/issue-6/issue-6_weibo21_disasters_R1_s2021_r01/metrics_source_val.json": "b0f10e8d7ff5e45fd1e21f2fac385caced131296f237bd65fb4540a42d1fd59a",
+    "reports/issue-6/issue-6_weibo21_disasters_R2_s2021_r01/run_manifest.json": "67eb01a661331ce63b143df4dc85de1da94192f72eaed01996650f0f09791217",
+    "reports/issue-6/issue-6_weibo21_disasters_R2_s2021_r01/predictions_source_val.jsonl": "b6fbbe8b575ea9de6d8705924e16d85f16330f3b9c8c9ed50785125adec1059d",
+    "reports/issue-6/issue-6_weibo21_disasters_R2_s2021_r01/metrics_source_val.json": "8d69706deb0d60e968057681c3a1f8bf3cad6fe4501c953d84f885ce4a7b7f3a",
+    "reports/issue-6/issue-6_weibo21_disasters_R3_s2021_r01/run_manifest.json": "9d789c071a1e8288de1e9cc63101f3118f528f14c2305fb611ef9e1dbd0de81c",
+    "reports/issue-6/issue-6_weibo21_disasters_R3_s2021_r01/predictions_source_val.jsonl": "7d3120985af7a67d2f9f046ceb7d7d5840e4b891a2730bdb8e731b4fceb0c556",
+    "reports/issue-6/issue-6_weibo21_disasters_R3_s2021_r01/metrics_source_val.json": "2df717c132d39ee37fbab598aa6b7a3a276f09b58288a7bb8bacd0c936de6c3b",
+    "reports/issue-6/issue-6_en3_covid_R0_s2021_r01/run_manifest.json": "56ad14613dc6d1f27a4c9f9730514ea37d4a93d9216359bc75ce361961beb67d",
+    "reports/issue-6/issue-6_en3_covid_R0_s2021_r01/predictions_source_val.jsonl": "cfda996f2e403ff4ac6e6f29bc84cd89ef65cec9678d756ff35f36a2ef0a0a9e",
+    "reports/issue-6/issue-6_en3_covid_R0_s2021_r01/metrics_source_val.json": "d843a2b7cdb6e9ec644aa46ebe4d90b62e9ac51779ef2ace03649fc48932e71f",
+    "reports/issue-3/issue-3_en3_covid_D_s2021_r01/run_manifest.json": "3bb7651d82b7c04680c0cb3b2798b8c84fe68340eb2af9bd2e44713230be9daa",
+    "reports/issue-6/issue-6_en3_covid_R2_s2021_r01/run_manifest.json": "ac038e03831d03004cc5165fd4783555a37e4c2d72c0111e723c11c93f31a303",
+    "reports/issue-6/issue-6_en3_covid_R2_s2021_r01/predictions_source_val.jsonl": "afc1f11b37041746660dff8df32e99340ee22d0af4f262fb68da085a3d30f6d4",
+    "reports/issue-6/issue-6_en3_covid_R2_s2021_r01/metrics_source_val.json": "80a0ed61ee57d207792a0768eaad48224afd2dbb070b9f5125d94b6a2002fe25",
+    "reports/issue-6/issue-6_en3_covid_R3_s2021_r01/run_manifest.json": "de61aaa1e51a30cea1023e9fe9ca1079d01f2ea9d2a84d77db1a16ac462bca5c",
+    "reports/issue-6/issue-6_en3_covid_R3_s2021_r01/predictions_source_val.jsonl": "ae806bda261104d1e856bf7b85a3df954b56967d77cb85898116619e9b29d224",
+    "reports/issue-6/issue-6_en3_covid_R3_s2021_r01/metrics_source_val.json": "036ce49e030b61bab4612f5dde6ba890059149c553123dfb9edd5a848b9cc278"
+  },
+  "intake_cpu_seconds": 2.7944529056549072
+}

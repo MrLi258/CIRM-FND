@@ -1,0 +1,104 @@
+Traceback (most recent call last):
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 746, in <module>
+    main()
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 739, in main
+    worker(roots,args)
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 540, in worker
+    smoke(roots,plan,job,guard,device)
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 205, in smoke
+    stat = update(model,train,indices,device,opt,scale,bandwidths(plan,cfg["dataset"]),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 148, in update
+    audit_result = gradient_audit(parts,model)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\cirm_attempts\issue6_methods.py", line 243, in gradient_audit
+    gradients = torch.autograd.grad(value, params, retain_graph=True, allow_unused=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\autograd\__init__.py", line 502, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\autograd\graph.py", line 824, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\utils\checkpoint.py", line 1124, in unpack_hook
+    frame.recompute_fn(*args)
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\utils\checkpoint.py", line 1518, in recompute_fn
+    fn(*args, **kwargs)
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\finetune_fulltext\encoding.py", line 75, in _encode
+    return self.encoder(input_ids=ids, attention_mask=mask).last_hidden_state
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\transformers\models\bert\modeling_bert.py", line 1000, in forward
+    encoder_outputs = self.encoder(
+                      ^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\transformers\models\bert\modeling_bert.py", line 650, in forward
+    layer_outputs = layer_module(
+                    ^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\transformers\modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\transformers\utils\deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\transformers\models\bert\modeling_bert.py", line 588, in forward
+    layer_output = apply_chunking_to_forward(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\transformers\pytorch_utils.py", line 257, in apply_chunking_to_forward
+    return forward_fn(*input_tensors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\transformers\models\bert\modeling_bert.py", line 596, in feed_forward_chunk
+    intermediate_output = self.intermediate(attention_output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\transformers\models\bert\modeling_bert.py", line 512, in forward
+    hidden_states = self.dense(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\course_files\mentor_group\graduate_paper\experiments\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 24.00 MiB. GPU 0 has a total capacity of 15.93 GiB of which 0 bytes is free. Of the allocated memory 29.85 GiB is allocated by PyTorch, and 138.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+issue-6_weibo21_disasters_R0_s2021_r01 verified source_train optimizer step 1 loss=0.691467
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 1/20, source macro-F1=0.82409, stale=0/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 2/20, source macro-F1=0.85116, stale=0/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 3/20, source macro-F1=0.87902, stale=0/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 4/20, source macro-F1=0.88580, stale=0/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 5/20, source macro-F1=0.90073, stale=0/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 6/20, source macro-F1=0.86328, stale=1/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 7/20, source macro-F1=0.89545, stale=2/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 8/20, source macro-F1=0.89923, stale=3/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 9/20, source macro-F1=0.88200, stale=4/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 10/20, source macro-F1=0.90078, stale=0/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 11/20, source macro-F1=0.90366, stale=0/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 12/20, source macro-F1=0.88994, stale=1/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 13/20, source macro-F1=0.88136, stale=2/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 14/20, source macro-F1=0.89786, stale=3/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 15/20, source macro-F1=0.88316, stale=4/5
+issue-6_weibo21_disasters_R0_s2021_r01 epoch 16/20, source macro-F1=0.86666, stale=5/5

@@ -1,0 +1,28 @@
+issue-6_weibo21_disasters_R1_s2021_r01 verified source_train optimizer step 1 loss=0.691467
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 1/20, source macro-F1=0.82453, stale=0/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 2/20, source macro-F1=0.85009, stale=0/5
+Traceback (most recent call last):
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 756, in <module>
+    main()
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 749, in main
+    worker(roots,args)
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 548, in worker
+    train(roots,plan,job,guard,device,state["retry_id"])
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\issue6\runner.py", line 427, in train
+    write_json(rd/"live.json",record)
+  File "D:\course_files\mentor_group\graduate_paper\cirm-issue-6\cirm_attempts\assets.py", line 39, in write_json
+    os.replace(temporary, path)
+PermissionError: [WinError 5] ¾Ü¾ø·ÃÎÊ¡£: 'D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\live.json.tmp' -> 'D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\live.json'
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 3/20, source macro-F1=0.87577, stale=0/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 4/20, source macro-F1=0.88970, stale=0/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 5/20, source macro-F1=0.89554, stale=0/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 6/20, source macro-F1=0.88133, stale=1/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 7/20, source macro-F1=0.82718, stale=2/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 8/20, source macro-F1=0.89467, stale=3/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 9/20, source macro-F1=0.89638, stale=0/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 10/20, source macro-F1=0.89939, stale=0/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 11/20, source macro-F1=0.87511, stale=1/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 12/20, source macro-F1=0.88064, stale=2/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 13/20, source macro-F1=0.89194, stale=3/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 14/20, source macro-F1=0.89868, stale=4/5
+issue-6_weibo21_disasters_R1_s2021_r01 epoch 15/20, source macro-F1=0.88338, stale=5/5
