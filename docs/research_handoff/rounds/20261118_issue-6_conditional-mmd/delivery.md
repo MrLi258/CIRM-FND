@@ -31,6 +31,8 @@
 
 ## 最终验收与错误定位
 
+**评审证据提交**为 `db7e037ff9a5ee25221e9ce0808f077cb6e0174c`。已从 GitHub 按这个完整 SHA 读回并核对报告、机器结果、证据索引、结账状态与账本、原始堆栈、版本登记和研究交接入口的 Git blob 身份。科学评审待进行，运行验收已完成。[固定报告](https://github.com/MrLi258/CIRM-FND/blob/db7e037ff9a5ee25221e9ce0808f077cb6e0174c/reports/issue-6/final/report.md) · [固定账本](https://github.com/MrLi258/CIRM-FND/blob/db7e037ff9a5ee25221e9ce0808f077cb6e0174c/reports/issue-6/postprocess/phase_ledger.json)。
+
 北京时间 2026-11-19 09:25:45，原终端在 CPU 归档的 best 身份核对处遇到 `KeyError: 'CIRM_ISSUE6_PLAN_SHA256'`。前 18 个阶段的源诊断、480 槽和 8 份锁定目标结果均已关闭。补充程序校验计划、原执行锁和结果摘要，将核实过的哈希传给原归档器。归档 worker 用时 8.0 秒，10:14:23 +08:00 写入 `POSTPROCESS_COMPLETE`，追加训练、探针拟合和目标前向次数均为 0。原窗口及原 `FAILED` 标记保留首次失败事实。最终状态读取 `reports/issue-6/postprocess/terminal_state.json`。
 
 | 验收项目 | 结果 |
