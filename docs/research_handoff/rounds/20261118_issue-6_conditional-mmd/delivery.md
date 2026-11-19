@@ -1,5 +1,13 @@
 # Issue #6 交付定位
 
+## 当前交付 · 首次科学评审已回应，等待复审
+
+七项新训练和一项历史对照的独立诊断、八格目标评价与归档均已完成。中文 R3 对 R0 通过源机制筛选，目标 Macro-F1 下降 3.32 个百分点，AUROC 同样下降。英文三项保留 `inconclusive`。R1→R2 两种域探针同向反升；另外两项同时存在必要 MLP 未收敛、线性门槛失败与任务保留失败。默认晋升为 `not_in_scope`。[逐项答复](response.md) · [修订报告](../../../../reports/issue-6/final/report.md)
+
+本次呈现修订基于科学证据 `db7e037ff9a5ee25221e9ce0808f077cb6e0174c` 和首次受审 HEAD `656eeff3ade3d056dc51fe4a9815d34aeab2712b`。旧执行锁、终态与证据索引中的报告摘要对应当时封存的报告字节；复核历史哈希请读取[原报告](https://github.com/MrLi258/CIRM-FND/blob/db7e037ff9a5ee25221e9ce0808f077cb6e0174c/reports/issue-6/final/report.md)。复现当前 Markdown 可在仓库根目录调用纯渲染函数 `issue6_post.archive_report.render_saved()`，返回 UTF-8 编码前的报告文本。输入仅为已保存的汇总、槽位记录和摘要。
+
+## 历史交付 · 首次启动
+
 本次采用 Issue #6 修订 1，固定契约提交为 `4ece8b6068bd1d6127cfbae1edca2c8b34f8fba4`。本地执行提交为 `5149c196545cdde4729bc75669444a07c4fad653`。此文件与本轮启动回执一同提交于同一 Draft PR #7。交付提交 SHA 及远端核验记录见 Issue #6 的启动回执评论。
 
 | 证据 | 路径 |

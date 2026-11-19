@@ -237,7 +237,7 @@ def archive():
     FINAL.mkdir(exist_ok=True)
     data["budget"] = budget(summary)
     write_json(FINAL/"results.json",data)
-    atomic_text(FINAL/"report.md",render(data))
+    atomic_text(FINAL/"report.md",render(data, slots))
     evidence["files_sha256"].update({brief(FINAL/name):sha(FINAL/name) for name in ("results.json","report.md")})
     write_json(FINAL/"evidence.json",evidence)
     require(read_json(FINAL/"results.json")["target_lock_sha256"] == lock_sha, "Archive readback drift")
