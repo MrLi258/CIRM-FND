@@ -1,0 +1,152 @@
+{
+  "attempt_id": "issue-6",
+  "task_revision": 1,
+  "status": "POSTPROCESS_COMPLETE",
+  "execution_sha": "7d0e6236272118c5c097b2876d3f49b795daf963",
+  "seal_sha256": "3f6496b0ab892e5375f4b3701108594b282e5da1084978df4c12a51469d6c755",
+  "started_at": "2026-11-19T09:00:51.578600+08:00",
+  "owner": {
+    "pid": 25264,
+    "created_unix": 1795054454.042523,
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-u",
+      "-m",
+      "issue6_closeout.repair",
+      "run",
+      "--source-ref",
+      "43ac3cfc42942e0fa494fb7634dcd58bb7fd1be5"
+    ],
+    "parent_pid": 16604
+  },
+  "completed": [
+    {
+      "stage": "source",
+      "run_id": "issue-6_weibo21_disasters_R0_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_weibo21_disasters_R1_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_weibo21_disasters_R2_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_weibo21_disasters_R3_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_en3_covid_R0_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_en3_covid_R1_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_en3_covid_R2_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_en3_covid_R3_s2021_r01"
+    },
+    {
+      "stage": "probes",
+      "run_id": null
+    },
+    {
+      "stage": "lock",
+      "run_id": null
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_weibo21_disasters_R0_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_weibo21_disasters_R1_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_weibo21_disasters_R2_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_weibo21_disasters_R3_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_en3_covid_R0_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_en3_covid_R1_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_en3_covid_R2_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_en3_covid_R3_s2021_r01"
+    },
+    {
+      "stage": "archive_recovery",
+      "run_id": null
+    }
+  ],
+  "stage": "archive_recovery",
+  "kind": "cpu",
+  "active_run": null,
+  "claim": "c3453bb6cd7625be89d4b41a33e8a4dda084c164",
+  "worker": {
+    "pid": 11512,
+    "created_unix": 1795054455.0165932,
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-u",
+      "-m",
+      "issue6_post.queue",
+      "worker",
+      "--claim",
+      "c3453bb6cd7625be89d4b41a33e8a4dda084c164"
+    ],
+    "parent_pid": 3528,
+    "claim": "c3453bb6cd7625be89d4b41a33e8a4dda084c164",
+    "created_at": "2026-11-19T10:14:15.143153+08:00"
+  },
+  "observed_at": "2026-11-19T10:14:15.007130+08:00",
+  "worker_log": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\postprocess\\archive_recovery.log",
+  "storage": {
+    "used": 4380938497,
+    "minimum_free": 26843545600,
+    "free": 83100438528,
+    "measured_peak": 6631676631,
+    "margin": 2296381440
+  },
+  "recovery_started_at": "2026-11-19T10:14:14.909316+08:00",
+  "original_end": "2026-11-19T09:25:45.020777+08:00",
+  "original_error": "RuntimeError('archive worker exited 1, see D:\\\\course_files\\\\mentor_group\\\\graduate_paper\\\\cirm-issue-6\\\\outputs\\\\issue-6\\\\postprocess\\\\archive.log')",
+  "recovery_source_ref": "43ac3cfc42942e0fa494fb7634dcd58bb7fd1be5",
+  "original_failure_marker": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\postprocess\\FAILED",
+  "recovery_seal_sha256": "850ecb6420a45296e8f0445f360753e0c5d5328faeb9b7ad3f058dfd5d1e7683",
+  "final_files_sha256": {
+    "results.json": "5ce9b5f100ac9e6dd3d7c9a0a255638f8398b350a1356f33b4f1f1efb5d83062",
+    "report.md": "788cd376784d6e41d972385b03008258f88194b2c42a2c34fedc0b9fdbc2fe6e",
+    "evidence.json": "aa953ebcfd547e7105bb588d97731c76fd25256f17c4d89a918400f2433275f7"
+  },
+  "ended_at": "2026-11-19T10:14:23.118334+08:00",
+  "usage": {
+    "training_gpu_seconds": 34521.226537942886,
+    "post_gpu_seconds": 702.1080362796783,
+    "all_gpu_seconds": 35223.334574222565,
+    "closed_cpu_seconds": 1044.082180738449,
+    "fit_seconds": 715.7152705192566,
+    "cpu_overlap_in_gpu_phases": 149.23326349258423,
+    "closed_nonfit_cpu_seconds": 328.3669102191925
+  }
+}

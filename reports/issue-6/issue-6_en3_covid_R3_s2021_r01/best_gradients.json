@@ -1,0 +1,450 @@
+{
+  "run_id": "issue-6_en3_covid_R3_s2021_r01",
+  "best_sha256": "55ad08de9a287db237553e1a31d5df965ec177891cba62949ef9046bcfebe7e8",
+  "model_weight_sha256_before": "a4369bd66e4503432eba7b2b5b5b67b9d0eca3ac673ba26ada47bf82965e3c4c",
+  "optimizer_steps": 0,
+  "eval": true,
+  "dropout": "eval_off",
+  "s": 1,
+  "fold": "en3",
+  "rows": [
+    {
+      "status": "measured",
+      "best_sha256": "55ad08de9a287db237553e1a31d5df965ec177891cba62949ef9046bcfebe7e8",
+      "sample_ids": [
+        "en3:released_v1:val:209",
+        "en3:released_v1:train:2269",
+        "en3:released_v1:val:254",
+        "en3:released_v1:train:6815",
+        "en3:released_v1:train:5090",
+        "en3:released_v1:train:11534",
+        "en3:released_v1:train:10947",
+        "en3:released_v1:val:2983",
+        "en3:released_v1:train:6924",
+        "en3:released_v1:test:1679",
+        "en3:released_v1:train:3047",
+        "en3:released_v1:train:3657",
+        "en3:released_v1:train:5686",
+        "en3:released_v1:test:2232",
+        "en3:released_v1:train:1230",
+        "en3:released_v1:train:11405",
+        "en3:released_v1:test:4485",
+        "en3:released_v1:train:13555",
+        "en3:released_v1:val:4415",
+        "en3:released_v1:train:13581",
+        "en3:released_v1:train:13558",
+        "en3:released_v1:train:13259",
+        "en3:released_v1:test:4355",
+        "en3:released_v1:val:4350",
+        "en3:released_v1:train:13309",
+        "en3:released_v1:train:13398",
+        "en3:released_v1:train:13356",
+        "en3:released_v1:train:13653",
+        "en3:released_v1:train:13332",
+        "en3:released_v1:train:13318",
+        "en3:released_v1:train:13734",
+        "en3:released_v1:train:13632"
+      ],
+      "schedule_step": 1,
+      "claimed_at": "2026-11-19T09:09:13.742852+08:00",
+      "unique_ids": 32,
+      "logical_batch": 32,
+      "finished_at": "2026-11-19T09:09:28.750805+08:00",
+      "norms": {
+        "cls": {
+          "encoder_last": 0.26112425327301025,
+          "content_mapping": 0.08389817178249359,
+          "router": 0.01055094413459301,
+          "classifier": 0.3669748902320862,
+          "expert_0": 0.03791288286447525,
+          "expert_1": 0.044242940843105316,
+          "expert_2": 0.03703330084681511,
+          "expert_3": 0.02999754436314106,
+          "expert_4": 0.04683079570531845
+        },
+        "domain_specific": {
+          "encoder_last": 0.5445287227630615,
+          "domain_mapping": 0.09568982571363449,
+          "specific": 0.08010657131671906
+        },
+        "mmd_c": {
+          "encoder_last": 0.5677351355552673,
+          "content_mapping": 0.13328169286251068
+        },
+        "mmd_e_all": {
+          "encoder_last": 0.22938358783721924,
+          "content_mapping": 0.07817018777132034,
+          "expert_0": 0.015845125541090965,
+          "expert_1": 0.026995228603482246,
+          "expert_2": 0.025569623336195946,
+          "expert_3": 0.02126474492251873,
+          "expert_4": 0.02213103324174881
+        },
+        "mmd_z": {
+          "encoder_last": 0.20432674884796143,
+          "content_mapping": 0.07447264343500137,
+          "router": 0.024043774232268333,
+          "expert_0": 0.014145643450319767,
+          "expert_1": 0.016105717048048973,
+          "expert_2": 0.01510566659271717,
+          "expert_3": 0.011019544675946236,
+          "expert_4": 0.027289219200611115
+        },
+        "weighted_aux": {
+          "encoder_last": 0.06280120462179184,
+          "content_mapping": 0.007944118231534958,
+          "domain_mapping": 0.00956898182630539,
+          "router": 0.0008014592458494008,
+          "specific": 0.008010657504200935,
+          "expert_0": 0.0008913826895877719,
+          "expert_1": 0.0012631361605599523,
+          "expert_2": 0.00121700472664088,
+          "expert_3": 0.0009506745846010745,
+          "expert_4": 0.001445838250219822
+        },
+        "weighted_aux_to_bce_norm_ratio": {
+          "encoder_last": 0.24050314681467758,
+          "content_mapping": 0.0946876202753276,
+          "router": 0.07596090317848281,
+          "classifier": 0.0,
+          "expert_0": 0.02351134026853459,
+          "expert_1": 0.028550004508951975,
+          "expert_2": 0.032862442688403874,
+          "expert_3": 0.031691746934099,
+          "expert_4": 0.030873663973546833
+        }
+      },
+      "reference": {
+        "tensor_sha256": {
+          "logits": "982137d7932424ffe6fb1c88aa538ae793f3d068e852234fc138d886cf89b24b",
+          "c": "d9c995300bc29e61b9b01e675aa4cdc7ba1c57a2420a67ccc2044e03893ab9fb",
+          "u": "94cca9ae69b5b462951407cbbbea10614c82bc663616089801c9f161a50efc8d",
+          "g": "fd48c6f1dc9d31265c7b191893a37fb75a3580f93dd7433ab21c1b9f75e522ef",
+          "e": "3ff20c405dc8006872043f4b2ef260e8ac56c29a647a42dd6c282f7a47a22789",
+          "z": "a5b29ef79b4505adcdd84898c410a9549ff0853ec5f73e3c4b39af6732b0684d",
+          "hc_summary": "6e26fbfc189aed519d5f53eff956703fdde09507e5a3556e5616dc56ade12663"
+        },
+        "loss_parts": {
+          "cls": 0.19947302341461182,
+          "domain_specific": 0.024505961686372757,
+          "weighted_domain_specific": 0.002450596308335662,
+          "mmd_c": 0.4285876750946045,
+          "raw_mmd_c": 0.4285876750946045,
+          "mmd_e_all": 0.36001747846603394,
+          "raw_mmd_e_all": 0.36001747846603394,
+          "mmd_z": 0.34958893060684204,
+          "raw_mmd_z": 0.34958893060684204,
+          "mmd": 0.37939804792404175,
+          "weighted_mmd": 0.037939805537462234,
+          "total": 0.23986342549324036
+        },
+        "replays": {
+          "cls": {},
+          "domain_specific": {
+            "mmd_c": 2.9802322387695312e-08,
+            "raw_mmd_c": 2.9802322387695312e-08
+          },
+          "mmd_c": {
+            "mmd_c": 2.9802322387695312e-08,
+            "raw_mmd_c": 2.9802322387695312e-08
+          },
+          "mmd_e_all": {},
+          "mmd_z": {
+            "mmd_c": 2.9802322387695312e-08,
+            "raw_mmd_c": 2.9802322387695312e-08
+          },
+          "weighted_aux": {}
+        }
+      }
+    },
+    {
+      "status": "measured",
+      "best_sha256": "55ad08de9a287db237553e1a31d5df965ec177891cba62949ef9046bcfebe7e8",
+      "sample_ids": [
+        "en3:released_v1:train:11939",
+        "en3:released_v1:train:3680",
+        "en3:released_v1:test:2496",
+        "en3:released_v1:val:3740",
+        "en3:released_v1:val:3180",
+        "en3:released_v1:test:4134",
+        "en3:released_v1:test:4203",
+        "en3:released_v1:val:1964",
+        "en3:released_v1:test:2024",
+        "en3:released_v1:train:9161",
+        "en3:released_v1:test:301",
+        "en3:released_v1:train:7735",
+        "en3:released_v1:train:8617",
+        "en3:released_v1:train:516",
+        "en3:released_v1:train:11901",
+        "en3:released_v1:test:1990",
+        "en3:released_v1:train:13711",
+        "en3:released_v1:test:4471",
+        "en3:released_v1:train:13611",
+        "en3:released_v1:train:13454",
+        "en3:released_v1:test:4371",
+        "en3:released_v1:test:4419",
+        "en3:released_v1:train:13667",
+        "en3:released_v1:test:4488",
+        "en3:released_v1:train:13698",
+        "en3:released_v1:train:13527",
+        "en3:released_v1:train:13359",
+        "en3:released_v1:test:4346",
+        "en3:released_v1:test:4345",
+        "en3:released_v1:train:13509",
+        "en3:released_v1:test:4389",
+        "en3:released_v1:train:13382"
+      ],
+      "schedule_step": 2,
+      "claimed_at": "2026-11-19T09:09:28.751807+08:00",
+      "unique_ids": 32,
+      "logical_batch": 32,
+      "finished_at": "2026-11-19T09:09:39.852976+08:00",
+      "norms": {
+        "cls": {
+          "encoder_last": 0.27394792437553406,
+          "content_mapping": 0.0813739150762558,
+          "router": 0.008049165830016136,
+          "classifier": 0.6606995463371277,
+          "expert_0": 0.03849662095308304,
+          "expert_1": 0.04118778556585312,
+          "expert_2": 0.039009250700473785,
+          "expert_3": 0.03179258853197098,
+          "expert_4": 0.044927723705768585
+        },
+        "domain_specific": {
+          "encoder_last": 0.06505854427814484,
+          "domain_mapping": 0.0087325070053339,
+          "specific": 0.029378997161984444
+        },
+        "mmd_c": {
+          "encoder_last": 0.8336195349693298,
+          "content_mapping": 0.24532942473888397
+        },
+        "mmd_e_all": {
+          "encoder_last": 0.44904395937919617,
+          "content_mapping": 0.12031041830778122,
+          "expert_0": 0.024453207850456238,
+          "expert_1": 0.03092309646308422,
+          "expert_2": 0.0312795490026474,
+          "expert_3": 0.02727612294256687,
+          "expert_4": 0.033154383301734924
+        },
+        "mmd_z": {
+          "encoder_last": 0.5083412528038025,
+          "content_mapping": 0.1513351947069168,
+          "router": 0.03250352293252945,
+          "expert_0": 0.03419966623187065,
+          "expert_1": 0.03407827019691467,
+          "expert_2": 0.0339626781642437,
+          "expert_3": 0.02754032239317894,
+          "expert_4": 0.04705629497766495
+        },
+        "weighted_aux": {
+          "encoder_last": 0.05660973861813545,
+          "content_mapping": 0.014089446514844894,
+          "domain_mapping": 0.0008732507121749222,
+          "router": 0.0010834508575499058,
+          "specific": 0.0029378996696323156,
+          "expert_0": 0.0017426605336368084,
+          "expert_1": 0.0019566945265978575,
+          "expert_2": 0.001975224120542407,
+          "expert_3": 0.0016173329204320908,
+          "expert_4": 0.0023206560872495174
+        },
+        "weighted_aux_to_bce_norm_ratio": {
+          "encoder_last": 0.2066441596415731,
+          "content_mapping": 0.17314450830639797,
+          "router": 0.1346041168029624,
+          "classifier": 0.0,
+          "expert_0": 0.04526788301135936,
+          "expert_1": 0.047506669749685745,
+          "expert_2": 0.050634761885298585,
+          "expert_3": 0.050871382140075916,
+          "expert_4": 0.051653097371402154
+        }
+      },
+      "reference": {
+        "tensor_sha256": {
+          "logits": "72d7a6a25ea552e82ea8ce7dd8b214310beabb3c361fe278e03d3914a2463f99",
+          "c": "a7c2c114d83fe88bf969b252d54598a1b0ae4b966d43f30fa9714aaa2673374f",
+          "u": "cbb3c78fb14e048a6bc8c64871ea40a054e5df852b0064cc1c4c3081948eca5d",
+          "g": "189a11cc9eb206bb38eaf39b4bc9c39c2c83fdda7912ee16a4ed598509977087",
+          "e": "d12c6741dbc397ada633c10e0857cc9d1d7c56694392e4d09de8c7be40faa98f",
+          "z": "d976e8d48a5e0af701090ef59d82c0f259465ee51265b9e13c8231949c80be33",
+          "hc_summary": "2209d5c33fea2cbc36abe6d222a3aa6d776930167de4516cf53b4dc0134230b4"
+        },
+        "loss_parts": {
+          "cls": 0.15782050788402557,
+          "domain_specific": 0.002172937383875251,
+          "weighted_domain_specific": 0.00021729373838752508,
+          "mmd_c": 0.48583534359931946,
+          "raw_mmd_c": 0.48583534359931946,
+          "mmd_e_all": 0.32831621170043945,
+          "raw_mmd_e_all": 0.32831621170043945,
+          "mmd_z": 0.32545825839042664,
+          "raw_mmd_z": 0.32545825839042664,
+          "mmd": 0.3798699378967285,
+          "weighted_mmd": 0.03798699378967285,
+          "total": 0.1960247904062271
+        },
+        "replays": {
+          "cls": {},
+          "domain_specific": {},
+          "mmd_c": {},
+          "mmd_e_all": {},
+          "mmd_z": {
+            "mmd_c": 5.960464477539063e-08,
+            "raw_mmd_c": 5.960464477539063e-08
+          },
+          "weighted_aux": {
+            "mmd_c": 5.960464477539063e-08,
+            "raw_mmd_c": 5.960464477539063e-08
+          }
+        }
+      }
+    },
+    {
+      "status": "measured",
+      "best_sha256": "55ad08de9a287db237553e1a31d5df965ec177891cba62949ef9046bcfebe7e8",
+      "sample_ids": [
+        "en3:released_v1:train:4887",
+        "en3:released_v1:val:1892",
+        "en3:released_v1:train:7871",
+        "en3:released_v1:train:3529",
+        "en3:released_v1:test:3206",
+        "en3:released_v1:test:976",
+        "en3:released_v1:train:6256",
+        "en3:released_v1:val:3784",
+        "en3:released_v1:train:6928",
+        "en3:released_v1:train:3000",
+        "en3:released_v1:train:6987",
+        "en3:released_v1:val:835",
+        "en3:released_v1:val:203",
+        "en3:released_v1:val:911",
+        "en3:released_v1:train:11609",
+        "en3:released_v1:train:4725",
+        "en3:released_v1:train:13703",
+        "en3:released_v1:test:4478",
+        "en3:released_v1:test:4438",
+        "en3:released_v1:train:13670",
+        "en3:released_v1:train:13473",
+        "en3:released_v1:test:4439",
+        "en3:released_v1:test:4396",
+        "en3:released_v1:train:13261",
+        "en3:released_v1:train:13272",
+        "en3:released_v1:test:4408",
+        "en3:released_v1:train:13576",
+        "en3:released_v1:test:4437",
+        "en3:released_v1:train:13559",
+        "en3:released_v1:train:13586",
+        "en3:released_v1:train:13496",
+        "en3:released_v1:train:13695"
+      ],
+      "schedule_step": 3,
+      "claimed_at": "2026-11-19T09:09:39.853976+08:00",
+      "unique_ids": 32,
+      "logical_batch": 32,
+      "finished_at": "2026-11-19T09:09:50.930516+08:00",
+      "norms": {
+        "cls": {
+          "encoder_last": 0.39581412076950073,
+          "content_mapping": 0.1344759613275528,
+          "router": 0.010723501443862915,
+          "classifier": 1.170271635055542,
+          "expert_0": 0.05617715045809746,
+          "expert_1": 0.05990692228078842,
+          "expert_2": 0.05833372846245766,
+          "expert_3": 0.046821229159832,
+          "expert_4": 0.07574453949928284
+        },
+        "domain_specific": {
+          "encoder_last": 0.013550504110753536,
+          "domain_mapping": 0.002158006187528372,
+          "specific": 0.010739675723016262
+        },
+        "mmd_c": {
+          "encoder_last": 0.803652286529541,
+          "content_mapping": 0.24178645014762878
+        },
+        "mmd_e_all": {
+          "encoder_last": 0.41526684165000916,
+          "content_mapping": 0.12605895102024078,
+          "expert_0": 0.014662612229585648,
+          "expert_1": 0.022273391485214233,
+          "expert_2": 0.023011047393083572,
+          "expert_3": 0.022013166919350624,
+          "expert_4": 0.013629596680402756
+        },
+        "mmd_z": {
+          "encoder_last": 0.2736390233039856,
+          "content_mapping": 0.0929274931550026,
+          "router": 0.022427789866924286,
+          "expert_0": 0.013829768635332584,
+          "expert_1": 0.016949588432908058,
+          "expert_2": 0.01429093349725008,
+          "expert_3": 0.011856148019433022,
+          "expert_4": 0.018656082451343536
+        },
+        "weighted_aux": {
+          "encoder_last": 0.0455339252948761,
+          "content_mapping": 0.012530174106359482,
+          "domain_mapping": 0.00021580061002168804,
+          "router": 0.0007475929451175034,
+          "specific": 0.0010739676654338837,
+          "expert_0": 0.0009136814041994512,
+          "expert_1": 0.0012589312391355634,
+          "expert_2": 0.0012070122174918652,
+          "expert_3": 0.0010893738362938166,
+          "expert_4": 0.0009685372351668775
+        },
+        "weighted_aux_to_bce_norm_ratio": {
+          "encoder_last": 0.11503865806089426,
+          "content_mapping": 0.09317779908513785,
+          "router": 0.06971537692526283,
+          "classifier": 0.0,
+          "expert_0": 0.016264288892348967,
+          "expert_1": 0.021014787460368174,
+          "expert_2": 0.020691497857344615,
+          "expert_3": 0.023266664627172837,
+          "expert_4": 0.012786891854772551
+        }
+      },
+      "reference": {
+        "tensor_sha256": {
+          "logits": "217b26571a0e278ef69b524eeff2a147c246ee05336d32723a421fff3d35e492",
+          "c": "ac9c265aaee7bbaef42f256081847e885d413a4e7abe57811a58b56aba2a653b",
+          "u": "cb2c56252f6b7cbe45150d96ca88af9350cd67d18e5178f42a629094ad441320",
+          "g": "1520e3f0b99aae20c74161e84b81794281437a16283ea978a263142794272f24",
+          "e": "82431061b07498fde4c3fab82586ef8d43d26aa08d8a03ccebd8488e2281d2a1",
+          "z": "ab4f7642c47fcf60b5629ea77099933449a423cd77a96af39485c85e8c53a0ae",
+          "hc_summary": "18c9c1217a340e7c188ccbec0fc57840135225a03d939e01588bd0385aea62ee"
+        },
+        "loss_parts": {
+          "cls": 0.15688924491405487,
+          "domain_specific": 0.00045048503670841455,
+          "weighted_domain_specific": 4.504850585362874e-05,
+          "mmd_c": 0.5595802664756775,
+          "raw_mmd_c": 0.5595802664756775,
+          "mmd_e_all": 0.4430059790611267,
+          "raw_mmd_e_all": 0.4430059790611267,
+          "mmd_z": 0.4321078658103943,
+          "raw_mmd_z": 0.4321078658103943,
+          "mmd": 0.47823137044906616,
+          "weighted_mmd": 0.047823138535022736,
+          "total": 0.204757422208786
+        },
+        "replays": {
+          "cls": {},
+          "domain_specific": {},
+          "mmd_c": {},
+          "mmd_e_all": {},
+          "mmd_z": {},
+          "weighted_aux": {}
+        }
+      }
+    }
+  ],
+  "model_weight_sha256_after": "a4369bd66e4503432eba7b2b5b5b67b9d0eca3ac673ba26ada47bf82965e3c4c",
+  "artifact_complete": true,
+  "measured_batches": 3
+}

@@ -1,0 +1,153 @@
+{
+  "status": "verified_started",
+  "observed_at": "2026-11-19T09:00:59.852902+08:00",
+  "execution_ref": "7d0e6236272118c5c097b2876d3f49b795daf963",
+  "seal_sha256": "3f6496b0ab892e5375f4b3701108594b282e5da1084978df4c12a51469d6c755",
+  "state_at_observation": {
+    "attempt_id": "issue-6",
+    "task_revision": 1,
+    "status": "running",
+    "execution_sha": "7d0e6236272118c5c097b2876d3f49b795daf963",
+    "seal_sha256": "3f6496b0ab892e5375f4b3701108594b282e5da1084978df4c12a51469d6c755",
+    "started_at": "2026-11-19T09:00:51.578600+08:00",
+    "owner": {
+      "pid": 36828,
+      "created_unix": 1795050051.232813,
+      "cmdline": [
+        "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+        "-B",
+        "-u",
+        "-m",
+        "issue6_post.queue",
+        "queue"
+      ],
+      "parent_pid": 5888
+    },
+    "completed": [],
+    "stage": "source",
+    "kind": "gpu",
+    "active_run": "issue-6_weibo21_disasters_R0_s2021_r01",
+    "claim": "ab3a98245c40119f53bedf7f1993469623219254",
+    "worker": {
+      "pid": 36392,
+      "created_unix": 1795050051.905872,
+      "cmdline": [
+        "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+        "-B",
+        "-u",
+        "-m",
+        "issue6_post.queue",
+        "worker",
+        "--claim",
+        "ab3a98245c40119f53bedf7f1993469623219254"
+      ],
+      "parent_pid": 27164,
+      "claim": "ab3a98245c40119f53bedf7f1993469623219254",
+      "created_at": "2026-11-19T09:00:52.021859+08:00"
+    },
+    "observed_at": "2026-11-19T09:00:51.896404+08:00",
+    "worker_log": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\postprocess\\source-issue-6_weibo21_disasters_R0_s2021_r01.log"
+  },
+  "source_batch": {
+    "run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+    "best_sha256": "766e61819d0e9661571a0a852b3444f637e1cc81adf10b2ec175fb506b147d17",
+    "phase": "source_extraction",
+    "split": "source_train",
+    "observed_at": "2026-11-19T09:00:59.608757+08:00",
+    "samples": 16,
+    "batch_size": 16,
+    "sample_count": 16,
+    "unique_ids": 16,
+    "sample_ids": [
+      "weibo21:released_v1:test:1",
+      "weibo21:released_v1:test:10",
+      "weibo21:released_v1:test:100",
+      "weibo21:released_v1:test:1007",
+      "weibo21:released_v1:test:101",
+      "weibo21:released_v1:test:1015",
+      "weibo21:released_v1:test:1019",
+      "weibo21:released_v1:test:102",
+      "weibo21:released_v1:test:1020",
+      "weibo21:released_v1:test:1032",
+      "weibo21:released_v1:test:1038",
+      "weibo21:released_v1:test:1042",
+      "weibo21:released_v1:test:106",
+      "weibo21:released_v1:test:1061",
+      "weibo21:released_v1:test:1064",
+      "weibo21:released_v1:test:1067"
+    ],
+    "sample_ids_sha256": "aa5ed5bd0374bb50ece58d64851fa36796f98e6829e2342d585482c59429bbe3",
+    "n_representations": 17,
+    "finite": true,
+    "model_training": false,
+    "optimizer_steps": 0,
+    "logit_range": [
+      -22.78150177001953,
+      19.143192291259766
+    ]
+  },
+  "console": {
+    "observed_at": "2026-11-19T09:00:51.577599+08:00",
+    "title": "CIRM-FND Issue 6 - diagnostics and evaluation",
+    "hwnd": 593770,
+    "visible": true,
+    "session_id": 1,
+    "desktop_session": 1,
+    "current_process_in_job": true,
+    "ancestors": [
+      {
+        "pid": 36828,
+        "ppid": 5888,
+        "name": "python.exe",
+        "in_job": true,
+        "created_unix": 1795050051.232813
+      },
+      {
+        "pid": 5888,
+        "ppid": 31132,
+        "name": "python.exe",
+        "in_job": false,
+        "created_unix": 1795050051.2261896
+      },
+      {
+        "pid": 31132,
+        "ppid": 6240,
+        "name": "powershell.exe",
+        "in_job": false,
+        "created_unix": 1795050051.0313892
+      },
+      {
+        "pid": 6240,
+        "ppid": 5052,
+        "name": "cmd.exe",
+        "in_job": false,
+        "created_unix": 1795050050.998561
+      },
+      {
+        "pid": 5052,
+        "ppid": 10476,
+        "name": "conhost.exe",
+        "in_job": false,
+        "created_unix": 1795050050.9902325
+      },
+      {
+        "pid": 10476,
+        "ppid": 4840,
+        "name": "explorer.exe",
+        "in_job": false,
+        "created_unix": 1794800426.1238956
+      }
+    ],
+    "worktree": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6",
+    "python": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe"
+  },
+  "window_owner_pid": 6240,
+  "training_gpu_seconds": 34521.226537942886,
+  "task_revision": 1,
+  "attempt_id": "issue-6",
+  "agent_state": "handed_back_to_user",
+  "awaiting_user_resume": true,
+  "observation_seconds": 9.018401622772217,
+  "python": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+  "worktree": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6"
+}

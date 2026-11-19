@@ -1,0 +1,105 @@
+{
+  "run_id": "issue-6_en3_covid_R3_s2021_r01",
+  "cell": "R3",
+  "dataset": "en3",
+  "target_domain": "covid",
+  "selected_on": "source_val",
+  "best_sha256": "55ad08de9a287db237553e1a31d5df965ec177891cba62949ef9046bcfebe7e8",
+  "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_en3_covid_R3_s2021_r01\\best.pt",
+  "variant_id": "cirm_dual_cmmd_cez_v1",
+  "selected_step": 1020,
+  "selected_epoch": 2,
+  "training_execution_code_ref": "5149c196545cdde4729bc75669444a07c4fad653",
+  "training_run_id": "issue-6_en3_covid_R3_s2021_r01",
+  "training_attempt_execution_refs": [
+    "cc5141680f050e0958589099e584fc839a23a1fd"
+  ],
+  "manifest_sha256": "de61aaa1e51a30cea1023e9fe9ca1079d01f2ea9d2a84d77db1a16ac462bca5c",
+  "manifest_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_en3_covid_R3_s2021_r01\\run_manifest.json",
+  "source_report_dir": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_en3_covid_R3_s2021_r01",
+  "config_sha256": "74f20cfb60fd7a7770a61bee105262f1ddc84fc453f11d8eeb7bd4d0dd02ce52",
+  "plan_sha256": "466c0bad0d0341d74afc084973a769f820a2ae952ee0d95c225abe79663a43ef",
+  "finished": true,
+  "observed_at": "2026-11-19T09:09:51.532017+08:00",
+  "source_metrics": {
+    "n": 4075,
+    "accuracy": 0.8831901840490798,
+    "macro_f1": 0.8156097379199995,
+    "domain_macro_f1": 0.8363814918096223,
+    "per_domain_macro_f1": {
+      "gossipcop": 0.8100830279160331,
+      "politifact": 0.8626799557032114
+    },
+    "precision": [
+      0.8889214536928488,
+      0.8536953242835595
+    ],
+    "recall": [
+      0.9690095846645368,
+      0.5989417989417989
+    ],
+    "f1": [
+      0.9272393763375114,
+      0.7039800995024875
+    ],
+    "bce": 0.3035214026025242,
+    "auroc": 0.9113315414912859,
+    "true_news_false_positive_rate": 0.030990415335463258,
+    "fake_news_recall": 0.5989417989417989,
+    "predicted_fake_fraction": 0.16269938650306748,
+    "confusion_matrix": [
+      [
+        3033,
+        97
+      ],
+      [
+        379,
+        566
+      ]
+    ]
+  },
+  "source_predictions_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\issue-6_en3_covid_R3_s2021_r01\\predictions_source_val.jsonl",
+  "source_predictions_sha256": "ae806bda261104d1e856bf7b85a3df954b56967d77cb85898116619e9b29d224",
+  "checkpoint_vs_cache_max_abs_logit": 0.0,
+  "persisted_vs_cache_max_abs_logit": 0.0,
+  "source_train": {
+    "best_sha256": "55ad08de9a287db237553e1a31d5df965ec177891cba62949ef9046bcfebe7e8",
+    "run_id": "issue-6_en3_covid_R3_s2021_r01",
+    "protocol_sha256": "9a9f1a2a532623529da82f3bc43226ec197200c60bb9d11b05ca8a3849cb9641",
+    "split": "source_train",
+    "n": 512,
+    "domain_mapping": {
+      "gossipcop": 0,
+      "politifact": 1
+    },
+    "id_sha256": "bf218160022752ea067339b28c14cc2bbd85bb0969742e8baffcf69ee9c8fb32",
+    "role_sha256": "1a244b70a18fb84ab91963ab88efe5309005bd9e4bb86e614e0daef1c6660cd4",
+    "schema": "issue-6-source-representations-v1",
+    "precision": "CUDA BF16 encoder / FP32 head / eval",
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\post\\issue-6_en3_covid_R3_s2021_r01\\source_train.npz",
+    "sha256": "eed1ebbe7b883b7514976c8144a441d60e818d8a3a99ca2a56c51b86a3f1689a",
+    "bytes": 13647628
+  },
+  "source_val": {
+    "best_sha256": "55ad08de9a287db237553e1a31d5df965ec177891cba62949ef9046bcfebe7e8",
+    "run_id": "issue-6_en3_covid_R3_s2021_r01",
+    "protocol_sha256": "9a9f1a2a532623529da82f3bc43226ec197200c60bb9d11b05ca8a3849cb9641",
+    "split": "source_val",
+    "n": 4075,
+    "domain_mapping": {
+      "gossipcop": 0,
+      "politifact": 1
+    },
+    "id_sha256": "28b96b952bbd023364eac2219e826cc02e31679c6370ea06700c89a24ec4cdeb",
+    "role_sha256": "78a165a6003c6450ae5eaaa9c8dbe2dda4d7021272b51a5f8a594b527f79a684",
+    "schema": "issue-6-source-representations-v1",
+    "precision": "CUDA BF16 encoder / FP32 head / eval",
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\post\\issue-6_en3_covid_R3_s2021_r01\\source_val.npz",
+    "sha256": "a89d627eb8359ad05262e61de2fe2a4fb5f0cfe5e4fd5680561269be93de28db",
+    "bytes": 108580200
+  },
+  "gradient_sha256": "9fcf5fb5711ee528a5e89768f81bcaea9f53a58bd7079bfeae6b28f3c58c55b1",
+  "gradient_measured_batches": 3,
+  "post_execution_code_ref": "7d0e6236272118c5c097b2876d3f49b795daf963",
+  "target_read": false
+}

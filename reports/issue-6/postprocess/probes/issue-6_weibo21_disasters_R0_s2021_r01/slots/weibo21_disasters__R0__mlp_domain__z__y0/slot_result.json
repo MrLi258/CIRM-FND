@@ -1,0 +1,76 @@
+{
+  "slot_id": "weibo21_disasters__R0__mlp_domain__z__y0",
+  "ordinal": 13,
+  "run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+  "fold": "weibo21_disasters",
+  "cell": "R0",
+  "kind": "mlp_domain",
+  "condition": "y0",
+  "representation": "z",
+  "num_domains": 8,
+  "best_sha256": "766e61819d0e9661571a0a852b3444f637e1cc81adf10b2ec175fb506b147d17",
+  "status": "completed",
+  "converged": true,
+  "evaluable": true,
+  "counts": {
+    "probe_fit": {
+      "0": 96,
+      "1": 96,
+      "2": 96,
+      "3": 96,
+      "4": 69,
+      "5": 96,
+      "6": 84,
+      "7": 96
+    },
+    "probe_tune": {
+      "0": 32,
+      "1": 32,
+      "2": 32,
+      "3": 32,
+      "4": 23,
+      "5": 32,
+      "6": 28,
+      "7": 32
+    },
+    "source_val": {
+      "0": 48,
+      "1": 197,
+      "2": 187,
+      "3": 93,
+      "4": 23,
+      "5": 60,
+      "6": 28,
+      "7": 236
+    }
+  },
+  "metrics": {
+    "balanced_accuracy": 0.6375067432972779,
+    "domain_recall": {
+      "0": 0.7708333333333334,
+      "1": 0.5482233502538071,
+      "2": 0.6631016042780749,
+      "3": 0.6236559139784946,
+      "4": 0.6956521739130435,
+      "5": 0.6333333333333333,
+      "6": 0.5,
+      "7": 0.6652542372881356
+    },
+    "expected_domains": 8,
+    "chance": 0.125,
+    "n": 872
+  },
+  "fit": {
+    "stop": "patience",
+    "epochs": 56,
+    "best_epoch": 41,
+    "strict_best_tune_ce": 0.5901033878326416,
+    "curve_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\postprocess\\probes\\issue-6_weibo21_disasters_R0_s2021_r01\\slots\\weibo21_disasters__R0__mlp_domain__z__y0\\epochs.json"
+  },
+  "claim_sha256": "129f43e8225dd8d5b618401cf1e7ecec645bb2f39c9de1adebc861b8a171851d",
+  "finished_at": "2026-11-19T09:10:23.496573+08:00",
+  "finished_unix": 1795050623.496573,
+  "worker_result_sha256": "b71bf37c2b9ff3c9d859a8741c0f27b9798444a339b7445fd1145fe08dd3665b",
+  "return_code": 0,
+  "charged_seconds": 3.797996759414673
+}

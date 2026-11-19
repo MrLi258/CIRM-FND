@@ -1,0 +1,51 @@
+{
+  "slot_id": "en3_covid__R3__linear_domain__u__y1",
+  "ordinal": 439,
+  "run_id": "issue-6_en3_covid_R3_s2021_r01",
+  "fold": "en3_covid",
+  "cell": "R3",
+  "kind": "linear_domain",
+  "condition": "y1",
+  "representation": "u",
+  "num_domains": 2,
+  "best_sha256": "55ad08de9a287db237553e1a31d5df965ec177891cba62949ef9046bcfebe7e8",
+  "status": "completed",
+  "converged": true,
+  "evaluable": true,
+  "counts": {
+    "probe_fit": {
+      "0": 96,
+      "1": 96
+    },
+    "probe_tune": {
+      "0": 32,
+      "1": 32
+    },
+    "source_val": {
+      "0": 881,
+      "1": 64
+    }
+  },
+  "metrics": {
+    "balanced_accuracy": 0.8258548524404086,
+    "domain_recall": {
+      "0": 0.9954597048808173,
+      "1": 0.65625
+    },
+    "expected_domains": 2,
+    "chance": 0.5,
+    "n": 945
+  },
+  "fit": {
+    "n_iter": [
+      13
+    ],
+    "warnings": []
+  },
+  "claim_sha256": "10205ce7e86284bae1799146975cf8705a33ccaedaba7f31350d5d8792c4989b",
+  "finished_at": "2026-11-19T09:21:19.647686+08:00",
+  "finished_unix": 1795051279.6476862,
+  "worker_result_sha256": "7bf9ebe304dfe21aca67f1922952cb8667f1f345c5c5c9fd11592dd14a69e445",
+  "return_code": 0,
+  "charged_seconds": 1.2721669673919678
+}

@@ -1,0 +1,76 @@
+{
+  "slot_id": "weibo21_disasters__R0__mlp_domain__c__y0",
+  "ordinal": 3,
+  "run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+  "fold": "weibo21_disasters",
+  "cell": "R0",
+  "kind": "mlp_domain",
+  "condition": "y0",
+  "representation": "c",
+  "num_domains": 8,
+  "best_sha256": "766e61819d0e9661571a0a852b3444f637e1cc81adf10b2ec175fb506b147d17",
+  "status": "completed",
+  "converged": true,
+  "evaluable": true,
+  "counts": {
+    "probe_fit": {
+      "0": 96,
+      "1": 96,
+      "2": 96,
+      "3": 96,
+      "4": 69,
+      "5": 96,
+      "6": 84,
+      "7": 96
+    },
+    "probe_tune": {
+      "0": 32,
+      "1": 32,
+      "2": 32,
+      "3": 32,
+      "4": 23,
+      "5": 32,
+      "6": 28,
+      "7": 32
+    },
+    "source_val": {
+      "0": 48,
+      "1": 197,
+      "2": 187,
+      "3": 93,
+      "4": 23,
+      "5": 60,
+      "6": 28,
+      "7": 236
+    }
+  },
+  "metrics": {
+    "balanced_accuracy": 0.8036836340868938,
+    "domain_recall": {
+      "0": 0.7708333333333334,
+      "1": 0.7766497461928934,
+      "2": 0.8342245989304813,
+      "3": 0.8924731182795699,
+      "4": 0.782608695652174,
+      "5": 0.8333333333333334,
+      "6": 0.8571428571428571,
+      "7": 0.6822033898305084
+    },
+    "expected_domains": 8,
+    "chance": 0.125,
+    "n": 872
+  },
+  "fit": {
+    "stop": "patience",
+    "epochs": 34,
+    "best_epoch": 19,
+    "strict_best_tune_ce": 0.18653103709220886,
+    "curve_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\issue-6\\postprocess\\probes\\issue-6_weibo21_disasters_R0_s2021_r01\\slots\\weibo21_disasters__R0__mlp_domain__c__y0\\epochs.json"
+  },
+  "claim_sha256": "0c1f91a9e5d6cb279a8ff3d8e629121a815990107e51bbeea7eab03ec519e9e1",
+  "finished_at": "2026-11-19T09:10:00.488209+08:00",
+  "finished_unix": 1795050600.4882097,
+  "worker_result_sha256": "5f81acc7d1264a27c5b38e03b028c46f131ca802b8dbfa74975bfb5f98dd6016",
+  "return_code": 0,
+  "charged_seconds": 3.7720558643341064
+}

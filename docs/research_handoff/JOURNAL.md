@@ -1,5 +1,14 @@
 # 研究交接维护日志
 
+## 2026-11-18：新MMD研究Issue #6与固定任务契约
+
+- 按用户本次直接授权创建Issue #6并定稿task_revision 1；基准与指定提示词均为c88f7bf306ea63ae93adf4cf850f369a8cf957d9。旧Issue #3实际closed/completed，PR #4 merged，归档SHA 99b34a6d4ca3fdb36b8f9ba3453abb619527813d；只引用原证据，不重启。
+- 已读取最新规则/科学接续、原证据快照173f30d34a2badfb033baf883913fc771f27cd6f中的计划/两个D manifest/探针协议/回传，并核对旧D源码及实际执行c6a344cc3f5f31b8232d6f1c739df8b1568a2fe0；原评审仍绑定70933389e2a4da39a58e8cfc381ec36aa8808218。
+- 新增reports/issue-6/task_contract.md及本轮接续入口；明确五带宽固定核、完整逻辑批MMD、480预声明探针槽、两折至多8新训练、全部GPU48小时与CPU8小时、吞吐优先和启动即交还。不以代理字段制造授权，不自动合并/晋升。
+- 这次仅GitHub研究任务/文档发布；没有本机GPU访问、训练启动、运行测试或当前权重存在性核验。CURRENT_STATE、HANDOFF_CURRENT、原evidence及历史实验/源码/权重索引保持原样。新契约固定提交和PR及远端全文读回结果在Issue #6交付回执记录，不在本文件预填自身提交SHA。
+- 本地Codex由用户之后以Issue #6显式唤起，继续同一任务分支和主要研究PR；没有建立自动监视、轮询或同步服务。
+
+
 ## 2026-11-18：执行偏好落地与新会话指令更新
 
 - 用户要求实验阶段尽可能提速，以及Codex启动独立训练后停止在线监督、待用户再次唤起收尾。新增EXECUTION_POLICY与SESSION_PROMPTS，协作规范升级v0.3并同步AGENTS、两个模板及入口。
@@ -67,3 +76,17 @@
 - 本地刷新脚本实际执行成功；已核验四组协议标签、文档链接、UTF-8、证据哈希和 ZIP CRC。没有修改训练代码、配置或运行终端。
 
 - 用户询问回复可见性时，已通过原生 read_thread 取回本轮完整评审，确认发送内容出现在目标会话，状态 completed。评审存入 rounds/20261116_initial_handoff/review.md，等待本地逐项核验；未采纳为事实或启动训练。
+
+## 2026-11-18　Issue #6 本地接手
+
+本地 Codex 按用户直接指令接续 task_revision 1，固定契约提交为 `4ece8b6068bd1d6127cfbae1edca2c8b34f8fba4`，基准规则为 `c88f7bf306ea63ae93adf4cf850f369a8cf957d9`。首次读取时 Issue 为 open、评论数为 0，PR #7 为 Draft。接手回执已在 Issue 读回（评论 6973540069）。新 worktree 为 `cirm-issue-6`。两折源资产和本地 encoder、旧 D 初始化和最佳权重的实测记录见 `reports/issue-6/offline_assets.json`。Explorer 独立窗口的无训练试验见同目录 `console_independence_probe.json`。正式训练状态以当轮回执为准。
+
+## 2026-11-18　Issue #6 中文 R1 状态文件中断与恢复核验
+
+17:49:31 的本机日志记录 Windows 拒绝将 live.json.tmp 原子替换成 live.json。R0 已完成，R1 的首次尝试完成了 74 个有限优化步；第 50 步的 last/best 和 AdamW、采样、早停、RNG 身份已在 CPU 核验。原失败和账本保存在 reports/issue-6/recovery_r1/before。用户在终端结束后再次唤起，本轮按原契约 9.3 使用 R1 的一次同配置恢复。运行层提交 cc5141680f050e0958589099e584fc839a23a1fd 处理 Windows 状态发布冲突；训练数学、配方、原执行与计划身份固定。实际重启状态以本轮独立回执为准。
+## 2026-11-19　Issue #6 正式训练结束
+
+用户再次唤起后核验了 03:41:07 +08:00 的终端完成标记、互斥锁、已退出的进程身份、关闭的 GPU 账本，以及八个源选 best 的文件 SHA-256。中文 R1 在首次状态写入中断后使用了一次恢复，七项新训练全部完成，英文 R1 复用已登记旧 D。预检至正式训练合计 34521.23 秒。八个源验证域等权 Macro-F1、入选 epoch/step 和权重路径保存在 `reports/issue-6/postprocess/training_acceptance.json`。后处理按修订 1 依次执行源诊断、固定目标评价和本机结果归档。
+## 2026-11-19　Issue #6 后处理终端归档恢复与收尾
+
+09:25:45 +08:00，前 18 个阶段正常关闭后，CPU 归档 worker 因缺少 `CIRM_ISSUE6_PLAN_SHA256` 停止。原状态、账本和堆栈已封存。依据锁定计划校验出的哈希，只重启 CPU 归档步骤，10:14:23 +08:00 写入 `POSTPROCESS_COMPLETE`。八份目标指标已按保存预测复核，480 个槽位均可评价，其中 478 个达到预声明收敛标准。详见[恢复身份](../../reports/issue-6/postprocess/archive_recovery/recovery_lock.json)、[逐折判定](../../reports/issue-6/final/report.md)和[交付位置](rounds/20261118_issue-6_conditional-mmd/delivery.md)。

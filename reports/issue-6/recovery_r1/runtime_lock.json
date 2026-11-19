@@ -1,0 +1,27 @@
+{
+  "attempt_id": "issue-6",
+  "task_revision": 1,
+  "original_execution_code_ref": "5149c196545cdde4729bc75669444a07c4fad653",
+  "original_plan_sha256": "466c0bad0d0341d74afc084973a769f820a2ae952ee0d95c225abe79663a43ef",
+  "operational_code_ref": "cc5141680f050e0958589099e584fc839a23a1fd",
+  "sources": {
+    "issue6/console.py": "d22118fbbc8dbc2ba1ec7456d272eede56ffac5af526c3c13e135371d5bb10e8",
+    "issue6/recovery_identity.py": "af12711b5f8119b425cdf19aaef426b7ba828841bc062fdac7e32173c742c13e",
+    "issue6/resources.py": "19fd1ba9b800705a6c552f8bc376c5b8a3d83bad6fb620cbd3b6189ed1f8393a",
+    "issue6/runner.py": "c1523f967844d2a70ec11fff179de92aca895b70421d37be7b88a6dfa22a4101",
+    "issue6/status_io.py": "ad36acfa2df3ab619a19bdf9e457a66d8eb875f9213a23ef234953cd7c7c8121"
+  },
+  "review_files": {
+    "reports/issue-6/recovery_r1/before/FAILED.json": "4cbafdab8f47c754bf3ed6821512d24f850875a323be2df5337d9aac4bd56261",
+    "reports/issue-6/recovery_r1/before/gpu_ledger.json": "fc4951943d3698008713f7e4ece1ae3a83e50cf7439d64a257723a0f68ae54e3",
+    "reports/issue-6/recovery_r1/before/inflight.json": "cbd2071d6fb64573e1b2d37c5fd5be0ea2f53b9002233398b427c140e6104c4d",
+    "reports/issue-6/recovery_r1/before/live.json": "44b980ad583b91b7032dbb885a29cd216a23a0e9ddbad586b5d94285d800b557",
+    "reports/issue-6/recovery_r1/before/live.json.tmp": "6c8cf9302f1902c3dd6949d0da71455796ba6e063d9e93270652941df486c636",
+    "reports/issue-6/recovery_r1/before/run_manifest.json": "e12f57190c9e56533deeb6b3cd50a619342cebb5cefa5b2a8f92ec004b7bb59e",
+    "reports/issue-6/recovery_r1/before/steps.jsonl": "7c919338152cf07a9d2da11ff4e0281bffd6c0560ff9bb83dae04dac9826dac2",
+    "reports/issue-6/recovery_r1/before/worker.log": "66e83b0a887cf10acf80523583cadc84a42860f5deadc76f152079a1f45b1d51",
+    "reports/issue-6/recovery_r1/io_checkpoint_audit.json": "c4305668f98a2b70c4882e58a42cd6cb6c9f9f4d2e16018e1a5d48a2d1cc5b03"
+  },
+  "reviewed_at": "2026-11-18T18:26:30.633139+08:00",
+  "scope": "Transient Windows status-publication fault after step 74. One original-slot retry from step 50; science and ledger inherited."
+}

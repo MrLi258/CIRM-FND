@@ -1,0 +1,127 @@
+{
+  "attempt_id": "issue-6",
+  "task_revision": 1,
+  "status": "FAILED",
+  "execution_sha": "7d0e6236272118c5c097b2876d3f49b795daf963",
+  "seal_sha256": "3f6496b0ab892e5375f4b3701108594b282e5da1084978df4c12a51469d6c755",
+  "started_at": "2026-11-19T09:00:51.578600+08:00",
+  "owner": {
+    "pid": 36828,
+    "created_unix": 1795050051.232813,
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-u",
+      "-m",
+      "issue6_post.queue",
+      "queue"
+    ],
+    "parent_pid": 5888
+  },
+  "completed": [
+    {
+      "stage": "source",
+      "run_id": "issue-6_weibo21_disasters_R0_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_weibo21_disasters_R1_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_weibo21_disasters_R2_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_weibo21_disasters_R3_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_en3_covid_R0_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_en3_covid_R1_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_en3_covid_R2_s2021_r01"
+    },
+    {
+      "stage": "source",
+      "run_id": "issue-6_en3_covid_R3_s2021_r01"
+    },
+    {
+      "stage": "probes",
+      "run_id": null
+    },
+    {
+      "stage": "lock",
+      "run_id": null
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_weibo21_disasters_R0_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_weibo21_disasters_R1_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_weibo21_disasters_R2_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_weibo21_disasters_R3_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_en3_covid_R0_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_en3_covid_R1_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_en3_covid_R2_s2021_r01"
+    },
+    {
+      "stage": "target",
+      "run_id": "issue-6_en3_covid_R3_s2021_r01"
+    }
+  ],
+  "stage": "archive",
+  "kind": "cpu",
+  "active_run": null,
+  "claim": "3af4f1ca58304a7f2efb4cbeafd56add76faa801",
+  "worker": {
+    "pid": 32516,
+    "created_unix": 1795051542.511906,
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-u",
+      "-m",
+      "issue6_post.queue",
+      "worker",
+      "--claim",
+      "3af4f1ca58304a7f2efb4cbeafd56add76faa801"
+    ],
+    "parent_pid": 31684,
+    "claim": "3af4f1ca58304a7f2efb4cbeafd56add76faa801",
+    "created_at": "2026-11-19T09:25:42.634959+08:00"
+  },
+  "observed_at": "2026-11-19T09:25:42.492687+08:00",
+  "worker_log": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\postprocess\\archive.log",
+  "error": "RuntimeError('archive worker exited 1, see D:\\\\course_files\\\\mentor_group\\\\graduate_paper\\\\cirm-issue-6\\\\outputs\\\\issue-6\\\\postprocess\\\\archive.log')",
+  "ended_at": "2026-11-19T09:25:45.020777+08:00",
+  "storage": {
+    "used": 4380216533,
+    "minimum_free": 26843545600,
+    "free": 83070922752,
+    "measured_peak": 6631676631,
+    "margin": 2296381440
+  }
+}

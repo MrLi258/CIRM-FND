@@ -1,0 +1,84 @@
+{
+  "audit_kind": "CPU checkpoint audit before recovery",
+  "observed_at": "2026-11-18T18:21:12.904946+08:00",
+  "attempt_id": "issue-6",
+  "task_revision": 1,
+  "run_id": "issue-6_weibo21_disasters_R1_s2021_r01",
+  "passed": true,
+  "source": "5149c196545cdde4729bc75669444a07c4fad653",
+  "plan_sha256": "466c0bad0d0341d74afc084973a769f820a2ae952ee0d95c225abe79663a43ef",
+  "checkpoint_last": {
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\last.pt",
+    "sha256": "16903b1952c60f2d83266a9b0b97d85bdfdb8cde95827a6b82778a8f79c0992c",
+    "bytes": 1301592169,
+    "step": 50,
+    "epoch": 2,
+    "sampler_cursor": 50,
+    "optimizer_states": 267,
+    "optimizer_state_step": 50,
+    "best_step": 50,
+    "stale": 0,
+    "rng_parts": [
+      "python",
+      "numpy",
+      "torch",
+      "cuda"
+    ],
+    "cuda_rng_uint8_length": 16,
+    "model_tensor_count": 267,
+    "budget_remaining_at_save": 157116.640853405
+  },
+  "checkpoint_best": {
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_weibo21_disasters_R1_s2021_r01\\best.pt",
+    "sha256": "92eefc7beaf8f93b229eccbad28aa213dc34ba81f5796c0f1436c178ffd7efb1",
+    "bytes": 433997097,
+    "step": 50,
+    "source_validation_records": 1592,
+    "same_model_as_last": true
+  },
+  "paired_configuration": {
+    "batch": 256,
+    "encoder_budget": 4096,
+    "downstream_budget": 8192,
+    "schedule_sha256": "ded1932fa3b2b5c55a65e365016f0de43112665c78f8f8d3a887016c4d6aae8e",
+    "shape": [
+      500,
+      256
+    ],
+    "steps_per_epoch": 25
+  },
+  "interrupted": {
+    "at": "2026-11-18T17:49:30.649171+08:00",
+    "highest_logged_complete_step": 74,
+    "last_loss": 0.3354150056838989,
+    "gradient_norm": 5.776610851287842,
+    "live_step": 73,
+    "inflight": {
+      "status": "reserved",
+      "step": 74,
+      "retry_id": 0,
+      "at": "2026-11-18T17:49:29.203044+08:00",
+      "tokens": 27974
+    },
+    "steps_to_replay": [
+      51,
+      74
+    ],
+    "replay_count": 24,
+    "replay_samples": 6144,
+    "replay_body_tokens": 734339,
+    "phase_status": "failed",
+    "error": "PermissionError(13, '拒绝访问。')",
+    "attempts_consumed": 1
+  },
+  "r0": {
+    "run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+    "status": "completed",
+    "best_sha256": "766e61819d0e9661571a0a852b3444f637e1cc81adf10b2ec175fb506b147d17",
+    "best_step": 275,
+    "last_step": 400,
+    "last_retained": false
+  },
+  "cuda_initialized": false,
+  "limitations": "Only CPU structural checks on CUDA RNG bytes; optimizer was restored on CPU. No forward, optimizer update, or target evaluation."
+}

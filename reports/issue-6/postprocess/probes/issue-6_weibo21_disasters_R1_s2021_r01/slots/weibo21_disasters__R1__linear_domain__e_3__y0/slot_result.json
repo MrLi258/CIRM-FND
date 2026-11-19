@@ -1,0 +1,75 @@
+{
+  "slot_id": "weibo21_disasters__R1__linear_domain__e_3__y0",
+  "ordinal": 183,
+  "run_id": "issue-6_weibo21_disasters_R1_s2021_r01",
+  "fold": "weibo21_disasters",
+  "cell": "R1",
+  "kind": "linear_domain",
+  "condition": "y0",
+  "representation": "e_3",
+  "num_domains": 8,
+  "best_sha256": "6fbae772d85811dc6ed967b9d8c896344c71b6a81b492ee8528a4eb8787e0683",
+  "status": "completed",
+  "converged": true,
+  "evaluable": true,
+  "counts": {
+    "probe_fit": {
+      "0": 96,
+      "1": 96,
+      "2": 96,
+      "3": 96,
+      "4": 69,
+      "5": 96,
+      "6": 84,
+      "7": 96
+    },
+    "probe_tune": {
+      "0": 32,
+      "1": 32,
+      "2": 32,
+      "3": 32,
+      "4": 23,
+      "5": 32,
+      "6": 28,
+      "7": 32
+    },
+    "source_val": {
+      "0": 48,
+      "1": 197,
+      "2": 187,
+      "3": 93,
+      "4": 23,
+      "5": 60,
+      "6": 28,
+      "7": 236
+    }
+  },
+  "metrics": {
+    "balanced_accuracy": 0.7379260544407067,
+    "domain_recall": {
+      "0": 0.875,
+      "1": 0.6700507614213198,
+      "2": 0.7593582887700535,
+      "3": 0.7419354838709677,
+      "4": 0.782608695652174,
+      "5": 0.75,
+      "6": 0.7142857142857143,
+      "7": 0.6101694915254238
+    },
+    "expected_domains": 8,
+    "chance": 0.125,
+    "n": 872
+  },
+  "fit": {
+    "n_iter": [
+      206
+    ],
+    "warnings": []
+  },
+  "claim_sha256": "1ac9eee83e91e044a5af39b76f998f0ec11608cca6ea22badd5aed77d18ec049",
+  "finished_at": "2026-11-19T09:15:46.141099+08:00",
+  "finished_unix": 1795050946.1410995,
+  "worker_result_sha256": "499a4b127c6a7afdb89e411c474229de7bea2f0444da69305b272aa430efecd3",
+  "return_code": 0,
+  "charged_seconds": 1.2922749519348145
+}

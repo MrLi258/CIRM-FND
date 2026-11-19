@@ -1,5 +1,5 @@
 schema_version: 1
-registry_status: historical_and_issue3_completed_attempt_registration
+registry_status: historical_and_issue6_implementation_registration
 runtime_integration: false
 runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3 used its isolated loader."
 updated_at: "2026-11-18"
@@ -166,6 +166,12 @@ variants:
     checkpoint_status: both_selected_bests_retained_local_not_backed_up
     default_promotion: not_in_scope
   - variant_id: cirm_dual_cond_v1
+    issue6_comparison:
+      cell: R1
+      weibo21_disasters: matched_new_B256
+      en3_covid: strict_reuse_of_issue3_D_B32
+      results: reports/issue-6/final/results.json
+      checkpoint_inventory: reports/issue-6/postprocess/training_acceptance.json
     parent_variant: proposed_v1
     attempt_id: issue-3
     task_revision: 1
@@ -208,4 +214,82 @@ variants:
     diagnostic_warning_evidence: reports/issue-3/diagnostics_result_audit.json
     delivery_identity_note: "Final evidence/delivery SHA belongs to the remotely read-back response; it does not replace the execution commit."
     checkpoint_status: both_selected_bests_retained_local_not_backed_up
+    default_promotion: not_in_scope
+  - variant_id: cirm_dual_noalign_v1
+    parent_variant: cirm_dual_cond_v1
+    attempt_id: issue-6
+    task_revision: 1
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/6
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/7
+    cell: R0
+    implementation_paths:
+      - CIRM-FND/variants/cirm_dual_noalign_v1/model.py
+      - CIRM-FND/variants/cirm_dual_noalign_v1/loss.py
+      - cirm_attempts/issue6_methods.py
+    configs: CIRM-FND/variants/cirm_dual_noalign_v1/configs
+    method_document: CIRM-FND/variants/cirm_dual_noalign_v1/METHOD.md
+    execution_code_ref: 5149c196545cdde4729bc75669444a07c4fad653
+    archive_tag: arch/cirm_dual_noalign_v1-r1
+    comparison_results: reports/issue-6/final/results.json
+    conclusion: "R0 is the matched no-alignment reference. R3 versus R0 passes the exploratory full-path screen on Weibo21; En-3 is inconclusive."
+    archive_tag_status: pushed_and_github_refs_read_back
+    checkpoint_status: both_selected_bests_retained_local_not_backed_up
+    training_evidence: reports/issue-6/postprocess/training_acceptance.json
+    evidence_paths:
+      - reports/issue-6/task_contract.md
+      - reports/issue-6/run_plan.json
+      - reports/issue-6/performance_lock.json
+    default_promotion: not_in_scope
+  - variant_id: cirm_dual_cmmd_c_v1
+    parent_variant: cirm_dual_cond_v1
+    attempt_id: issue-6
+    task_revision: 1
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/6
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/7
+    cell: R2
+    implementation_paths:
+      - CIRM-FND/variants/cirm_dual_cmmd_c_v1/model.py
+      - CIRM-FND/variants/cirm_dual_cmmd_c_v1/loss.py
+      - cirm_attempts/issue6_methods.py
+    configs: CIRM-FND/variants/cirm_dual_cmmd_c_v1/configs
+    method_document: CIRM-FND/variants/cirm_dual_cmmd_c_v1/METHOD.md
+    execution_code_ref: 5149c196545cdde4729bc75669444a07c4fad653
+    archive_tag: arch/cirm_dual_cmmd_c_v1-r1
+    comparison_results: reports/issue-6/final/results.json
+    conclusion: "R2 versus matched R1 on c is not_supported for Weibo21 and inconclusive for En-3."
+    archive_tag_status: pushed_and_github_refs_read_back
+    checkpoint_status: both_selected_bests_retained_local_not_backed_up
+    training_evidence: reports/issue-6/postprocess/training_acceptance.json
+    evidence_paths:
+      - reports/issue-6/task_contract.md
+      - reports/issue-6/run_plan.json
+      - reports/issue-6/performance_lock.json
+    default_promotion: not_in_scope
+  - variant_id: cirm_dual_cmmd_cez_v1
+    parent_variant: cirm_dual_cmmd_c_v1
+    attempt_id: issue-6
+    task_revision: 1
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/6
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/7
+    cell: R3
+    implementation_paths:
+      - CIRM-FND/variants/cirm_dual_cmmd_cez_v1/model.py
+      - CIRM-FND/variants/cirm_dual_cmmd_cez_v1/loss.py
+      - cirm_attempts/issue6_methods.py
+    configs: CIRM-FND/variants/cirm_dual_cmmd_cez_v1/configs
+    method_document: CIRM-FND/variants/cirm_dual_cmmd_cez_v1/METHOD.md
+    execution_code_ref: 5149c196545cdde4729bc75669444a07c4fad653
+    archive_tag: arch/cirm_dual_cmmd_cez_v1-r1
+    comparison_results: reports/issue-6/final/results.json
+    conclusion: "R3 versus R2 is not_supported for Weibo21 and inconclusive for En-3. Only Weibo21 R3 versus R0 passes the exploratory screen."
+    archive_tag_status: pushed_and_github_refs_read_back
+    checkpoint_status: both_selected_bests_retained_local_not_backed_up
+    training_evidence: reports/issue-6/postprocess/training_acceptance.json
+    evidence_paths:
+      - reports/issue-6/task_contract.md
+      - reports/issue-6/run_plan.json
+      - reports/issue-6/performance_lock.json
     default_promotion: not_in_scope

@@ -1,0 +1,953 @@
+{
+  "training_gpu_seconds": 34521.226537942886,
+  "intake_cpu_seconds": 62.79445290565491,
+  "additional_prelaunch_cpu_charge": 60,
+  "post_gpu_limit_seconds": 14400,
+  "cpu_limit_seconds": 28800,
+  "phases": [
+    {
+      "kind": "gpu",
+      "stage": "source",
+      "run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "source",
+        "--run-id",
+        "issue-6_weibo21_disasters_R0_s2021_r01"
+      ],
+      "claim": "ab3a98245c40119f53bedf7f1993469623219254",
+      "start": 1795050051.8964045,
+      "started_at": "2026-11-19T09:00:51.896404+08:00",
+      "hard_deadline": 1795064451.8964045,
+      "soft_deadline": 1795063551.8964045,
+      "storage_at_start": {
+        "used": 3495918044,
+        "minimum_free": 26843545600,
+        "free": 83957731328,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3537.205547094345,
+      "worker": {
+        "pid": 36392,
+        "created_unix": 1795050051.905872,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "ab3a98245c40119f53bedf7f1993469623219254"
+        ],
+        "parent_pid": 27164,
+        "claim": "ab3a98245c40119f53bedf7f1993469623219254",
+        "created_at": "2026-11-19T09:00:52.021859+08:00"
+      },
+      "launcher_pid": 27164,
+      "status": "completed",
+      "cpu_overlap_seconds": 5.205698490142822,
+      "seconds": 29.90829563140869,
+      "ended_at": "2026-11-19T09:01:21.804700+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "source",
+      "run_id": "issue-6_weibo21_disasters_R1_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "source",
+        "--run-id",
+        "issue-6_weibo21_disasters_R1_s2021_r01"
+      ],
+      "claim": "769449dd482a2b19e0c2df2aac3bc89a0f426e9e",
+      "start": 1795050081.8142037,
+      "started_at": "2026-11-19T09:01:21.814203+08:00",
+      "hard_deadline": 1795064451.905908,
+      "soft_deadline": 1795063551.905908,
+      "storage_at_start": {
+        "used": 3590108161,
+        "minimum_free": 26843545600,
+        "free": 83863502848,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3531.9998486042023,
+      "worker": {
+        "pid": 19760,
+        "created_unix": 1795050081.8269243,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "769449dd482a2b19e0c2df2aac3bc89a0f426e9e"
+        ],
+        "parent_pid": 22116,
+        "claim": "769449dd482a2b19e0c2df2aac3bc89a0f426e9e",
+        "created_at": "2026-11-19T09:01:21.956352+08:00"
+      },
+      "launcher_pid": 22116,
+      "status": "completed",
+      "cpu_overlap_seconds": 5.148306846618652,
+      "seconds": 33.69411516189575,
+      "ended_at": "2026-11-19T09:01:55.508319+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "source",
+      "run_id": "issue-6_weibo21_disasters_R2_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "source",
+        "--run-id",
+        "issue-6_weibo21_disasters_R2_s2021_r01"
+      ],
+      "claim": "8f22abd9b7cb9ed0e9a4583c0a7422344d30aa0e",
+      "start": 1795050115.517815,
+      "started_at": "2026-11-19T09:01:55.517815+08:00",
+      "hard_deadline": 1795064451.9154043,
+      "soft_deadline": 1795063551.9154043,
+      "storage_at_start": {
+        "used": 3684293400,
+        "minimum_free": 26843545600,
+        "free": 83769266176,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3526.8515417575836,
+      "worker": {
+        "pid": 2072,
+        "created_unix": 1795050115.5419033,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "8f22abd9b7cb9ed0e9a4583c0a7422344d30aa0e"
+        ],
+        "parent_pid": 26592,
+        "claim": "8f22abd9b7cb9ed0e9a4583c0a7422344d30aa0e",
+        "created_at": "2026-11-19T09:01:55.892842+08:00"
+      },
+      "launcher_pid": 26592,
+      "status": "completed",
+      "cpu_overlap_seconds": 12.053398847579956,
+      "seconds": 45.81034016609192,
+      "ended_at": "2026-11-19T09:02:41.328155+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "source",
+      "run_id": "issue-6_weibo21_disasters_R3_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "source",
+        "--run-id",
+        "issue-6_weibo21_disasters_R3_s2021_r01"
+      ],
+      "claim": "1d4ae1431c16e8642c90349d5f3ffdea38b30386",
+      "start": 1795050161.3386557,
+      "started_at": "2026-11-19T09:02:41.338655+08:00",
+      "hard_deadline": 1795064451.9259048,
+      "soft_deadline": 1795063551.9259048,
+      "storage_at_start": {
+        "used": 3778480319,
+        "minimum_free": 26843545600,
+        "free": 83675045888,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3514.7981429100037,
+      "worker": {
+        "pid": 22940,
+        "created_unix": 1795050161.3479905,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "1d4ae1431c16e8642c90349d5f3ffdea38b30386"
+        ],
+        "parent_pid": 12088,
+        "claim": "1d4ae1431c16e8642c90349d5f3ffdea38b30386",
+        "created_at": "2026-11-19T09:02:41.482164+08:00"
+      },
+      "launcher_pid": 12088,
+      "status": "completed",
+      "cpu_overlap_seconds": 5.008553981781006,
+      "seconds": 41.843292236328125,
+      "ended_at": "2026-11-19T09:03:23.181947+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "source",
+      "run_id": "issue-6_en3_covid_R0_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "source",
+        "--run-id",
+        "issue-6_en3_covid_R0_s2021_r01"
+      ],
+      "claim": "16d2151f07f6b340609047ea4a9ada23dc8ccff1",
+      "start": 1795050203.1924112,
+      "started_at": "2026-11-19T09:03:23.192411+08:00",
+      "hard_deadline": 1795064451.936368,
+      "soft_deadline": 1795063551.936368,
+      "storage_at_start": {
+        "used": 3872680275,
+        "minimum_free": 26843545600,
+        "free": 83580821504,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3509.7895889282227,
+      "worker": {
+        "pid": 35648,
+        "created_unix": 1795050203.2023072,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "16d2151f07f6b340609047ea4a9ada23dc8ccff1"
+        ],
+        "parent_pid": 20316,
+        "claim": "16d2151f07f6b340609047ea4a9ada23dc8ccff1",
+        "created_at": "2026-11-19T09:03:23.337253+08:00"
+      },
+      "launcher_pid": 20316,
+      "status": "completed",
+      "cpu_overlap_seconds": 20.825825691223145,
+      "seconds": 89.4150025844574,
+      "ended_at": "2026-11-19T09:04:52.607413+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "source",
+      "run_id": "issue-6_en3_covid_R1_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "source",
+        "--run-id",
+        "issue-6_en3_covid_R1_s2021_r01"
+      ],
+      "claim": "7b1a2fe4aa411a2680cd8f77bdf8f641bfd259c8",
+      "start": 1795050292.6174135,
+      "started_at": "2026-11-19T09:04:52.617413+08:00",
+      "hard_deadline": 1795064451.9463677,
+      "soft_deadline": 1795063551.9463677,
+      "storage_at_start": {
+        "used": 3994939606,
+        "minimum_free": 26843545600,
+        "free": 83458543616,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3488.9637632369995,
+      "worker": {
+        "pid": 2200,
+        "created_unix": 1795050292.627738,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "7b1a2fe4aa411a2680cd8f77bdf8f641bfd259c8"
+        ],
+        "parent_pid": 29364,
+        "claim": "7b1a2fe4aa411a2680cd8f77bdf8f641bfd259c8",
+        "created_at": "2026-11-19T09:04:52.769225+08:00"
+      },
+      "launcher_pid": 29364,
+      "status": "completed",
+      "cpu_overlap_seconds": 20.69903874397278,
+      "seconds": 95.02200484275818,
+      "ended_at": "2026-11-19T09:06:27.639418+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "source",
+      "run_id": "issue-6_en3_covid_R2_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "source",
+        "--run-id",
+        "issue-6_en3_covid_R2_s2021_r01"
+      ],
+      "claim": "de6a2f958ad0d48ecc14e8e117d66360c1a3fbfd",
+      "start": 1795050387.651918,
+      "started_at": "2026-11-19T09:06:27.651917+08:00",
+      "hard_deadline": 1795064451.9588673,
+      "soft_deadline": 1795063551.9588673,
+      "storage_at_start": {
+        "used": 4117201343,
+        "minimum_free": 26843545600,
+        "free": 83336253440,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3468.2647244930267,
+      "worker": {
+        "pid": 16136,
+        "created_unix": 1795050387.661999,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "de6a2f958ad0d48ecc14e8e117d66360c1a3fbfd"
+        ],
+        "parent_pid": 28468,
+        "claim": "de6a2f958ad0d48ecc14e8e117d66360c1a3fbfd",
+        "created_at": "2026-11-19T09:06:27.796592+08:00"
+      },
+      "launcher_pid": 28468,
+      "status": "completed",
+      "cpu_overlap_seconds": 21.944307804107666,
+      "seconds": 96.33010745048523,
+      "ended_at": "2026-11-19T09:08:03.982025+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "source",
+      "run_id": "issue-6_en3_covid_R3_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "source",
+        "--run-id",
+        "issue-6_en3_covid_R3_s2021_r01"
+      ],
+      "claim": "7e3f2bf6a620d51455526e753b67a02e5e7eebbe",
+      "start": 1795050483.9950252,
+      "started_at": "2026-11-19T09:08:03.995025+08:00",
+      "hard_deadline": 1795064451.971867,
+      "soft_deadline": 1795063551.971867,
+      "storage_at_start": {
+        "used": 4239462961,
+        "minimum_free": 26843545600,
+        "free": 83213975552,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3446.320416688919,
+      "worker": {
+        "pid": 26160,
+        "created_unix": 1795050484.0063074,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "7e3f2bf6a620d51455526e753b67a02e5e7eebbe"
+        ],
+        "parent_pid": 15988,
+        "claim": "7e3f2bf6a620d51455526e753b67a02e5e7eebbe",
+        "created_at": "2026-11-19T09:08:04.143880+08:00"
+      },
+      "launcher_pid": 15988,
+      "status": "completed",
+      "cpu_overlap_seconds": 20.73906397819519,
+      "seconds": 108.2802300453186,
+      "ended_at": "2026-11-19T09:09:52.275255+08:00"
+    },
+    {
+      "kind": "cpu",
+      "stage": "probes",
+      "run_id": null,
+      "entrypoint": [
+        "issue6_post.probes",
+        "--deadline",
+        "1795079217.8676078"
+      ],
+      "claim": "13f6c322f5b6a51c518473c82a64b0aab5e9b512",
+      "start": 1795050592.2862551,
+      "started_at": "2026-11-19T09:09:52.286255+08:00",
+      "hard_deadline": 1795079217.8676078,
+      "soft_deadline": 1795078917.8676078,
+      "storage_at_start": {
+        "used": 4361733288,
+        "minimum_free": 26843545600,
+        "free": 83091677184,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3425.581352710724,
+      "worker": {
+        "pid": 21908,
+        "created_unix": 1795050592.2947845,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "13f6c322f5b6a51c518473c82a64b0aab5e9b512"
+        ],
+        "parent_pid": 14176,
+        "claim": "13f6c322f5b6a51c518473c82a64b0aab5e9b512",
+        "created_at": "2026-11-19T09:09:52.414156+08:00"
+      },
+      "launcher_pid": 14176,
+      "status": "completed",
+      "seconds": 776.1449773311615,
+      "ended_at": "2026-11-19T09:22:48.431232+08:00"
+    },
+    {
+      "kind": "cpu",
+      "stage": "lock",
+      "run_id": null,
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "lock"
+      ],
+      "claim": "117e766f360c4515da20bdddfb6047a1c7e19a19",
+      "start": 1795051368.5192327,
+      "started_at": "2026-11-19T09:22:48.519232+08:00",
+      "hard_deadline": 1795054733.6708786,
+      "soft_deadline": 1795054433.6708786,
+      "storage_at_start": {
+        "used": 4375509834,
+        "minimum_free": 26843545600,
+        "free": 83075665920,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3365.151645898819,
+      "worker": {
+        "pid": 15288,
+        "created_unix": 1795051368.5288606,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "117e766f360c4515da20bdddfb6047a1c7e19a19"
+        ],
+        "parent_pid": 8488,
+        "claim": "117e766f360c4515da20bdddfb6047a1c7e19a19",
+        "created_at": "2026-11-19T09:22:48.653063+08:00"
+      },
+      "launcher_pid": 8488,
+      "status": "completed",
+      "seconds": 6.370068788528442,
+      "ended_at": "2026-11-19T09:22:54.889301+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "target",
+      "run_id": "issue-6_weibo21_disasters_R0_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "target",
+        "--run-id",
+        "issue-6_weibo21_disasters_R0_s2021_r01"
+      ],
+      "claim": "74d06569761e1e517b6916b6a1157b615809265d",
+      "start": 1795051374.9723039,
+      "started_at": "2026-11-19T09:22:54.972804+08:00",
+      "hard_deadline": 1795065234.6689157,
+      "soft_deadline": 1795064334.6689157,
+      "storage_at_start": {
+        "used": 4375540349,
+        "minimum_free": 26843545600,
+        "free": 83075629056,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3358.7815771102905,
+      "worker": {
+        "pid": 9492,
+        "created_unix": 1795051374.981661,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "74d06569761e1e517b6916b6a1157b615809265d"
+        ],
+        "parent_pid": 36748,
+        "claim": "74d06569761e1e517b6916b6a1157b615809265d",
+        "created_at": "2026-11-19T09:22:55.104545+08:00"
+      },
+      "launcher_pid": 36748,
+      "status": "completed",
+      "cpu_overlap_seconds": 4.557632684707642,
+      "seconds": 9.46297287940979,
+      "ended_at": "2026-11-19T09:23:04.435276+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "target",
+      "run_id": "issue-6_weibo21_disasters_R1_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "target",
+        "--run-id",
+        "issue-6_weibo21_disasters_R1_s2021_r01"
+      ],
+      "claim": "fab007c56cac2fd7e54aff92073f309013afe588",
+      "start": 1795051384.5192757,
+      "started_at": "2026-11-19T09:23:04.519275+08:00",
+      "hard_deadline": 1795065234.7529147,
+      "soft_deadline": 1795064334.7529147,
+      "storage_at_start": {
+        "used": 4375678075,
+        "minimum_free": 26843545600,
+        "free": 83075481600,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3354.223944425583,
+      "worker": {
+        "pid": 20568,
+        "created_unix": 1795051384.5286534,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "fab007c56cac2fd7e54aff92073f309013afe588"
+        ],
+        "parent_pid": 29416,
+        "claim": "fab007c56cac2fd7e54aff92073f309013afe588",
+        "created_at": "2026-11-19T09:23:04.657642+08:00"
+      },
+      "launcher_pid": 29416,
+      "status": "completed",
+      "cpu_overlap_seconds": 4.484912157058716,
+      "seconds": 9.338484764099121,
+      "ended_at": "2026-11-19T09:23:13.857760+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "target",
+      "run_id": "issue-6_weibo21_disasters_R2_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "target",
+        "--run-id",
+        "issue-6_weibo21_disasters_R2_s2021_r01"
+      ],
+      "claim": "40daf8734aac396a3ca65f7446ac6122c67a4a9c",
+      "start": 1795051393.9457617,
+      "started_at": "2026-11-19T09:23:13.945761+08:00",
+      "hard_deadline": 1795065234.840916,
+      "soft_deadline": 1795064334.840916,
+      "storage_at_start": {
+        "used": 4375815228,
+        "minimum_free": 26843545600,
+        "free": 83075342336,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3349.739032268524,
+      "worker": {
+        "pid": 36820,
+        "created_unix": 1795051393.9555652,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "40daf8734aac396a3ca65f7446ac6122c67a4a9c"
+        ],
+        "parent_pid": 35680,
+        "claim": "40daf8734aac396a3ca65f7446ac6122c67a4a9c",
+        "created_at": "2026-11-19T09:23:14.080646+08:00"
+      },
+      "launcher_pid": 35680,
+      "status": "completed",
+      "cpu_overlap_seconds": 4.4547278881073,
+      "seconds": 9.290903568267822,
+      "ended_at": "2026-11-19T09:23:23.236665+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "target",
+      "run_id": "issue-6_weibo21_disasters_R3_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "target",
+        "--run-id",
+        "issue-6_weibo21_disasters_R3_s2021_r01"
+      ],
+      "claim": "83035e020ea92fdda18c5850d8480a7ba92ebfde",
+      "start": 1795051403.3207896,
+      "started_at": "2026-11-19T09:23:23.320789+08:00",
+      "hard_deadline": 1795065234.9250402,
+      "soft_deadline": 1795064334.9250402,
+      "storage_at_start": {
+        "used": 4375953252,
+        "minimum_free": 26843545600,
+        "free": 83075203072,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3345.284304380417,
+      "worker": {
+        "pid": 31464,
+        "created_unix": 1795051403.3297362,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "83035e020ea92fdda18c5850d8480a7ba92ebfde"
+        ],
+        "parent_pid": 24172,
+        "claim": "83035e020ea92fdda18c5850d8480a7ba92ebfde",
+        "created_at": "2026-11-19T09:23:23.452740+08:00"
+      },
+      "launcher_pid": 24172,
+      "status": "completed",
+      "cpu_overlap_seconds": 4.47204065322876,
+      "seconds": 9.374024868011475,
+      "ended_at": "2026-11-19T09:23:32.694814+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "target",
+      "run_id": "issue-6_en3_covid_R0_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "target",
+        "--run-id",
+        "issue-6_en3_covid_R0_s2021_r01"
+      ],
+      "claim": "f4c6fbad3a45eee85d5eb88a995d7f912ec38c60",
+      "start": 1795051412.7791,
+      "started_at": "2026-11-19T09:23:32.779099+08:00",
+      "hard_deadline": 1795065235.0093257,
+      "soft_deadline": 1795064335.0093257,
+      "storage_at_start": {
+        "used": 4376091541,
+        "minimum_free": 26843545600,
+        "free": 83075059712,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3340.812263727188,
+      "worker": {
+        "pid": 22116,
+        "created_unix": 1795051412.7883236,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "f4c6fbad3a45eee85d5eb88a995d7f912ec38c60"
+        ],
+        "parent_pid": 20088,
+        "claim": "f4c6fbad3a45eee85d5eb88a995d7f912ec38c60",
+        "created_at": "2026-11-19T09:23:32.910496+08:00"
+      },
+      "launcher_pid": 20088,
+      "status": "completed",
+      "cpu_overlap_seconds": 6.518019437789917,
+      "seconds": 41.32475471496582,
+      "ended_at": "2026-11-19T09:24:14.103854+08:00"
+    },
+    {
+      "kind": "cpu",
+      "stage": "target",
+      "run_id": "issue-6_en3_covid_R1_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "target",
+        "--run-id",
+        "issue-6_en3_covid_R1_s2021_r01"
+      ],
+      "claim": "5c42f8f9c6c301bf35c76890858aa93bfae83cd1",
+      "start": 1795051454.1913557,
+      "started_at": "2026-11-19T09:24:14.191355+08:00",
+      "hard_deadline": 1795054788.4856,
+      "soft_deadline": 1795054488.4856,
+      "storage_at_start": {
+        "used": 4377123540,
+        "minimum_free": 26843545600,
+        "free": 83074027520,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3334.294244289398,
+      "worker": {
+        "pid": 30244,
+        "created_unix": 1795051454.200539,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "5c42f8f9c6c301bf35c76890858aa93bfae83cd1"
+        ],
+        "parent_pid": 22924,
+        "claim": "5c42f8f9c6c301bf35c76890858aa93bfae83cd1",
+        "created_at": "2026-11-19T09:24:14.323849+08:00"
+      },
+      "launcher_pid": 22924,
+      "status": "completed",
+      "seconds": 5.031830787658691,
+      "ended_at": "2026-11-19T09:24:19.223186+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "target",
+      "run_id": "issue-6_en3_covid_R2_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "target",
+        "--run-id",
+        "issue-6_en3_covid_R2_s2021_r01"
+      ],
+      "claim": "02f4ec19dbc3be693f92e3aec7597b0b65ba79af",
+      "start": 1795051459.3078415,
+      "started_at": "2026-11-19T09:24:19.307841+08:00",
+      "hard_deadline": 1795065240.2133126,
+      "soft_deadline": 1795064340.2133126,
+      "storage_at_start": {
+        "used": 4378154168,
+        "minimum_free": 26843545600,
+        "free": 83072995328,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3329.2624135017395,
+      "worker": {
+        "pid": 32404,
+        "created_unix": 1795051459.317145,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "02f4ec19dbc3be693f92e3aec7597b0b65ba79af"
+        ],
+        "parent_pid": 25516,
+        "claim": "02f4ec19dbc3be693f92e3aec7597b0b65ba79af",
+        "created_at": "2026-11-19T09:24:19.439687+08:00"
+      },
+      "launcher_pid": 25516,
+      "status": "completed",
+      "cpu_overlap_seconds": 6.552069187164307,
+      "seconds": 41.63047456741333,
+      "ended_at": "2026-11-19T09:25:00.938316+08:00"
+    },
+    {
+      "kind": "gpu",
+      "stage": "target",
+      "run_id": "issue-6_en3_covid_R3_s2021_r01",
+      "entrypoint": [
+        "issue6_post.evaluate",
+        "target",
+        "--run-id",
+        "issue-6_en3_covid_R3_s2021_r01"
+      ],
+      "claim": "f4c5a3b7533d45d9ac48a373b85f21faed4213f1",
+      "start": 1795051501.024106,
+      "started_at": "2026-11-19T09:25:01.024105+08:00",
+      "hard_deadline": 1795065240.2991025,
+      "soft_deadline": 1795064340.2991025,
+      "storage_at_start": {
+        "used": 4379183989,
+        "minimum_free": 26843545600,
+        "free": 83071959040,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3322.710344314575,
+      "worker": {
+        "pid": 18888,
+        "created_unix": 1795051501.033584,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "f4c5a3b7533d45d9ac48a373b85f21faed4213f1"
+        ],
+        "parent_pid": 29432,
+        "claim": "f4c5a3b7533d45d9ac48a373b85f21faed4213f1",
+        "created_at": "2026-11-19T09:25:01.155503+08:00"
+      },
+      "launcher_pid": 29432,
+      "status": "completed",
+      "cpu_overlap_seconds": 6.569667100906372,
+      "seconds": 41.38303279876709,
+      "ended_at": "2026-11-19T09:25:42.407138+08:00"
+    },
+    {
+      "kind": "cpu",
+      "stage": "archive",
+      "run_id": null,
+      "entrypoint": [
+        "issue6_post.archive"
+      ],
+      "claim": "3af4f1ca58304a7f2efb4cbeafd56add76faa801",
+      "start": 1795051542.492688,
+      "started_at": "2026-11-19T09:25:42.492687+08:00",
+      "hard_deadline": 1795054858.6333652,
+      "soft_deadline": 1795054558.6333652,
+      "storage_at_start": {
+        "used": 4380212995,
+        "minimum_free": 26843545600,
+        "free": 83070930944,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3316.140677213669,
+      "worker": {
+        "pid": 32516,
+        "created_unix": 1795051542.511906,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "3af4f1ca58304a7f2efb4cbeafd56add76faa801"
+        ],
+        "parent_pid": 31684,
+        "claim": "3af4f1ca58304a7f2efb4cbeafd56add76faa801",
+        "created_at": "2026-11-19T09:25:42.634959+08:00"
+      },
+      "launcher_pid": 31684,
+      "status": "failed",
+      "error": "RuntimeError('archive worker exited 1, see D:\\\\course_files\\\\mentor_group\\\\graduate_paper\\\\cirm-issue-6\\\\outputs\\\\issue-6\\\\postprocess\\\\archive.log')",
+      "seconds": 2.5255913734436035,
+      "ended_at": "2026-11-19T09:25:45.018279+08:00"
+    },
+    {
+      "kind": "cpu",
+      "stage": "archive_recovery_intake",
+      "run_id": null,
+      "status": "completed",
+      "start": 1795054454.042523,
+      "ended_at": "2026-11-19T10:14:14.913816+08:00",
+      "seconds": 30.871293306350708,
+      "storage_at_start": {
+        "used": 4380267337,
+        "minimum_free": 26843545600,
+        "free": 83101265920,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "prelaunch_diagnosis_charge_seconds": 30.0,
+      "prelaunch_diagnosis_scope": "Read-only terminal, failure, phase and provenance checks during reintake"
+    },
+    {
+      "kind": "cpu",
+      "stage": "archive_recovery",
+      "run_id": null,
+      "entrypoint": [
+        "issue6_closeout.repair",
+        "worker"
+      ],
+      "claim": "c3453bb6cd7625be89d4b41a33e8a4dda084c164",
+      "start": 1795054455.0071304,
+      "started_at": "2026-11-19T10:14:15.007130+08:00",
+      "hard_deadline": 1795057737.750923,
+      "soft_deadline": 1795057437.750923,
+      "storage_at_start": {
+        "used": 4380308128,
+        "minimum_free": 26843545600,
+        "free": 83101216768,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "cpu_overhead_available": 3282.7437925338745,
+      "worker": {
+        "pid": 11512,
+        "created_unix": 1795054455.0165932,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6_post.queue",
+          "worker",
+          "--claim",
+          "c3453bb6cd7625be89d4b41a33e8a4dda084c164"
+        ],
+        "parent_pid": 3528,
+        "claim": "c3453bb6cd7625be89d4b41a33e8a4dda084c164",
+        "created_at": "2026-11-19T10:14:15.143153+08:00"
+      },
+      "launcher_pid": 3528,
+      "status": "completed",
+      "seconds": 8.01635456085205,
+      "ended_at": "2026-11-19T10:14:23.023485+08:00"
+    },
+    {
+      "kind": "cpu",
+      "stage": "archive_recovery_finalize",
+      "run_id": null,
+      "status": "completed",
+      "start": 1795054463.023485,
+      "ended_at": "2026-11-19T10:14:23.117833+08:00",
+      "seconds": 3.094348192214966,
+      "storage_at_start": {
+        "used": 4380938497,
+        "minimum_free": 26843545600,
+        "free": 83100438528,
+        "measured_peak": 6631676631,
+        "margin": 2296381440
+      },
+      "publication_reserve_seconds": 3.0
+    }
+  ],
+  "active": null
+}

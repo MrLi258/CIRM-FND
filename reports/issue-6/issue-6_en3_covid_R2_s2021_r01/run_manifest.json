@@ -1,0 +1,503 @@
+{
+  "attempt_id": "issue-6",
+  "task_revision": 1,
+  "run_id": "issue-6_en3_covid_R2_s2021_r01",
+  "status": "completed",
+  "identity": {
+    "attempt_id": "issue-6",
+    "task_revision": 1,
+    "run_id": "issue-6_en3_covid_R2_s2021_r01",
+    "variant_id": "cirm_dual_cmmd_c_v1",
+    "execution_code_ref": "5149c196545cdde4729bc75669444a07c4fad653",
+    "configuration": {
+      "attempt_id": "issue-6",
+      "task_revision": 1,
+      "cell": "R2",
+      "variant_id": "cirm_dual_cmmd_c_v1",
+      "parent_variant": "cirm_dual_cond_v1",
+      "run_id": "issue-6_en3_covid_R2_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "protocol": "en3_m3fend_lodo_v1",
+      "num_domains": 2,
+      "seed": 2021,
+      "split_seed": 2021,
+      "encoder_id": "FacebookAI/roberta-base",
+      "encoder_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "full_text": true,
+      "encoder_trainable": true,
+      "encoder_dtype": "bfloat16",
+      "downstream_dtype": "float32",
+      "kernel_dtype": "float32",
+      "encoder_lr": 2e-05,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "clip": 1,
+      "max_epochs": 20,
+      "patience": 5,
+      "threshold": 0.5,
+      "warmup_epochs": 1,
+      "ramp_epochs": 2,
+      "loss": {
+        "domain_specific": 0.1,
+        "domain_adv": 0,
+        "mmd": 0.1,
+        "mmd_locations": [
+          "c"
+        ],
+        "route": 0,
+        "prediction": 0,
+        "specialization": 0
+      },
+      "counterfactual": false,
+      "execution_recipe_from": "reports/issue-6/performance_lock.json",
+      "batch_size": 32,
+      "encoder_token_budget": 2048,
+      "downstream_token_budget": 4096,
+      "loader_workers": 0,
+      "prefetch": false,
+      "pin_memory": false,
+      "encoder_checkpoint": true,
+      "downstream_checkpoint": true,
+      "serial_workers": 1
+    },
+    "source": {
+      "CIRM-FND/variants/cirm_dual_cmmd_c_v1/configs/en3_covid.json": "f20013cc67025ae706b18e6f41d96d4fa5280db117890e15b0751fbfb292644f",
+      "CIRM-FND/variants/cirm_dual_cmmd_c_v1/configs/weibo21_disasters.json": "fee5ee6f5bfa838b45a4f5b66f14da9e3403c9169e6623eb4809c9908f4c7e9e",
+      "CIRM-FND/variants/cirm_dual_cmmd_c_v1/loss.py": "9671ff2b0b2f234dc17b1004e8758f31885d2dcc179620cd4c59d16e8b26c0cb",
+      "CIRM-FND/variants/cirm_dual_cmmd_c_v1/model.py": "de11ed6ef2ec8bcfff4a88f175491e5cf6b6dfcde17fbdc1134eb1090d2be8fc",
+      "CIRM-FND/variants/cirm_dual_cmmd_cez_v1/configs/en3_covid.json": "4497c2cf25de13c04527bbe43f37d86a71bc72e15e3fcb683b46f2cd81bc5da8",
+      "CIRM-FND/variants/cirm_dual_cmmd_cez_v1/configs/weibo21_disasters.json": "3f3c7be4d476f032a3bae4c3ca1692561f2a18a5090371de19e5ebdb3bd6547b",
+      "CIRM-FND/variants/cirm_dual_cmmd_cez_v1/loss.py": "9671ff2b0b2f234dc17b1004e8758f31885d2dcc179620cd4c59d16e8b26c0cb",
+      "CIRM-FND/variants/cirm_dual_cmmd_cez_v1/model.py": "e6fd4530559aa647ac1d188bd8485768e7e8a5e5ab70fda6325466453b37f657",
+      "CIRM-FND/variants/cirm_dual_cond_v1/configs/en3_covid.json": "0ecbe38c2fac70b151f4844613cf7d4e836053ed07f9efff27e90b419f22a6a4",
+      "CIRM-FND/variants/cirm_dual_cond_v1/configs/weibo21_disasters.json": "c04a8aab647a9543919a3658f48609a3b8c1cc6f1b39ae052a0e6492b78dc0cb",
+      "CIRM-FND/variants/cirm_dual_cond_v1/loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "CIRM-FND/variants/cirm_dual_cond_v1/model.py": "f4b90d259e29fa286f4931d4e97487d0b58c8278abdb258cb653c9427d513e1d",
+      "CIRM-FND/variants/cirm_dual_noalign_v1/configs/en3_covid.json": "d725206c2715b09e9324ceb3931bdd1f802c14951b5f2c03e01c277143aa43ba",
+      "CIRM-FND/variants/cirm_dual_noalign_v1/configs/weibo21_disasters.json": "2160be3d1515dc543fd1b356e3122b50b686a807d309736f0f60b2fb6dae7932",
+      "CIRM-FND/variants/cirm_dual_noalign_v1/loss.py": "9671ff2b0b2f234dc17b1004e8758f31885d2dcc179620cd4c59d16e8b26c0cb",
+      "CIRM-FND/variants/cirm_dual_noalign_v1/model.py": "70cc642af4230519793c8e7ec11094a7058c8f5e7295c4a50a1eee57bf632ef2",
+      "CIRM-FND/variants/cirm_dual_uncond_v1/configs/en3_covid.json": "18bc131a1ba39f6215182d815344d673200853597f60bfc6d599ea676abac095",
+      "CIRM-FND/variants/cirm_dual_uncond_v1/configs/weibo21_disasters.json": "343d2bb76fb3be77338a6306581d39d6d81809b1b8fdb2d968684e4d18ec5849",
+      "CIRM-FND/variants/cirm_dual_uncond_v1/loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+      "CIRM-FND/variants/cirm_dual_uncond_v1/model.py": "cbca62cd4ade26aed034d648bf3bcb1a7bd5b9833806fb5fbf8e8d2d79cf7ba5",
+      "cirm_attempts/adapter.py": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+      "cirm_attempts/analysis.py": "9e81bbfefe894ecc8c91b2a99b6ca58fd3dcdbc09a2675359e5be851446c8fdd",
+      "cirm_attempts/assets.py": "768c0fc0f4b4ffafba9763f79cc534a04c89b6f37ca27c7d4bcdb29d5960ef18",
+      "cirm_attempts/components.py": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+      "cirm_attempts/diagnostics.py": "5dd5d09e92807f47ffdbb88cfaf9ed6c18965818418c3860a42bc1918fcaa0f1",
+      "cirm_attempts/issue6_methods.py": "bd5c7b9e3e5ca1fc5d1a9e9bf8584178900dcb8d5109698ccea5566436749cd0",
+      "cirm_attempts/loader.py": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+      "cirm_attempts/plan.py": "db4ca6d6289280e7a2e461ca80fbdde54f282a39fc997865c4b9a694fdf58f09",
+      "cirm_attempts/resources.py": "8d0ec8ea683f77cd76712cd481775524831eac8208ecfd2520644e6ab3001701",
+      "cirm_attempts/runner.py": "8e2c734ced8c936c13b1b59833a8e06d609d6988181de1d6979b4ff5676bd4f9",
+      "finetune_fulltext/__init__.py": "a03f27a1846f4a971981cf88f6ba632c06b689975d82c4ea3f51b2b815b1b47a",
+      "finetune_fulltext/encoding.py": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351",
+      "issue6/console.py": "a700cb9c3185d7ab8f436fd641203d4e23ff5bdcca6127a30bcff5b658e36a4c",
+      "issue6/intake.py": "5414fe0ad5c93825d195662742dc6eec753c5a3aebf706a7baaf1781d7527199",
+      "issue6/preflight.py": "275ddbadd9678fa4b6d3eb3758981923f8b70107a4bffa122d16d3a69f62c444",
+      "issue6/resources.py": "aa0589ac118f4898e4b60cba82194cdf767e240b1b3edc87d3c31fa6c8f55e46",
+      "issue6/runner.py": "de91b45214c36c789f822e7aca13991ea2c59ffca2b357b4894808f8e03a5605",
+      "issue6/seal.py": "e53c29e7fc06eced861b51927a9f3892cbc3b562b2c9e65bb1251fcb9eb4fa6c",
+      "reports/dual_domain_20261112/runtime_source/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reports/dual_domain_20261112/runtime_source/common/checkpoint.py": "28ecad44d01dee6c0ade2cf1fb6126ec0365d1b8b712d4ceb8934d94eb26c993",
+      "reports/dual_domain_20261112/runtime_source/common/data.py": "76827a2ff6953a04f223fe194977d57df9b548f5075861f5c1ca98ae24850723",
+      "reports/dual_domain_20261112/runtime_source/common/evaluation.py": "4351b6e6d87f294b952c50f149b3003920f4359f5c672fc8c5e5ba6da5ccdc91",
+      "reports/dual_domain_20261112/runtime_source/common/inference.py": "5487e4b0beb50d17d49c5001c49acf173931c8c27af87a80688761db74e26b35",
+      "reports/dual_domain_20261112/runtime_source/common/io.py": "b12f32ff8514c2b5d970b05d8ea4a03a74031d0ad18084d915be87a0888367de",
+      "reports/dual_domain_20261112/runtime_source/common/losses.py": "5cbabc092324763a78c9e22290914147be8cf2e67b7d24d2e2c12486db41af22",
+      "reports/dual_domain_20261112/runtime_source/common/metrics.py": "e651a13aa05ebc15b6d0ce58c86cd8cd93c36cbde429fbafd24ab5690818a464",
+      "reports/dual_domain_20261112/runtime_source/common/modules.py": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+      "reports/dual_domain_20261112/runtime_source/common/multistage.py": "7de2b26f3f14beee1ba30d840d822366680cdf7b30afc6f3e186a04332bf193e",
+      "reports/dual_domain_20261112/runtime_source/common/objectives.py": "df6a181f42099125ffd101ef901648acf572aeb2376c636139850a0aeacc0f26",
+      "reports/dual_domain_20261112/runtime_source/common/reference.py": "36341e86abc003cddaae464b58860fe8ee16cc761dbbb5652e2341c55ada4340",
+      "reports/dual_domain_20261112/runtime_source/common/registry.py": "fc26c3612926130bc9f77397801a53ce66c75cfa1a98e73dfa5a445cab1feb4e",
+      "reports/dual_domain_20261112/runtime_source/common/runtime_locks.py": "1a9b49903c924f11686813df52514e5ef5f642848a466617ac10863b09607718",
+      "reports/dual_domain_20261112/runtime_source/common/training.py": "813771dce22c2eac8ebabe6854e3c4c6699f789ea8a77673982fccd499844514",
+      "reports/issue-6/task_contract.md": "75ede82a21e50a025ee45ff5d6c94503e8d1c29101cb1f462413c0b661d622da",
+      "requirements-lock.txt": "845ba0ec2d48e91a5f0e337dc2bcc98b139567c2e1a5950ae164dbc3141e25cf",
+      "scripts/run_issue6_console.ps1": "9537559dea995a2599e4c9876b5ff3ea38926ec086825fa16521a7a85d0820f9",
+      "scripts/start_issue6_from_explorer.ps1": "7b6338e1775909490a1b7ff37995fa6be4b30898df6e289b0e8420dd13b3df6e",
+      "START_ISSUE6.cmd": "71df820f4907748289ed7331ad97ccdeaac265c9f3ccd0fdf7a80738ad6bbddc"
+    },
+    "config_sha256": "17c574a8f890f11fdd41b33fdd66ecf0589e0dac33d7d8d1aca3a9eccbfc7bc8",
+    "sampling": {
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\sampling\\en3_B32.npy",
+      "sha256": "7f21c756d64cb1b8d4e493a57549fb17a8aff76105362af4495c751fdcafedab",
+      "steps_per_epoch": 510,
+      "max_steps": 10200,
+      "logical_batch": 32,
+      "source_train_order_sha256": "efbb89a95746e29ef3789de5a7bd7729ea4f7bd7321d35c6a7977c58c4620bd8",
+      "sampler": "archived common.data.BalancedSampler",
+      "sampler_seed": 2021,
+      "full_sample_id_order_sha256": "7f969437a4b4d5bb1e78aef49c864fe8610eca993aad444885b168d175631ad9",
+      "formal_body_tokens_per_epoch": [
+        24409920,
+        24543507,
+        24364466,
+        24500561,
+        24504853,
+        24479867,
+        24550903,
+        24372413,
+        24416915,
+        24531807,
+        24471258,
+        24517211,
+        24345048,
+        24534273,
+        24379851,
+        24616390,
+        24544202,
+        24315869,
+        24392842,
+        24516508
+      ],
+      "coverage": {
+        "active_steps": 9690,
+        "active_fraction": [
+          0.9995872033023736,
+          0.8984520123839009
+        ],
+        "pair_step_counts": {
+          "0": {
+            "gossipcop|politifact": 9686
+          },
+          "1": {
+            "gossipcop|politifact": 8706
+          }
+        },
+        "passed": true
+      }
+    },
+    "initialization": {
+      "seed": 2021,
+      "num_domains": 2,
+      "h": 768,
+      "sha256": {
+        "common": "dd0a4d06b64c6a2ed194c6d6e55724a9d08899437f5bf791b7033fb2dfdb6d57",
+        "mask": "80522e3f6e744e43d726ae8b6dd1a4da31a88c7c0c40bf1667b5cb0815c0e90f",
+        "dual": "7938c2b7892828a448ee19202dba3a60399a2d0e10b964c4de6402282605258b"
+      },
+      "shared_domain_input_affines": true,
+      "trained": false,
+      "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-3\\outputs\\issue-3\\initialization\\en3_head.pt",
+      "file_sha256": "71a794d1067478981a7364ff8e3aa3421e571c63001b45ee750f87fbdababc77",
+      "encoder_source": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      },
+      "encoder_not_copied": true
+    },
+    "input_identity": {
+      "split_path": "data/splits/en3/en3_m3fend_lodo_v1/covid",
+      "split": {
+        "manifest.json": "bbb3c314163a7e68f1ab36f24defc56c3fbca36dc1519b1d6a5b8bc797e77de8",
+        "source_domain_mapping.json": "722742323795de6b95da3e9843a70865d23c51f70f1c94c2f697a9af05c8f716",
+        "source_train.ids": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+        "source_train.jsonl": "3f91275667e4c916a397262acd117894435bde1d6e0cabd0a87e8cd6c6cbe142",
+        "source_val.ids": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+        "source_val.jsonl": "839c8cd7db23cc1fd77e85cb77c6b7bbdf05d1ec371e1d4dc62677c6a01a3fbe",
+        "target_test.ids": "561c256f00e41be59881a97c7133ab0eaa9cc79f9d63c8f49cf33aeaa87c4e5a",
+        "target_test.jsonl": "bc52fee5cb62e7e3aa8e1f4e57383336ac0619cb788436800e0e81c5a7d5c71c"
+      },
+      "manifest": {
+        "dataset": "en3",
+        "protocol": "en3_m3fend_lodo_v1",
+        "target": "covid",
+        "source_domains": [
+          "gossipcop",
+          "politifact"
+        ],
+        "split_seed": 2021,
+        "data_view": "dg_records",
+        "data_hash": "8bc73b6ca8c495bc733a43bbdd313dfa6c2e87a818a3fbf6d7c3570e2f8188af",
+        "label_mapping_hash": "e7117876832f8c80b2867d2dacc6906e0c10177fe775abed8eb41a78fb9c3bdf",
+        "cleaning": "nfc_newline_strip_v1",
+        "group_rule": "exact_normalized_text_sha256",
+        "id_hashes": {
+          "source_train": "b48ea82fea0c003a70e85f36cb212396c9c72cbef982e61ce730c2ed590e999e",
+          "source_val": "03e429a2e2f6d6991696c1cd1e1136c0d0edba4afac9749dcd42539771a9415c",
+          "target_test": "561c256f00e41be59881a97c7133ab0eaa9cc79f9d63c8f49cf33aeaa87c4e5a"
+        }
+      },
+      "encoder": {
+        "repo": "FacebookAI/roberta-base",
+        "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+        "path": "pretrained\\en",
+        "assets": {
+          "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+          "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+          "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+          "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+        }
+      }
+    },
+    "q": {
+      "c": 6.228363990783691,
+      "e_all": 30.937347412109375,
+      "z": 3.099621295928955
+    },
+    "plan_sha256": "466c0bad0d0341d74afc084973a769f820a2ae952ee0d95c225abe79663a43ef"
+  },
+  "attempts": [
+    {
+      "retry_id": 0,
+      "parent_run": null,
+      "started_at": "2026-11-18T21:51:46.509545+08:00",
+      "worker": {
+        "pid": 15992,
+        "created_unix": 1795009903.9330485,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue6.runner",
+          "worker",
+          "--stage",
+          "train",
+          "--claim",
+          "917f79abb99609f4c8d0ac7ad2be20ce54db059b66247ca8"
+        ],
+        "parent_pid": 388
+      },
+      "execution_budgets": {
+        "encoder_token_budget": 2048,
+        "downstream_token_budget": 4096
+      },
+      "status": "completed",
+      "operational_runtime": {
+        "execution_code_ref": "cc5141680f050e0958589099e584fc839a23a1fd",
+        "source": {
+          "CIRM-FND/variants/cirm_dual_cmmd_c_v1/configs/en3_covid.json": "f20013cc67025ae706b18e6f41d96d4fa5280db117890e15b0751fbfb292644f",
+          "CIRM-FND/variants/cirm_dual_cmmd_c_v1/configs/weibo21_disasters.json": "fee5ee6f5bfa838b45a4f5b66f14da9e3403c9169e6623eb4809c9908f4c7e9e",
+          "CIRM-FND/variants/cirm_dual_cmmd_c_v1/loss.py": "9671ff2b0b2f234dc17b1004e8758f31885d2dcc179620cd4c59d16e8b26c0cb",
+          "CIRM-FND/variants/cirm_dual_cmmd_c_v1/model.py": "de11ed6ef2ec8bcfff4a88f175491e5cf6b6dfcde17fbdc1134eb1090d2be8fc",
+          "CIRM-FND/variants/cirm_dual_cmmd_cez_v1/configs/en3_covid.json": "4497c2cf25de13c04527bbe43f37d86a71bc72e15e3fcb683b46f2cd81bc5da8",
+          "CIRM-FND/variants/cirm_dual_cmmd_cez_v1/configs/weibo21_disasters.json": "3f3c7be4d476f032a3bae4c3ca1692561f2a18a5090371de19e5ebdb3bd6547b",
+          "CIRM-FND/variants/cirm_dual_cmmd_cez_v1/loss.py": "9671ff2b0b2f234dc17b1004e8758f31885d2dcc179620cd4c59d16e8b26c0cb",
+          "CIRM-FND/variants/cirm_dual_cmmd_cez_v1/model.py": "e6fd4530559aa647ac1d188bd8485768e7e8a5e5ab70fda6325466453b37f657",
+          "CIRM-FND/variants/cirm_dual_cond_v1/configs/en3_covid.json": "0ecbe38c2fac70b151f4844613cf7d4e836053ed07f9efff27e90b419f22a6a4",
+          "CIRM-FND/variants/cirm_dual_cond_v1/configs/weibo21_disasters.json": "c04a8aab647a9543919a3658f48609a3b8c1cc6f1b39ae052a0e6492b78dc0cb",
+          "CIRM-FND/variants/cirm_dual_cond_v1/loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+          "CIRM-FND/variants/cirm_dual_cond_v1/model.py": "f4b90d259e29fa286f4931d4e97487d0b58c8278abdb258cb653c9427d513e1d",
+          "CIRM-FND/variants/cirm_dual_noalign_v1/configs/en3_covid.json": "d725206c2715b09e9324ceb3931bdd1f802c14951b5f2c03e01c277143aa43ba",
+          "CIRM-FND/variants/cirm_dual_noalign_v1/configs/weibo21_disasters.json": "2160be3d1515dc543fd1b356e3122b50b686a807d309736f0f60b2fb6dae7932",
+          "CIRM-FND/variants/cirm_dual_noalign_v1/loss.py": "9671ff2b0b2f234dc17b1004e8758f31885d2dcc179620cd4c59d16e8b26c0cb",
+          "CIRM-FND/variants/cirm_dual_noalign_v1/model.py": "70cc642af4230519793c8e7ec11094a7058c8f5e7295c4a50a1eee57bf632ef2",
+          "CIRM-FND/variants/cirm_dual_uncond_v1/configs/en3_covid.json": "18bc131a1ba39f6215182d815344d673200853597f60bfc6d599ea676abac095",
+          "CIRM-FND/variants/cirm_dual_uncond_v1/configs/weibo21_disasters.json": "343d2bb76fb3be77338a6306581d39d6d81809b1b8fdb2d968684e4d18ec5849",
+          "CIRM-FND/variants/cirm_dual_uncond_v1/loss.py": "080e46e19531a66d949714f3c35cff164fa56d99b59adbbcc29e3d8a0ee3fc65",
+          "CIRM-FND/variants/cirm_dual_uncond_v1/model.py": "cbca62cd4ade26aed034d648bf3bcb1a7bd5b9833806fb5fbf8e8d2d79cf7ba5",
+          "cirm_attempts/adapter.py": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+          "cirm_attempts/analysis.py": "9e81bbfefe894ecc8c91b2a99b6ca58fd3dcdbc09a2675359e5be851446c8fdd",
+          "cirm_attempts/assets.py": "768c0fc0f4b4ffafba9763f79cc534a04c89b6f37ca27c7d4bcdb29d5960ef18",
+          "cirm_attempts/components.py": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+          "cirm_attempts/diagnostics.py": "5dd5d09e92807f47ffdbb88cfaf9ed6c18965818418c3860a42bc1918fcaa0f1",
+          "cirm_attempts/issue6_methods.py": "bd5c7b9e3e5ca1fc5d1a9e9bf8584178900dcb8d5109698ccea5566436749cd0",
+          "cirm_attempts/loader.py": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+          "cirm_attempts/plan.py": "db4ca6d6289280e7a2e461ca80fbdde54f282a39fc997865c4b9a694fdf58f09",
+          "cirm_attempts/resources.py": "8d0ec8ea683f77cd76712cd481775524831eac8208ecfd2520644e6ab3001701",
+          "cirm_attempts/runner.py": "8e2c734ced8c936c13b1b59833a8e06d609d6988181de1d6979b4ff5676bd4f9",
+          "finetune_fulltext/__init__.py": "a03f27a1846f4a971981cf88f6ba632c06b689975d82c4ea3f51b2b815b1b47a",
+          "finetune_fulltext/encoding.py": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351",
+          "issue6/console.py": "d22118fbbc8dbc2ba1ec7456d272eede56ffac5af526c3c13e135371d5bb10e8",
+          "issue6/intake.py": "5414fe0ad5c93825d195662742dc6eec753c5a3aebf706a7baaf1781d7527199",
+          "issue6/preflight.py": "275ddbadd9678fa4b6d3eb3758981923f8b70107a4bffa122d16d3a69f62c444",
+          "issue6/resources.py": "19fd1ba9b800705a6c552f8bc376c5b8a3d83bad6fb620cbd3b6189ed1f8393a",
+          "issue6/runner.py": "c1523f967844d2a70ec11fff179de92aca895b70421d37be7b88a6dfa22a4101",
+          "issue6/seal.py": "e53c29e7fc06eced861b51927a9f3892cbc3b562b2c9e65bb1251fcb9eb4fa6c",
+          "reports/dual_domain_20261112/runtime_source/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reports/dual_domain_20261112/runtime_source/common/checkpoint.py": "28ecad44d01dee6c0ade2cf1fb6126ec0365d1b8b712d4ceb8934d94eb26c993",
+          "reports/dual_domain_20261112/runtime_source/common/data.py": "76827a2ff6953a04f223fe194977d57df9b548f5075861f5c1ca98ae24850723",
+          "reports/dual_domain_20261112/runtime_source/common/evaluation.py": "4351b6e6d87f294b952c50f149b3003920f4359f5c672fc8c5e5ba6da5ccdc91",
+          "reports/dual_domain_20261112/runtime_source/common/inference.py": "5487e4b0beb50d17d49c5001c49acf173931c8c27af87a80688761db74e26b35",
+          "reports/dual_domain_20261112/runtime_source/common/io.py": "b12f32ff8514c2b5d970b05d8ea4a03a74031d0ad18084d915be87a0888367de",
+          "reports/dual_domain_20261112/runtime_source/common/losses.py": "5cbabc092324763a78c9e22290914147be8cf2e67b7d24d2e2c12486db41af22",
+          "reports/dual_domain_20261112/runtime_source/common/metrics.py": "e651a13aa05ebc15b6d0ce58c86cd8cd93c36cbde429fbafd24ab5690818a464",
+          "reports/dual_domain_20261112/runtime_source/common/modules.py": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+          "reports/dual_domain_20261112/runtime_source/common/multistage.py": "7de2b26f3f14beee1ba30d840d822366680cdf7b30afc6f3e186a04332bf193e",
+          "reports/dual_domain_20261112/runtime_source/common/objectives.py": "df6a181f42099125ffd101ef901648acf572aeb2376c636139850a0aeacc0f26",
+          "reports/dual_domain_20261112/runtime_source/common/reference.py": "36341e86abc003cddaae464b58860fe8ee16cc761dbbb5652e2341c55ada4340",
+          "reports/dual_domain_20261112/runtime_source/common/registry.py": "fc26c3612926130bc9f77397801a53ce66c75cfa1a98e73dfa5a445cab1feb4e",
+          "reports/dual_domain_20261112/runtime_source/common/runtime_locks.py": "1a9b49903c924f11686813df52514e5ef5f642848a466617ac10863b09607718",
+          "reports/dual_domain_20261112/runtime_source/common/training.py": "813771dce22c2eac8ebabe6854e3c4c6699f789ea8a77673982fccd499844514",
+          "reports/issue-6/task_contract.md": "75ede82a21e50a025ee45ff5d6c94503e8d1c29101cb1f462413c0b661d622da",
+          "requirements-lock.txt": "845ba0ec2d48e91a5f0e337dc2bcc98b139567c2e1a5950ae164dbc3141e25cf",
+          "scripts/run_issue6_console.ps1": "9537559dea995a2599e4c9876b5ff3ea38926ec086825fa16521a7a85d0820f9",
+          "scripts/start_issue6_from_explorer.ps1": "7b6338e1775909490a1b7ff37995fa6be4b30898df6e289b0e8420dd13b3df6e",
+          "START_ISSUE6.cmd": "71df820f4907748289ed7331ad97ccdeaac265c9f3ccd0fdf7a80738ad6bbddc",
+          "issue6/recovery_identity.py": "af12711b5f8119b425cdf19aaef426b7ba828841bc062fdac7e32173c742c13e",
+          "issue6/status_io.py": "ad36acfa2df3ab619a19bdf9e457a66d8eb875f9213a23ef234953cd7c7c8121"
+        },
+        "operational_sources": {
+          "issue6/console.py": "d22118fbbc8dbc2ba1ec7456d272eede56ffac5af526c3c13e135371d5bb10e8",
+          "issue6/recovery_identity.py": "af12711b5f8119b425cdf19aaef426b7ba828841bc062fdac7e32173c742c13e",
+          "issue6/resources.py": "19fd1ba9b800705a6c552f8bc376c5b8a3d83bad6fb620cbd3b6189ed1f8393a",
+          "issue6/runner.py": "c1523f967844d2a70ec11fff179de92aca895b70421d37be7b88a6dfa22a4101",
+          "issue6/status_io.py": "ad36acfa2df3ab619a19bdf9e457a66d8eb875f9213a23ef234953cd7c7c8121"
+        },
+        "lock_sha256": "626076550303ea883b34711f50346fba00b7b53293602bfbf6261e3d8254a553",
+        "original_execution_code_ref": "5149c196545cdde4729bc75669444a07c4fad653",
+        "original_plan_sha256": "466c0bad0d0341d74afc084973a769f820a2ae952ee0d95c225abe79663a43ef"
+      },
+      "replay_from_step": 1,
+      "previously_observed_step": 0,
+      "ended_at": "2026-11-19T01:24:43.224608+08:00"
+    }
+  ],
+  "actual_roots": {
+    "code": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6",
+    "asset": "D:\\course_files\\mentor_group\\graduate_paper\\experiments",
+    "run": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6",
+    "archive": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\reports\\dual_domain_20261112\\runtime_source"
+  },
+  "attempt_started_at": "2026-11-18T21:51:46.671427+08:00",
+  "execution_budgets": {
+    "encoder_token_budget": 2048,
+    "downstream_token_budget": 4096
+  },
+  "actual_imports": {
+    "CIRM-FND/variants/cirm_dual_cmmd_c_v1/model.py": "de11ed6ef2ec8bcfff4a88f175491e5cf6b6dfcde17fbdc1134eb1090d2be8fc",
+    "cirm_attempts/adapter.py": "094861bdef5950b522774a5a76723f835556ee2754d419215f1bff75612cc290",
+    "cirm_attempts/assets.py": "768c0fc0f4b4ffafba9763f79cc534a04c89b6f37ca27c7d4bcdb29d5960ef18",
+    "cirm_attempts/components.py": "415220313ab00d3ebf3f836356547ca242cb41c62d5e4ab339141afe840e24de",
+    "cirm_attempts/issue6_methods.py": "bd5c7b9e3e5ca1fc5d1a9e9bf8584178900dcb8d5109698ccea5566436749cd0",
+    "cirm_attempts/loader.py": "0fed4ed76ce06d14a64da73014334e44ce8f03522f87fc06b89437067ef5a0fd",
+    "cirm_attempts/plan.py": "db4ca6d6289280e7a2e461ca80fbdde54f282a39fc997865c4b9a694fdf58f09",
+    "cirm_attempts/resources.py": "8d0ec8ea683f77cd76712cd481775524831eac8208ecfd2520644e6ab3001701",
+    "cirm_attempts/runner.py": "8e2c734ced8c936c13b1b59833a8e06d609d6988181de1d6979b4ff5676bd4f9",
+    "finetune_fulltext/__init__.py": "a03f27a1846f4a971981cf88f6ba632c06b689975d82c4ea3f51b2b815b1b47a",
+    "finetune_fulltext/encoding.py": "c65cbccc077589bddf7fa71283f5d156c70ae9640d1ca7b78b68d0617850f351",
+    "issue6/intake.py": "5414fe0ad5c93825d195662742dc6eec753c5a3aebf706a7baaf1781d7527199",
+    "issue6/recovery_identity.py": "af12711b5f8119b425cdf19aaef426b7ba828841bc062fdac7e32173c742c13e",
+    "issue6/resources.py": "19fd1ba9b800705a6c552f8bc376c5b8a3d83bad6fb620cbd3b6189ed1f8393a",
+    "issue6/runner.py": "c1523f967844d2a70ec11fff179de92aca895b70421d37be7b88a6dfa22a4101",
+    "issue6/status_io.py": "ad36acfa2df3ab619a19bdf9e457a66d8eb875f9213a23ef234953cd7c7c8121",
+    "reports/dual_domain_20261112/runtime_source/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/dual_domain_20261112/runtime_source/common/data.py": "76827a2ff6953a04f223fe194977d57df9b548f5075861f5c1ca98ae24850723",
+    "reports/dual_domain_20261112/runtime_source/common/io.py": "b12f32ff8514c2b5d970b05d8ea4a03a74031d0ad18084d915be87a0888367de",
+    "reports/dual_domain_20261112/runtime_source/common/metrics.py": "e651a13aa05ebc15b6d0ce58c86cd8cd93c36cbde429fbafd24ab5690818a464",
+    "reports/dual_domain_20261112/runtime_source/common/modules.py": "ee5454f36567f615913f83969e61c48b9a8e1f7f3b56a75f7413708b754c0419",
+    "reports/dual_domain_20261112/runtime_source/common/registry.py": "fc26c3612926130bc9f77397801a53ce66c75cfa1a98e73dfa5a445cab1feb4e",
+    "reports/dual_domain_20261112/runtime_source/common/runtime_locks.py": "1a9b49903c924f11686813df52514e5ef5f642848a466617ac10863b09607718"
+  },
+  "source_coverage": {
+    "source_train": {
+      "n": 16298,
+      "tokens": 13921799,
+      "longest": 43413,
+      "over_window": 7816,
+      "truncated": 0
+    },
+    "source_val": {
+      "n": 4075,
+      "tokens": 3348068,
+      "longest": 25933,
+      "over_window": 2002,
+      "truncated": 0
+    }
+  },
+  "initial_training_rng": {
+    "python": "6e1730937ab5a0e5c79899edcebb82c8d03e036d9dda998ec2cc98f450e98ded",
+    "numpy": "483f44acf26ebc70d392b4756daf4cd6a8a513446f5731b871a95954dce619c3",
+    "torch": "dec190893604f47ef950fa9d891608ae279d96979aef247f5455afff11a624d7",
+    "cuda": [
+      "292819001fb51973a3c6553f179c89dbed7e7fb170a03ca817609209439dfce4"
+    ]
+  },
+  "precision": {
+    "encoder": "cuda_bfloat16",
+    "head_kernel": "float32",
+    "encoder_dropout": "train_on_eval_off",
+    "cudnn_deterministic": true,
+    "tf32_cudnn": true,
+    "tf32_matmul": false,
+    "attention": "sdpa"
+  },
+  "inflight_step": null,
+  "formal_success_steps": 5100,
+  "last_complete_step": 5100,
+  "selected_step": 2550,
+  "stale_epochs": 5,
+  "exposure": {
+    "samples": 163200,
+    "body_tokens": 244675212,
+    "aux_scale_sum": 4080.5,
+    "active_steps": 4590,
+    "zero_steps": 0
+  },
+  "checkpoint_save_seconds": 1.5780000000086147,
+  "completed_at": "2026-11-19T01:24:42.050144+08:00",
+  "selected_epoch": 5,
+  "selected_exposure": {
+    "samples": 81600,
+    "body_tokens": 122323307,
+    "aux_scale_sum": 1530.5,
+    "active_steps": 2040,
+    "zero_steps": 0
+  },
+  "last_step": 5100,
+  "final_exposure": {
+    "samples": 163200,
+    "body_tokens": 244675212,
+    "aux_scale_sum": 4080.5,
+    "active_steps": 4590,
+    "zero_steps": 0
+  },
+  "reload_max_abs_delta": 0.0,
+  "metrics_source_val": {
+    "n": 4075,
+    "accuracy": 0.8812269938650307,
+    "macro_f1": 0.8256302877617446,
+    "domain_macro_f1": 0.8497376311297187,
+    "per_domain_macro_f1": {
+      "gossipcop": 0.820450872015535,
+      "politifact": 0.8790243902439024
+    },
+    "precision": [
+      0.9075785582255084,
+      0.7780458383594693
+    ],
+    "recall": [
+      0.9412140575079873,
+      0.6825396825396826
+    ],
+    "f1": [
+      0.9240903387703889,
+      0.7271702367531003
+    ],
+    "bce": 0.4029595600193265,
+    "auroc": 0.9144997210811907,
+    "true_news_false_positive_rate": 0.05878594249201278,
+    "fake_news_recall": 0.6825396825396826,
+    "predicted_fake_fraction": 0.2034355828220859,
+    "real_false_positive_rate": 0.05878594249201278,
+    "fake_recall": 0.6825396825396826,
+    "predicted_fake_ratio": 0.2034355828220859
+  },
+  "best": {
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_en3_covid_R2_s2021_r01\\best.pt",
+    "sha256": "6c75de09a14a6b9937328b3391895342d28ea36596980f0da06148272b7f09b5",
+    "status": "retained_local",
+    "backed_up": false
+  },
+  "last": {
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-6\\outputs\\issue-6\\issue-6_en3_covid_R2_s2021_r01\\last.pt",
+    "sha256": "4e379f605ef9f6dc6267997cebf0f33b4c89d2e1b28f52319b803476910baa95",
+    "status": "not_retained"
+  }
+}
