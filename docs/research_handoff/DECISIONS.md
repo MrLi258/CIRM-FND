@@ -1,14 +1,5 @@
 # 已确认的研究和运行决定
 
-## 2026-11-19：OpenResearch 进入第二阶段协作规则整理
-
-用户在本次网页会话明确表示“ok，进入第二阶段”，对应此前确定的“通过任务分支与 PR 补充第三方科研协作规则，保持 GitHub 为唯一正式交接渠道”。本段由 ChatGPT 代理忠实转录，未核验用户消息精确时分。该授权仅限现有规则／模板／交接配置文档的协作补充、创建任务分支并提交供审阅 PR，**不是**本机 OpenResearch 已接入或自动科研／训练、探针、云算力、对外分享、默认晋升的授权，也不意味着自动合并。
-
-- 角色定位：OpenResearch 以本地 ORX 项目为可选的科研编排与实验树视图；ChatGPT 继续科学评审，Codex 继续按现有独立终端 `launch_and_handoff` 执行获授权计算。选择 Codex 为 ORX 底层 Agent 不创造第二次独立授权。
-- GitHub Issue／PR、`attempt_id`／`variant_id`／`run_id`、实际运行 manifest 和远端证据仍为权威交接；ORX 节点／run ID 只在核验后附加交叉引用。历史结果归档不能改写为 ORX 已运行的新实验。
-- 本次只在独立 GitHub 任务分支发布规则，不修改生成的 `CURRENT_STATE.md`、`HANDOFF_CURRENT.md`、`evidence.json` 的证据时间，不改变主模型、历史版本、训练队列与权重。具体验收与今后运行门槛见 [OPENRESEARCH_INTEGRATION.md](OPENRESEARCH_INTEGRATION.md)。
-
-
 ## 2026-11-19　Issue #6 科学评审呈现修订
 
 采纳首次评审的逐槽收敛标记修正与分折解释。冻结契约及机器判定继续作为本次科学证据，修订后的报告和交付说明提交 PR #7 第二次复审。[评审及逐项答复](rounds/20261118_issue-6_conditional-mmd/response.md)

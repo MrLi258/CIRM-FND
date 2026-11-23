@@ -1,12 +1,5 @@
 # 研究交接维护日志
 
-## 2026-11-19：OpenResearch 第二阶段协作规范接入（GitHub 文档任务）
-
-- 用户在本会话确认进入此前商定的第二阶段；按仓库当前 `main` `93b01f19123ee201ca9f7091e210a09093132d09` 及 v0.3 规则建立独立文档交付，新增 ORX 身份映射、只读接入、固定命令／实验分支、权限、训练与数据分享门槛。具体任务 PR、交付 SHA 和远端回读状态以 PR 记录为准，不在日志预填自身提交。
-- 只读核验时 PR #8 为未合并 Draft，含旧实验索引与分析；两项 PR 的 `README.md`／`DECISIONS.md` 可能出现并行修改，后续整合时保留两边事实与原证据。
-- 本轮仅 GitHub 仓库文档、规范与路由元数据修改；不接触本机 GPU、活动进程、worktree、训练环境、数据、checkpoint 或产物。不新建 ORX 实验节点、运行计算或触发持续后台监督。现有生成的 `CURRENT_STATE.md`／`HANDOFF_CURRENT.md`／`evidence.json` 保持原样，避免伪造本地刷新。
-
-
 ## 2026-11-18：新MMD研究Issue #6与固定任务契约
 
 - 按用户本次直接授权创建Issue #6并定稿task_revision 1；基准与指定提示词均为c88f7bf306ea63ae93adf4cf850f369a8cf957d9。旧Issue #3实际closed/completed，PR #4 merged，归档SHA 99b34a6d4ca3fdb36b8f9ba3453abb619527813d；只引用原证据，不重启。

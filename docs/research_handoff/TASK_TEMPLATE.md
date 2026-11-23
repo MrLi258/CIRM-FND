@@ -10,8 +10,6 @@
 
 将主要假设、明确改动、固定条件、有限运行清单、预算和停止条件写清。已有决定可引用固定提交／Issue 评论，避免重复复制；授权若来自用户当前会话，忠实转录原指令并注明来源、时间与转录者，不强迫用户到 GitHub 再确认。未定范围保持 proposed，不能自行补成已批准。
 
-若 OpenResearch 参与，参照 [OPENRESEARCH_INTEGRATION.md](OPENRESEARCH_INTEGRATION.md) 在具体任务中**按实际存在情况**附记 `orx_project_id`、`orx_experiment_id`、`orx_run_id` 和 `orx_branch`，并明确是否只是历史证据审阅。缺失时填 `null`／`not_verified`；ORX 节点和自动运行功能不扩大用户原授权，也不代替项目 `run_id`、固定执行引用与预算。
-
 ## 2. 一次完整尝试模板
 
 Issue 标题建议：`[研究尝试] <要检验的具体改良>`。以下 YAML 是填写骨架；删掉不适用阶段，所有训练和晋升条目须与实际授权相符。
