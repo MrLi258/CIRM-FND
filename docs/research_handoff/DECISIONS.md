@@ -1,5 +1,9 @@
 # 已确认的研究和运行决定
 
+## 2026-11-19　OpenResearch 接入与历史实验分析
+
+用户要求在训练机安装 alphaXiv OpenResearch、登记现有 CIRM-FND 项目，并先分析模型框架和已有实验。OpenResearch 为本机阅读和分析入口，GitHub 继续承载研究交接。此次工作涵盖既有实验汇总和索引，保留原作业身份、复用关系及源选最佳权重。[全景分析](../../reports/openresearch_20261119/analysis.md) · [逐项记录](../../reports/openresearch_20261119/runs.csv)
+
 ## 2026-11-19　Issue #6 科学评审呈现修订
 
 采纳首次评审的逐槽收敛标记修正与分折解释。冻结契约及机器判定继续作为本次科学证据，修订后的报告和交付说明提交 PR #7 第二次复审。[评审及逐项答复](rounds/20261118_issue-6_conditional-mmd/response.md)

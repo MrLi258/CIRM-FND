@@ -1,0 +1,94 @@
+{
+  "identity": {
+    "campaign_sha256": "784c4f8a101bfc7b17ad1b0f5ec9968223a916552200f940eef0374c157499a0",
+    "config_sha256": "b7e157e27f2775e18dbeaa9cb6eeb8a0256178ef838611555e79d1529be2f030",
+    "split": {
+      "manifest.json": "21b7685464252790e1b9ec990ccb8d7424413e9ce9e6b3dde938459f00604dce",
+      "source_domain_mapping.json": "3077df0b8ec506d51fa826de4aa80b1199f5487703234ab333520f761b796a31",
+      "source_train.ids": "2cf9874ac7184fc84891acc3641b014049a4a44aa8dff734737ba9765e1d543b",
+      "source_train.jsonl": "729bb9ae0249d0a530c9d5618c4553fdca34cb7afe0795c35e96418a400d9a79",
+      "source_val.ids": "790e8bdd0fbbae756e3867da1f2799b7422ab40910403447efba1115478bedd0",
+      "source_val.jsonl": "0e82db0c8a7a11c8971f105ed46f7b286730df532ebbde3bf1427319c304ec57",
+      "target_test.ids": "922cd4fc6d3b5b4af2c60176be6b76d012449f648e533d2855e71e5321b341f0",
+      "target_test.jsonl": "b649762346105d048bc9faed10de4a9c6a0558153b630fc21cfee5a5cb62add3"
+    },
+    "encoder": {
+      "repo": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "path": "pretrained\\en",
+      "assets": {
+        "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+        "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+      }
+    },
+    "run_id": "244_en3_textcnn_gossipcop_2021",
+    "execution_profile": "finetune_fulltext_baseline_autotuned_v1",
+    "effective_config_sha256": "968fa13174c594d9703b9b980231fbdcdbc2716c942911eda3632af82468638c"
+  },
+  "cfg": {
+    "dataset": "en3",
+    "protocol": "en3_m3fend_lodo_v1",
+    "target_domain": "gossipcop",
+    "profile": "finetune_fulltext_baseline_autotuned_v1",
+    "run_stage": "formal",
+    "hardware_profile": "local_rtx5060ti_16gb",
+    "seed": 2021,
+    "split_seed": 2021,
+    "device": "auto",
+    "max_length": null,
+    "num_domains": 2,
+    "h": 768,
+    "batch_size": 64,
+    "compute_dtype": "encoder_bfloat16_head_float32",
+    "cache_storage_dtype": null,
+    "cache_mode": "online",
+    "num_workers": 0,
+    "gradient_accumulation_steps": 1,
+    "steps": null,
+    "max_train_samples": null,
+    "max_val_samples": null,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "alpha_max": 0.2,
+    "loss": {
+      "domain_specific": 0.1,
+      "domain_adv": 0.1,
+      "route": 1.0,
+      "prediction": 1.0,
+      "specialization": 0.01
+    },
+    "warmup_steps": 0,
+    "ramp_steps": 0,
+    "paper_result_reproduced": false,
+    "model_id": "textcnn",
+    "implementation_variant": "source_only_text_adaptation",
+    "epochs": 20,
+    "patience": 5,
+    "warmup_epochs": 1,
+    "ramp_epochs": 2,
+    "campaign_id": "finetune_fulltext_20261113",
+    "campaign_job_id": "244_en3_textcnn_gossipcop_2021",
+    "encoder_lr": 2e-05,
+    "encoder_token_budget": 2048,
+    "encoder_windowing": "nonoverlap_full_document_v1"
+  },
+  "pair": [
+    {
+      "campaign": "baselines_full_20261110",
+      "job": "244_en3_textcnn_gossipcop_2021",
+      "variant": "textcnn",
+      "config": "reports/baselines_full_20261110/configs/244_en3_textcnn_gossipcop_2021.yaml",
+      "config_sha256": "7b63238a005599252244eb5e8dbdd74517eb21e8f619fc553ab2e3881a600d89",
+      "archived_config_sha256": "7b63238a005599252244eb5e8dbdd74517eb21e8f619fc553ab2e3881a600d89",
+      "profile": "matched_frozen_v1",
+      "max_length": 128,
+      "accuracy": 0.29186070054666935,
+      "macro_f1": 0.2793208386884978
+    }
+  ]
+}
