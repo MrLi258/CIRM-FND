@@ -1,0 +1,686 @@
+{
+  "attempt_id": "issue-10",
+  "stage": "stage0",
+  "evaluated_at": "2026-12-15T22:47:14.241070+08:00",
+  "execution_code_ref": "ce1116b81ae6ebdaf409bda2e6b69f187389874a",
+  "plan_sha256": "c7d299f0d783f637c2dfdece4182e2d8b0413a65293bad32bd6d8b3c0801993e",
+  "gpu_total_hours": 4.075169483469411,
+  "eval_seconds": 568.7593792000043,
+  "completed_runs": [
+    {
+      "run_id": "issue-10_s0_weibo21_disasters_S0_plain_s2021_r01",
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "cell": "S0_plain",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "batch_size": 128,
+      "selected_epoch": 14,
+      "selected_source_kind": "single_epoch",
+      "source_val_domain_macro_f1": 0.918371611618163,
+      "source_val_bce": 0.41245799217959256,
+      "source_val_reload_diff": 0.0,
+      "target_n": 749,
+      "target_macro_f1": 0.8240544984731031,
+      "target_auroc": 0.9203280609256004,
+      "target_accuracy": 0.8651535380507344,
+      "target_bce": 0.7965820233784184,
+      "target_ece": 0.1182655186946722,
+      "target_real_fpr": 0.20555555555555555,
+      "target_fake_recall": 0.8875219683655536,
+      "target_pred_fake_rate": 0.7236315086782377,
+      "target_logit_std": 8.611088904598882,
+      "target_logit_median": 7.755465507507324,
+      "confusion_matrix": [
+        [
+          143,
+          37
+        ],
+        [
+          64,
+          505
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 2.247447456189411,
+      "diagnostic_oracle_t": -6.5,
+      "diagnostic_oracle_f1": 0.8465289730349972
+    },
+    {
+      "run_id": "issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01",
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "cell": "S0_deconf",
+      "variant_id": "cirm_v2_base_deconf_v1",
+      "batch_size": 128,
+      "selected_epoch": 8,
+      "selected_source_kind": "single_epoch_ema",
+      "source_val_domain_macro_f1": 0.9035892572194013,
+      "source_val_bce": 0.2544589455662698,
+      "source_val_reload_diff": 0.0,
+      "target_n": 749,
+      "target_macro_f1": 0.8202847291340822,
+      "target_auroc": 0.9330306580745947,
+      "target_accuracy": 0.855807743658211,
+      "target_bce": 0.4092615762911297,
+      "target_ece": 0.09246941369653254,
+      "target_real_fpr": 0.14444444444444443,
+      "target_fake_recall": 0.8558875219683656,
+      "target_pred_fake_rate": 0.684913217623498,
+      "target_logit_std": 3.186326900621383,
+      "target_logit_median": 3.018644332885742,
+      "confusion_matrix": [
+        [
+          154,
+          26
+        ],
+        [
+          82,
+          487
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 3.6290784014320954,
+      "diagnostic_oracle_t": -3.5,
+      "diagnostic_oracle_f1": 0.8565755131484032
+    },
+    {
+      "run_id": "issue-10_s0_weibo21_finance_S0_plain_s2021_r01",
+      "dataset": "weibo21",
+      "target_domain": "finance",
+      "cell": "S0_plain",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "batch_size": 128,
+      "selected_epoch": 8,
+      "selected_source_kind": "single_epoch",
+      "source_val_domain_macro_f1": 0.9136108769687784,
+      "source_val_bce": 0.3161713908390541,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1270,
+      "target_macro_f1": 0.8633240404049926,
+      "target_auroc": 0.9449914601815029,
+      "target_accuracy": 0.8921259842519685,
+      "target_bce": 0.4247460421368507,
+      "target_ece": 0.07566200928719444,
+      "target_real_fpr": 0.08137044967880086,
+      "target_fake_recall": 0.8184523809523809,
+      "target_pred_fake_rate": 0.2763779527559055,
+      "target_logit_std": 7.089377304009676,
+      "target_logit_median": -6.83283805847168,
+      "confusion_matrix": [
+        [
+          858,
+          76
+        ],
+        [
+          61,
+          275
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.5308373740600891,
+      "diagnostic_oracle_t": -1.0,
+      "diagnostic_oracle_f1": 0.8686324141455934
+    },
+    {
+      "run_id": "issue-10_s0_weibo21_finance_S0_deconf_s2021_r01",
+      "dataset": "weibo21",
+      "target_domain": "finance",
+      "cell": "S0_deconf",
+      "variant_id": "cirm_v2_base_deconf_v1",
+      "batch_size": 128,
+      "selected_epoch": 7,
+      "selected_source_kind": "single_epoch_ema",
+      "source_val_domain_macro_f1": 0.9113333481643011,
+      "source_val_bce": 0.23838452658500078,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1270,
+      "target_macro_f1": 0.8363322659680276,
+      "target_auroc": 0.9274720862649128,
+      "target_accuracy": 0.8661417322834646,
+      "target_bce": 0.36547478180742954,
+      "target_ece": 0.07498300126257215,
+      "target_real_fpr": 0.12098501070663811,
+      "target_fake_recall": 0.8303571428571429,
+      "target_pred_fake_rate": 0.30866141732283464,
+      "target_logit_std": 3.141029261562722,
+      "target_logit_median": -3.166297197341919,
+      "confusion_matrix": [
+        [
+          821,
+          113
+        ],
+        [
+          57,
+          279
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 1.1859607129097283,
+      "diagnostic_oracle_t": 0.75,
+      "diagnostic_oracle_f1": 0.8481918730971248
+    },
+    {
+      "run_id": "issue-10_s0_en3_covid_S0_plain_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "cell": "S0_plain",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "batch_size": 64,
+      "selected_epoch": 11,
+      "selected_source_kind": "single_epoch",
+      "source_val_domain_macro_f1": 0.8563640379237811,
+      "source_val_bce": 0.3047654530397039,
+      "source_val_reload_diff": 0.0,
+      "target_n": 5968,
+      "target_macro_f1": 0.7356225184410108,
+      "target_auroc": 0.804778461718991,
+      "target_accuracy": 0.8305965147453083,
+      "target_bce": 0.673028877882123,
+      "target_ece": 0.12264841864563357,
+      "target_real_fpr": 0.09654880372644506,
+      "target_fake_recall": 0.5542168674698795,
+      "target_pred_fake_rate": 0.19202412868632707,
+      "target_logit_std": 4.876380197198788,
+      "target_logit_median": -4.420719146728516,
+      "confusion_matrix": [
+        [
+          4267,
+          456
+        ],
+        [
+          555,
+          690
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.2462921976774446,
+      "diagnostic_oracle_t": 0.25,
+      "diagnostic_oracle_f1": 0.7380854404177852
+    },
+    {
+      "run_id": "issue-10_s0_en3_covid_S0_deconf_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "cell": "S0_deconf",
+      "variant_id": "cirm_v2_base_deconf_v1",
+      "batch_size": 64,
+      "selected_epoch": 9,
+      "selected_source_kind": "single_epoch_ema",
+      "source_val_domain_macro_f1": 0.8631923520570015,
+      "source_val_bce": 0.357009828538537,
+      "source_val_reload_diff": 0.0,
+      "target_n": 5968,
+      "target_macro_f1": 0.7047599072138949,
+      "target_auroc": 0.7893333231294859,
+      "target_accuracy": 0.7875335120643432,
+      "target_bce": 0.5633809474570569,
+      "target_ece": 0.13429826763533706,
+      "target_real_fpr": 0.16790175735761168,
+      "target_fake_recall": 0.6184738955823293,
+      "target_pred_fake_rate": 0.26189678284182305,
+      "target_logit_std": 2.57664078255642,
+      "target_logit_median": -2.5704524517059326,
+      "confusion_matrix": [
+        [
+          3930,
+          793
+        ],
+        [
+          475,
+          770
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 1.7416733600087775,
+      "diagnostic_oracle_t": 1.75,
+      "diagnostic_oracle_f1": 0.7221766408139827
+    },
+    {
+      "run_id": "issue-10_s0_en3_gossipcop_S0_plain_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "gossipcop",
+      "cell": "S0_plain",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "batch_size": 64,
+      "selected_epoch": 4,
+      "selected_source_kind": "single_epoch",
+      "source_val_domain_macro_f1": 0.9284880882148286,
+      "source_val_bce": 0.13280470600845565,
+      "source_val_reload_diff": 0.0,
+      "target_n": 19756,
+      "target_macro_f1": 0.5128606407576398,
+      "target_auroc": 0.621224832586893,
+      "target_accuracy": 0.544138489572788,
+      "target_bce": 1.8400641946373302,
+      "target_ece": 0.37273392972075703,
+      "target_real_fpr": 0.4867752442996743,
+      "target_fake_recall": 0.651838402178847,
+      "target_pred_fake_rate": 0.5235877708038065,
+      "target_logit_std": 4.226846409294315,
+      "target_logit_median": 0.27573342621326447,
+      "confusion_matrix": [
+        [
+          7878,
+          7472
+        ],
+        [
+          1534,
+          2872
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 5.737402407820225,
+      "diagnostic_oracle_t": 4.5,
+      "diagnostic_oracle_f1": 0.5702346648358421
+    },
+    {
+      "run_id": "issue-10_s0_en3_gossipcop_S0_deconf_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "gossipcop",
+      "cell": "S0_deconf",
+      "variant_id": "cirm_v2_base_deconf_v1",
+      "batch_size": 64,
+      "selected_epoch": 6,
+      "selected_source_kind": "top3_source_val_soup",
+      "source_val_domain_macro_f1": 0.9315995352649233,
+      "source_val_bce": 0.16236892620439566,
+      "source_val_reload_diff": 0.0,
+      "target_n": 19756,
+      "target_macro_f1": 0.29375462057025253,
+      "target_auroc": 0.6277704078388813,
+      "target_accuracy": 0.3034521158129176,
+      "target_bce": 1.8704093661091912,
+      "target_ece": 0.6059464120961324,
+      "target_real_fpr": 0.8801302931596091,
+      "target_fake_recall": 0.9430322287789378,
+      "target_pred_fake_rate": 0.8941587365863535,
+      "target_logit_std": 1.5791833865428766,
+      "target_logit_median": 2.58711838722229,
+      "confusion_matrix": [
+        [
+          1840,
+          13510
+        ],
+        [
+          251,
+          4155
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 28.10711444358193,
+      "diagnostic_oracle_t": 3.25,
+      "diagnostic_oracle_f1": 0.5748257650060719
+    }
+  ],
+  "incomplete_jobs": [
+    {
+      "id": "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "politifact",
+      "cell": "S0_plain",
+      "status": "running"
+    },
+    {
+      "id": "issue-10_s0_en3_politifact_S0_deconf_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "politifact",
+      "cell": "S0_deconf",
+      "status": "not_started"
+    }
+  ],
+  "contrasts": {
+    "weibo21/disasters": {
+      "deconf_minus_plain_f1_pp": -0.37697693390208453,
+      "deconf_minus_plain_auroc_pp": 1.2702597148994355,
+      "deconf_minus_plain_ece": -0.025796104998139655,
+      "deconf_minus_plain_logit_std": -5.424762003977499,
+      "deconf_minus_plain_offset_gap_pp": 1.3816309452426845,
+      "historical_seed2021_refs": {
+        "frozen_cirm_fnd": {
+          "f1": 0.8083525236680795,
+          "auroc": 0.9183460261667643,
+          "batch": "32"
+        },
+        "frozen_plain_moe": {
+          "f1": 0.8049657377798081,
+          "auroc": 0.9198594024604569,
+          "batch": "32"
+        },
+        "frozen_erm": {
+          "f1": 0.7555963811260706,
+          "auroc": 0.8750244092950596,
+          "batch": "32"
+        },
+        "frozen_textcnn": {
+          "f1": 0.8052277618364418,
+          "auroc": 0.9181507518062879,
+          "batch": "32"
+        },
+        "frozen_bigru": {
+          "f1": 0.8132199488900633,
+          "auroc": 0.9128978715094708,
+          "batch": "32"
+        },
+        "frozen_eann_text": {
+          "f1": 0.7954597508765129,
+          "auroc": 0.9097148994337043,
+          "batch": "32"
+        },
+        "frozen_vrex": {
+          "f1": 0.7535505879034912,
+          "auroc": 0.8745264596758446,
+          "batch": "32"
+        },
+        "frozen_groupdro": {
+          "f1": 0.7494145199063231,
+          "auroc": 0.8760105448154657,
+          "batch": "32"
+        },
+        "ft_cirm_fnd": {
+          "f1": 0.7822636057717719,
+          "auroc": 0.90564342901777,
+          "batch": "32"
+        },
+        "ft_erm": {
+          "f1": 0.8178141701352817,
+          "auroc": 0.9321714508884984,
+          "batch": "32"
+        },
+        "ft_textcnn": {
+          "f1": 0.8152038291543011,
+          "auroc": 0.9184729545010739,
+          "batch": "32"
+        },
+        "ft_bigru": {
+          "f1": 0.8440326035221324,
+          "auroc": 0.933577426283929,
+          "batch": "32"
+        },
+        "ft_eann_text": {
+          "f1": 0.8415118294304945,
+          "auroc": 0.8823179066588558,
+          "batch": "32"
+        },
+        "ft_vrex": {
+          "f1": 0.8337828902966619,
+          "auroc": 0.934739308728764,
+          "batch": "32"
+        },
+        "ft_groupdro": {
+          "f1": 0.7942863939620031,
+          "auroc": 0.927484866237063,
+          "batch": "32"
+        },
+        "ft_plain_moe": {
+          "f1": 0.8141657193381331,
+          "auroc": 0.9241652021089631,
+          "batch": "32"
+        },
+        "issue6_R0": {
+          "f1": 0.8167022525768914,
+          "auroc": 0.9324253075571177,
+          "batch": "256"
+        }
+      }
+    },
+    "weibo21/finance": {
+      "deconf_minus_plain_f1_pp": -2.699177443696499,
+      "deconf_minus_plain_auroc_pp": -1.7519373916590086,
+      "deconf_minus_plain_ece": -0.0006790080246222852,
+      "deconf_minus_plain_logit_std": -3.9483480424469537,
+      "deconf_minus_plain_offset_gap_pp": 0.6551233388496391,
+      "historical_seed2021_refs": {
+        "frozen_cirm_fnd": {
+          "f1": 0.8180672148525914,
+          "auroc": 0.9097615223819722,
+          "batch": "32"
+        },
+        "frozen_plain_moe": {
+          "f1": 0.8118129894388965,
+          "auroc": 0.9130850412970327,
+          "batch": "32"
+        },
+        "frozen_erm": {
+          "f1": 0.7509502689454588,
+          "auroc": 0.8678240032629755,
+          "batch": "32"
+        },
+        "frozen_textcnn": {
+          "f1": 0.8161658271090266,
+          "auroc": 0.9125465228918119,
+          "batch": "32"
+        },
+        "frozen_bigru": {
+          "f1": 0.8202496995235986,
+          "auroc": 0.917976317936168,
+          "batch": "32"
+        },
+        "frozen_eann_text": {
+          "f1": 0.8129722863953905,
+          "auroc": 0.9098061333741205,
+          "batch": "32"
+        },
+        "frozen_vrex": {
+          "f1": 0.7566119073440836,
+          "auroc": 0.8689807025593963,
+          "batch": "32"
+        },
+        "frozen_groupdro": {
+          "f1": 0.747654597845059,
+          "auroc": 0.8642901753849291,
+          "batch": "32"
+        },
+        "ft_cirm_fnd": {
+          "f1": 0.8332986321706936,
+          "auroc": 0.938497374324462,
+          "batch": "256"
+        },
+        "ft_erm": {
+          "f1": 0.8609651427570503,
+          "auroc": 0.9381404863872744,
+          "batch": "128"
+        },
+        "ft_textcnn": {
+          "f1": 0.8513024500360621,
+          "auroc": 0.9409700978892628,
+          "batch": "128"
+        },
+        "ft_bigru": {
+          "f1": 0.8435695538057744,
+          "auroc": 0.9405144284694605,
+          "batch": "128"
+        },
+        "ft_eann_text": {
+          "f1": 0.8626081444709568,
+          "auroc": 0.9476171357193841,
+          "batch": "32"
+        },
+        "ft_vrex": {
+          "f1": 0.8590291786917368,
+          "auroc": 0.9355307433465893,
+          "batch": "128"
+        },
+        "ft_groupdro": {
+          "f1": 0.8610578758479708,
+          "auroc": 0.9412313908432752,
+          "batch": "128"
+        },
+        "ft_plain_moe": {
+          "f1": 0.8714737507906388,
+          "auroc": 0.9562557356989906,
+          "batch": "32"
+        }
+      }
+    },
+    "en3/covid": {
+      "deconf_minus_plain_f1_pp": -3.0862611227115866,
+      "deconf_minus_plain_auroc_pp": -1.5445138589505136,
+      "deconf_minus_plain_ece": 0.01164984898970349,
+      "deconf_minus_plain_logit_std": -2.299739414642368,
+      "deconf_minus_plain_offset_gap_pp": 1.495381162331333,
+      "historical_seed2021_refs": {
+        "frozen_cirm_fnd": {
+          "f1": 0.751463387968454,
+          "auroc": 0.8025208604904479,
+          "batch": "32"
+        },
+        "frozen_erm": {
+          "f1": 0.6918940027401672,
+          "auroc": 0.7870186653877844,
+          "batch": "32"
+        },
+        "frozen_textcnn": {
+          "f1": 0.7670727774319914,
+          "auroc": 0.8241620302935221,
+          "batch": "32"
+        },
+        "frozen_bigru": {
+          "f1": 0.6458124708581436,
+          "auroc": 0.7069561328098759,
+          "batch": "32"
+        },
+        "frozen_eann_text": {
+          "f1": 0.6641400823492234,
+          "auroc": 0.7497928193825482,
+          "batch": "32"
+        },
+        "frozen_vrex": {
+          "f1": 0.6988597240929011,
+          "auroc": 0.7875290278199394,
+          "batch": "32"
+        },
+        "frozen_groupdro": {
+          "f1": 0.7347632603264974,
+          "auroc": 0.7792493709753262,
+          "batch": "32"
+        },
+        "frozen_plain_moe": {
+          "f1": 0.7552772173051041,
+          "auroc": 0.8105665941343183,
+          "batch": "32"
+        },
+        "ft_cirm_fnd": {
+          "f1": 0.6525567083583286,
+          "auroc": 0.7607653565776976,
+          "batch": "32"
+        },
+        "ft_erm": {
+          "f1": 0.7041296115669287,
+          "auroc": 0.7976793900140049,
+          "batch": "64"
+        },
+        "ft_textcnn": {
+          "f1": 0.7345008062374059,
+          "auroc": 0.8160072005149541,
+          "batch": "64"
+        },
+        "ft_bigru": {
+          "f1": 0.704584200281898,
+          "auroc": 0.8159401952506193,
+          "batch": "32"
+        },
+        "ft_eann_text": {
+          "f1": 0.7146987673954353,
+          "auroc": 0.7962142025650771,
+          "batch": "64"
+        },
+        "ft_vrex": {
+          "f1": 0.7059692128833769,
+          "auroc": 0.80644253915939,
+          "batch": "64"
+        },
+        "ft_groupdro": {
+          "f1": 0.7051329489749596,
+          "auroc": 0.8020650886416723,
+          "batch": "64"
+        },
+        "ft_plain_moe": {
+          "f1": 0.6960329643213193,
+          "auroc": 0.7754539649174721,
+          "batch": "32"
+        },
+        "issue6_R0": {
+          "f1": 0.7619995936948305,
+          "auroc": 0.8146000049318596,
+          "batch": "32"
+        }
+      }
+    },
+    "en3/gossipcop": {
+      "deconf_minus_plain_f1_pp": -21.91060201873873,
+      "deconf_minus_plain_auroc_pp": 0.6545575251988289,
+      "deconf_minus_plain_ece": 0.2332124823753754,
+      "deconf_minus_plain_logit_std": -2.6476630227514386,
+      "deconf_minus_plain_offset_gap_pp": 22.369712035761708,
+      "historical_seed2021_refs": {
+        "frozen_cirm_fnd": {
+          "f1": 0.3568963391512585,
+          "auroc": 0.6852488463318454,
+          "batch": "32"
+        },
+        "frozen_erm": {
+          "f1": 0.2662994858749236,
+          "auroc": 0.7056629470325482,
+          "batch": "32"
+        },
+        "frozen_textcnn": {
+          "f1": 0.2793208386884978,
+          "auroc": 0.6865097047112244,
+          "batch": "32"
+        },
+        "frozen_bigru": {
+          "f1": 0.34310931657499943,
+          "auroc": 0.6742340249674341,
+          "batch": "32"
+        },
+        "frozen_eann_text": {
+          "f1": 0.42563086812703016,
+          "auroc": 0.6816038685771993,
+          "batch": "32"
+        },
+        "frozen_vrex": {
+          "f1": 0.27662217859352356,
+          "auroc": 0.7052140108025626,
+          "batch": "32"
+        },
+        "frozen_groupdro": {
+          "f1": 0.2451499730212503,
+          "auroc": 0.7031620266116239,
+          "batch": "32"
+        },
+        "frozen_plain_moe": {
+          "f1": 0.3543106601770613,
+          "auroc": 0.6821249377144877,
+          "batch": "32"
+        },
+        "ft_cirm_fnd": {
+          "f1": 0.2700187520884016,
+          "auroc": 0.5733847536894463,
+          "batch": "32"
+        },
+        "ft_erm": {
+          "f1": 0.35499498719221934,
+          "auroc": 0.6501912257640972,
+          "batch": "64"
+        },
+        "ft_textcnn": {
+          "f1": 0.30394672074221474,
+          "auroc": 0.6593606881939197,
+          "batch": "64"
+        },
+        "ft_bigru": {
+          "f1": 0.4637656946961074,
+          "auroc": 0.6334616254707454,
+          "batch": "32"
+        },
+        "ft_eann_text": {
+          "f1": 0.29949305842007834,
+          "auroc": 0.4965855414810423,
+          "batch": "64"
+        },
+        "ft_vrex": {
+          "f1": 0.2968447666048841,
+          "auroc": 0.6378986235825888,
+          "batch": "64"
+        },
+        "ft_groupdro": {
+          "f1": 0.33836110194849855,
+          "auroc": 0.6233401816593007,
+          "batch": "64"
+        }
+      }
+    }
+  }
+}

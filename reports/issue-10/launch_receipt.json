@@ -1,0 +1,113 @@
+{
+  "attempt_id": "issue-10",
+  "stage": "stage0",
+  "task_revision": 1,
+  "execution_code_ref": "ce1116b81ae6ebdaf409bda2e6b69f187389874a",
+  "plan_sha256": "c7d299f0d783f637c2dfdece4182e2d8b0413a65293bad32bd6d8b3c0801993e",
+  "launch_time": "2026-12-15T16:31:30.753994+08:00",
+  "observation_deadline": "2026-12-15T16:36:30.753994+08:00",
+  "python": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+  "worktree": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10",
+  "agent_state": "handed_back_to_user",
+  "awaiting_user_resume": true,
+  "feasibility": {
+    "gpu_budget_hours": 4.0,
+    "preflight_hours": 0.07299508713888928,
+    "estimated_typical_hours": 3.0554708030350186,
+    "estimated_worst_max_epochs_hours": 5.357524542247853,
+    "fits_4h_budget_typical": true,
+    "fits_4h_budget_worst": false
+  },
+  "jobs": [
+    {
+      "id": "issue-10_s0_weibo21_disasters_S0_plain_s2021_r01",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "batch_size": 128,
+      "encoder_token_budget": 16384
+    },
+    {
+      "id": "issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01",
+      "variant_id": "cirm_v2_base_deconf_v1",
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "batch_size": 128,
+      "encoder_token_budget": 16384
+    },
+    {
+      "id": "issue-10_s0_weibo21_finance_S0_plain_s2021_r01",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "dataset": "weibo21",
+      "target_domain": "finance",
+      "batch_size": 128,
+      "encoder_token_budget": 16384
+    },
+    {
+      "id": "issue-10_s0_weibo21_finance_S0_deconf_s2021_r01",
+      "variant_id": "cirm_v2_base_deconf_v1",
+      "dataset": "weibo21",
+      "target_domain": "finance",
+      "batch_size": 128,
+      "encoder_token_budget": 16384
+    },
+    {
+      "id": "issue-10_s0_en3_covid_S0_plain_s2021_r01",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "batch_size": 64,
+      "encoder_token_budget": 8192
+    },
+    {
+      "id": "issue-10_s0_en3_covid_S0_deconf_s2021_r01",
+      "variant_id": "cirm_v2_base_deconf_v1",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "batch_size": 64,
+      "encoder_token_budget": 8192
+    },
+    {
+      "id": "issue-10_s0_en3_gossipcop_S0_plain_s2021_r01",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "dataset": "en3",
+      "target_domain": "gossipcop",
+      "batch_size": 64,
+      "encoder_token_budget": 8192
+    },
+    {
+      "id": "issue-10_s0_en3_gossipcop_S0_deconf_s2021_r01",
+      "variant_id": "cirm_v2_base_deconf_v1",
+      "dataset": "en3",
+      "target_domain": "gossipcop",
+      "batch_size": 64,
+      "encoder_token_budget": 8192
+    },
+    {
+      "id": "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "dataset": "en3",
+      "target_domain": "politifact",
+      "batch_size": 64,
+      "encoder_token_budget": 8192
+    },
+    {
+      "id": "issue-10_s0_en3_politifact_S0_deconf_s2021_r01",
+      "variant_id": "cirm_v2_base_deconf_v1",
+      "dataset": "en3",
+      "target_domain": "politifact",
+      "batch_size": 64,
+      "encoder_token_budget": 8192
+    }
+  ],
+  "markers": {
+    "TRAINING_COMPLETE": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\TRAINING_COMPLETE",
+    "FAILED": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\FAILED",
+    "BUDGET_STOPPED": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\BUDGET_STOPPED"
+  },
+  "resume_instruction": "终端出现 TRAINING_COMPLETE（或异常退出）后，回复“继续 Issue #10 Stage 0，核验产物并做目标评测与结果分析”即可。",
+  "start_status": "starting_unverified",
+  "observation_detail": "Console HWND is not visible",
+  "observed_at": "2026-12-15T16:36:30.778379+08:00",
+  "seconds_since_launch": 300.02438521385193
+}

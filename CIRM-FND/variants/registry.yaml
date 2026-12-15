@@ -1,8 +1,8 @@
 schema_version: 1
-registry_status: historical_and_issue6_implementation_registration
+registry_status: historical_issue6_and_issue10_stage0_registration
 runtime_integration: false
-runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3 used its isolated loader."
-updated_at: "2026-11-18"
+runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3, Issue 6, and Issue 10 Stage 0 use isolated loaders."
+updated_at: "2026-12-15"
 policy_ref: docs/research_handoff/COLLABORATION.md
 variants:
   - variant_id: proposed_v1
@@ -292,4 +292,70 @@ variants:
       - reports/issue-6/task_contract.md
       - reports/issue-6/run_plan.json
       - reports/issue-6/performance_lock.json
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_s0_plain_v1
+    parent_variant: proposed_v1
+    attempt_id: issue-10
+    stage: stage0
+    task_revision: 1
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: S0_plain
+    method: frozen_lower_upper_lora_multilayer_length_invariant_pool_linear_bce
+    implementation_status: implemented_and_validated
+    execution_status: completed_4_of_5_folds_budget_stopped_at_politifact
+    execution_code_ref: ce1116b81ae6ebdaf409bda2e6b69f187389874a
+    implementation_paths:
+      - issue10/model.py
+      - issue10/data.py
+      - issue10/runner.py
+      - issue10/eval_stage0.py
+    method_document: CIRM-FND/variants/cirm_v2_s0_plain_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/run_plan.json
+      - reports/issue-10/performance_lock.json
+      - reports/issue-10/stage0_target_lock.json
+      - reports/issue-10/stage0_results.json
+      - reports/issue-10/stage0_summary.md
+      - reports/issue-10/issue-10_s0_weibo21_disasters_S0_plain_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_weibo21_finance_S0_plain_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_en3_covid_S0_plain_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_en3_gossipcop_S0_plain_s2021_r01/run_manifest.json
+    conclusion: "Completed 4/5 folds (weibo21/disasters 82.41%, weibo21/finance 86.33%, en3/covid 73.56%, en3/gossipcop 51.29%); beat S0_deconf on 4/4 completed folds and beat historical FT CIRM by +3.00 to +24.29pp. Adopted as Stage 1 base anchor; en3/politifact stopped cleanly at epoch 6 under BUDGET_STOPPED."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: four_selected_bests_and_politifact_last_retained_local_not_backed_up
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_base_deconf_v1
+    parent_variant: cirm_v2_s0_plain_v1
+    attempt_id: issue-10
+    stage: stage0
+    task_revision: 1
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: S0_deconf
+    method: uncentered_prior_adjust_logitnorm_damped_sampler_ema_soup
+    implementation_status: implemented_and_validated
+    execution_status: completed_4_of_5_folds_politifact_not_started_under_budget_stop
+    execution_code_ref: ce1116b81ae6ebdaf409bda2e6b69f187389874a
+    implementation_paths:
+      - issue10/model.py
+      - issue10/data.py
+      - issue10/runner.py
+      - issue10/eval_stage0.py
+    method_document: CIRM-FND/variants/cirm_v2_base_deconf_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/run_plan.json
+      - reports/issue-10/performance_lock.json
+      - reports/issue-10/stage0_target_lock.json
+      - reports/issue-10/stage0_results.json
+      - reports/issue-10/stage0_summary.md
+      - reports/issue-10/issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_weibo21_finance_S0_deconf_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_en3_covid_S0_deconf_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_en3_gossipcop_S0_deconf_s2021_r01/run_manifest.json
+    conclusion: "Negative target Macro-F1 result vs S0_plain on all 4 completed folds (-0.38pp disasters, -2.70pp finance, -3.09pp covid, -21.91pp gossipcop) despite higher AUROC on disasters (+1.27pp) and gossipcop (+0.65pp). Uncentered source prior offset delta_d combined with bounded LogitNorm (s~8) induced severe positive logit shift on low-fake target domains (gossipcop pred_fake=89.4%, offset gap +28.11pp). Retained as negative evidence; uncentered prior_adjust + LogitNorm(s=8) rejected for Stage 1."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: four_selected_bests_retained_local_not_backed_up
     default_promotion: not_in_scope

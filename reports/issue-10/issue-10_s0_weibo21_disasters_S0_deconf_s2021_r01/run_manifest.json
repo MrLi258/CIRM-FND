@@ -1,0 +1,241 @@
+{
+  "run_id": "issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01",
+  "identity": {
+    "attempt_id": "issue-10",
+    "stage": "stage0",
+    "task_revision": 1,
+    "execution_code_ref": "ce1116b81ae6ebdaf409bda2e6b69f187389874a",
+    "plan_sha256": "c7d299f0d783f637c2dfdece4182e2d8b0413a65293bad32bd6d8b3c0801993e",
+    "run_id": "issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01",
+    "variant_id": "cirm_v2_base_deconf_v1",
+    "encoder_lock": {
+      "repo": "hfl/chinese-roberta-wwm-ext",
+      "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+      "path": "pretrained\\zh",
+      "assets": {
+        "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+        "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+        "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+        "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+      }
+    },
+    "source_train_manifest_sha256": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792",
+    "source_val_manifest_sha256": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792",
+    "source_hashes": {
+      "CIRM-FND/variants/cirm_v2_base_deconf_v1/METHOD.md": "f9b09bb062955145d3c8cd5980650069bf5be4d7e71e6542b59b938f061cb408",
+      "CIRM-FND/variants/cirm_v2_s0_plain_v1/METHOD.md": "4ff4ce76a7f4682134cf98e8c91c1a00ed7ababbe96a607e1da94cbe8b25ca27",
+      "issue10/__init__.py": "f1eae49a264ebc93af849211555c644c6abf6de50ce6123a34c5b71d1072d7df",
+      "issue10/console.py": "c6b20862edd67b73d4fb65da6e6ac81cd39b5e29949d521022b9483c5ba6e3c6",
+      "issue10/data.py": "8f2039987da799295bf7ac49215358040db31846d171d497464ea20721faa89d",
+      "issue10/intake.py": "68276f1960ef20bb3c22195060318489ec31501059ade8359af7a0df89fcf325",
+      "issue10/model.py": "799d0f684b1697f93fe9e93da958d93e96a7dbecccd7534009a0bd2c1327f6a8",
+      "issue10/preflight.py": "62585b238b264fabd5627ac589035ecf3cc64eebc2016be0591e549159c7a357",
+      "issue10/resources.py": "97ee7f62f3310ab90828c47cd5d500bb1c44d485e76c6c589b2bbe388c6c8978",
+      "issue10/runner.py": "0721b1eb801ff7dd8650379bdc1ae141b005623de2cce3b90f7d9735a8524562",
+      "issue10/status_io.py": "217e374331a245e9fb69d2b0c9b1ca24431d5f0a0621f0ece1622abf6546e0d4",
+      "requirements-lock.txt": "845ba0ec2d48e91a5f0e337dc2bcc98b139567c2e1a5950ae164dbc3141e25cf",
+      "scripts/run_issue10_console.ps1": "ff6698775e3f0c41f23ec2fd9455b770fd4f03f23324494914c26c76206aa519",
+      "scripts/start_issue10_from_explorer.ps1": "94cbc2a008de4e62e386f29a6e9572ad242cd1d779c8075f17f8acdf730d65d5",
+      "START_ISSUE10.cmd": "983c74909f3ef0085181fe33869fce27b2d69c72b7fb1612369cfbea73091e84",
+      "tools/issue10_start_receipt.py": "50dfa31e0c1c37376cf01f226c85513305c8b0dd66cb5a236af0eeb8805278b3"
+    }
+  },
+  "cfg": {
+    "seed": 2021,
+    "split_seed": 2021,
+    "lora_start_layer": 6,
+    "lora_r": 24,
+    "lora_alpha": 48.0,
+    "lora_dropout": 0.1,
+    "mix_layers": 6,
+    "dropout": 0.1,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "grad_clip": 1.0,
+    "use_bf16": true,
+    "max_epochs": 20,
+    "patience": 5,
+    "max_steps_per_epoch": null,
+    "cell": "S0_deconf",
+    "variant_id": "cirm_v2_base_deconf_v1",
+    "head_type": "logit_norm",
+    "prior_adjust": true,
+    "tau_prior": 1.0,
+    "label_smoothing": 0.05,
+    "equal_domain_loss": true,
+    "sampler_gamma": 0.5,
+    "use_ema": true,
+    "ema_decay": 0.995,
+    "use_top3_soup": true,
+    "logit_init_scale": 8.0,
+    "dataset": "weibo21",
+    "protocol": "weibo21_lodo_v1",
+    "target_domain": "disasters",
+    "num_domains": 8,
+    "batch_size": 128,
+    "encoder_token_budget": 16384,
+    "grad_checkpointing": true
+  },
+  "param_counts": {
+    "total": 108752650,
+    "trainable": 7075594,
+    "frozen": 101677056,
+    "trainable_pct": 6.506134793037227
+  },
+  "sampler_allocation": {
+    "0": 12,
+    "1": 20,
+    "2": 19,
+    "3": 17,
+    "4": 10,
+    "5": 15,
+    "6": 9,
+    "7": 26
+  },
+  "source_priors": {
+    "counts": [
+      379,
+      1109,
+      1016,
+      764,
+      255,
+      637,
+      180,
+      2032
+    ],
+    "fakes": [
+      186,
+      319,
+      269,
+      390,
+      163,
+      398,
+      68,
+      1086
+    ],
+    "raw_pi": [
+      0.49076517150395776,
+      0.28764652840396754,
+      0.26476377952755903,
+      0.5104712041884817,
+      0.6392156862745098,
+      0.6248037676609105,
+      0.37777777777777777,
+      0.5344488188976378
+    ],
+    "smoothed_pi": [
+      0.49122691292875986,
+      0.2982642019837692,
+      0.2765255905511811,
+      0.5099476439790576,
+      0.6322549019607843,
+      0.618563579277865,
+      0.3838888888888889,
+      0.5327263779527559
+    ],
+    "logit_offsets": [
+      -0.035095950223353815,
+      -0.8555772995235986,
+      -0.9617618065517681,
+      0.03979582716494291,
+      0.5419026089284898,
+      0.4834558016720704,
+      -0.47307416358269705,
+      0.13109292962430433
+    ],
+    "label_smoothing": 0.05
+  },
+  "source_train_coverage": {
+    "n": 6372,
+    "body_tokens": 750249,
+    "longest_total_tokens": 3037,
+    "over_window_docs": 72,
+    "total_chunks": 6472,
+    "max_chunks": 6,
+    "truncated": 0
+  },
+  "source_val_coverage": {
+    "n": 1592,
+    "body_tokens": 184387,
+    "longest_total_tokens": 1955,
+    "over_window_docs": 14,
+    "total_chunks": 1615,
+    "max_chunks": 4,
+    "truncated": 0
+  },
+  "selection_rule": "source_val_domain_macro_f1_then_neg_bce_then_earlier",
+  "attempts": [
+    {
+      "retry_id": 0,
+      "claim": "claim-issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01-r0-5c51365c",
+      "worker": {
+        "pid": 29264,
+        "created_unix": 1797324252.0576444,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue10.runner",
+          "worker",
+          "--run-id",
+          "issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01",
+          "--claim",
+          "claim-issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01-r0-5c51365c",
+          "--retry-id",
+          "0",
+          "--deadline",
+          "1797337630.036294"
+        ],
+        "parent_pid": 3056,
+        "run_id": "issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01",
+        "claim": "claim-issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01-r0-5c51365c",
+        "retry_id": 0,
+        "code": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\issue10\\runner.py",
+        "output": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01",
+        "started_at": "2026-12-15T16:44:13.502232+08:00"
+      },
+      "started_at": "2026-12-15T16:44:17.294917+08:00",
+      "status": "completed",
+      "resumed_from_step": 0,
+      "ended_at": "2026-12-15T16:53:04.046059+08:00",
+      "elapsed_seconds": 526.7121803000009,
+      "final_step": 650
+    }
+  ],
+  "status": "completed",
+  "completed_at": "2026-12-15T16:53:04.046059+08:00",
+  "selected_epoch": 8,
+  "selected_step": 400,
+  "selected_source_kind": "single_epoch_ema",
+  "selected_val_domain_macro_f1": 0.9035892572194013,
+  "selected_val_bce": 0.2544589455662698,
+  "soup": {
+    "attempted": true,
+    "adopted": false,
+    "member_epochs": [
+      8,
+      12,
+      11
+    ],
+    "soup_val_domain_macro_f1": 0.901310261366958,
+    "soup_val_bce": 0.2605831664954854,
+    "single_best_val_domain_macro_f1": 0.9035892572194013,
+    "single_best_val_bce": 0.2544589455662698
+  },
+  "base_param_max_delta": 0.0,
+  "lora_param_max_delta": 0.029291221871972084,
+  "reload_max_abs_logit_diff": 0.0,
+  "peak_allocated_gib": 5.142538070678711,
+  "peak_reserved_gib": 5.462890625,
+  "best": {
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01\\best.pt",
+    "sha256": "12b1c0d0f19aa4cf0221dfde9bfcd9db90450d9465767d3622afcefc4d41a4aa",
+    "size_bytes": 28344029,
+    "status": "retained_local",
+    "backed_up": false
+  }
+}

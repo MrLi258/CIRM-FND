@@ -1,0 +1,171 @@
+{
+  "run_id": "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+  "identity": {
+    "attempt_id": "issue-10",
+    "stage": "stage0",
+    "task_revision": 1,
+    "execution_code_ref": "ce1116b81ae6ebdaf409bda2e6b69f187389874a",
+    "plan_sha256": "c7d299f0d783f637c2dfdece4182e2d8b0413a65293bad32bd6d8b3c0801993e",
+    "run_id": "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+    "variant_id": "cirm_v2_s0_plain_v1",
+    "encoder_lock": {
+      "repo": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "path": "pretrained\\en",
+      "assets": {
+        "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+        "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+      }
+    },
+    "source_train_manifest_sha256": "908d20b7c63921233efe9d4cc1478b2196a2b38c27653607ef29e9140bbeb81f",
+    "source_val_manifest_sha256": "908d20b7c63921233efe9d4cc1478b2196a2b38c27653607ef29e9140bbeb81f",
+    "source_hashes": {
+      "CIRM-FND/variants/cirm_v2_base_deconf_v1/METHOD.md": "f9b09bb062955145d3c8cd5980650069bf5be4d7e71e6542b59b938f061cb408",
+      "CIRM-FND/variants/cirm_v2_s0_plain_v1/METHOD.md": "4ff4ce76a7f4682134cf98e8c91c1a00ed7ababbe96a607e1da94cbe8b25ca27",
+      "issue10/__init__.py": "f1eae49a264ebc93af849211555c644c6abf6de50ce6123a34c5b71d1072d7df",
+      "issue10/console.py": "c6b20862edd67b73d4fb65da6e6ac81cd39b5e29949d521022b9483c5ba6e3c6",
+      "issue10/data.py": "8f2039987da799295bf7ac49215358040db31846d171d497464ea20721faa89d",
+      "issue10/intake.py": "68276f1960ef20bb3c22195060318489ec31501059ade8359af7a0df89fcf325",
+      "issue10/model.py": "799d0f684b1697f93fe9e93da958d93e96a7dbecccd7534009a0bd2c1327f6a8",
+      "issue10/preflight.py": "62585b238b264fabd5627ac589035ecf3cc64eebc2016be0591e549159c7a357",
+      "issue10/resources.py": "97ee7f62f3310ab90828c47cd5d500bb1c44d485e76c6c589b2bbe388c6c8978",
+      "issue10/runner.py": "0721b1eb801ff7dd8650379bdc1ae141b005623de2cce3b90f7d9735a8524562",
+      "issue10/status_io.py": "217e374331a245e9fb69d2b0c9b1ca24431d5f0a0621f0ece1622abf6546e0d4",
+      "requirements-lock.txt": "845ba0ec2d48e91a5f0e337dc2bcc98b139567c2e1a5950ae164dbc3141e25cf",
+      "scripts/run_issue10_console.ps1": "ff6698775e3f0c41f23ec2fd9455b770fd4f03f23324494914c26c76206aa519",
+      "scripts/start_issue10_from_explorer.ps1": "94cbc2a008de4e62e386f29a6e9572ad242cd1d779c8075f17f8acdf730d65d5",
+      "START_ISSUE10.cmd": "983c74909f3ef0085181fe33869fce27b2d69c72b7fb1612369cfbea73091e84",
+      "tools/issue10_start_receipt.py": "50dfa31e0c1c37376cf01f226c85513305c8b0dd66cb5a236af0eeb8805278b3"
+    }
+  },
+  "cfg": {
+    "seed": 2021,
+    "split_seed": 2021,
+    "lora_start_layer": 6,
+    "lora_r": 24,
+    "lora_alpha": 48.0,
+    "lora_dropout": 0.1,
+    "mix_layers": 6,
+    "dropout": 0.1,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "grad_clip": 1.0,
+    "use_bf16": true,
+    "max_epochs": 12,
+    "patience": 4,
+    "max_steps_per_epoch": 128,
+    "cell": "S0_plain",
+    "variant_id": "cirm_v2_s0_plain_v1",
+    "head_type": "linear",
+    "prior_adjust": false,
+    "tau_prior": 0.0,
+    "label_smoothing": 0.0,
+    "equal_domain_loss": false,
+    "sampler_gamma": 0.0,
+    "use_ema": false,
+    "ema_decay": 0.0,
+    "use_top3_soup": false,
+    "logit_init_scale": 8.0,
+    "dataset": "en3",
+    "protocol": "en3_m3fend_lodo_v1",
+    "target_domain": "politifact",
+    "num_domains": 2,
+    "batch_size": 64,
+    "encoder_token_budget": 8192,
+    "grad_checkpointing": true
+  },
+  "param_counts": {
+    "total": 131130633,
+    "trainable": 7075593,
+    "frozen": 124055040,
+    "trainable_pct": 5.395835311799341
+  },
+  "sampler_allocation": {
+    "0": 32,
+    "1": 32
+  },
+  "source_priors": {
+    "counts": [
+      4774,
+      15805
+    ],
+    "fakes": [
+      996,
+      3525
+    ],
+    "raw_pi": [
+      0.20863007959782154,
+      0.2230306864916166
+    ],
+    "smoothed_pi": [
+      0.20863007959782154,
+      0.2230306864916166
+    ],
+    "logit_offsets": [
+      -1.3332027904768566,
+      -1.2480914864547643
+    ],
+    "label_smoothing": 0.0
+  },
+  "source_train_coverage": {
+    "n": 20579,
+    "body_tokens": 14459727,
+    "longest_total_tokens": 27002,
+    "over_window_docs": 8555,
+    "total_chunks": 40362,
+    "max_chunks": 53,
+    "truncated": 0
+  },
+  "source_val_coverage": {
+    "n": 5145,
+    "body_tokens": 3683794,
+    "longest_total_tokens": 26971,
+    "over_window_docs": 2158,
+    "total_chunks": 10247,
+    "max_chunks": 53,
+    "truncated": 0
+  },
+  "selection_rule": "source_val_domain_macro_f1_then_neg_bce_then_earlier",
+  "attempts": [
+    {
+      "retry_id": 0,
+      "claim": "claim-issue-10_s0_en3_politifact_S0_plain_s2021_r01-r0-2f8ae24b",
+      "worker": {
+        "pid": 14296,
+        "created_unix": 1797336091.3566153,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue10.runner",
+          "worker",
+          "--run-id",
+          "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+          "--claim",
+          "claim-issue-10_s0_en3_politifact_S0_plain_s2021_r01-r0-2f8ae24b",
+          "--retry-id",
+          "0",
+          "--deadline",
+          "1797337630.0442975"
+        ],
+        "parent_pid": 20344,
+        "run_id": "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+        "claim": "claim-issue-10_s0_en3_politifact_S0_plain_s2021_r01-r0-2f8ae24b",
+        "retry_id": 0,
+        "code": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\issue10\\runner.py",
+        "output": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+        "started_at": "2026-12-15T20:01:32.754056+08:00"
+      },
+      "started_at": "2026-12-15T20:01:54.897250+08:00",
+      "status": "running",
+      "resumed_from_step": 0
+    }
+  ],
+  "status": "running"
+}
