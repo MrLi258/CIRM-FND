@@ -39,11 +39,12 @@ STAGE0_REUSED_M0 = {
     ("en3", "politifact"): "reports/issue-10/issue-10_s0_en3_politifact_S0_plain_s2021_r01/run_manifest.json",
 }
 
-# Matched recipe locked identically to Stage 0 (guarantees strict comparability with reused M0)
+# Matched recipe locked identically to Stage 0 (same logical batch_size & update budget;
+# weibo21 micro-bucket encoder_token_budget=8192 preserves exact B=128 gradients with >=4 GiB free VRAM under CF-Mask)
 LOCKED_DATASET_RECIPE = {
     "weibo21": {
         "batch_size": 128,
-        "encoder_token_budget": 16384,
+        "encoder_token_budget": 8192,
         "grad_checkpointing": True,
         "max_epochs": 20,
         "patience": 5,
