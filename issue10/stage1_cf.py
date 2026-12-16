@@ -26,8 +26,17 @@ def build_source_domain_lexicon(
     (e.g., medical/political/celebrity topic nouns) rank highest while universal
     veracity cues (correlated with y across domains) are preserved.
     """
-    if tr_split.split_info.get("split") != "source_train":
+    if tr_split.split_info.get("split") not in (None, "source_train"):
         raise ValueError(f"Domain lexicon must be built strictly from source_train, got {tr_split.split_info.get('split')!r}")
+    if "split_dir" in tr_split.split_info and "ids_sha256" in tr_split.split_info:
+        from pathlib import Path
+        from .status_io import sha
+
+        tr_ids = Path(tr_split.split_info["split_dir"]) / "source_train.ids"
+        if not tr_ids.is_file() or sha(tr_ids) != tr_split.split_info["ids_sha256"]:
+            raise ValueError("Domain lexicon ids_sha256 does not match source_train.ids; non-train split forbidden")
+    if any(r["domain"] not in tr_split.domain_mapping for r in tr_split.records):
+        raise ValueError("Target or unknown domain detected in domain lexicon input")
 
     special_ids = set(getattr(tokenizer, "all_special_ids", []) or [])
     num_domains = len(tr_split.domain_mapping)
