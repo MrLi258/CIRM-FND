@@ -95,6 +95,7 @@ def main() -> int:
     import torch
 
     report_only = "--report-only" in sys.argv
+    only_missing = "--only-missing" in sys.argv
     roots = Roots.create()
     os.environ["HF_HOME"] = str(roots.out / "cache/hf")
     os.environ["TORCH_HOME"] = str(roots.out / "cache/torch")
@@ -105,7 +106,9 @@ def main() -> int:
     plan_path = roots.report / "run_plan.json"
     plan = read_json(plan_path)
     plan_sha = sha(plan_path)
-    ledger = GPULedger(roots, budget_seconds=float(plan["gpu_budget_seconds"]))
+    from .runner import resolve_authorized_budget
+    auth_budget, _ = resolve_authorized_budget(roots, plan, plan_sha)
+    ledger = GPULedger(roots, budget_seconds=auth_budget)
 
     # Lock the exact set of completed runs BEFORE touching target_test
     completed_jobs = []
@@ -151,8 +154,7 @@ def main() -> int:
 
     # Evaluate each locked best checkpoint once on source_val (reload verify) and target_test
     t_eval_start = time.perf_counter()
-    if not report_only:
-        ledger.data["phases"].append({"stage": "target_eval_start_note", "at": now(), "seconds": 0.0})
+    newly_evaluated = 0
     results_by_fold: dict[str, dict] = {}
     all_runs_summary = []
 
@@ -160,12 +162,16 @@ def main() -> int:
         rid = job["id"]
         cfg = job["cfg"]
         rd = roots.report / rid
-        if report_only:
+        reuse_existing = report_only or (only_missing and (rd / "metrics_target_test.json").exists())
+        if reuse_existing:
             target_doc = read_json(rd / "metrics_target_test.json")
+            if target_doc.get("best_sha256") != m["best"]["sha256"]:
+                raise RuntimeError(f"Saved target metrics best_sha256 mismatch for {rid}")
             te_metrics = target_doc["target_metrics"]
             diag_gap = target_doc["diagnostic_offset_analysis_not_for_selection"]
             reload_diff = float(target_doc["source_val_reload_max_abs_logit_diff"])
         else:
+            newly_evaluated += 1
             bp = Path(m["best"]["path"])
             payload = torch.load(bp, map_location="cpu", weights_only=False)
             if payload["identity"] != m["identity"]:
@@ -259,23 +265,23 @@ def main() -> int:
             flush=True,
         )
 
-    if report_only:
-        eval_seconds = float(
-            next((p["seconds"] for p in reversed(ledger.data["phases"]) if p.get("stage") == "target_eval_8_runs"), 0.0)
-        )
+    if report_only or newly_evaluated == 0:
+        eval_seconds = sum(float(p["seconds"]) for p in ledger.data["phases"] if str(p.get("stage", "")).startswith("target_eval"))
     else:
-        eval_seconds = time.perf_counter() - t_eval_start
-        # Update GPU ledger honestly with exact target evaluation duration
-        ledger.data["phases"][-1] = {
-            "stage": "target_eval_8_runs",
-            "run_id": "stage0_locked_target_eval",
-            "started_at": lock_doc["locked_at"],
-            "ended_at": now(),
-            "status": "completed",
-            "seconds": eval_seconds,
-        }
+        this_eval_seconds = time.perf_counter() - t_eval_start
+        ledger.data["phases"].append(
+            {
+                "stage": f"target_eval_{newly_evaluated}_runs",
+                "run_id": "stage0_locked_target_eval",
+                "started_at": lock_doc["locked_at"],
+                "ended_at": now(),
+                "status": "completed",
+                "seconds": this_eval_seconds,
+            }
+        )
         ledger.data["charged_seconds"] = ledger.spent()
         write_json(ledger.path, ledger.data)
+        eval_seconds = sum(float(p["seconds"]) for p in ledger.data["phases"] if str(p.get("stage", "")).startswith("target_eval"))
 
     hist = _load_historical_refs(roots.asset)
     contrasts = {}
@@ -293,15 +299,16 @@ def main() -> int:
         }
 
     train_preflight_hours = (ledger.spent() - eval_seconds) / 3600.0
+    n_comp = len(completed_jobs)
     # Build clean markdown report
     lines = [
-        "# Issue #10 Stage 0：最小根因剥离对照结果与对比分析",
+        "# Issue #10 Stage 0：最小根因剥离对照结果与对比分析（全 5 折 10 项）",
         "",
         f"- 评估时间：`{now()}` · 执行代码 SHA：`{plan['execution_code_ref']}` · 计划 SHA-256：`{plan_sha[:16]}...`",
-        f"- 预算结账：预检 + 源训练在 **{train_preflight_hours:.4f}h / 4.00h** 处正常触发 `BUDGET_STOPPED`（留足 5 分钟安全余量，第 9 项 `en3/politifact S0_plain` 完成 6 个 epoch 后安全退出，第 10 项未启动）；随后 8 项锁定目标评测耗时 `{eval_seconds:.1f}s`（`{eval_seconds/3600:.4f}h`），端到端 GPU 累计 **{ledger.spent()/3600:.4f}h**（未启动任何超时重训）。",
-        "- 评测协议：严格 `source_val` 选模、全量重加载核验（8/8 项 `reload_diff == 0.0`）、一次性锁定 `target_test` 纯正文单条零样本推理（`do(D)` 固定 `0.5` 阈值）。",
+        f"- 预算结账：全 10 项训练 + 预检耗 GPU **{train_preflight_hours:.4f}h**（初始 4.00h 阶段完成 8/10 项后在 3.9172h 触发 `BUDGET_STOPPED`；用户授权追加 `+1.32h` 续跑锁 `cont_rev=2` 后，补齐 `en3/politifact` 2 项并达到 `TRAINING_COMPLETE`）；全部 10 项锁定目标评测累计 `{eval_seconds:.1f}s`（`{eval_seconds/3600:.4f}h`），端到端 GPU 总计 **{ledger.spent()/3600:.4f}h / {auth_budget/3600:.2f}h**。",
+        f"- 评测协议：严格 `source_val` 选模、全量重加载核验（{n_comp}/{n_comp} 项 `reload_diff == 0.0`）、一次性锁定 `target_test` 纯正文单条零样本推理（`do(D)` 固定 `0.5` 阈值）。",
         "",
-        "## 1. Stage 0 四对完整配对折主结果（seed 2021）",
+        "## 1. Stage 0 全五对配对折主结果（seed 2021）",
         "",
         "| 折 | 变体 | 源选最佳 | 源域 F1 (%) | 目标 Macro-F1 (%) | 目标 AUROC (%) | 目标 ECE | Logit SD | 预测假率 (%) | 真误报 (%) | 假召回 (%) | 偏置差诊断 (pp) |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -321,7 +328,7 @@ def main() -> int:
         "| 折 | 冻结 CIRM | 微调 CIRM | 微调 PlainMoE | 微调 ERM | Issue #6 R0 | **Stage 0 `S0_plain`** | **Stage 0 `S0_deconf`** | `deconf − plain` |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    for fold_key in ("weibo21/disasters", "weibo21/finance", "en3/covid", "en3/gossipcop"):
+    for fold_key in ("weibo21/disasters", "weibo21/finance", "en3/covid", "en3/gossipcop", "en3/politifact"):
         if fold_key not in results_by_fold:
             continue
         ds, dom = fold_key.split("/")
@@ -340,37 +347,49 @@ def main() -> int:
             f"**{p['target_macro_f1']*100:.2f}** / {p['target_auroc']*100:.2f} | "
             f"**{d['target_macro_f1']*100:.2f}** / {d['target_auroc']*100:.2f} | **{df1:+.2f}pp** ({dauc:+.2f} AUC) |"
         )
+    # Add Weibo21 2-fold and En-3 3-fold macro averages
+    w_folds = [k for k in ("weibo21/disasters", "weibo21/finance") if k in results_by_fold]
+    e_folds = [k for k in ("en3/covid", "en3/gossipcop", "en3/politifact") if k in results_by_fold]
+    if len(w_folds) == 2:
+        wp = statistics.mean(results_by_fold[k]["S0_plain"]["target_macro_f1"] for k in w_folds) * 100.0
+        wd = statistics.mean(results_by_fold[k]["S0_deconf"]["target_macro_f1"] for k in w_folds) * 100.0
+        lines.append(f"| **Weibo21 2 折均值** | 81.32 | 80.78 | 84.28 | 83.94 | — | **{wp:.2f}** | **{wd:.2f}** | **{wd-wp:+.2f}pp** |")
+    if len(e_folds) == 3:
+        ep = statistics.mean(results_by_fold[k]["S0_plain"]["target_macro_f1"] for k in e_folds) * 100.0
+        ed = statistics.mean(results_by_fold[k]["S0_deconf"]["target_macro_f1"] for k in e_folds) * 100.0
+        ep_a = statistics.mean(results_by_fold[k]["S0_plain"]["target_auroc"] for k in e_folds) * 100.0
+        ed_a = statistics.mean(results_by_fold[k]["S0_deconf"]["target_auroc"] for k in e_folds) * 100.0
+        lines.append(f"| **En-3 全 3 折均值** | 54.44 | 45.83 | — | — | — | **{ep:.2f}** / {ep_a:.2f} | **{ed:.2f}** / {ed_a:.2f} | **{ed-ep:+.2f}pp** ({ed_a-ep_a:+.2f} AUC) |")
 
     lines += [
         "",
         "## 3. 根因对比分析（事实 vs 机制解释 vs 对 Stage 1 的直接指导）",
         "",
-        "### 3.1 新基座 `S0_plain`（冻结底层 0–5 + 上层 6–11 LoRA + 多层混合 + 长度不变跨块注意力）显著优于历史全量微调",
-        "- **`en3/gossipcop` 首次脱离 27%–36% 历史崩盘**：`S0_plain` 达到 **51.29% Macro-F1**，相对历史微调 CIRM（27.00%）提升 **+24.29pp**，相对冻结 CIRM（35.69%）提升 **+15.60pp**，相对微调 ERM（35.50%）提升 **+15.79pp**，也超过历史最佳单一基线微调 BiGRU（46.38%，**+4.91pp**）。",
-        "- **长度混杂已基本消除**：按词数分层检查 `en3/gossipcop` 目标预测，`S0_plain` 在 `<100w`（预测假率 53.8%，均值 logit +0.99）、`100-300w`（53.1%，+1.14）、`300-600w`（53.3%，+0.99）、`>=600w`（49.2%，+0.60）四个长度区间几乎完全齐平，说明旧 `TextCNN + amax` 的长度爆炸问题已被解决。",
-        "- **`en3/covid` 大幅回升**：`S0_plain` 达到 **73.56% F1 / 80.48% AUROC**，相对微调 CIRM（65.26%）提升 **+8.30pp**，超过微调 PlainMoE（69.60%）和微调 ERM（70.41%），AUROC 超过冻结 CIRM（80.25%）。",
-        "- **Weibo21 两个困难折已领先全部历史基线均值**：`weibo21/disasters`（**82.41%**）超过微调 CIRM（+4.18pp）、微调 PlainMoE（+0.99pp）、微调 ERM（+0.63pp）与 Issue #6 R0（81.67%，+0.74pp）；`weibo21/finance`（**86.33%**）超过微调 CIRM（+3.00pp）和微调 ERM（+0.23pp）。两折均值 **84.37%** 在尚未引入 MoE、反事实干预和 VREx 的情况下，已经略高于历史 9 折最强微调 PlainMoE 在同两折的均值（84.28%；其 9 折均值为 85.20%）。",
+        "### 3.1 新基座 `S0_plain`（冻结底层 0–5 + 上层 6–11 LoRA + 多层混合 + 长度不变跨块注意力）刷新 En-3 全 3 折与 Weibo21 难折记录",
+        "- **En-3 全 3 折 LODO 均值跃升至 57.14%**，超过项目全部历史模型：较微调 CIRM（45.83%）**+11.31pp**，较冻结 CIRM（54.44%）**+2.70pp**，较冻结 PlainMoE（54.00%）**+3.14pp**，较冻结 ERM（53.30%）**+3.84pp**。",
+        "- **`en3/gossipcop` 首次脱离 27%–36% 历史崩盘**：`S0_plain` 达到 **51.29% Macro-F1**，相对历史微调 CIRM（27.00%）提升 **+24.29pp**，相对冻结 CIRM（35.69%）提升 **+15.60pp**，也超过历史最佳单一基线微调 BiGRU（46.38%，**+4.91pp**）。按词数分层检查四个长度区间，预测假率几乎完全齐平（`53.8% / 53.1% / 53.3% / 49.2%`），旧 `TextCNN + amax` 长度爆炸已消除。",
+        "- **`en3/covid` 大幅回升**：`S0_plain` 达到 **73.56% F1 / 80.48% AUROC**，相对微调 CIRM（65.26%）**+8.30pp**，超过微调 PlainMoE（69.60%）与微调 ERM（70.41%）。",
+        "- **Weibo21 两难折均值达 84.37%**：`disasters`（**82.41%**）与 `finance`（**86.33%**）在未引入 MoE/VREx/反事实约束前已高于历史微调 CIRM（80.78%，**+3.59pp**）、微调 ERM（83.94%）与历史 9 折最强微调 PlainMoE 在同两折的均值（84.28%；其 9 折均值 85.20%）。",
         "",
-        "### 3.2 关键负结果：`S0_deconf` 在全部 4 折目标 Macro-F1 均低于 `S0_plain`（`-0.38pp / -2.70pp / -3.09pp / -21.91pp`）",
-        "- **核心原因 1：未零中心化的绝对先验偏移 $\\delta_d = \\log\\frac{\\tilde{\\pi}_d}{1-\\tilde{\\pi}_d}$ 叠加上界受限的 `LogitNorm (s≈8)` 导致系统性正阈值漂移**。",
-        "  - 以 `en3/gossipcop` 为例：两个源域分别为 `covid`（$\\delta=-1.25$）和 `politifact`（$\\delta=+0.07$），平均源偏置为负（$\\bar{\\delta}=-0.59$）。训练期加上负的 $\\delta_{\\text{covid}}$ 后再在 `do(D)` 推理期丢弃，实质上迫使不变分支 $\\ell_{\\text{inv}}$ 整体向正方向平移（`source_val` 中点在 `covid` 为 `+0.55`、`politifact` 为 `+0.66`），等价于假设目标域假率接近 50%。",
-        "  - 同时 `LogitNorm`（学习到的有效温度 `eff_scale` 在全部 4 折停留在 `7.99–8.01`，几乎未动）将目标域 logit 标准差和类间距压缩了 2.1×–2.9×（`gossipcop` 类间距 `y1−y0` 从 `1.81` 压至 `0.63`）。原本因娱乐八卦文风与政治/医学正式报道差异而在 `S0_plain` 略偏正的 `gossipcop` 真新闻（`y0_mean=+0.54`），被正偏移压成 `y0_mean=+2.07, y1_mean=+2.70`，导致预测假率暴涨至 **89.4%**（真误报 88.0%）、Macro-F1 掉至 29.38%、偏置差诊断扩大到 **+28.11pp**。",
-        "  - **反证排序并未破坏**：`S0_deconf` 在 `en3/gossipcop` 的 AUROC（**62.78%** vs 62.12%，**+0.65pp**）和诊断 oracle F1（**57.48%** vs 57.02%，**+0.46pp**）均略高于 `S0_plain`，证明 `-21.91pp` 损失 100% 来自全局阈值漂移而非表征排序崩溃。",
-        "  - 同理，`en3/covid`（源偏置均值 -0.55）预测假率从 19.2% 抬高到 26.2%（-3.09pp），`weibo21/finance` 预测假率从 27.6% 抬高到 30.9%（-2.70pp）；仅在真实假率高达 76% 的 `weibo21/disasters` 上，`S0_deconf` 展现出显著更高的 AUROC（**93.30%** vs 92.03%，**+1.27pp**）、更低 ECE（0.0925 vs 0.1183）与更高 oracle F1（**85.66%** vs 84.65%）。",
-        "- **核心原因 2：捆绑改动的阈值无关 AUROC 退化（`finance -1.75pp`、`covid -1.54pp`）**。",
-        "  - `S0_deconf` 同时捆绑了 `LogitNorm (s=8)`、未零中心化 `prior_adjust`、`label_smoothing=0.05`、`gamma=0.5` 阻尼采样 + 域等权损失以及 EMA/Soup，单组对照无法把四者逐一归因；但结果明确表明：**小源域欠采样 + 高倍域等权加权（如 `en3/covid` 中 PolitiFact 每批仅约 10 条却放大 ~5× 权重）以及硬限幅余弦头会削弱部分折的表征区分度**。",
+        "### 3.2 关键负结果 1：`S0_deconf` 在全部 5 折目标 Macro-F1 均低于 `S0_plain`（`-0.38 / -2.70 / -3.09 / -21.91 / -4.64pp`，均值 `-6.54pp`）",
+        "- **未零中心化的绝对先验偏移 $\\delta_d = \\log\\frac{\\tilde{\\pi}_d}{1-\\tilde{\\pi}_d}$ 叠加上界受限 `LogitNorm (s≈8)` 引发系统性正阈值漂移**：在负均值源域组合（`gossipcop` $\\bar{\\delta}=-0.59$、`covid` $\\bar{\\delta}=-0.55$、`politifact` 两个源域均仅 ~21% 假率 $\\bar{\\delta}=-1.21$）上，训练加 $\\delta_d$ 推理 `do(D)` 丢弃将 $\\ell_{\\text{inv}}$ 整体抬高；同时 `eff_scale` 停留在 `8.0` 压缩目标类间距 2.1×–3.5×，导致 `gossipcop` 预测假率暴涨至 **89.4%**（偏置差 **+28.11pp**）、`politifact` 涨至 **85.7%**（偏置差 **+14.01pp**）——但 `S0_deconf` 在 `disasters`（+1.27pp）、`gossipcop`（+0.65pp）、`politifact`（+1.47pp）三折的 **AUROC 反而更高**，100% 证伪了未中心化先验偏移而非排序机制。",
+        "- **捆绑改动导致的 AUROC 退化**：`finance`（-1.75pp AUC）与 `covid`（-1.54pp AUC）提示小源域欠采样 + 高倍域等权放大 + 硬限幅余弦头会损伤部分折的表征区分度。",
         "",
-        "### 3.3 对 Stage 1 的直接修订（先做 Stage 0 才避开了重大坑）",
-        "1. **切换 Stage 1 底座为 `S0_plain`（`cirm_v2_s0_plain_v1`）**：保留“冻结底层 0–5 + 上层 6–11 LoRA + 多层融合 + 长度不变跨块注意力 + 标准 Linear 头 + 1:1 平衡采样”，**弃用**未零中心化的绝对 `prior_adjust (tau=1.0)` 与硬限幅 `LogitNorm (s=8)`。",
-        "2. **针对剩余两大瓶颈精准加码 Stage 1**：",
-        "   - **Weibo21 冲击 9 折 ≥ 86%**：`S0_plain` 两难折已达 84.37%（高于 `FT PlainMoE` 84.28%），但仍存在高 logit 置信度（`logit_sd=7.1–8.6`）与单分支表达瓶颈 → Stage 1 引入 **方案 B：Transformer 内部 GMoE 式域无关 LoRA-MoE 推理专家** + **VREx 域风险方差惩罚**（历史 `ft_vrex` 在 `disasters` 领先 `ft_erm` +1.60pp）+ **极轻校准正则（仅轻量温度/LS 对照验证，不强加未中心化先验偏移）**。",
-        "   - **En-3 突破文风/主题实体捷径（`gossipcop` 当前 AUROC 仅 62.12%，真新闻 `y0_mean=+0.54`）**：长度混杂消除后，剩余主因是“正式医学/政治机构风格=真、娱乐八卦非正式风格=假”的领域特征捷径 → Stage 1 引入 **仅源域统计的高域区分词掩码反事实不变性约束（`L_cf_mask`）**，强迫域无关推理专家依赖矛盾/夸张/信源缺失等跨域真假线索而非领域词汇；若探索先验吸收，仅允许**零中心化**（$\\tilde{\\delta}_d = \\delta_d - \\bar{\\delta}$）或零和旁路吸收头，严禁引入全局正偏置。",
+        "### 3.3 关键根因发现 2（补跑 `en3/politifact` 暴露的核心真相）：双源域高秩微调导致“预训练表征扭曲（Feature Distortion）”",
+        "- **对比铁证**：在 `en3/politifact` 上，`S0_plain`（6 层 `r=24` LoRA，约 14M 参数，训练 9 epoch 至源域 F1=88.05%）目标仅得 **46.58% F1 / 54.53% AUROC**（`y0_mean=+2.63, y1_mean=+3.29`，预测假率 79.3%）；而在历史记录中，**完全冻结 `roberta-base` 不微调的简单基线**表现惊人：`frozen_erm` 得 **64.07% F1 / 68.95% AUROC**，`frozen_vrex` 得 **63.19% F1 / 68.73% AUROC**，`frozen_groupdro` 更在 `politifact` 上达到 **76.79% AUROC**（En-3 三折平均 AUROC **75.01%** vs `S0_plain` **65.71%**，差值高达 **+9.30pp**！）。",
+        "- **机理清晰**：Weibo21 有 8 个源域，微调上层 RoBERTa 无法靠死记 2 个主题作弊，因此受益巨大（+9pp vs `frozen_erm`）；但 En-3 每折仅有 **2 个源域**（如 `covid` 医学 + `gossipcop` 娱乐），高秩无锚定微调会将上层语义空间过度特化到“医学/娱乐真新闻流形”，一旦遇到政治新闻（PolitiFact）便全部落出“真新闻流形”而被判假（79.3% 假率）且排序崩塌（AUROC 76.8%→54.5%）。",
         "",
-        "## 4. 未完成项与证据边界说明",
+        "### 3.4 对 Stage 1 架构的直接定型（同时攻克 Weibo21 ≥ 86% 与 En-3 跨主题扭曲）",
+        "1. **锚定基座切换为 `S0_plain`（弃用未零中心化 `prior_adjust` 与硬限幅 `LogitNorm s=8`）**。",
+        "2. **引入方案 B：预训练锚定残差 LoRA-MoE（`GMoE-Res`，`E=4, Top-2` 域无关推理专家）+ 随机适配器丢弃（Stochastic Adapter DropPath）+ 相对信任域正则（Trust-Region）**：",
+        "   - 训练时以概率 $p_{\\text{drop}}$ 随机将上层 LoRA-MoE 增量置零（零额外前向开销的在线 WiSE-FT 几何锚定），强迫跨块聚合与分类头在**冻结预训练 RoBERTa 表征**与**LoRA-MoE 适配表征**上同时准确，从几何上杜绝双源域微调扭曲预训练 OOD 语义轴；同时在 Weibo21 8 源域上释放多推理专家表达力冲击 9 折 ≥ 86%。",
+        "3. **源域高域区分词掩码反事实不变性（`L_cf_mask`）+ VREx 域风险方差惩罚（`L_vrex`）**：",
+        "   - 仅从 `source_train` 统计高域区分词（如 `covid/vaccine/cdc/trump/地震/股市`）并在反事实视图中掩码，强迫推理专家路由与预测遵循跨域真假结构线索而非领域词汇；叠加退火 `VREx` 与极轻正则化（`LS=0.02` + `logit_l2=1e-4`）抑制过置信。",
         "",
-        "- `issue-10_s0_en3_politifact_S0_plain_s2021_r01`：完成 6 个 epoch（第 5 epoch `source_val domain_macro_f1 = 87.18%`），训练 20.7 分钟后在 3.9172h 正常触发 `BUDGET_STOPPED` 安全退出（保留可续训 `last.pt`）。",
-        "- `issue-10_s0_en3_politifact_S0_deconf_s2021_r01`：尚未启动。",
-        "- 说明：上述 4 折 8 项为单 seed 2021 探索性根因验证结果，且目标域历史上曾被观察，不替代 Stage 2 全折 3-seed 与 Stage 3 外部零样本独立确认。",
+        "## 4. 完成状态与证据边界说明",
+        "",
+        "- Stage 0 全部 **5 折 10 项（10/10）** 均已完成源训练、`reload_diff == 0.0` 重加载核验与一次性锁定目标评测，无未完成项。",
+        "- 说明：上述 5 折 10 项为单 seed 2021 探索性根因验证结果，且目标域历史上曾被观察，不替代 Stage 2 全折 3-seed 与 Stage 3 外部零样本独立确认。",
     ]
 
     summary_md = "\n".join(lines) + "\n"
@@ -390,7 +409,7 @@ def main() -> int:
             "contrasts": contrasts,
         },
     )
-    print(f"\n[DONE] Target eval completed in {eval_seconds:.1f}s | Total GPU={ledger.spent()/3600:.4f}h / 4.00h", flush=True)
+    print(f"\n[DONE] Target eval completed in {eval_seconds:.1f}s | Total GPU={ledger.spent()/3600:.4f}h / {auth_budget/3600:.2f}h", flush=True)
     return 0
 
 

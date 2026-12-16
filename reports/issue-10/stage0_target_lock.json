@@ -1,28 +1,13 @@
 {
   "attempt_id": "issue-10",
   "stage": "stage0",
-  "locked_at": "2026-12-15T22:33:19.104857+08:00",
+  "locked_at": "2026-12-16T15:29:06.367281+08:00",
   "plan_sha256": "c7d299f0d783f637c2dfdece4182e2d8b0413a65293bad32bd6d8b3c0801993e",
   "execution_code_ref": "ce1116b81ae6ebdaf409bda2e6b69f187389874a",
   "threshold": 0.5,
   "inference_mode": "zero_shot_single_text_do_D_no_domain_id_no_prior_offset",
-  "completed_count": 8,
-  "incomplete_jobs": [
-    {
-      "id": "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
-      "dataset": "en3",
-      "target_domain": "politifact",
-      "cell": "S0_plain",
-      "status": "running"
-    },
-    {
-      "id": "issue-10_s0_en3_politifact_S0_deconf_s2021_r01",
-      "dataset": "en3",
-      "target_domain": "politifact",
-      "cell": "S0_deconf",
-      "status": "not_started"
-    }
-  ],
+  "completed_count": 10,
+  "incomplete_jobs": [],
   "locked_runs": [
     {
       "run_id": "issue-10_s0_weibo21_disasters_S0_plain_s2021_r01",
@@ -95,6 +80,24 @@
       "selected_epoch": 6,
       "selected_source_kind": "top3_source_val_soup",
       "selected_val_domain_macro_f1": 0.9315995352649233
+    },
+    {
+      "run_id": "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\issue-10_s0_en3_politifact_S0_plain_s2021_r01\\best.pt",
+      "best_sha256": "2948304f12916604173d29e803c64850f32c2a1ad91a1c248278fd9a90c5861e",
+      "selected_epoch": 9,
+      "selected_source_kind": "single_epoch",
+      "selected_val_domain_macro_f1": 0.8804715410883572
+    },
+    {
+      "run_id": "issue-10_s0_en3_politifact_S0_deconf_s2021_r01",
+      "variant_id": "cirm_v2_base_deconf_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\issue-10_s0_en3_politifact_S0_deconf_s2021_r01\\best.pt",
+      "best_sha256": "26f862b6868f006bca46fb385d96d58cb59b464d1397b82b351cdd5ff06fc260",
+      "selected_epoch": 11,
+      "selected_source_kind": "single_epoch_ema",
+      "selected_val_domain_macro_f1": 0.8760972943269468
     }
   ]
 }

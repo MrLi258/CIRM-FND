@@ -1,0 +1,56 @@
+{
+  "run_id": "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+  "evaluated_at": "2026-12-16T15:30:03.523072+08:00",
+  "best_sha256": "2948304f12916604173d29e803c64850f32c2a1ad91a1c248278fd9a90c5861e",
+  "source_val_reload_max_abs_logit_diff": 0.0,
+  "target_coverage": {
+    "n": 617,
+    "body_tokens": 1345621,
+    "longest_total_tokens": 43413,
+    "over_window_docs": 323,
+    "total_chunks": 2971,
+    "max_chunks": 86,
+    "truncated": 0
+  },
+  "target_metrics": {
+    "n": 617,
+    "domain_macro_f1": 0.46582880118997816,
+    "macro_f1": 0.46582880118997816,
+    "accuracy": 0.5170178282009724,
+    "auroc": 0.5452967536975868,
+    "bce": 1.8381912151450497,
+    "ece": 0.38204510769615246,
+    "real_fpr": 0.785234899328859,
+    "fake_recall": 0.799373040752351,
+    "pred_fake_rate": 0.7925445705024311,
+    "logit_mean": 2.9751460423188907,
+    "logit_std": 3.636602814205286,
+    "logit_median": 2.9742257595062256,
+    "confusion_matrix": [
+      [
+        64,
+        234
+      ],
+      [
+        64,
+        255
+      ]
+    ],
+    "per_domain": {
+      "politifact": {
+        "n": 617,
+        "macro_f1": 0.46582880118997816,
+        "accuracy": 0.5170178282009724,
+        "auroc": 0.5452967536975868,
+        "pred_fake_rate": 0.7925445705024311,
+        "true_fake_rate": 0.5170178282009724
+      }
+    }
+  },
+  "diagnostic_offset_analysis_not_for_selection": {
+    "formal_f1_at_0": 0.46582880118997816,
+    "diagnostic_oracle_t": 4.75,
+    "diagnostic_oracle_f1": 0.5280435251023486,
+    "diagnostic_offset_gap_pp": 6.221472391237048
+  }
+}

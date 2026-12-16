@@ -165,7 +165,70 @@
       "started_at": "2026-12-15T20:01:54.897250+08:00",
       "status": "running",
       "resumed_from_step": 0
+    },
+    {
+      "retry_id": 0,
+      "claim": "claim-issue-10_s0_en3_politifact_S0_plain_s2021_r01-r0-50657dc7",
+      "worker": {
+        "pid": 28848,
+        "created_unix": 1797401737.492122,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue10.runner",
+          "worker",
+          "--run-id",
+          "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+          "--claim",
+          "claim-issue-10_s0_en3_politifact_S0_plain_s2021_r01-r0-50657dc7",
+          "--retry-id",
+          "0",
+          "--deadline",
+          "1797406506.8726535"
+        ],
+        "parent_pid": 12784,
+        "run_id": "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+        "claim": "claim-issue-10_s0_en3_politifact_S0_plain_s2021_r01-r0-50657dc7",
+        "retry_id": 0,
+        "code": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\issue10\\runner.py",
+        "output": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+        "started_at": "2026-12-16T14:15:38.853085+08:00"
+      },
+      "started_at": "2026-12-16T14:16:06.303041+08:00",
+      "status": "completed",
+      "resumed_from_epoch": 6,
+      "resumed_from_step": 768,
+      "continuation_revision": 2,
+      "continuation_code_ref": "cd177c13da66cd7ced602b63d994b7d4334d1b63",
+      "continuation_authorization": "user_chat_2026-12-16: 先追加 ~1.0–1.3 GPU 小时补齐 Stage 0 剩余的 en3/politifact 2 项（续训 S0_plain + 跑 S0_deconf），再进入 Stage 1",
+      "ended_at": "2026-12-16T14:34:21.295406+08:00",
+      "elapsed_seconds": 1094.9264495000002,
+      "final_step": 1536
     }
   ],
-  "status": "running"
+  "status": "completed",
+  "completed_at": "2026-12-16T14:34:21.295406+08:00",
+  "selected_epoch": 9,
+  "selected_step": 1152,
+  "selected_source_kind": "single_epoch",
+  "selected_val_domain_macro_f1": 0.8804715410883572,
+  "selected_val_bce": 0.2668917996595902,
+  "soup": {
+    "attempted": false,
+    "adopted": false
+  },
+  "base_param_max_delta": 0.0,
+  "lora_param_max_delta": 0.0310031957924366,
+  "reload_max_abs_logit_diff": 0.0,
+  "peak_allocated_gib": 3.146721839904785,
+  "peak_reserved_gib": 3.2578125,
+  "best": {
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\issue-10_s0_en3_politifact_S0_plain_s2021_r01\\best.pt",
+    "sha256": "2948304f12916604173d29e803c64850f32c2a1ad91a1c248278fd9a90c5861e",
+    "size_bytes": 28343263,
+    "status": "retained_local",
+    "backed_up": false
+  }
 }

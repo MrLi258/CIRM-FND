@@ -1,11 +1,11 @@
 {
   "attempt_id": "issue-10",
   "stage": "stage0",
-  "evaluated_at": "2026-12-15T22:47:14.241070+08:00",
+  "evaluated_at": "2026-12-16T15:33:39.537260+08:00",
   "execution_code_ref": "ce1116b81ae6ebdaf409bda2e6b69f187389874a",
   "plan_sha256": "c7d299f0d783f637c2dfdece4182e2d8b0413a65293bad32bd6d8b3c0801993e",
-  "gpu_total_hours": 4.075169483469411,
-  "eval_seconds": 568.7593792000043,
+  "gpu_total_hours": 5.074871418291936,
+  "eval_seconds": 680.5914821000042,
   "completed_runs": [
     {
       "run_id": "issue-10_s0_weibo21_disasters_S0_plain_s2021_r01",
@@ -302,24 +302,83 @@
       "diagnostic_offset_gap_pp": 28.10711444358193,
       "diagnostic_oracle_t": 3.25,
       "diagnostic_oracle_f1": 0.5748257650060719
-    }
-  ],
-  "incomplete_jobs": [
+    },
     {
-      "id": "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+      "run_id": "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
       "dataset": "en3",
       "target_domain": "politifact",
       "cell": "S0_plain",
-      "status": "running"
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "batch_size": 64,
+      "selected_epoch": 9,
+      "selected_source_kind": "single_epoch",
+      "source_val_domain_macro_f1": 0.8804715410883572,
+      "source_val_bce": 0.2668917996595902,
+      "source_val_reload_diff": 0.0,
+      "target_n": 617,
+      "target_macro_f1": 0.46582880118997816,
+      "target_auroc": 0.5452967536975868,
+      "target_accuracy": 0.5170178282009724,
+      "target_bce": 1.8381912151450497,
+      "target_ece": 0.38204510769615246,
+      "target_real_fpr": 0.785234899328859,
+      "target_fake_recall": 0.799373040752351,
+      "target_pred_fake_rate": 0.7925445705024311,
+      "target_logit_std": 3.636602814205286,
+      "target_logit_median": 2.9742257595062256,
+      "confusion_matrix": [
+        [
+          64,
+          234
+        ],
+        [
+          64,
+          255
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 6.221472391237048,
+      "diagnostic_oracle_t": 4.75,
+      "diagnostic_oracle_f1": 0.5280435251023486
     },
     {
-      "id": "issue-10_s0_en3_politifact_S0_deconf_s2021_r01",
+      "run_id": "issue-10_s0_en3_politifact_S0_deconf_s2021_r01",
       "dataset": "en3",
       "target_domain": "politifact",
       "cell": "S0_deconf",
-      "status": "not_started"
+      "variant_id": "cirm_v2_base_deconf_v1",
+      "batch_size": 64,
+      "selected_epoch": 11,
+      "selected_source_kind": "single_epoch_ema",
+      "source_val_domain_macro_f1": 0.8760972943269468,
+      "source_val_bce": 0.32327282872217217,
+      "source_val_reload_diff": 0.0,
+      "target_n": 617,
+      "target_macro_f1": 0.4194324958451462,
+      "target_auroc": 0.5600029454461299,
+      "target_accuracy": 0.5008103727714749,
+      "target_bce": 1.601041876520326,
+      "target_ece": 0.40201221785811647,
+      "target_real_fpr": 0.8691275167785235,
+      "target_fake_recall": 0.8463949843260188,
+      "target_pred_fake_rate": 0.8573743922204214,
+      "target_logit_std": 2.136411258746072,
+      "target_logit_median": 3.5300958156585693,
+      "confusion_matrix": [
+        [
+          39,
+          259
+        ],
+        [
+          49,
+          270
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 14.00581065324854,
+      "diagnostic_oracle_t": 4.5,
+      "diagnostic_oracle_f1": 0.5594906023776316
     }
   ],
+  "incomplete_jobs": [],
   "contrasts": {
     "weibo21/disasters": {
       "deconf_minus_plain_f1_pp": -0.37697693390208453,
@@ -679,6 +738,60 @@
           "f1": 0.33836110194849855,
           "auroc": 0.6233401816593007,
           "batch": "64"
+        }
+      }
+    },
+    "en3/politifact": {
+      "deconf_minus_plain_f1_pp": -4.639630534483197,
+      "deconf_minus_plain_auroc_pp": 1.4706191748543151,
+      "deconf_minus_plain_ece": 0.019967110161964008,
+      "deconf_minus_plain_logit_std": -1.5001915554592142,
+      "deconf_minus_plain_offset_gap_pp": 7.784338262011492,
+      "historical_seed2021_refs": {
+        "frozen_cirm_fnd": {
+          "f1": 0.5247202458357837,
+          "auroc": 0.5706696682165324,
+          "batch": "32"
+        },
+        "frozen_erm": {
+          "f1": 0.6407242584966262,
+          "auroc": 0.6894658223054428,
+          "batch": "32"
+        },
+        "frozen_textcnn": {
+          "f1": 0.4786335103814582,
+          "auroc": 0.5255938229786875,
+          "batch": "32"
+        },
+        "frozen_bigru": {
+          "f1": 0.4921376796115122,
+          "auroc": 0.603322042456502,
+          "batch": "32"
+        },
+        "frozen_eann_text": {
+          "f1": 0.5116833809302429,
+          "auroc": 0.5414255959268688,
+          "batch": "32"
+        },
+        "frozen_vrex": {
+          "f1": 0.631901243912503,
+          "auroc": 0.6872567377080221,
+          "batch": "32"
+        },
+        "frozen_groupdro": {
+          "f1": 0.5239672872171443,
+          "auroc": 0.7679093644148031,
+          "batch": "32"
+        },
+        "frozen_plain_moe": {
+          "f1": 0.5103513113688838,
+          "auroc": 0.549725442342892,
+          "batch": "32"
+        },
+        "ft_cirm_fnd": {
+          "f1": 0.4522801874522595,
+          "auroc": 0.5290021249289937,
+          "batch": "192"
         }
       }
     }
