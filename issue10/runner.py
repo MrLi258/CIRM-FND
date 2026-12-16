@@ -115,6 +115,22 @@ def evaluate_split(model: CIRMv2Model, split_data, device, eval_batch: int = 32)
     return metrics, preds
 
 
+def resolve_authorized_budget(roots: Roots, plan: dict, plan_sha: str) -> tuple[float, dict | None]:
+    """Return authorized cumulative GPU budget, honoring sealed Stage 0 continuation lock if present."""
+    cont_path = roots.report / "stage0_continuation_lock.json"
+    if not cont_path.exists():
+        return float(plan["gpu_budget_seconds"]), None
+    cont = read_json(cont_path)
+    if cont.get("status") != "locked":
+        raise RuntimeError("Continuation lock exists but is not locked")
+    if cont.get("base_plan_sha256") != plan_sha:
+        raise RuntimeError("Continuation lock base_plan_sha256 does not match run_plan.json")
+    total_sec = float(cont["authorized_total_gpu_seconds"])
+    if total_sec < float(plan["gpu_budget_seconds"]):
+        raise RuntimeError("Continuation budget cannot be smaller than base plan budget")
+    return total_sec, cont
+
+
 def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> int:
     import torch
 
@@ -243,18 +259,24 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
         "selection_rule": "source_val_domain_macro_f1_then_neg_bce_then_earlier",
         "attempts": [],
     }
+    _, cont_lock = resolve_authorized_budget(roots, plan, plan_sha)
     attempt_rec = {
         "retry_id": retry_id,
         "claim": claim_id,
         "worker": ident,
         "started_at": now(),
         "status": "running",
+        "resumed_from_epoch": 0,
         "resumed_from_step": 0,
     }
+    if cont_lock is not None:
+        attempt_rec["continuation_revision"] = cont_lock["continuation_revision"]
+        attempt_rec["continuation_code_ref"] = cont_lock.get("continuation_code_ref")
+        attempt_rec["continuation_authorization"] = cont_lock.get("authorization_source")
     manifest["status"] = "running"
     manifest["attempts"].append(attempt_rec)
 
-    # Check recoverable last.pt
+    # Check recoverable last.pt (supports both in-queue retry and authorized continuation after BUDGET_STOPPED)
     start_epoch = 0
     global_step = 0
     best_score = (-1.0, float("-inf"))
@@ -263,7 +285,7 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
     stale = 0
     top3_records: list[dict] = []  # [{"score": [f1, -bce], "epoch": e, "step": s, "path": str}]
     last_ckpt = od / "last.pt"
-    if retry_id > 0 and last_ckpt.exists():
+    if last_ckpt.exists():
         prev = torch.load(last_ckpt, map_location="cpu", weights_only=False)
         if prev["identity"] != identity:
             raise RuntimeError("Resume checkpoint identity mismatch")
@@ -280,7 +302,13 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
         best_step = int(prev["best_step"])
         stale = int(prev["stale"])
         top3_records = list(prev.get("top3_records", []))
+        attempt_rec["resumed_from_epoch"] = start_epoch
         attempt_rec["resumed_from_step"] = global_step
+        print(
+            f"[{run_id}] RESUMED from last.pt: epoch={start_epoch} step={global_step} "
+            f"best={best_score[0]*100:.2f}%@ep{best_epoch} stale={stale}/{cfg['patience']}",
+            flush=True,
+        )
 
     write_json(manifest_path, manifest)
     torch.cuda.reset_peak_memory_stats(device)
@@ -571,7 +599,8 @@ def run_queue() -> int:
 
     with queue_ownership(roots):
         check_storage(roots)
-        ledger = GPULedger(roots, preflight_seconds=float(plan.get("preflight_charged_seconds", 0.0)), budget_seconds=float(plan["gpu_budget_seconds"]))
+        auth_budget_seconds, cont_lock = resolve_authorized_budget(roots, plan, plan_sha)
+        ledger = GPULedger(roots, preflight_seconds=float(plan.get("preflight_charged_seconds", 0.0)), budget_seconds=auth_budget_seconds)
         owner = process_identity()
         qlog = roots.out / "queue.log"
         qstate_path = roots.out / "queue_state.json"
@@ -587,7 +616,11 @@ def run_queue() -> int:
         for m in ("TRAINING_COMPLETE", "FAILED", "BUDGET_STOPPED"):
             (roots.out / m).unlink(missing_ok=True)
 
-        log_line(f"Stage 0 queue started: {len(plan['jobs'])} jobs, plan_sha={plan_sha[:12]}, budget={plan['gpu_budget_seconds']/3600:.2f}h")
+        cont_note = f", cont_rev={cont_lock['continuation_revision']}" if cont_lock else ""
+        log_line(
+            f"Stage 0 queue started: {len(plan['jobs'])} jobs, plan_sha={plan_sha[:12]}, "
+            f"budget={auth_budget_seconds/3600:.2f}h (spent={ledger.spent()/3600:.2f}h, rem={ledger.remaining()/3600:.2f}h{cont_note})"
+        )
         completed_ids: list[str] = []
 
         for job in plan["jobs"]:

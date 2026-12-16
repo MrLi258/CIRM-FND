@@ -255,3 +255,35 @@ def test_compute_metrics_consistency():
     ]
     m = compute_metrics(recs, [-2.0, 2.0, -2.0, 2.0])
     assert m["domain_macro_f1"] == 1.0 and m["auroc"] == 1.0
+
+
+def test_continuation_budget_lock_and_ledger_extension(tmp_path):
+    from issue10.resources import GPULedger
+    from issue10.runner import resolve_authorized_budget
+
+    fake_roots = Roots(code=tmp_path, asset=tmp_path, out=tmp_path / "out", report=tmp_path / "rep")
+    fake_roots.out.mkdir(parents=True)
+    fake_roots.report.mkdir(parents=True)
+    plan = {"gpu_budget_seconds": 14400}
+    plan_sha = "abc123"
+    assert resolve_authorized_budget(fake_roots, plan, plan_sha) == (14400.0, None)
+
+    write_json(
+        fake_roots.out / "gpu_ledger.json",
+        {"budget_seconds": 14400.0, "preflight_seconds": 260.0, "phases": [{"stage": "train", "seconds": 14000.0}], "active": None},
+    )
+    write_json(
+        fake_roots.report / "stage0_continuation_lock.json",
+        {
+            "status": "locked",
+            "continuation_revision": 2,
+            "base_plan_sha256": plan_sha,
+            "authorized_total_gpu_seconds": 19440,
+        },
+    )
+    tot, cont = resolve_authorized_budget(fake_roots, plan, plan_sha)
+    assert tot == 19440.0 and cont["continuation_revision"] == 2
+    ledger = GPULedger(fake_roots, budget_seconds=tot)
+    assert abs(ledger.spent() - 14260.0) < 1e-6
+    assert abs(ledger.remaining() - 5180.0) < 1e-6
+    assert read_json(fake_roots.out / "gpu_ledger.json")["budget_seconds"] == 19440.0

@@ -134,6 +134,9 @@ class GPULedger:
         )
         if preflight_seconds > 0 and self.data.get("preflight_seconds", 0.0) == 0.0:
             self.data["preflight_seconds"] = float(preflight_seconds)
+        if float(self.data.get("budget_seconds", 0.0)) != self.budget_seconds:
+            self.data["budget_seconds"] = self.budget_seconds
+            write_json(self.path, self.data)
         if self.data.get("active"):
             old = self.data["active"]
             self.finish("interrupted", until=min(time.time(), old["deadline"]))
