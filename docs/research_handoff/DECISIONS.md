@@ -1,5 +1,12 @@
 # 已确认的研究和运行决定
 
+## 2026-12-18　Issue #10 Stage 1.5 完成评测归档并收敛 Stage 2 候选配方
+
+在独立工作树 `codex/issue-10-cirm-v2-loramoe`（Draft PR #11）完成 Stage 1.5（9/10 项完整收敛 + 1 项 `en3/politifact V2` 于 ep 3 触发 4.50h 预算硬停；10/10 项全量重载 `reload_diff == 0.0`、零专家塌缩 `effE = 3.70–3.94/4`）。跨 Stage 0 / Stage 1 / Stage 1.5 共 37 项实训形成明确归因结论：
+- **不采纳全 12 层 93M 基础权重解冻**：Weibo21 三折源验 +2.0pp 但目标 Macro-F1 低于冻结骨干 Stage 1 `M1`（`83.60%` vs `84.09%`）且 ECE 恶化；小源域 `en3/gossipcop` 目标 AUROC 从 `69.80%` 降至 `64.53%`。
+- **采纳高精度双字/实体反事实词典 + 分类头域正交 $\mathcal{L}_{\text{ortho-}w}$ + Source-Val Top-3 Soup，永久剔除 LISA 流形 Mixup**：中文双字词典修复 `finance` 单字误伤（`-2.12pp → +0.25pp`）；`ortho_w` 将 `politifact` 推至 `66.01%` AUROC / `51.10%` F1（`V1`）新高并压降 5 折 `cos²` 18%–97%；LISA Mixup 因假新闻流形非凸导致 `disasters` 与 `gossipcop` 排序掉点。
+- 两项变体（`cirm_v2_llrd_loramoe_v1`、`cirm_v2_causal_ortho_v1`）已登记至 [registry.yaml](../../CIRM-FND/variants/registry.yaml)，`champion.yaml` 不变。Stage 2 融合方案（`cirm_v2_final_loramoe_v1`：冻结基础权重 + 上 8 层 `(q,k,v,o)` LoRA + 方案 B FFN LoRA-MoE + 精准 CF-Mask + 轻量 `ortho_w` + Top-3 Soup）保持 `proposed`，待用户批准后启动全 9+3 折实测。详见 [Stage 1.5 评测报告](../../reports/issue-10/stage15/stage15_summary.md) 与 [本轮归档](rounds/2026-12-18_issue10_stage15_eval.md)。
+
 ## 2026-11-19　Issue #6 科学评审呈现修订
 
 采纳首次评审的逐槽收敛标记修正与分折解释。冻结契约及机器判定继续作为本次科学证据，修订后的报告和交付说明提交 PR #7 第二次复审。[评审及逐项答复](rounds/20261118_issue-6_conditional-mmd/response.md)

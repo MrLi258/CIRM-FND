@@ -1,5 +1,11 @@
 # 科学问题和建议验证
 
+## 2026-12-18　Issue #10 Stage 2 定型与 Weibo21 `86%+` 实测待决（proposed，尚未授权启动）
+
+Stage 0/1/1.5（37 项单 seed 探索）已完成机制拆分，剩余两大核心待验问题需在 Stage 2 回答：
+1. **Weibo21 全 9 折真实 Macro-F1 是否稳超 `86.0%`**：此前仅测试了最难 3 折（`entertainment/disasters/finance`，历史全 9 折均值比这 3 折高 `+1.42~2.18pp`）。融合全部正收益的冻结骨干配方 `cirm_v2_final_loramoe_v1`（冻结基础权重 + 上 8 层 `4..11` `(q,k,v,o)` LoRA + 方案 B FFN LoRA-MoE + 精准 `cjk_bigram`/`en_subword` 25% CF-Mask + 轻量 `ortho_w=0.5` + Top-3 Soup，剔除 LISA Mixup）在 Weibo21 全 9 折 + En-3 全 3 折（先跑 seed 2021 共 12 项，约 `~3.0–3.5h`）上能否实测跨过 `86.0%` 并在 En-3 全面刷新纪录？
+2. **多 seed 稳定性与外部独立确认**：全 12 折 seed 2021 达标后，追加 `seed 2022/2023`（共 36 项）验证跨种子方差与配对显著性，并在独立未见数据上完成 Stage 3 最终确认。详见 [Stage 1.5 评测报告](../../reports/issue-10/stage15/stage15_summary.md)。
+
 ## 2026-11-19　Issue #6 的机制边界
 
 中文 R3 相对 R0 降低了 c、e_all 和 z 上测得的类内领域可读性，且通过任务保留门槛。分解比较中，R2 相对 R1 的 c 线性下降仅 1.06 个百分点，R3 相对 R2 又出现 c 的可读性回升。英文三项机制判断均为 `inconclusive`，其中两个 MLP 槽未达到预声明的平台停止条件。单 seed 和源验证兼作选模与诊断限制了可推广性。后续评审应解释表征、任务保留和目标指标之间的差异，并保留逐折结论。见[逐折证据和判据](../../reports/issue-6/final/report.md)。

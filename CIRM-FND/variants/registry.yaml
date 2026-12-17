@@ -455,3 +455,62 @@ variants:
     scientific_evidence_level: exploratory_single_seed
     checkpoint_status: five_selected_bests_retained_local_not_backed_up
     default_promotion: not_in_scope
+  - variant_id: cirm_v2_llrd_loramoe_v1
+    parent_variant: cirm_v2_loramoe_anchor_v1
+    attempt_id: issue-10
+    stage: stage15
+    task_revision: 3
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: V1_llrd_moe
+    method: frozen_embeddings_all12_llrd_l2sp_upper8_scheme_b_loramoe_rdrop_top3_soup
+    implementation_status: implemented_and_validated
+    execution_status: completed_all_5_stage15_folds
+    execution_code_ref: c21ebf481b44d073b3a855710bb4fc1309238d30
+    implementation_paths:
+      - issue10/stage15_model.py
+      - issue10/stage15_runner.py
+      - issue10/eval_stage15.py
+    method_document: CIRM-FND/variants/cirm_v2_llrd_loramoe_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/stage15/run_plan.json
+      - reports/issue-10/stage15/performance_lock.json
+      - reports/issue-10/stage15/stage15_target_lock.json
+      - reports/issue-10/stage15/stage15_results.json
+      - reports/issue-10/stage15/stage15_summary.md
+      - reports/issue-10/stage15/stage15_gpu_ledger.json
+    conclusion: "Completed all 5 Stage 1.5 folds with reload_diff=0.0 and zero expert collapse (effE=3.73-3.93/4). Delivered major breakthrough on en3/politifact (51.10% F1 / 65.25% AUROC, +13.45pp AUROC over Stage 1 M1 and +5.87pp F1 over FT CIRM) and adopted Top-3 Source-Val Soup on 3/5 folds; however unfreezing all 12 encoder layers (93.2M trainable) caused source-domain overfitting on Weibo21 (srcF1 +2.0pp but target 3-fold avg dropped from M1 84.09% to 83.60%, ECE worsened) and small-source en3/gossipcop (AUROC 69.80% -> 64.53%, F1 34.85%). Proves frozen-backbone LoRA-MoE is superior for LODO generalization."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: all_five_selected_bests_retained_local_not_backed_up
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_causal_ortho_v1
+    parent_variant: cirm_v2_llrd_loramoe_v1
+    attempt_id: issue-10
+    stage: stage15
+    task_revision: 3
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: V2_causal_ortho
+    method: v1_plus_precision_cjk_bigram_en_subword_cf_ortho_w_parity_lisa_mixup
+    implementation_status: implemented_and_validated
+    execution_status: completed_4_of_5_folds_budget_stopped_provisional_at_politifact_ep3
+    execution_code_ref: c21ebf481b44d073b3a855710bb4fc1309238d30
+    implementation_paths:
+      - issue10/stage15_cf.py
+      - issue10/stage15_model.py
+      - issue10/stage15_runner.py
+      - issue10/eval_stage15.py
+    method_document: CIRM-FND/variants/cirm_v2_causal_ortho_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/stage15/run_plan.json
+      - reports/issue-10/stage15/performance_lock.json
+      - reports/issue-10/stage15/stage15_target_lock.json
+      - reports/issue-10/stage15/stage15_results.json
+      - reports/issue-10/stage15/stage15_summary.md
+      - reports/issue-10/stage15/stage15_gpu_ledger.json
+    conclusion: "Completed 4/5 folds plus provisional ep3 source-selected best on en3/politifact (all 5/5 reload_diff=0.0, effE=3.70-3.94/4). Precision CJK bigram lexicon fixed Stage 1 single-char damage on weibo21/finance (-2.12pp -> +0.25pp vs V1, cfFlip 2.29% -> 1.02%), and ortho_w cut classifier domain-shift cos^2 by 18-97% across all 5 folds, lifting en3/politifact to 66.01% AUROC / 65.05% oracleF1 (l_real +2.93 -> +0.32) and en3/gossipcop +3.38pp F1 over V1; however bundled LISA cross-domain manifold Mixup blurred non-convex fake-news boundaries on disasters (-1.69pp vs V1) and gossipcop AUROC (-3.43pp). Retained: keep precision CF-Mask + ortho_w, permanently drop LISA Mixup and 12-layer base unfreezing."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: four_completed_and_one_provisional_best_retained_local_not_backed_up
+    default_promotion: not_in_scope

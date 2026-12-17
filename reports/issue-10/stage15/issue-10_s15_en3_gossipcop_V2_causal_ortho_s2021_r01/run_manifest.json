@@ -1,0 +1,344 @@
+{
+  "run_id": "issue-10_s15_en3_gossipcop_V2_causal_ortho_s2021_r01",
+  "identity": {
+    "attempt_id": "issue-10",
+    "stage": "stage15",
+    "task_revision": 3,
+    "execution_code_ref": "c21ebf481b44d073b3a855710bb4fc1309238d30",
+    "plan_sha256": "3d4e1281bfcabe4c00efa779d6394752a6232826fc3ca35c119959cebd841804",
+    "run_id": "issue-10_s15_en3_gossipcop_V2_causal_ortho_s2021_r01",
+    "variant_id": "cirm_v2_causal_ortho_v1",
+    "encoder_lock": {
+      "repo": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "path": "pretrained\\en",
+      "assets": {
+        "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+        "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+      }
+    },
+    "source_train_manifest_sha256": "21b7685464252790e1b9ec990ccb8d7424413e9ce9e6b3dde938459f00604dce",
+    "source_val_manifest_sha256": "21b7685464252790e1b9ec990ccb8d7424413e9ce9e6b3dde938459f00604dce",
+    "source_hashes": {
+      "issue10/__init__.py": "f1eae49a264ebc93af849211555c644c6abf6de50ce6123a34c5b71d1072d7df",
+      "issue10/status_io.py": "217e374331a245e9fb69d2b0c9b1ca24431d5f0a0621f0ece1622abf6546e0d4",
+      "issue10/resources.py": "843df58e9478c860187b5b2f1b300dde29a2e67b9bf97c24c30746a48b50df03",
+      "issue10/data.py": "8f2039987da799295bf7ac49215358040db31846d171d497464ea20721faa89d",
+      "issue10/model.py": "799d0f684b1697f93fe9e93da958d93e96a7dbecccd7534009a0bd2c1327f6a8",
+      "issue10/stage1_model.py": "93b970ba8b90fb7fe7d51f88ad023324364b3e6a3af710c459e058b8764e0c1b",
+      "issue10/stage15_cf.py": "3cda7bb2017692b8201c0e7b327dd3379424344d11e8f4b63d4737c1c363a6ab",
+      "issue10/stage15_model.py": "0a8dffd4fc4a0be56c9e561e7bd763004a104fce6975da44f40656b74a491973",
+      "issue10/stage15_runner.py": "7c09209097f0b4190547c7d665bb3646d855712db44123e4b7e5997f6e741812",
+      "issue10/stage15_preflight.py": "193c2ad6ee060c9b87801898ff78718828ff5309faf4af6dcec9418a2be62348",
+      "issue10/stage15_console.py": "24cc7f3458d39be37d137afadc827e8d0828e37a6d5347141dbbe77925223aa9",
+      "START_ISSUE10_STAGE15.cmd": "0131b862b8d2673cef4f8e7085d17d52b092ad2cd94a218cbbdd0e58295eaf76",
+      "scripts/run_issue10_stage15_console.ps1": "f9ee2eb384dbd089f0822d51321ae958253c3c8f0bd3ef870e9f97cf422a9cd8",
+      "scripts/start_issue10_stage15_from_explorer.ps1": "5bae8fd893dd56af0a982fbf1c8180e3faede07ab3421a6bb61c59c8b7ff4626",
+      "CIRM-FND/variants/cirm_v2_llrd_loramoe_v1/METHOD.md": "faf9ae96f4bae3ab011a833562fb4773959e749ee838d750743863a926c548ee",
+      "CIRM-FND/variants/cirm_v2_causal_ortho_v1/METHOD.md": "7bd0dcc30ba59805fa0f5bed218abe8ce9760f3eefb099f1b42460be2176eb60",
+      "requirements-lock.txt": "845ba0ec2d48e91a5f0e337dc2bcc98b139567c2e1a5950ae164dbc3141e25cf"
+    }
+  },
+  "cfg": {
+    "seed": 2021,
+    "split_seed": 2021,
+    "dataset": "en3",
+    "protocol": "en3_m3fend_lodo_v1",
+    "target_domain": "gossipcop",
+    "num_domains": 2,
+    "moe_start_layer": 4,
+    "num_experts": 4,
+    "top_k": 2,
+    "r_expert": 12,
+    "alpha_expert": 24.0,
+    "lora_dropout": 0.1,
+    "router_noise_std": 0.1,
+    "drop_expert_prob": 0.1,
+    "mix_layers": 8,
+    "dropout": 0.1,
+    "base_top_lr": 2e-05,
+    "llrd_decay": 0.85,
+    "adapter_lr": 0.00015,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "grad_clip": 1.0,
+    "use_bf16": true,
+    "sampler_gamma": 0.0,
+    "l2sp_weight": 0.05,
+    "bal_weight": 0.01,
+    "orth_weight": 0.01,
+    "label_smoothing": 0.01,
+    "logit_l2": 5e-05,
+    "view2_sub_frac": 0.25,
+    "rdrop_pred_weight": 0.4,
+    "rdrop_route_weight": 0.1,
+    "use_top3_soup": true,
+    "batch_size": 64,
+    "encoder_token_budget": 6144,
+    "grad_checkpointing": true,
+    "max_epochs": 8,
+    "patience": 3,
+    "max_steps_per_epoch": 80,
+    "cell": "V2_causal_ortho",
+    "variant_id": "cirm_v2_causal_ortho_v1",
+    "use_precision_cf": true,
+    "cf_lexicon_top_k": 200,
+    "cf_lexicon_min_df": 12,
+    "cf_lexicon_max_df_frac": 0.45,
+    "cf_lexicon_min_log_odds": 1.2,
+    "cf_p_mask": 0.5,
+    "cf_max_frac": 0.25,
+    "ortho_w_weight": 1.0,
+    "logit_parity_weight": 0.05,
+    "mixup_weight": 0.25,
+    "mixup_alpha": 0.4
+  },
+  "param_counts": {
+    "total": 132215067,
+    "trainable": 93214491,
+    "frozen": 39000576,
+    "moe_adapter_params": 3072016,
+    "trainable_pct": 70.50216977161915
+  },
+  "sampler_allocation": {
+    "0": 32,
+    "1": 32
+  },
+  "source_train_coverage": {
+    "n": 5267,
+    "body_tokens": 2889246,
+    "longest_total_tokens": 43413,
+    "over_window_docs": 1229,
+    "total_chunks": 9597,
+    "max_chunks": 86,
+    "truncated": 0
+  },
+  "source_val_coverage": {
+    "n": 1318,
+    "body_tokens": 716396,
+    "longest_total_tokens": 24994,
+    "over_window_docs": 312,
+    "total_chunks": 2388,
+    "max_chunks": 50,
+    "truncated": 0
+  },
+  "source_domain_lexicon_mode": "en_subword",
+  "source_domain_lexicon_sha256": "f72c929f69d3318bdf4bfa5ebb474ac37564199c3c3707077011391702270505",
+  "source_domain_lexicon_top15": [
+    "irus",
+    "Ġcoron",
+    "VID",
+    "ĠObama",
+    "emic",
+    "Ġpand",
+    "ĠRepublican",
+    "Ġvirus",
+    "Ġpic",
+    "Ġoutbreak",
+    "ARS",
+    "ĠClinton",
+    "ĠBarack",
+    "ĠCov",
+    "Ġlaw"
+  ],
+  "selection_rule": "source_val_domain_macro_f1_then_neg_bce_then_earlier",
+  "attempts": [
+    {
+      "retry_id": 0,
+      "claim": "claim-issue-10_s15_en3_gossipcop_V2_causal_ortho_s2021_r01-r0-60c95de5",
+      "worker": {
+        "pid": 6304,
+        "created_unix": 1797512533.2407477,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue10.stage15_runner",
+          "worker",
+          "--run-id",
+          "issue-10_s15_en3_gossipcop_V2_causal_ortho_s2021_r01",
+          "--claim",
+          "claim-issue-10_s15_en3_gossipcop_V2_causal_ortho_s2021_r01-r0-60c95de5",
+          "--retry-id",
+          "0",
+          "--deadline",
+          "1797519229.682182"
+        ],
+        "parent_pid": 9372,
+        "run_id": "issue-10_s15_en3_gossipcop_V2_causal_ortho_s2021_r01",
+        "claim": "claim-issue-10_s15_en3_gossipcop_V2_causal_ortho_s2021_r01-r0-60c95de5",
+        "retry_id": 0,
+        "code": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\issue10\\stage15_runner.py",
+        "output": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage15\\issue-10_s15_en3_gossipcop_V2_causal_ortho_s2021_r01",
+        "started_at": "2026-12-17T21:02:14.711804+08:00"
+      },
+      "started_at": "2026-12-17T21:02:22.779729+08:00",
+      "status": "completed",
+      "resumed_from_epoch": 0,
+      "resumed_from_step": 0,
+      "ended_at": "2026-12-17T21:52:30.591851+08:00",
+      "elapsed_seconds": 3007.7096889999957,
+      "final_step": 480
+    }
+  ],
+  "status": "completed",
+  "completed_at": "2026-12-17T21:52:30.591851+08:00",
+  "selected_epoch": 3,
+  "selected_step": 240,
+  "selected_source_kind": "top3_source_val_soup",
+  "selected_val_domain_macro_f1": 0.9197418176128516,
+  "selected_val_bce": 0.13927211060386338,
+  "soup": {
+    "attempted": true,
+    "adopted": true,
+    "member_epochs": [
+      3,
+      6,
+      5
+    ],
+    "soup_val_domain_macro_f1": 0.9197418176128516,
+    "soup_val_bce": 0.13927211060386338,
+    "single_best_val_domain_macro_f1": 0.9157968286486424,
+    "single_best_val_bce": 0.14055975798754478
+  },
+  "selected_routing_source_val": {
+    "num_moe_modules": 16,
+    "num_experts": 4,
+    "mean_effective_experts": 3.9029006958007812,
+    "min_effective_experts": 3.569291830062866,
+    "max_single_expert_share": 0.3893348276615143,
+    "per_module_effective_experts": [
+      3.986,
+      3.931,
+      3.983,
+      3.856,
+      3.816,
+      3.997,
+      3.953,
+      3.987,
+      3.909,
+      3.99,
+      3.914,
+      3.947,
+      3.905,
+      3.903,
+      3.569,
+      3.801
+    ],
+    "per_module_mean_gates": [
+      [
+        0.216,
+        0.2667,
+        0.2498,
+        0.2676
+      ],
+      [
+        0.2094,
+        0.1981,
+        0.294,
+        0.2986
+      ],
+      [
+        0.2165,
+        0.2481,
+        0.2812,
+        0.2542
+      ],
+      [
+        0.2206,
+        0.1562,
+        0.2991,
+        0.3241
+      ],
+      [
+        0.1797,
+        0.3529,
+        0.1725,
+        0.2949
+      ],
+      [
+        0.2395,
+        0.2417,
+        0.2628,
+        0.256
+      ],
+      [
+        0.2028,
+        0.2699,
+        0.3022,
+        0.2251
+      ],
+      [
+        0.2296,
+        0.2558,
+        0.2812,
+        0.2334
+      ],
+      [
+        0.1998,
+        0.3259,
+        0.1985,
+        0.2758
+      ],
+      [
+        0.2714,
+        0.2265,
+        0.2412,
+        0.2609
+      ],
+      [
+        0.2935,
+        0.2624,
+        0.2787,
+        0.1654
+      ],
+      [
+        0.2518,
+        0.1929,
+        0.3083,
+        0.247
+      ],
+      [
+        0.223,
+        0.1815,
+        0.2649,
+        0.3305
+      ],
+      [
+        0.2309,
+        0.3474,
+        0.2205,
+        0.2012
+      ],
+      [
+        0.3858,
+        0.3387,
+        0.1707,
+        0.1049
+      ],
+      [
+        0.1745,
+        0.2309,
+        0.2053,
+        0.3893
+      ]
+    ]
+  },
+  "embeddings_param_max_delta": 0.0,
+  "lora_param_max_delta": 0.016786811873316765,
+  "reload_max_abs_logit_diff": 0.0,
+  "peak_allocated_gib": 10.321252822875977,
+  "peak_reserved_gib": 11.208984375,
+  "best": {
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage15\\issue-10_s15_en3_gossipcop_V2_causal_ortho_s2021_r01\\best.pt",
+    "sha256": "762e92acdade87897e932d3943046e18066bfc58e7af27cc0351e8ecc2c1f74b",
+    "size_bytes": 203092135,
+    "status": "retained_local",
+    "backed_up": false
+  }
+}
