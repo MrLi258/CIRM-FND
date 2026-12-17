@@ -1,9 +1,11 @@
 """Independent visible Windows console wrapper for Issue #10 Stage 1 finite queue."""
 from __future__ import annotations
 
+import ctypes
 import os
 import subprocess
 import sys
+from ctypes import wintypes
 
 from .console import console_evidence
 from .stage1_runner import stage1_roots
@@ -12,10 +14,32 @@ from .status_io import read_json, sha, write_json
 TITLE = "CIRM-FND Issue 10 - Stage 1 LoRA-MoE training"
 
 
+def disable_windows_quick_edit() -> bool:
+    """Disable Windows Console QuickEdit Mode so accidental mouse clicks never pause stdout."""
+    if os.name != "nt":
+        return False
+    try:
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        h_in = kernel.GetStdHandle(-10)  # STD_INPUT_HANDLE
+        if not h_in or h_in == -1:
+            return False
+        mode = wintypes.DWORD()
+        if not kernel.GetConsoleMode(h_in, ctypes.byref(mode)):
+            return False
+        enable_quick_edit = 0x0040
+        enable_extended_flags = 0x0080
+        new_mode = (mode.value & ~enable_quick_edit) | enable_extended_flags
+        return bool(kernel.SetConsoleMode(h_in, new_mode))
+    except Exception:
+        return False
+
+
 def main() -> int:
     roots = stage1_roots()
     roots.out.mkdir(parents=True, exist_ok=True)
+    qe_disabled = disable_windows_quick_edit()
     evidence = console_evidence(roots)
+    evidence["quick_edit_disabled"] = qe_disabled
     write_json(roots.out / "console_launch.json", evidence)
 
     seal = read_json(roots.report / "launch_lock.json")

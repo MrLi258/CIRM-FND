@@ -146,6 +146,22 @@ def _stratified_cf_indices(domains: list[int], frac: float, rng: random.Random) 
     return sorted(picked)
 
 
+def resolve_stage1_authorized_budget(roots: Roots, plan: dict, plan_sha: str) -> tuple[float, dict | None]:
+    """Return authorized cumulative Stage 1 GPU budget, honoring sealed continuation lock if present."""
+    cont_path = roots.report / "stage1_continuation_lock.json"
+    if not cont_path.exists():
+        return float(plan["gpu_budget_seconds"]), None
+    cont = read_json(cont_path)
+    if cont.get("status") != "locked":
+        raise RuntimeError("Stage 1 continuation lock exists but is not locked")
+    if cont.get("base_plan_sha256") != plan_sha:
+        raise RuntimeError("Stage 1 continuation lock base_plan_sha256 does not match run_plan.json")
+    total_sec = float(cont["authorized_total_gpu_seconds"])
+    if total_sec < float(plan["gpu_budget_seconds"]):
+        raise RuntimeError("Stage 1 continuation budget cannot be smaller than base plan budget")
+    return total_sec, cont
+
+
 def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> int:
     import torch
 
@@ -290,6 +306,7 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
             "attempts": [],
         }
     )
+    _, cont_lock = resolve_stage1_authorized_budget(roots, plan, plan_sha)
     attempt_rec = {
         "retry_id": retry_id,
         "claim": claim_id,
@@ -299,6 +316,10 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
         "resumed_from_epoch": 0,
         "resumed_from_step": 0,
     }
+    if cont_lock is not None:
+        attempt_rec["continuation_revision"] = cont_lock["continuation_revision"]
+        attempt_rec["continuation_code_ref"] = cont_lock.get("continuation_code_ref")
+        attempt_rec["continuation_authorization"] = cont_lock.get("authorization_source")
     manifest["status"] = "running"
     manifest["attempts"].append(attempt_rec)
 
@@ -626,10 +647,11 @@ def run_queue() -> int:
 
     with queue_ownership(roots):
         check_storage(roots)
+        auth_budget_seconds, cont_lock = resolve_stage1_authorized_budget(roots, plan, plan_sha)
         ledger = GPULedger(
             roots,
             preflight_seconds=float(plan.get("preflight_charged_seconds", 0.0)),
-            budget_seconds=float(plan["gpu_budget_seconds"]),
+            budget_seconds=auth_budget_seconds,
         )
         owner = process_identity()
         qlog = roots.out / "queue.log"
@@ -646,9 +668,10 @@ def run_queue() -> int:
         for m in ("TRAINING_COMPLETE", "FAILED", "BUDGET_STOPPED"):
             (roots.out / m).unlink(missing_ok=True)
 
+        cont_note = f", cont_rev={cont_lock['continuation_revision']}" if cont_lock else ""
         log_line(
             f"Stage 1 queue started: {len(plan['jobs'])} jobs, plan_sha={plan_sha[:12]}, "
-            f"budget={plan['gpu_budget_seconds']/3600:.2f}h (spent={ledger.spent()/3600:.2f}h, rem={ledger.remaining()/3600:.2f}h)"
+            f"budget={auth_budget_seconds/3600:.2f}h (spent={ledger.spent()/3600:.2f}h, rem={ledger.remaining()/3600:.2f}h{cont_note})"
         )
         completed_ids: list[str] = []
 

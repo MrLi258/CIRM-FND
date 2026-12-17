@@ -244,3 +244,34 @@ def test_source_domain_lexicon_strict_source_only_and_masking():
     assert masked[0][0][0] == 1 and masked[0][0][-1] == 2  # Special tokens untouched
     assert masked[0][0][1] == 3  # Domain token masked
     assert stats["masked_doc_frac"] == 0.5
+
+
+def test_stage1_continuation_budget_lock(tmp_path):
+    from issue10.resources import GPULedger, Roots
+    from issue10.stage1_runner import resolve_stage1_authorized_budget
+    from issue10.status_io import write_json
+
+    fake_roots = Roots(code=tmp_path, asset=tmp_path, out=tmp_path / "out", report=tmp_path / "rep")
+    fake_roots.out.mkdir(parents=True)
+    fake_roots.report.mkdir(parents=True)
+    plan = {"gpu_budget_seconds": 34200}
+    plan_sha = "45a472eba93b"
+    assert resolve_stage1_authorized_budget(fake_roots, plan, plan_sha) == (34200.0, None)
+
+    write_json(
+        fake_roots.report / "stage1_continuation_lock.json",
+        {
+            "status": "locked",
+            "continuation_revision": 2,
+            "base_plan_sha256": plan_sha,
+            "authorized_total_gpu_seconds": 55800,
+        },
+    )
+    tot, cont = resolve_stage1_authorized_budget(fake_roots, plan, plan_sha)
+    assert tot == 55800.0 and cont["continuation_revision"] == 2
+    write_json(
+        fake_roots.out / "gpu_ledger.json",
+        {"budget_seconds": 34200.0, "preflight_seconds": 57.6, "phases": [{"stage": "train", "seconds": 33849.4}], "active": None},
+    )
+    ledger = GPULedger(fake_roots, budget_seconds=tot)
+    assert ledger.remaining() > 21800.0
