@@ -28,6 +28,18 @@ def _clean_tok(tokenizer, tid: int) -> str:
     return (s or "").replace("Ġ", "").replace("##", "").strip()
 
 
+_EN_STOPWORDS = frozenset(
+    {
+        "the", "and", "for", "that", "with", "this", "from", "have", "was", "are", "were", "been",
+        "has", "had", "not", "but", "his", "her", "him", "she", "they", "them", "their", "who",
+        "what", "when", "where", "why", "how", "you", "your", "our", "its", "all", "any", "can",
+        "will", "just", "more", "also", "into", "out", "about", "than", "then", "over", "some",
+        "only", "very", "did", "does", "would", "could", "should", "there", "here", "one", "two",
+        "said", "says", "after", "before", "while", "because", "through", "between", "under", "still",
+    }
+)
+
+
 def _is_cjk_char(s: str) -> bool:
     return len(s) == 1 and "\u4e00" <= s <= "\u9fff"
 
@@ -133,7 +145,7 @@ def build_precision_domain_lexicon(
                     if tid in special_ids:
                         continue
                     c = get_clean(tid)
-                    if len(c) >= 3 and any(ch_.isalpha() for ch_ in c):
+                    if len(c) >= 3 and c.lower() not in _EN_STOPWORDS and any(ch_.isalpha() for ch_ in c):
                         uniq.add(tid)
         for item in uniq:
             global_df[item] += 1

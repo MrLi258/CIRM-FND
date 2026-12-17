@@ -33,19 +33,19 @@ STAGE15_FOLDS = [
 LOCKED_STAGE15_RECIPE = {
     "weibo21": {
         "batch_size": 128,
-        "encoder_token_budget": 8192,
+        "encoder_token_budget": 6144,
         "grad_checkpointing": True,
-        "max_epochs": 16,
+        "max_epochs": 15,
         "patience": 4,
         "max_steps_per_epoch": None,
     },
     "en3": {
         "batch_size": 64,
-        "encoder_token_budget": 8192,
+        "encoder_token_budget": 4096,
         "grad_checkpointing": True,
-        "max_epochs": 10,
+        "max_epochs": 9,
         "patience": 3,
-        "max_steps_per_epoch": 128,
+        "max_steps_per_epoch": 112,
     },
 }
 
@@ -100,12 +100,12 @@ def stage15_cell_configs(ds: str, proto: str, dom: str, num_domains: int) -> dic
         "grad_clip": 1.0,
         "use_bf16": True,
         "sampler_gamma": 0.0,
-        "l2sp_weight": 0.01,
+        "l2sp_weight": 0.05,
         "bal_weight": 0.01,
         "orth_weight": 0.01,
         "label_smoothing": 0.01,
         "logit_l2": 5e-5,
-        "view2_sub_frac": 0.50,
+        "view2_sub_frac": 0.25,
         "rdrop_pred_weight": 0.40,
         "rdrop_route_weight": 0.10,
         "use_top3_soup": True,
@@ -318,8 +318,8 @@ def main() -> int:
     # Estimate typical total GPU hours across 10 runs (6 Weibo21 + 2 gossipcop + 2 politifact)
     w_ep = w_smoke["est_epoch_seconds"]
     eg_ep = e_smoke["est_epoch_seconds"]
-    ep_ep = eg_ep * 1.45  # politifact has 128 steps vs gossipcop 83 steps
-    est_typical_sec = preflight_sec + (6 * 9.5 * w_ep) + (2 * 6.5 * eg_ep) + (2 * 7.0 * ep_ep)
+    ep_ep = eg_ep * (112.0 / max(1.0, float(e_smoke["steps_per_epoch"])))
+    est_typical_sec = preflight_sec + (6 * 9.5 * w_ep) + (2 * 6.0 * eg_ep) + (2 * 6.5 * ep_ep)
 
     perf_doc = {
         "attempt_id": "issue-10",

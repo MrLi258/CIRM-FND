@@ -20,6 +20,50 @@ from .model import (
 from .stage1_model import LoRAMoELinear, js_divergence, symmetric_binary_kl
 
 
+class Stage15LoRAMoELinear(LoRAMoELinear):
+    """Memory-lean Scheme B LoRA-MoE FFN adapter for Stage 1.5 (omits unused FP32 trust-region scratch)."""
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        base_out = self.base(x)
+        if self._drop_adapters:
+            b, t, _ = base_out.shape
+            uni = base_out.new_full((b, t, self.num_experts), 1.0 / self.num_experts, dtype=torch.float32)
+            self._last_probs = uni
+            self._last_gates = uni
+            return base_out
+
+        x_f = x.float()
+        x_norm = F.normalize(x_f, dim=-1, eps=1e-8)
+        w_norm = F.normalize(self.router_weight.float(), dim=-1, eps=1e-8)
+        logits = self.effective_router_scale() * F.linear(x_norm, w_norm)
+
+        if self.training and self.router_noise_std > 0.0:
+            logits = logits + torch.randn_like(logits) * self.router_noise_std
+
+        probs = F.softmax(logits, dim=-1)
+        sel_logits = logits
+        if self.training and self.drop_expert_prob > 0.0 and self.num_experts > self.top_k:
+            if torch.rand((), device=x.device).item() < self.drop_expert_prob:
+                dropped = int(torch.randint(0, self.num_experts, (1,), device=x.device).item())
+                mask_e = torch.zeros(self.num_experts, device=x.device, dtype=sel_logits.dtype)
+                mask_e[dropped] = -1e4
+                sel_logits = sel_logits + mask_e
+
+        top_vals, top_idx = sel_logits.topk(self.top_k, dim=-1)
+        top_w = F.softmax(top_vals, dim=-1)
+        gates = torch.zeros_like(probs).scatter(-1, top_idx, top_w)
+
+        xd = self.drop(x)
+        h = torch.einsum("btd,erd->bter", xd, self.lora_a.to(xd.dtype))
+        h = h * gates.to(xd.dtype).unsqueeze(-1)
+        delta = torch.einsum("bter,eor->bto", h, self.lora_b.to(xd.dtype)) * self.scaling
+
+        self._last_tr = None
+        self._last_probs = probs
+        self._last_gates = gates
+        return base_out + delta
+
+
 def inject_stage15_llrd_loramoe(
     encoder: nn.Module,
     *,
@@ -45,8 +89,8 @@ def inject_stage15_llrd_loramoe(
             p.requires_grad_(True)
         if idx < moe_start_layer:
             continue
-        # Wrap FFN intermediate & output dense with LoRA-MoE, then re-enable base grads (LLRD + L2-SP)
-        moe_in = LoRAMoELinear(
+        # Wrap FFN intermediate & output dense with Stage15LoRAMoELinear, then re-enable base grads (LLRD + L2-SP)
+        moe_in = Stage15LoRAMoELinear(
             layer.intermediate.dense,
             num_experts=num_experts,
             top_k=top_k,
@@ -61,7 +105,7 @@ def inject_stage15_llrd_loramoe(
         layer.intermediate.dense = moe_in
         moe_mods.append(moe_in)
 
-        moe_out = LoRAMoELinear(
+        moe_out = Stage15LoRAMoELinear(
             layer.output.dense,
             num_experts=num_experts,
             top_k=top_k,
@@ -190,36 +234,36 @@ class CIRMv2Stage15Model(nn.Module):
         self.encoder.embeddings.eval()
         return self
 
-    def _run_lower_block(self, x: torch.Tensor, ext_mask: torch.Tensor) -> torch.Tensor:
-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=x.is_cuda and self.use_bf16):
-            for i in range(self.moe_start_layer):
-                out = self.encoder.encoder.layer[i](x, attention_mask=ext_mask)
-                x = out[0] if isinstance(out, tuple) else out
-        return x
+    def _encode_chunk_bucket_core(
+        self, ids: torch.Tensor, mask: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Single non-nested per-bucket forward: frozen embeddings + all 12 layers + MultiLayerMix + QueryAttentionPool.
+        Only compact chunk-level outputs [B_c, 768] survive across buckets (zero token-level [L, B_c, T, H] cross-bucket VRAM!).
+        """
+        with torch.no_grad():
+            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=ids.is_cuda and self.use_bf16):
+                x = self.encoder.embeddings(input_ids=ids)
+                ext_mask = self.encoder.get_extended_attention_mask(mask.long(), ids.shape)
+        x = x.detach()
 
-    def _run_moe_block(
-        self, start_l: int, end_l: int, x: torch.Tensor, ext_mask: torch.Tensor, mask: torch.Tensor
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
-        """Run Transformer layers [start_l..end_l-1] (each carrying 2 LoRA-MoE FFN modules) cleanly."""
-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=x.is_cuda and self.use_bf16):
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=ids.is_cuda and self.use_bf16):
             states: list[torch.Tensor] = []
-            for i in range(start_l, end_l):
+            for i in range(self.num_encoder_layers):
                 out = self.encoder.encoder.layer[i](x, attention_mask=ext_mask)
                 x = out[0] if isinstance(out, tuple) else out
-                states.append(x)
-            stacked_states = torch.stack(states, dim=0)  # [L_blk, B_c, T, H]
+                if i >= self.num_encoder_layers - self.mix_layers:
+                    states.append(x)
+            mixed = self.layer_mix(states)
+            pooled = self.chunk_pool(mixed, mask)
 
         m_f = mask.float()
         tok_total = m_f.sum().clamp_min(1.0)
         tok_per_chunk = m_f.sum(dim=1, keepdim=True).clamp_min(1.0)
-        mod_start = (start_l - self.moe_start_layer) * 2
-        mod_end = (end_l - self.moe_start_layer) * 2
-        blk_mods = self.moe_adapters[mod_start:mod_end]
 
         bal_terms: list[torch.Tensor] = []
         chunk_gate_acc = x.new_zeros((x.size(0), self.num_experts), dtype=torch.float32)
         layer_gate_rows: list[torch.Tensor] = []
-        for mod in blk_mods:
+        for mod in self.moe_adapters:
             assert mod._last_probs is not None and mod._last_gates is not None
             probs_m = mod._last_probs * m_f.unsqueeze(-1)
             gates_m = mod._last_gates * m_f.unsqueeze(-1)
@@ -228,60 +272,27 @@ class CIRMv2Stage15Model(nn.Module):
             bal_terms.append(float(self.num_experts) * (frac_f.detach() * mean_p).sum())
             chunk_gate_acc = chunk_gate_acc + (gates_m.sum(dim=1) / tok_per_chunk)
             layer_gate_rows.append(gates_m.sum(dim=(0, 1)) / tok_total)
+            mod._last_probs = None
+            mod._last_gates = None
+            mod._last_tr = None
 
-        bal_blk = torch.stack(bal_terms).mean()
-        layer_gates_blk = torch.stack(layer_gate_rows, dim=0)
-        return x, stacked_states, bal_blk, chunk_gate_acc, layer_gates_blk
+        bal_loss = torch.stack(bal_terms).mean()
+        chunk_gates = chunk_gate_acc / float(max(1, len(self.moe_adapters)))
+        layer_gates = torch.stack(layer_gate_rows, dim=0)
+        return pooled, bal_loss, chunk_gates, layer_gates
 
     def _encode_chunk_bucket(
         self, ids: torch.Tensor, mask: torch.Tensor
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
-        with torch.no_grad():
-            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=ids.is_cuda and self.use_bf16):
-                x = self.encoder.embeddings(input_ids=ids)
-                ext_mask = self.encoder.get_extended_attention_mask(mask.long(), ids.shape)
-        x = x.detach()
-        use_ckpt = self.training and torch.is_grad_enabled() and self.grad_checkpointing
-        x.requires_grad_(self.training and torch.is_grad_enabled())
-
-        if self.moe_start_layer > 0:
-            if use_ckpt:
-                x = checkpoint(self._run_lower_block, x, ext_mask, use_reentrant=False, preserve_rng_state=True)
-            else:
-                x = self._run_lower_block(x, ext_mask)
-
-        # Split upper MoE layers into two balanced checkpoint blocks (zero nested checkpointing!)
-        mid_l = self.moe_start_layer + max(1, (self.num_encoder_layers - self.moe_start_layer) // 2)
-        spans = [(self.moe_start_layer, mid_l)]
-        if mid_l < self.num_encoder_layers:
-            spans.append((mid_l, self.num_encoder_layers))
-
-        all_states: list[torch.Tensor] = []
-        bal_parts: list[torch.Tensor] = []
-        cg_acc = x.new_zeros((x.size(0), self.num_experts), dtype=torch.float32)
-        lg_parts: list[torch.Tensor] = []
-
-        for s_l, e_l in spans:
-            if use_ckpt:
-                x, st_blk, bal_blk, cg_blk, lg_blk = checkpoint(
-                    self._run_moe_block, s_l, e_l, x, ext_mask, mask, use_reentrant=False, preserve_rng_state=True
-                )
-            else:
-                x, st_blk, bal_blk, cg_blk, lg_blk = self._run_moe_block(s_l, e_l, x, ext_mask, mask)
-            for li in range(st_blk.size(0)):
-                all_states.append(st_blk[li])
-            bal_parts.append(bal_blk)
-            cg_acc = cg_acc + cg_blk
-            lg_parts.append(lg_blk)
-
-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=ids.is_cuda and self.use_bf16):
-            mixed = self.layer_mix(all_states[-self.mix_layers :])
-            pooled = self.chunk_pool(mixed, mask)
-
-        bal_loss = torch.stack(bal_parts).mean()
-        chunk_gates = cg_acc / float(max(1, len(self.moe_adapters)))
-        layer_gates = torch.cat(lg_parts, dim=0)
-        return pooled, bal_loss, chunk_gates, layer_gates
+        if self.training and torch.is_grad_enabled() and self.grad_checkpointing:
+            return checkpoint(
+                self._encode_chunk_bucket_core,
+                ids,
+                mask,
+                use_reentrant=False,
+                preserve_rng_state=True,
+            )
+        return self._encode_chunk_bucket_core(ids, mask)
 
     def orthogonality_loss(self) -> torch.Tensor:
         if not self.moe_adapters:
