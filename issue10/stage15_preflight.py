@@ -41,11 +41,11 @@ LOCKED_STAGE15_RECIPE = {
     },
     "en3": {
         "batch_size": 64,
-        "encoder_token_budget": 4096,
+        "encoder_token_budget": 6144,
         "grad_checkpointing": True,
-        "max_epochs": 9,
+        "max_epochs": 8,
         "patience": 3,
-        "max_steps_per_epoch": 112,
+        "max_steps_per_epoch": 80,
     },
 }
 
@@ -312,14 +312,15 @@ def main() -> int:
 
     t_pre = time.perf_counter()
     w_smoke = _smoke_and_measure(roots, "weibo21", "weibo21_lodo_v1", "disasters", 8, device)
-    e_smoke = _smoke_and_measure(roots, "en3", "en3_m3fend_lodo_v1", "gossipcop", 2, device)
+    eg_smoke = _smoke_and_measure(roots, "en3", "en3_m3fend_lodo_v1", "gossipcop", 2, device)
+    ep_smoke = _smoke_and_measure(roots, "en3", "en3_m3fend_lodo_v1", "politifact", 2, device)
     preflight_sec = time.perf_counter() - t_pre
 
-    # Estimate typical total GPU hours across 10 runs (6 Weibo21 + 2 gossipcop + 2 politifact)
+    # Estimate typical total GPU hours across 10 runs using measured throughput of all 3 length profiles
     w_ep = w_smoke["est_epoch_seconds"]
-    eg_ep = e_smoke["est_epoch_seconds"]
-    ep_ep = eg_ep * (112.0 / max(1.0, float(e_smoke["steps_per_epoch"])))
-    est_typical_sec = preflight_sec + (6 * 9.5 * w_ep) + (2 * 6.0 * eg_ep) + (2 * 6.5 * ep_ep)
+    eg_ep = eg_smoke["est_epoch_seconds"]
+    ep_ep = ep_smoke["est_epoch_seconds"]
+    est_typical_sec = preflight_sec + (6 * 9.5 * w_ep) + (2 * 5.5 * eg_ep) + (2 * 6.5 * ep_ep)
 
     perf_doc = {
         "attempt_id": "issue-10",
@@ -329,7 +330,8 @@ def main() -> int:
         "preflight_charged_seconds": preflight_sec,
         "storage": storage,
         "weibo21_smoke": w_smoke,
-        "en3_smoke": e_smoke,
+        "en3_gossipcop_smoke": eg_smoke,
+        "en3_politifact_smoke": ep_smoke,
         "estimated_typical_hours": round(est_typical_sec / 3600.0, 2),
         "authorized_stage15_gpu_budget_hours": STAGE15_GPU_SECONDS / 3600.0,
     }
