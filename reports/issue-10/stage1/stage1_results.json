@@ -1,0 +1,2801 @@
+{
+  "attempt_id": "issue-10",
+  "stage": "stage1",
+  "evaluated_at": "2026-12-17T17:02:13.228720+08:00",
+  "execution_code_ref": "08d89b9e908bf4ede70322c105732d813987e7f2",
+  "plan_sha256": "45a472eba93b797099822f440c31059102e3e8cf3b29dfe9a5bd05ebb2aa005c",
+  "gpu_total_hours": 15.718910756572809,
+  "eval_seconds": 1042.976264500001,
+  "completed_stage1_runs": [
+    {
+      "run_id": "issue-10_s1_weibo21_entertainment_M0_plain_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "weibo21",
+      "target_domain": "entertainment",
+      "cell": "M0_plain",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "selected_epoch": 13,
+      "source_val_domain_macro_f1": 0.9271651617686734,
+      "source_val_bce": 0.3982747836170917,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1386,
+      "target_macro_f1": 0.8277484375360347,
+      "target_auroc": 0.9189259877149815,
+      "target_accuracy": 0.86002886002886,
+      "target_bce": 0.7403208840882716,
+      "target_ece": 0.11295999736225068,
+      "target_real_fpr": 0.09219858156028368,
+      "target_fake_recall": 0.7418546365914787,
+      "target_pred_fake_rate": 0.2792207792207792,
+      "target_logit_std": 8.433923538825244,
+      "target_logit_median": -9.023845672607422,
+      "confusion_matrix": [
+        [
+          896,
+          91
+        ],
+        [
+          103,
+          296
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.03858240105272248,
+      "diagnostic_oracle_t": 0.5,
+      "diagnostic_oracle_f1": 0.8281342615465619,
+      "routing_target": null,
+      "diagnostics": null
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_entertainment_M1_loramoe_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "weibo21",
+      "target_domain": "entertainment",
+      "cell": "M1_loramoe",
+      "variant_id": "cirm_v2_loramoe_anchor_v1",
+      "selected_epoch": 14,
+      "source_val_domain_macro_f1": 0.9138291896809297,
+      "source_val_bce": 0.3122158241499981,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1386,
+      "target_macro_f1": 0.8358330625530872,
+      "target_auroc": 0.9256449126869859,
+      "target_accuracy": 0.8650793650793651,
+      "target_bce": 0.5394104287518071,
+      "target_ece": 0.10277852717180519,
+      "target_real_fpr": 0.09625126646403243,
+      "target_fake_recall": 0.7694235588972431,
+      "target_pred_fake_rate": 0.29004329004329005,
+      "target_logit_std": 7.290354400750946,
+      "target_logit_median": -6.2063353061676025,
+      "confusion_matrix": [
+        [
+          892,
+          95
+        ],
+        [
+          92,
+          307
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.0,
+      "diagnostic_oracle_t": 0.0,
+      "diagnostic_oracle_f1": 0.8358330625530872,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.960336923599243,
+        "min_effective_experts": 3.916919231414795,
+        "max_single_expert_share": 0.33097317814826965,
+        "per_module_effective_experts": [
+          3.962,
+          3.977,
+          3.934,
+          3.917,
+          3.983,
+          3.948,
+          3.989,
+          3.96,
+          3.976,
+          3.979,
+          3.921,
+          3.978
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2493,
+            0.2887,
+            0.2655,
+            0.1965
+          ],
+          [
+            0.2834,
+            0.2417,
+            0.2639,
+            0.2109
+          ],
+          [
+            0.3129,
+            0.251,
+            0.2509,
+            0.1851
+          ],
+          [
+            0.1826,
+            0.2256,
+            0.3187,
+            0.2731
+          ],
+          [
+            0.2717,
+            0.2271,
+            0.2739,
+            0.2274
+          ],
+          [
+            0.2907,
+            0.2249,
+            0.1974,
+            0.287
+          ],
+          [
+            0.2689,
+            0.2501,
+            0.2206,
+            0.2605
+          ],
+          [
+            0.2382,
+            0.2186,
+            0.2321,
+            0.3111
+          ],
+          [
+            0.2408,
+            0.2972,
+            0.2244,
+            0.2377
+          ],
+          [
+            0.2531,
+            0.2893,
+            0.2177,
+            0.2399
+          ],
+          [
+            0.2249,
+            0.1938,
+            0.331,
+            0.2503
+          ],
+          [
+            0.2491,
+            0.2774,
+            0.2085,
+            0.265
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.998,
+          "cf_masked_tok_frac": 0.1364,
+          "cf_pred_flip_rate": 0.0841,
+          "cf_logit_mae": 2.1892,
+          "expert0_knockout_f1_drop_pp": 0.959,
+          "expert0_knockout_logit_mae": 0.6554,
+          "expert0_knockout_flip_rate": 0.0137
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.873593901893314,
+          "auroc": 0.9552051936007419,
+          "ece": 0.07258163671100146,
+          "pred_fake_rate": 0.548828125,
+          "logit_std": 6.5055336437111855
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 1386,
+          "macro_f1": 0.8094213358474325,
+          "auroc": 0.9050310680449858,
+          "ece": 0.10086813053880764,
+          "pred_fake_rate": 0.31746031746031744,
+          "logit_std": 5.292193606486373
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_entertainment_M2_cfmask_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "weibo21",
+      "target_domain": "entertainment",
+      "cell": "M2_cfmask",
+      "variant_id": "cirm_v2_cfmask_v1",
+      "selected_epoch": 17,
+      "source_val_domain_macro_f1": 0.9204088858362574,
+      "source_val_bce": 0.25295272221339854,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1386,
+      "target_macro_f1": 0.8339809096013475,
+      "target_auroc": 0.9296899797619683,
+      "target_accuracy": 0.8614718614718615,
+      "target_bce": 0.4467490179496236,
+      "target_ece": 0.09006184341441176,
+      "target_real_fpr": 0.1094224924012158,
+      "target_fake_recall": 0.7894736842105263,
+      "target_pred_fake_rate": 0.3051948051948052,
+      "target_logit_std": 6.200567624995148,
+      "target_logit_median": -4.538954257965088,
+      "confusion_matrix": [
+        [
+          879,
+          108
+        ],
+        [
+          84,
+          315
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.5535808543849274,
+      "diagnostic_oracle_t": -0.75,
+      "diagnostic_oracle_f1": 0.8395167181451968,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.9509944915771484,
+        "min_effective_experts": 3.8938369750976562,
+        "max_single_expert_share": 0.3217047452926636,
+        "per_module_effective_experts": [
+          3.928,
+          3.972,
+          3.894,
+          3.959,
+          3.99,
+          3.914,
+          3.96,
+          3.963,
+          3.959,
+          3.982,
+          3.969,
+          3.923
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2729,
+            0.2529,
+            0.2993,
+            0.1748
+          ],
+          [
+            0.302,
+            0.2363,
+            0.2317,
+            0.23
+          ],
+          [
+            0.3175,
+            0.2274,
+            0.2863,
+            0.1687
+          ],
+          [
+            0.2155,
+            0.2389,
+            0.3116,
+            0.234
+          ],
+          [
+            0.2645,
+            0.2302,
+            0.234,
+            0.2713
+          ],
+          [
+            0.3217,
+            0.186,
+            0.2747,
+            0.2176
+          ],
+          [
+            0.2758,
+            0.1908,
+            0.2687,
+            0.2647
+          ],
+          [
+            0.2332,
+            0.2087,
+            0.2562,
+            0.3019
+          ],
+          [
+            0.2305,
+            0.3069,
+            0.2093,
+            0.2533
+          ],
+          [
+            0.283,
+            0.2293,
+            0.2626,
+            0.2251
+          ],
+          [
+            0.2258,
+            0.2131,
+            0.2751,
+            0.286
+          ],
+          [
+            0.2347,
+            0.3179,
+            0.1828,
+            0.2645
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.998,
+          "cf_masked_tok_frac": 0.1364,
+          "cf_pred_flip_rate": 0.0411,
+          "cf_logit_mae": 0.9156,
+          "expert0_knockout_f1_drop_pp": 0.773,
+          "expert0_knockout_logit_mae": 0.4395,
+          "expert0_knockout_flip_rate": 0.0117
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.877544092459148,
+          "auroc": 0.9577247082463869,
+          "ece": 0.07487123309840826,
+          "pred_fake_rate": 0.548828125,
+          "logit_std": 6.170101349417339
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 1386,
+          "macro_f1": 0.8177175885796848,
+          "auroc": 0.9135579577108931,
+          "ece": 0.09065485328890813,
+          "pred_fake_rate": 0.32611832611832614,
+          "logit_std": 5.010242764410071
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_entertainment_M3_full_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "weibo21",
+      "target_domain": "entertainment",
+      "cell": "M3_full",
+      "variant_id": "cirm_v2_full_v1",
+      "selected_epoch": 19,
+      "source_val_domain_macro_f1": 0.9246085502452828,
+      "source_val_bce": 0.20692763533497402,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1386,
+      "target_macro_f1": 0.8290633140786046,
+      "target_auroc": 0.9273233742918594,
+      "target_accuracy": 0.8585858585858586,
+      "target_bce": 0.37257640851950297,
+      "target_ece": 0.07982359839260089,
+      "target_real_fpr": 0.10536980749746708,
+      "target_fake_recall": 0.7694235588972431,
+      "target_pred_fake_rate": 0.29653679653679654,
+      "target_logit_std": 3.5867730128088877,
+      "target_logit_median": -3.3334758281707764,
+      "confusion_matrix": [
+        [
+          883,
+          104
+        ],
+        [
+          92,
+          307
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.41584082191876703,
+      "diagnostic_oracle_t": 1.25,
+      "diagnostic_oracle_f1": 0.8332217222977922,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.9599504470825195,
+        "min_effective_experts": 3.878849506378174,
+        "max_single_expert_share": 0.32609888911247253,
+        "per_module_effective_experts": [
+          3.971,
+          3.946,
+          3.879,
+          3.936,
+          3.978,
+          3.97,
+          3.981,
+          3.976,
+          3.951,
+          3.982,
+          3.986,
+          3.963
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2647,
+            0.2785,
+            0.2561,
+            0.2008
+          ],
+          [
+            0.3164,
+            0.2459,
+            0.2011,
+            0.2366
+          ],
+          [
+            0.3187,
+            0.2377,
+            0.2853,
+            0.1583
+          ],
+          [
+            0.2114,
+            0.2462,
+            0.3261,
+            0.2162
+          ],
+          [
+            0.2717,
+            0.23,
+            0.2189,
+            0.2794
+          ],
+          [
+            0.2872,
+            0.2034,
+            0.248,
+            0.2614
+          ],
+          [
+            0.2649,
+            0.2102,
+            0.2727,
+            0.2522
+          ],
+          [
+            0.243,
+            0.2108,
+            0.2609,
+            0.2853
+          ],
+          [
+            0.2319,
+            0.3016,
+            0.1977,
+            0.2688
+          ],
+          [
+            0.2634,
+            0.211,
+            0.2706,
+            0.2551
+          ],
+          [
+            0.2358,
+            0.2229,
+            0.2727,
+            0.2687
+          ],
+          [
+            0.2269,
+            0.3088,
+            0.2228,
+            0.2414
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.998,
+          "cf_masked_tok_frac": 0.1364,
+          "cf_pred_flip_rate": 0.0431,
+          "cf_logit_mae": 0.5034,
+          "expert0_knockout_f1_drop_pp": 0.185,
+          "expert0_knockout_logit_mae": 0.1948,
+          "expert0_knockout_flip_rate": 0.0059
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.8790277912268809,
+          "auroc": 0.9579874797124971,
+          "ece": 0.06365693134237127,
+          "pred_fake_rate": 0.56640625,
+          "logit_std": 3.962448685628841
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 1386,
+          "macro_f1": 0.8155827278634296,
+          "auroc": 0.9152973619458981,
+          "ece": 0.0903900604116543,
+          "pred_fake_rate": 0.354978354978355,
+          "logit_std": 3.3486079052108617
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_disasters_M1_loramoe_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "cell": "M1_loramoe",
+      "variant_id": "cirm_v2_loramoe_anchor_v1",
+      "selected_epoch": 14,
+      "source_val_domain_macro_f1": 0.894281345969697,
+      "source_val_bce": 0.3871679884826117,
+      "source_val_reload_diff": 0.0,
+      "target_n": 749,
+      "target_macro_f1": 0.8322215698618961,
+      "target_auroc": 0.9247022066002732,
+      "target_accuracy": 0.8731642189586115,
+      "target_bce": 0.5438359862759364,
+      "target_ece": 0.09726246568178859,
+      "target_real_fpr": 0.2111111111111111,
+      "target_fake_recall": 0.8998242530755711,
+      "target_pred_fake_rate": 0.7343124165554072,
+      "target_logit_std": 7.254254200690061,
+      "target_logit_median": 5.709196090698242,
+      "confusion_matrix": [
+        [
+          142,
+          38
+        ],
+        [
+          57,
+          512
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 2.1359926938317897,
+      "diagnostic_oracle_t": -3.25,
+      "diagnostic_oracle_f1": 0.853581496800214,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.960770845413208,
+        "min_effective_experts": 3.917738199234009,
+        "max_single_expert_share": 0.3337770402431488,
+        "per_module_effective_experts": [
+          3.939,
+          3.977,
+          3.985,
+          3.953,
+          3.979,
+          3.918,
+          3.961,
+          3.945,
+          3.989,
+          3.95,
+          3.976,
+          3.957
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2267,
+            0.2433,
+            0.2059,
+            0.3241
+          ],
+          [
+            0.2549,
+            0.2197,
+            0.2339,
+            0.2915
+          ],
+          [
+            0.2733,
+            0.2177,
+            0.2653,
+            0.2437
+          ],
+          [
+            0.3059,
+            0.2149,
+            0.2658,
+            0.2134
+          ],
+          [
+            0.2772,
+            0.2647,
+            0.2481,
+            0.21
+          ],
+          [
+            0.2496,
+            0.1961,
+            0.3338,
+            0.2205
+          ],
+          [
+            0.2205,
+            0.3108,
+            0.2284,
+            0.2403
+          ],
+          [
+            0.2336,
+            0.3015,
+            0.1923,
+            0.2727
+          ],
+          [
+            0.2757,
+            0.2529,
+            0.2232,
+            0.2483
+          ],
+          [
+            0.2105,
+            0.2104,
+            0.2864,
+            0.2927
+          ],
+          [
+            0.2625,
+            0.2422,
+            0.2106,
+            0.2847
+          ],
+          [
+            0.2936,
+            0.1966,
+            0.2399,
+            0.2699
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 1.0,
+          "cf_masked_tok_frac": 0.1361,
+          "cf_pred_flip_rate": 0.0586,
+          "cf_logit_mae": 1.7889,
+          "expert0_knockout_f1_drop_pp": 0.39,
+          "expert0_knockout_logit_mae": 0.6483,
+          "expert0_knockout_flip_rate": 0.0078
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.8945248123054386,
+          "auroc": 0.9583104437526705,
+          "ece": 0.06638993860915464,
+          "pred_fake_rate": 0.48828125,
+          "logit_std": 6.639015702574689
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 749,
+          "macro_f1": 0.8354138614602035,
+          "auroc": 0.9211579769576254,
+          "ece": 0.0770274232107339,
+          "pred_fake_rate": 0.7276368491321762,
+          "logit_std": 5.021972614828473
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_disasters_M2_cfmask_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "cell": "M2_cfmask",
+      "variant_id": "cirm_v2_cfmask_v1",
+      "selected_epoch": 16,
+      "source_val_domain_macro_f1": 0.8973610464422555,
+      "source_val_bce": 0.31213653971411653,
+      "source_val_reload_diff": 0.0,
+      "target_n": 749,
+      "target_macro_f1": 0.8482812034554661,
+      "target_auroc": 0.9365944151532904,
+      "target_accuracy": 0.8865153538050734,
+      "target_bce": 0.44472719302087166,
+      "target_ece": 0.08611372447564107,
+      "target_real_fpr": 0.2,
+      "target_fake_recall": 0.9138840070298769,
+      "target_pred_fake_rate": 0.7423230974632844,
+      "target_logit_std": 6.457133180704261,
+      "target_logit_median": 5.40950870513916,
+      "confusion_matrix": [
+        [
+          144,
+          36
+        ],
+        [
+          49,
+          520
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 1.2735410223913446,
+      "diagnostic_oracle_t": -1.5,
+      "diagnostic_oracle_f1": 0.8610166136793795,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.938474416732788,
+        "min_effective_experts": 3.8797495365142822,
+        "max_single_expert_share": 0.3285830616950989,
+        "per_module_effective_experts": [
+          3.919,
+          3.96,
+          3.88,
+          3.931,
+          3.904,
+          3.953,
+          3.962,
+          3.986,
+          3.881,
+          3.991,
+          3.937,
+          3.957
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2846,
+            0.2541,
+            0.1692,
+            0.292
+          ],
+          [
+            0.2173,
+            0.2764,
+            0.2125,
+            0.2938
+          ],
+          [
+            0.2912,
+            0.181,
+            0.3286,
+            0.1992
+          ],
+          [
+            0.1749,
+            0.2953,
+            0.261,
+            0.2688
+          ],
+          [
+            0.2894,
+            0.2927,
+            0.2562,
+            0.1617
+          ],
+          [
+            0.2998,
+            0.2135,
+            0.2748,
+            0.2118
+          ],
+          [
+            0.2369,
+            0.2891,
+            0.273,
+            0.201
+          ],
+          [
+            0.2242,
+            0.2772,
+            0.2613,
+            0.2373
+          ],
+          [
+            0.304,
+            0.2588,
+            0.1523,
+            0.2849
+          ],
+          [
+            0.2228,
+            0.2529,
+            0.2631,
+            0.2612
+          ],
+          [
+            0.235,
+            0.2796,
+            0.1854,
+            0.3
+          ],
+          [
+            0.2657,
+            0.2501,
+            0.2912,
+            0.1929
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 1.0,
+          "cf_masked_tok_frac": 0.1361,
+          "cf_pred_flip_rate": 0.0234,
+          "cf_logit_mae": 0.9625,
+          "expert0_knockout_f1_drop_pp": -0.195,
+          "expert0_knockout_logit_mae": 0.4614,
+          "expert0_knockout_flip_rate": 0.0098
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.8984235505974636,
+          "auroc": 0.9629493987670146,
+          "ece": 0.06522326831160667,
+          "pred_fake_rate": 0.484375,
+          "logit_std": 6.7439897550851855
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 749,
+          "macro_f1": 0.8413285001412296,
+          "auroc": 0.9250927553212263,
+          "ece": 0.08461593498428419,
+          "pred_fake_rate": 0.732977303070761,
+          "logit_std": 5.289216332352658
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_disasters_M3_full_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "cell": "M3_full",
+      "variant_id": "cirm_v2_full_v1",
+      "selected_epoch": 11,
+      "source_val_domain_macro_f1": 0.8967774423130406,
+      "source_val_bce": 0.24519620216886534,
+      "source_val_reload_diff": 0.0,
+      "target_n": 749,
+      "target_macro_f1": 0.8289922466172139,
+      "target_auroc": 0.9264987307166569,
+      "target_accuracy": 0.8691588785046729,
+      "target_bce": 0.3870540693086514,
+      "target_ece": 0.08720995586895953,
+      "target_real_fpr": 0.2,
+      "target_fake_recall": 0.8910369068541301,
+      "target_pred_fake_rate": 0.7249666221628839,
+      "target_logit_std": 3.844347819083649,
+      "target_logit_median": 3.4540276527404785,
+      "confusion_matrix": [
+        [
+          144,
+          36
+        ],
+        [
+          62,
+          507
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 1.9774676402693703,
+      "diagnostic_oracle_t": -2.75,
+      "diagnostic_oracle_f1": 0.8487669230199076,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.9405412673950195,
+        "min_effective_experts": 3.8497800827026367,
+        "max_single_expert_share": 0.34743446111679077,
+        "per_module_effective_experts": [
+          3.966,
+          3.933,
+          3.934,
+          3.861,
+          3.898,
+          3.986,
+          3.993,
+          3.963,
+          3.85,
+          3.954,
+          3.961,
+          3.988
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2591,
+            0.281,
+            0.1962,
+            0.2637
+          ],
+          [
+            0.273,
+            0.2837,
+            0.1737,
+            0.2697
+          ],
+          [
+            0.246,
+            0.1911,
+            0.32,
+            0.243
+          ],
+          [
+            0.1886,
+            0.3474,
+            0.2771,
+            0.1868
+          ],
+          [
+            0.3051,
+            0.2632,
+            0.2722,
+            0.1595
+          ],
+          [
+            0.2538,
+            0.2815,
+            0.2231,
+            0.2416
+          ],
+          [
+            0.2418,
+            0.2755,
+            0.2417,
+            0.241
+          ],
+          [
+            0.2137,
+            0.293,
+            0.2732,
+            0.22
+          ],
+          [
+            0.3281,
+            0.2514,
+            0.1451,
+            0.2754
+          ],
+          [
+            0.2414,
+            0.2017,
+            0.3088,
+            0.2481
+          ],
+          [
+            0.2565,
+            0.2369,
+            0.2049,
+            0.3016
+          ],
+          [
+            0.2333,
+            0.2287,
+            0.2646,
+            0.2734
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 1.0,
+          "cf_masked_tok_frac": 0.1361,
+          "cf_pred_flip_rate": 0.0254,
+          "cf_logit_mae": 0.5244,
+          "expert0_knockout_f1_drop_pp": -0.197,
+          "expert0_knockout_logit_mae": 0.1973,
+          "expert0_knockout_flip_rate": 0.0059
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.8886680527209263,
+          "auroc": 0.9619727766587316,
+          "ece": 0.04313326538116279,
+          "pred_fake_rate": 0.490234375,
+          "logit_std": 3.7849552921073015
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 749,
+          "macro_f1": 0.8214065305206464,
+          "auroc": 0.9213141964460065,
+          "ece": 0.06621209587406987,
+          "pred_fake_rate": 0.7276368491321762,
+          "logit_std": 3.2245520870113444
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_finance_M1_loramoe_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "weibo21",
+      "target_domain": "finance",
+      "cell": "M1_loramoe",
+      "variant_id": "cirm_v2_loramoe_anchor_v1",
+      "selected_epoch": 12,
+      "source_val_domain_macro_f1": 0.9118553190892561,
+      "source_val_bce": 0.3357090645601969,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1270,
+      "target_macro_f1": 0.8545048712075634,
+      "target_auroc": 0.936161670235546,
+      "target_accuracy": 0.8811023622047244,
+      "target_bce": 0.4979697575726412,
+      "target_ece": 0.09291875586541788,
+      "target_real_fpr": 0.11027837259100642,
+      "target_fake_recall": 0.8571428571428571,
+      "target_pred_fake_rate": 0.30787401574803147,
+      "target_logit_std": 7.471329746298788,
+      "target_logit_median": -5.105230808258057,
+      "confusion_matrix": [
+        [
+          831,
+          103
+        ],
+        [
+          48,
+          288
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.4047284870855039,
+      "diagnostic_oracle_t": 1.5,
+      "diagnostic_oracle_f1": 0.8585521560784184,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.9133012294769287,
+        "min_effective_experts": 3.7311227321624756,
+        "max_single_expert_share": 0.3638836443424225,
+        "per_module_effective_experts": [
+          3.982,
+          3.995,
+          3.92,
+          3.731,
+          3.97,
+          3.861,
+          3.888,
+          3.95,
+          3.953,
+          3.962,
+          3.89,
+          3.856
+        ],
+        "per_module_mean_gates": [
+          [
+            0.258,
+            0.2766,
+            0.2533,
+            0.2121
+          ],
+          [
+            0.2642,
+            0.2312,
+            0.2462,
+            0.2584
+          ],
+          [
+            0.3226,
+            0.251,
+            0.2452,
+            0.1811
+          ],
+          [
+            0.1621,
+            0.3226,
+            0.3602,
+            0.155
+          ],
+          [
+            0.3005,
+            0.2349,
+            0.217,
+            0.2476
+          ],
+          [
+            0.1955,
+            0.2687,
+            0.3521,
+            0.1838
+          ],
+          [
+            0.2305,
+            0.2671,
+            0.333,
+            0.1694
+          ],
+          [
+            0.2421,
+            0.2516,
+            0.1976,
+            0.3087
+          ],
+          [
+            0.2933,
+            0.2689,
+            0.1915,
+            0.2463
+          ],
+          [
+            0.2284,
+            0.2053,
+            0.2832,
+            0.2831
+          ],
+          [
+            0.1819,
+            0.2047,
+            0.2876,
+            0.3258
+          ],
+          [
+            0.2011,
+            0.3639,
+            0.1868,
+            0.2483
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.998,
+          "cf_masked_tok_frac": 0.1461,
+          "cf_pred_flip_rate": 0.0881,
+          "cf_logit_mae": 2.5438,
+          "expert0_knockout_f1_drop_pp": -0.2,
+          "expert0_knockout_logit_mae": 0.568,
+          "expert0_knockout_flip_rate": 0.0098
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.8969260549748355,
+          "auroc": 0.9653869873573852,
+          "ece": 0.0605006115573221,
+          "pred_fake_rate": 0.5703125,
+          "logit_std": 6.025198448142302
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 1270,
+          "macro_f1": 0.8173600410888546,
+          "auroc": 0.920398057509942,
+          "ece": 0.11632578518300415,
+          "pred_fake_rate": 0.3417322834645669,
+          "logit_std": 5.186662415125475
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_finance_M2_cfmask_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "weibo21",
+      "target_domain": "finance",
+      "cell": "M2_cfmask",
+      "variant_id": "cirm_v2_cfmask_v1",
+      "selected_epoch": 9,
+      "source_val_domain_macro_f1": 0.9175754530129461,
+      "source_val_bce": 0.24319268308499561,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1270,
+      "target_macro_f1": 0.8332986321706936,
+      "target_auroc": 0.9316495870296727,
+      "target_accuracy": 0.862992125984252,
+      "target_bce": 0.37877290965764165,
+      "target_ece": 0.08514475333494718,
+      "target_real_fpr": 0.12633832976445397,
+      "target_fake_recall": 0.8333333333333334,
+      "target_pred_fake_rate": 0.31338582677165355,
+      "target_logit_std": 5.193334635549671,
+      "target_logit_median": -2.8405213356018066,
+      "confusion_matrix": [
+        [
+          816,
+          118
+        ],
+        [
+          56,
+          280
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 1.862552101535242,
+      "diagnostic_oracle_t": 1.75,
+      "diagnostic_oracle_f1": 0.851924153186046,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.89924693107605,
+        "min_effective_experts": 3.7606632709503174,
+        "max_single_expert_share": 0.37780553102493286,
+        "per_module_effective_experts": [
+          3.99,
+          3.893,
+          3.919,
+          3.761,
+          3.981,
+          3.915,
+          3.935,
+          3.877,
+          3.881,
+          3.766,
+          3.931,
+          3.943
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2554,
+            0.2599,
+            0.2204,
+            0.2643
+          ],
+          [
+            0.1733,
+            0.3378,
+            0.2475,
+            0.2414
+          ],
+          [
+            0.3393,
+            0.2287,
+            0.223,
+            0.209
+          ],
+          [
+            0.1415,
+            0.3759,
+            0.2794,
+            0.2032
+          ],
+          [
+            0.2877,
+            0.2386,
+            0.2204,
+            0.2533
+          ],
+          [
+            0.2774,
+            0.2488,
+            0.3042,
+            0.1696
+          ],
+          [
+            0.2222,
+            0.2037,
+            0.3246,
+            0.2496
+          ],
+          [
+            0.1589,
+            0.2655,
+            0.3305,
+            0.245
+          ],
+          [
+            0.2317,
+            0.267,
+            0.1662,
+            0.3351
+          ],
+          [
+            0.253,
+            0.1356,
+            0.3778,
+            0.2336
+          ],
+          [
+            0.1912,
+            0.3216,
+            0.2336,
+            0.2536
+          ],
+          [
+            0.296,
+            0.2518,
+            0.2682,
+            0.184
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.998,
+          "cf_masked_tok_frac": 0.1461,
+          "cf_pred_flip_rate": 0.045,
+          "cf_logit_mae": 0.875,
+          "expert0_knockout_f1_drop_pp": 0.383,
+          "expert0_knockout_logit_mae": 0.2907,
+          "expert0_knockout_flip_rate": 0.0078
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.8969260549748355,
+          "auroc": 0.969981498612396,
+          "ece": 0.037255768761759456,
+          "pred_fake_rate": 0.5703125,
+          "logit_std": 4.635114635392205
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 1270,
+          "macro_f1": 0.8146371388076588,
+          "auroc": 0.9195408891608033,
+          "ece": 0.09737960823730386,
+          "pred_fake_rate": 0.331496062992126,
+          "logit_std": 4.008656976528135
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_finance_M3_full_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "weibo21",
+      "target_domain": "finance",
+      "cell": "M3_full",
+      "variant_id": "cirm_v2_full_v1",
+      "selected_epoch": 17,
+      "source_val_domain_macro_f1": 0.9160674612348177,
+      "source_val_bce": 0.22769909962027565,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1270,
+      "target_macro_f1": 0.8538811999132789,
+      "target_auroc": 0.9332715152442134,
+      "target_accuracy": 0.8842519685039371,
+      "target_bce": 0.32850032486586095,
+      "target_ece": 0.06171204428060466,
+      "target_real_fpr": 0.08886509635974305,
+      "target_fake_recall": 0.8095238095238095,
+      "target_pred_fake_rate": 0.2795275590551181,
+      "target_logit_std": 3.5814543995853376,
+      "target_logit_median": -3.4883241653442383,
+      "confusion_matrix": [
+        [
+          851,
+          83
+        ],
+        [
+          64,
+          272
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.4691059706101175,
+      "diagnostic_oracle_t": 1.75,
+      "diagnostic_oracle_f1": 0.8585722596193801,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.9530153274536133,
+        "min_effective_experts": 3.849921941757202,
+        "max_single_expert_share": 0.3177717626094818,
+        "per_module_effective_experts": [
+          3.997,
+          3.978,
+          3.959,
+          3.85,
+          3.971,
+          3.92,
+          3.964,
+          3.977,
+          3.931,
+          3.932,
+          3.981,
+          3.976
+        ],
+        "per_module_mean_gates": [
+          [
+            0.24,
+            0.2643,
+            0.2541,
+            0.2417
+          ],
+          [
+            0.2061,
+            0.2611,
+            0.2673,
+            0.2655
+          ],
+          [
+            0.3095,
+            0.2171,
+            0.2488,
+            0.2246
+          ],
+          [
+            0.1592,
+            0.3178,
+            0.3133,
+            0.2097
+          ],
+          [
+            0.2404,
+            0.2412,
+            0.2177,
+            0.3007
+          ],
+          [
+            0.3103,
+            0.2065,
+            0.2885,
+            0.1947
+          ],
+          [
+            0.2312,
+            0.2405,
+            0.3083,
+            0.22
+          ],
+          [
+            0.2658,
+            0.2076,
+            0.249,
+            0.2777
+          ],
+          [
+            0.2645,
+            0.2372,
+            0.185,
+            0.3133
+          ],
+          [
+            0.2111,
+            0.2005,
+            0.275,
+            0.3134
+          ],
+          [
+            0.2213,
+            0.2333,
+            0.2832,
+            0.2621
+          ],
+          [
+            0.22,
+            0.2955,
+            0.2394,
+            0.2451
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.998,
+          "cf_masked_tok_frac": 0.1461,
+          "cf_pred_flip_rate": 0.0333,
+          "cf_logit_mae": 0.4802,
+          "expert0_knockout_f1_drop_pp": -0.01,
+          "expert0_knockout_logit_mae": 0.1828,
+          "expert0_knockout_flip_rate": 0.0117
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.9115421384227318,
+          "auroc": 0.9714616096207216,
+          "ece": 0.03589380400046803,
+          "pred_fake_rate": 0.529296875,
+          "logit_std": 3.9295909224857173
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 1270,
+          "macro_f1": 0.834544050429454,
+          "auroc": 0.9207135209544204,
+          "ece": 0.06230573846988442,
+          "pred_fake_rate": 0.27716535433070866,
+          "logit_std": 3.2214664544855256
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_en3_politifact_M1_loramoe_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "en3",
+      "target_domain": "politifact",
+      "cell": "M1_loramoe",
+      "variant_id": "cirm_v2_loramoe_anchor_v1",
+      "selected_epoch": 8,
+      "source_val_domain_macro_f1": 0.8752162688902991,
+      "source_val_bce": 0.27356105062280756,
+      "source_val_reload_diff": 0.0,
+      "target_n": 617,
+      "target_macro_f1": 0.4547543301519972,
+      "target_auroc": 0.5179987797437462,
+      "target_accuracy": 0.513776337115073,
+      "target_bce": 1.8600056574966584,
+      "target_ece": 0.3803246951803341,
+      "target_real_fpr": 0.8087248322147651,
+      "target_fake_recall": 0.8150470219435737,
+      "target_pred_fake_rate": 0.8119935170178282,
+      "target_logit_std": 3.323358157622085,
+      "target_logit_median": 3.2003257274627686,
+      "confusion_matrix": [
+        [
+          57,
+          241
+        ],
+        [
+          59,
+          260
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 5.540762602456684,
+      "diagnostic_oracle_t": 4.0,
+      "diagnostic_oracle_f1": 0.510161956176564,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.8992435932159424,
+        "min_effective_experts": 3.717405319213867,
+        "max_single_expert_share": 0.36462894082069397,
+        "per_module_effective_experts": [
+          3.961,
+          3.95,
+          3.871,
+          3.959,
+          3.947,
+          3.872,
+          3.991,
+          3.998,
+          3.825,
+          3.853,
+          3.847,
+          3.717
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2576,
+            0.2951,
+            0.2497,
+            0.1976
+          ],
+          [
+            0.2542,
+            0.3009,
+            0.1911,
+            0.2539
+          ],
+          [
+            0.3646,
+            0.2235,
+            0.2023,
+            0.2096
+          ],
+          [
+            0.2379,
+            0.2839,
+            0.281,
+            0.1972
+          ],
+          [
+            0.2985,
+            0.1884,
+            0.2455,
+            0.2677
+          ],
+          [
+            0.3111,
+            0.2909,
+            0.1521,
+            0.246
+          ],
+          [
+            0.2322,
+            0.2579,
+            0.274,
+            0.2359
+          ],
+          [
+            0.2428,
+            0.2627,
+            0.2529,
+            0.2416
+          ],
+          [
+            0.2608,
+            0.2172,
+            0.3639,
+            0.1581
+          ],
+          [
+            0.261,
+            0.3208,
+            0.1435,
+            0.2747
+          ],
+          [
+            0.1864,
+            0.3286,
+            0.3094,
+            0.1756
+          ],
+          [
+            0.2752,
+            0.1049,
+            0.3479,
+            0.272
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.9766,
+          "cf_masked_tok_frac": 0.0298,
+          "cf_pred_flip_rate": 0.014,
+          "cf_logit_mae": 0.2835,
+          "expert0_knockout_f1_drop_pp": 0.811,
+          "expert0_knockout_logit_mae": 0.4122,
+          "expert0_knockout_flip_rate": 0.0059
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.6285605192821688,
+          "auroc": 0.8296146044624747,
+          "ece": 0.11286737114561608,
+          "pred_fake_rate": 0.068359375,
+          "logit_std": 1.6781601751494781
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 617,
+          "macro_f1": 0.5215293119992859,
+          "auroc": 0.5926763585870274,
+          "ece": 0.262330406378695,
+          "pred_fake_rate": 0.7244732576985413,
+          "logit_std": 2.093291238780242
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_en3_politifact_M2_cfmask_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "en3",
+      "target_domain": "politifact",
+      "cell": "M2_cfmask",
+      "variant_id": "cirm_v2_cfmask_v1",
+      "selected_epoch": 9,
+      "source_val_domain_macro_f1": 0.8765355161417772,
+      "source_val_bce": 0.26739201438322213,
+      "source_val_reload_diff": 0.0,
+      "target_n": 617,
+      "target_macro_f1": 0.4585002744438476,
+      "target_auroc": 0.5403420925290863,
+      "target_accuracy": 0.5153970826580226,
+      "target_bce": 1.6675399281801149,
+      "target_ece": 0.35909339887707925,
+      "target_real_fpr": 0.802013422818792,
+      "target_fake_recall": 0.8119122257053292,
+      "target_pred_fake_rate": 0.807131280388979,
+      "target_logit_std": 3.147519683186229,
+      "target_logit_median": 2.7412407398223877,
+      "confusion_matrix": [
+        [
+          59,
+          239
+        ],
+        [
+          60,
+          259
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 7.7960722998607626,
+      "diagnostic_oracle_t": 3.75,
+      "diagnostic_oracle_f1": 0.5364609974424552,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.9073173999786377,
+        "min_effective_experts": 3.6552021503448486,
+        "max_single_expert_share": 0.3862265646457672,
+        "per_module_effective_experts": [
+          3.989,
+          3.986,
+          3.913,
+          3.984,
+          3.999,
+          3.919,
+          3.883,
+          3.96,
+          3.804,
+          3.913,
+          3.882,
+          3.655
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2525,
+            0.22,
+            0.26,
+            0.2675
+          ],
+          [
+            0.2428,
+            0.2326,
+            0.2866,
+            0.238
+          ],
+          [
+            0.3167,
+            0.2734,
+            0.2336,
+            0.1762
+          ],
+          [
+            0.2421,
+            0.2289,
+            0.2876,
+            0.2414
+          ],
+          [
+            0.2552,
+            0.2567,
+            0.2411,
+            0.247
+          ],
+          [
+            0.3101,
+            0.2815,
+            0.1798,
+            0.2286
+          ],
+          [
+            0.1816,
+            0.24,
+            0.3509,
+            0.2275
+          ],
+          [
+            0.2638,
+            0.191,
+            0.2681,
+            0.2771
+          ],
+          [
+            0.2177,
+            0.1678,
+            0.3862,
+            0.2283
+          ],
+          [
+            0.2916,
+            0.3108,
+            0.2101,
+            0.1875
+          ],
+          [
+            0.1959,
+            0.2665,
+            0.3444,
+            0.1931
+          ],
+          [
+            0.3707,
+            0.1581,
+            0.3364,
+            0.1349
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.9766,
+          "cf_masked_tok_frac": 0.0298,
+          "cf_pred_flip_rate": 0.012,
+          "cf_logit_mae": 0.1887,
+          "expert0_knockout_f1_drop_pp": -1.209,
+          "expert0_knockout_logit_mae": 0.3096,
+          "expert0_knockout_flip_rate": 0.0059
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.6051237341559923,
+          "auroc": 0.8233158962314507,
+          "ece": 0.14949959668375606,
+          "pred_fake_rate": 0.083984375,
+          "logit_std": 1.5117516405057152
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 617,
+          "macro_f1": 0.5084857301191466,
+          "auroc": 0.6001872462182576,
+          "ece": 0.26889391222571546,
+          "pred_fake_rate": 0.7828200972447326,
+          "logit_std": 1.9153555412278558
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_en3_politifact_M3_full_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "en3",
+      "target_domain": "politifact",
+      "cell": "M3_full",
+      "variant_id": "cirm_v2_full_v1",
+      "selected_epoch": 11,
+      "source_val_domain_macro_f1": 0.8777828228035243,
+      "source_val_bce": 0.25540555033145684,
+      "source_val_reload_diff": 0.0,
+      "target_n": 617,
+      "target_macro_f1": 0.4898791196259551,
+      "target_auroc": 0.5624329385032926,
+      "target_accuracy": 0.5299837925445705,
+      "target_bce": 1.2670829005808193,
+      "target_ece": 0.33179175201800937,
+      "target_real_fpr": 0.7416107382550335,
+      "target_fake_recall": 0.7836990595611285,
+      "target_pred_fake_rate": 0.7633711507293355,
+      "target_logit_std": 2.3095015500906504,
+      "target_logit_median": 2.016575336456299,
+      "confusion_matrix": [
+        [
+          77,
+          221
+        ],
+        [
+          69,
+          250
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 5.9029599866572635,
+      "diagnostic_oracle_t": 3.0,
+      "diagnostic_oracle_f1": 0.5489087194925277,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.871671676635742,
+        "min_effective_experts": 3.6103873252868652,
+        "max_single_expert_share": 0.4392933249473572,
+        "per_module_effective_experts": [
+          3.98,
+          3.99,
+          3.813,
+          3.977,
+          3.972,
+          3.947,
+          3.884,
+          3.994,
+          3.646,
+          3.875,
+          3.771,
+          3.61
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2241,
+            0.2259,
+            0.2712,
+            0.2788
+          ],
+          [
+            0.2393,
+            0.2401,
+            0.2397,
+            0.2808
+          ],
+          [
+            0.3401,
+            0.2914,
+            0.2293,
+            0.1392
+          ],
+          [
+            0.2307,
+            0.217,
+            0.2728,
+            0.2794
+          ],
+          [
+            0.2831,
+            0.2264,
+            0.2154,
+            0.2751
+          ],
+          [
+            0.2573,
+            0.2785,
+            0.183,
+            0.2812
+          ],
+          [
+            0.2028,
+            0.1962,
+            0.3517,
+            0.2493
+          ],
+          [
+            0.2332,
+            0.2466,
+            0.2707,
+            0.2495
+          ],
+          [
+            0.189,
+            0.1472,
+            0.4393,
+            0.2245
+          ],
+          [
+            0.2766,
+            0.253,
+            0.1529,
+            0.3175
+          ],
+          [
+            0.1595,
+            0.306,
+            0.3602,
+            0.1743
+          ],
+          [
+            0.2819,
+            0.0807,
+            0.3589,
+            0.2785
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.9766,
+          "cf_masked_tok_frac": 0.0298,
+          "cf_pred_flip_rate": 0.002,
+          "cf_logit_mae": 0.1349,
+          "expert0_knockout_f1_drop_pp": 1.011,
+          "expert0_knockout_logit_mae": 0.105,
+          "expert0_knockout_flip_rate": 0.0039
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.6353276353276354,
+          "auroc": 0.8274794491299242,
+          "ece": 0.11490574216713348,
+          "pred_fake_rate": 0.064453125,
+          "logit_std": 1.3050522935354383
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 617,
+          "macro_f1": 0.5294985736229976,
+          "auroc": 0.6018913971934107,
+          "ece": 0.228474657689315,
+          "pred_fake_rate": 0.6888168557536467,
+          "logit_std": 1.6645598460518867
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_en3_gossipcop_M1_loramoe_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "en3",
+      "target_domain": "gossipcop",
+      "cell": "M1_loramoe",
+      "variant_id": "cirm_v2_loramoe_anchor_v1",
+      "selected_epoch": 5,
+      "source_val_domain_macro_f1": 0.909303316290009,
+      "source_val_bce": 0.17845441738989076,
+      "source_val_reload_diff": 0.0,
+      "target_n": 19756,
+      "target_macro_f1": 0.43342676775409017,
+      "target_auroc": 0.6980107079330673,
+      "target_accuracy": 0.4346527637173517,
+      "target_bce": 2.760548109585389,
+      "target_ece": 0.5171259716126017,
+      "target_real_fpr": 0.6903583061889251,
+      "target_fake_recall": 0.870177031320926,
+      "target_pred_fake_rate": 0.7304616319092934,
+      "target_logit_std": 4.588119558798041,
+      "target_logit_median": 3.18196702003479,
+      "confusion_matrix": [
+        [
+          4753,
+          10597
+        ],
+        [
+          572,
+          3834
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 19.942113115965498,
+      "diagnostic_oracle_t": 6.75,
+      "diagnostic_oracle_f1": 0.6328478989137452,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.7740392684936523,
+        "min_effective_experts": 3.238090753555298,
+        "max_single_expert_share": 0.43391963839530945,
+        "per_module_effective_experts": [
+          3.984,
+          3.983,
+          3.682,
+          3.85,
+          3.84,
+          3.909,
+          3.705,
+          3.922,
+          3.619,
+          3.653,
+          3.904,
+          3.238
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2841,
+            0.2378,
+            0.2235,
+            0.2546
+          ],
+          [
+            0.2739,
+            0.2282,
+            0.2726,
+            0.2253
+          ],
+          [
+            0.3043,
+            0.16,
+            0.146,
+            0.3896
+          ],
+          [
+            0.2779,
+            0.1384,
+            0.3028,
+            0.2809
+          ],
+          [
+            0.2508,
+            0.2635,
+            0.1455,
+            0.3402
+          ],
+          [
+            0.2701,
+            0.1685,
+            0.3121,
+            0.2493
+          ],
+          [
+            0.3239,
+            0.1768,
+            0.3644,
+            0.1349
+          ],
+          [
+            0.3379,
+            0.23,
+            0.2219,
+            0.2102
+          ],
+          [
+            0.1204,
+            0.2246,
+            0.2211,
+            0.4339
+          ],
+          [
+            0.1618,
+            0.3554,
+            0.3525,
+            0.1304
+          ],
+          [
+            0.2929,
+            0.1818,
+            0.2119,
+            0.3135
+          ],
+          [
+            0.386,
+            0.2248,
+            0.0296,
+            0.3596
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.9707,
+          "cf_masked_tok_frac": 0.0706,
+          "cf_pred_flip_rate": 0.0201,
+          "cf_logit_mae": 0.7521,
+          "expert0_knockout_f1_drop_pp": 0.79,
+          "expert0_knockout_logit_mae": 0.5256,
+          "expert0_knockout_flip_rate": 0.0059
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.930444959976592,
+          "auroc": 0.974884405212274,
+          "ece": 0.0278542789452623,
+          "pred_fake_rate": 0.2421875,
+          "logit_std": 4.33281477466596
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 2000,
+          "macro_f1": 0.3075100284679089,
+          "auroc": 0.6738216435525853,
+          "ece": 0.6121121222348114,
+          "pred_fake_rate": 0.881,
+          "logit_std": 2.3643572190290096
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_en3_gossipcop_M2_cfmask_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "en3",
+      "target_domain": "gossipcop",
+      "cell": "M2_cfmask",
+      "variant_id": "cirm_v2_cfmask_v1",
+      "selected_epoch": 6,
+      "source_val_domain_macro_f1": 0.9032879014071404,
+      "source_val_bce": 0.19287375860739447,
+      "source_val_reload_diff": 0.0,
+      "target_n": 19756,
+      "target_macro_f1": 0.4563180725899572,
+      "target_auroc": 0.6884482812155766,
+      "target_accuracy": 0.4599109131403118,
+      "target_bce": 2.941944438060692,
+      "target_ece": 0.49628921453581515,
+      "target_real_fpr": 0.6517263843648209,
+      "target_fake_recall": 0.8488424875170223,
+      "target_pred_fake_rate": 0.6956873861105487,
+      "target_logit_std": 5.163024322445236,
+      "target_logit_median": 3.3002092838287354,
+      "confusion_matrix": [
+        [
+          5346,
+          10004
+        ],
+        [
+          666,
+          3740
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 16.56965546820543,
+      "diagnostic_oracle_t": 7.75,
+      "diagnostic_oracle_f1": 0.6220146272720115,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.80206561088562,
+        "min_effective_experts": 3.387605667114258,
+        "max_single_expert_share": 0.4603583812713623,
+        "per_module_effective_experts": [
+          3.964,
+          3.981,
+          3.805,
+          3.988,
+          3.83,
+          3.986,
+          3.945,
+          3.912,
+          3.601,
+          3.628,
+          3.598,
+          3.388
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2884,
+            0.2708,
+            0.2405,
+            0.2003
+          ],
+          [
+            0.2655,
+            0.2802,
+            0.2184,
+            0.2359
+          ],
+          [
+            0.2125,
+            0.2589,
+            0.1555,
+            0.3731
+          ],
+          [
+            0.2699,
+            0.2688,
+            0.2321,
+            0.2292
+          ],
+          [
+            0.258,
+            0.2128,
+            0.1636,
+            0.3655
+          ],
+          [
+            0.2284,
+            0.2347,
+            0.2833,
+            0.2537
+          ],
+          [
+            0.2299,
+            0.2956,
+            0.2821,
+            0.1924
+          ],
+          [
+            0.2051,
+            0.1927,
+            0.283,
+            0.3192
+          ],
+          [
+            0.1129,
+            0.4106,
+            0.1808,
+            0.2956
+          ],
+          [
+            0.4477,
+            0.1607,
+            0.2212,
+            0.1704
+          ],
+          [
+            0.1773,
+            0.1596,
+            0.2027,
+            0.4604
+          ],
+          [
+            0.3137,
+            0.2449,
+            0.0476,
+            0.3938
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.9707,
+          "cf_masked_tok_frac": 0.0706,
+          "cf_pred_flip_rate": 0.0121,
+          "cf_logit_mae": 0.4825,
+          "expert0_knockout_f1_drop_pp": 0.709,
+          "expert0_knockout_logit_mae": 0.5314,
+          "expert0_knockout_flip_rate": 0.0098
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.907209021345147,
+          "auroc": 0.9791509037410677,
+          "ece": 0.04747868787662554,
+          "pred_fake_rate": 0.26953125,
+          "logit_std": 4.842438899009119
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 2000,
+          "macro_f1": 0.26062164656946124,
+          "auroc": 0.6781053955941848,
+          "ece": 0.6772106751099065,
+          "pred_fake_rate": 0.9325,
+          "logit_std": 2.6714525889091525
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_en3_gossipcop_M3_full_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "en3",
+      "target_domain": "gossipcop",
+      "cell": "M3_full",
+      "variant_id": "cirm_v2_full_v1",
+      "selected_epoch": 2,
+      "source_val_domain_macro_f1": 0.8987853270027443,
+      "source_val_bce": 0.16554746876187634,
+      "source_val_reload_diff": 0.0,
+      "target_n": 19756,
+      "target_macro_f1": 0.278791620062249,
+      "target_auroc": 0.6828569274057732,
+      "target_accuracy": 0.29079773233448064,
+      "target_bce": 2.365918670794084,
+      "target_ece": 0.6358649443087772,
+      "target_real_fpr": 0.8958957654723128,
+      "target_fake_recall": 0.9412165229232864,
+      "target_pred_fake_rate": 0.9060032395221704,
+      "target_logit_std": 2.214720933019628,
+      "target_logit_median": 3.194550037384033,
+      "confusion_matrix": [
+        [
+          1598,
+          13752
+        ],
+        [
+          259,
+          4147
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 36.36408521751776,
+      "diagnostic_oracle_t": 5.25,
+      "diagnostic_oracle_f1": 0.6424324722374266,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.9093868732452393,
+        "min_effective_experts": 3.783968687057495,
+        "max_single_expert_share": 0.36035698652267456,
+        "per_module_effective_experts": [
+          3.939,
+          3.989,
+          3.897,
+          3.96,
+          3.895,
+          3.881,
+          3.982,
+          3.852,
+          3.885,
+          3.97,
+          3.878,
+          3.784
+        ],
+        "per_module_mean_gates": [
+          [
+            0.3179,
+            0.2473,
+            0.24,
+            0.1948
+          ],
+          [
+            0.2199,
+            0.265,
+            0.2649,
+            0.2502
+          ],
+          [
+            0.2936,
+            0.2132,
+            0.1774,
+            0.3158
+          ],
+          [
+            0.1979,
+            0.2798,
+            0.2839,
+            0.2384
+          ],
+          [
+            0.2825,
+            0.2229,
+            0.1726,
+            0.3221
+          ],
+          [
+            0.2087,
+            0.2235,
+            0.3604,
+            0.2074
+          ],
+          [
+            0.2679,
+            0.2105,
+            0.2624,
+            0.2592
+          ],
+          [
+            0.1625,
+            0.315,
+            0.3167,
+            0.2058
+          ],
+          [
+            0.1525,
+            0.2874,
+            0.2636,
+            0.2966
+          ],
+          [
+            0.263,
+            0.2804,
+            0.2562,
+            0.2004
+          ],
+          [
+            0.2255,
+            0.1624,
+            0.2958,
+            0.3164
+          ],
+          [
+            0.2808,
+            0.3339,
+            0.1218,
+            0.2635
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.9707,
+          "cf_masked_tok_frac": 0.0706,
+          "cf_pred_flip_rate": 0.0121,
+          "cf_logit_mae": 0.2895,
+          "expert0_knockout_f1_drop_pp": -0.253,
+          "expert0_knockout_logit_mae": 0.2305,
+          "expert0_knockout_flip_rate": 0.002
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.9129175407039372,
+          "auroc": 0.9651324085750315,
+          "ece": 0.08847543488110808,
+          "pred_fake_rate": 0.251953125,
+          "logit_std": 2.288862411083887
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 2000,
+          "macro_f1": 0.24275897912806244,
+          "auroc": 0.6754311165746144,
+          "ece": 0.6247892781194823,
+          "pred_fake_rate": 0.9425,
+          "logit_std": 1.324828123529951
+        }
+      }
+    },
+    {
+      "run_id": "issue-10_s1_en3_covid_M1_loramoe_s2021_r01",
+      "reused_from_stage0": false,
+      "dataset": "en3",
+      "target_domain": "covid",
+      "cell": "M1_loramoe",
+      "variant_id": "cirm_v2_loramoe_anchor_v1",
+      "selected_epoch": 4,
+      "source_val_domain_macro_f1": 0.8508952613492922,
+      "source_val_bce": 0.3392508138022211,
+      "source_val_reload_diff": 0.0,
+      "target_n": 5968,
+      "target_macro_f1": 0.7257473311905407,
+      "target_auroc": 0.8027099717948653,
+      "target_accuracy": 0.8210455764075067,
+      "target_bce": 0.6329724269618332,
+      "target_ece": 0.11431822877622827,
+      "target_real_fpr": 0.10882913402498412,
+      "target_fake_recall": 0.5550200803212851,
+      "target_pred_fake_rate": 0.20191018766756033,
+      "target_logit_std": 4.492378172669769,
+      "target_logit_median": -3.4218595027923584,
+      "confusion_matrix": [
+        [
+          4209,
+          514
+        ],
+        [
+          554,
+          691
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.0,
+      "diagnostic_oracle_t": 0.0,
+      "diagnostic_oracle_f1": 0.7257473311905407,
+      "routing_target": {
+        "num_moe_modules": 12,
+        "num_experts": 4,
+        "mean_effective_experts": 3.8604650497436523,
+        "min_effective_experts": 3.455620050430298,
+        "max_single_expert_share": 0.45189353823661804,
+        "per_module_effective_experts": [
+          3.947,
+          3.785,
+          3.976,
+          3.97,
+          3.915,
+          3.896,
+          3.884,
+          3.9,
+          3.456,
+          3.873,
+          3.943,
+          3.782
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2589,
+            0.1908,
+            0.2459,
+            0.3044
+          ],
+          [
+            0.3652,
+            0.174,
+            0.2936,
+            0.1672
+          ],
+          [
+            0.2082,
+            0.2852,
+            0.2531,
+            0.2535
+          ],
+          [
+            0.2884,
+            0.2375,
+            0.2076,
+            0.2666
+          ],
+          [
+            0.2888,
+            0.2094,
+            0.1898,
+            0.3119
+          ],
+          [
+            0.2203,
+            0.2861,
+            0.3199,
+            0.1736
+          ],
+          [
+            0.3208,
+            0.1632,
+            0.2312,
+            0.2848
+          ],
+          [
+            0.2463,
+            0.1686,
+            0.2607,
+            0.3245
+          ],
+          [
+            0.1314,
+            0.1194,
+            0.4519,
+            0.2973
+          ],
+          [
+            0.2878,
+            0.1468,
+            0.2948,
+            0.2705
+          ],
+          [
+            0.3011,
+            0.1903,
+            0.2739,
+            0.2348
+          ],
+          [
+            0.1804,
+            0.3013,
+            0.1585,
+            0.3598
+          ]
+        ]
+      },
+      "diagnostics": {
+        "source_val_cf_and_expert": {
+          "n_eval": 512,
+          "cf_masked_doc_frac": 0.9922,
+          "cf_masked_tok_frac": 0.0196,
+          "cf_pred_flip_rate": 0.0118,
+          "cf_logit_mae": 0.311,
+          "expert0_knockout_f1_drop_pp": 1.666,
+          "expert0_knockout_logit_mae": 0.4051,
+          "expert0_knockout_flip_rate": 0.0137
+        },
+        "pretrained_anchor_drop_adapters_source_val": {
+          "n": 512,
+          "macro_f1": 0.7783549783549784,
+          "auroc": 0.8535291979387174,
+          "ece": 0.03490028633891207,
+          "pred_fake_rate": 0.177734375,
+          "logit_std": 2.105385115794375
+        },
+        "pretrained_anchor_drop_adapters_target_test": {
+          "n": 5968,
+          "macro_f1": 0.7176915799432355,
+          "auroc": 0.778304919870037,
+          "ece": 0.09520723086478214,
+          "pred_fake_rate": 0.19621313672922253,
+          "logit_std": 1.8814654816511738
+        }
+      }
+    }
+  ],
+  "reused_stage0_m0_runs": [
+    {
+      "run_id": "issue-10_s0_weibo21_disasters_S0_plain_s2021_r01",
+      "reused_from_stage0": true,
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "cell": "M0_plain",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "selected_epoch": 14,
+      "source_val_domain_macro_f1": 0.918371611618163,
+      "source_val_bce": 0.41245799217959256,
+      "source_val_reload_diff": 0.0,
+      "target_n": 749,
+      "target_macro_f1": 0.8240544984731031,
+      "target_auroc": 0.9203280609256004,
+      "target_accuracy": 0.8651535380507344,
+      "target_bce": 0.7965820233784184,
+      "target_ece": 0.1182655186946722,
+      "target_real_fpr": 0.20555555555555555,
+      "target_fake_recall": 0.8875219683655536,
+      "target_pred_fake_rate": 0.7236315086782377,
+      "target_logit_std": 8.611088904598882,
+      "target_logit_median": 7.755465507507324,
+      "confusion_matrix": [
+        [
+          143,
+          37
+        ],
+        [
+          64,
+          505
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 2.247447456189411,
+      "diagnostic_oracle_t": -6.5,
+      "diagnostic_oracle_f1": 0.8465289730349972,
+      "routing_target": null,
+      "diagnostics": null
+    },
+    {
+      "run_id": "issue-10_s0_weibo21_finance_S0_plain_s2021_r01",
+      "reused_from_stage0": true,
+      "dataset": "weibo21",
+      "target_domain": "finance",
+      "cell": "M0_plain",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "selected_epoch": 8,
+      "source_val_domain_macro_f1": 0.9136108769687784,
+      "source_val_bce": 0.3161713908390541,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1270,
+      "target_macro_f1": 0.8633240404049926,
+      "target_auroc": 0.9449914601815029,
+      "target_accuracy": 0.8921259842519685,
+      "target_bce": 0.4247460421368507,
+      "target_ece": 0.07566200928719444,
+      "target_real_fpr": 0.08137044967880086,
+      "target_fake_recall": 0.8184523809523809,
+      "target_pred_fake_rate": 0.2763779527559055,
+      "target_logit_std": 7.089377304009676,
+      "target_logit_median": -6.83283805847168,
+      "confusion_matrix": [
+        [
+          858,
+          76
+        ],
+        [
+          61,
+          275
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.5308373740600891,
+      "diagnostic_oracle_t": -1.0,
+      "diagnostic_oracle_f1": 0.8686324141455934,
+      "routing_target": null,
+      "diagnostics": null
+    },
+    {
+      "run_id": "issue-10_s0_en3_covid_S0_plain_s2021_r01",
+      "reused_from_stage0": true,
+      "dataset": "en3",
+      "target_domain": "covid",
+      "cell": "M0_plain",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "selected_epoch": 11,
+      "source_val_domain_macro_f1": 0.8563640379237811,
+      "source_val_bce": 0.3047654530397039,
+      "source_val_reload_diff": 0.0,
+      "target_n": 5968,
+      "target_macro_f1": 0.7356225184410108,
+      "target_auroc": 0.804778461718991,
+      "target_accuracy": 0.8305965147453083,
+      "target_bce": 0.673028877882123,
+      "target_ece": 0.12264841864563357,
+      "target_real_fpr": 0.09654880372644506,
+      "target_fake_recall": 0.5542168674698795,
+      "target_pred_fake_rate": 0.19202412868632707,
+      "target_logit_std": 4.876380197198788,
+      "target_logit_median": -4.420719146728516,
+      "confusion_matrix": [
+        [
+          4267,
+          456
+        ],
+        [
+          555,
+          690
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.2462921976774446,
+      "diagnostic_oracle_t": 0.25,
+      "diagnostic_oracle_f1": 0.7380854404177852,
+      "routing_target": null,
+      "diagnostics": null
+    },
+    {
+      "run_id": "issue-10_s0_en3_gossipcop_S0_plain_s2021_r01",
+      "reused_from_stage0": true,
+      "dataset": "en3",
+      "target_domain": "gossipcop",
+      "cell": "M0_plain",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "selected_epoch": 4,
+      "source_val_domain_macro_f1": 0.9284880882148286,
+      "source_val_bce": 0.13280470600845565,
+      "source_val_reload_diff": 0.0,
+      "target_n": 19756,
+      "target_macro_f1": 0.5128606407576398,
+      "target_auroc": 0.621224832586893,
+      "target_accuracy": 0.544138489572788,
+      "target_bce": 1.8400641946373302,
+      "target_ece": 0.37273392972075703,
+      "target_real_fpr": 0.4867752442996743,
+      "target_fake_recall": 0.651838402178847,
+      "target_pred_fake_rate": 0.5235877708038065,
+      "target_logit_std": 4.226846409294315,
+      "target_logit_median": 0.27573342621326447,
+      "confusion_matrix": [
+        [
+          7878,
+          7472
+        ],
+        [
+          1534,
+          2872
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 5.737402407820225,
+      "diagnostic_oracle_t": 4.5,
+      "diagnostic_oracle_f1": 0.5702346648358421,
+      "routing_target": null,
+      "diagnostics": null
+    },
+    {
+      "run_id": "issue-10_s0_en3_politifact_S0_plain_s2021_r01",
+      "reused_from_stage0": true,
+      "dataset": "en3",
+      "target_domain": "politifact",
+      "cell": "M0_plain",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "selected_epoch": 9,
+      "source_val_domain_macro_f1": 0.8804715410883572,
+      "source_val_bce": 0.2668917996595902,
+      "source_val_reload_diff": 0.0,
+      "target_n": 617,
+      "target_macro_f1": 0.46582880118997816,
+      "target_auroc": 0.5452967536975868,
+      "target_accuracy": 0.5170178282009724,
+      "target_bce": 1.8381912151450497,
+      "target_ece": 0.38204510769615246,
+      "target_real_fpr": 0.785234899328859,
+      "target_fake_recall": 0.799373040752351,
+      "target_pred_fake_rate": 0.7925445705024311,
+      "target_logit_std": 3.636602814205286,
+      "target_logit_median": 2.9742257595062256,
+      "confusion_matrix": [
+        [
+          64,
+          234
+        ],
+        [
+          64,
+          255
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 6.221472391237048,
+      "diagnostic_oracle_t": 4.75,
+      "diagnostic_oracle_f1": 0.5280435251023486,
+      "routing_target": null,
+      "diagnostics": null
+    }
+  ],
+  "incomplete_jobs": [
+    {
+      "id": "issue-10_s1_en3_covid_M2_cfmask_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "cell": "M2_cfmask",
+      "status": "running"
+    },
+    {
+      "id": "issue-10_s1_en3_covid_M3_full_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "cell": "M3_full",
+      "status": "not_started"
+    }
+  ]
+}

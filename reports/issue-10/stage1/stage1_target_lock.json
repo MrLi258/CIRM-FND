@@ -1,0 +1,172 @@
+{
+  "attempt_id": "issue-10",
+  "stage": "stage1",
+  "locked_at": "2026-12-17T16:41:56.738847+08:00",
+  "plan_sha256": "45a472eba93b797099822f440c31059102e3e8cf3b29dfe9a5bd05ebb2aa005c",
+  "execution_code_ref": "08d89b9e908bf4ede70322c105732d813987e7f2",
+  "threshold": 0.5,
+  "inference_mode": "zero_shot_single_text_do_D_no_domain_id_no_prior_offset",
+  "completed_count": 17,
+  "total_planned_jobs": 19,
+  "incomplete_jobs": [
+    {
+      "id": "issue-10_s1_en3_covid_M2_cfmask_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "cell": "M2_cfmask",
+      "status": "running"
+    },
+    {
+      "id": "issue-10_s1_en3_covid_M3_full_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "covid",
+      "cell": "M3_full",
+      "status": "not_started"
+    }
+  ],
+  "reused_stage0_m0_anchors": {
+    "weibo21/disasters": "reports/issue-10/issue-10_s0_weibo21_disasters_S0_plain_s2021_r01/run_manifest.json",
+    "weibo21/finance": "reports/issue-10/issue-10_s0_weibo21_finance_S0_plain_s2021_r01/run_manifest.json",
+    "en3/covid": "reports/issue-10/issue-10_s0_en3_covid_S0_plain_s2021_r01/run_manifest.json",
+    "en3/gossipcop": "reports/issue-10/issue-10_s0_en3_gossipcop_S0_plain_s2021_r01/run_manifest.json",
+    "en3/politifact": "reports/issue-10/issue-10_s0_en3_politifact_S0_plain_s2021_r01/run_manifest.json"
+  },
+  "locked_runs": [
+    {
+      "run_id": "issue-10_s1_weibo21_entertainment_M0_plain_s2021_r01",
+      "variant_id": "cirm_v2_s0_plain_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_weibo21_entertainment_M0_plain_s2021_r01\\best.pt",
+      "best_sha256": "ac2fbb04a483ad710612d0dc462c6f37063a4a6753c6f7222e44a159027f4a51",
+      "selected_epoch": 13,
+      "selected_val_domain_macro_f1": 0.9271651617686734
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_entertainment_M1_loramoe_s2021_r01",
+      "variant_id": "cirm_v2_loramoe_anchor_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_weibo21_entertainment_M1_loramoe_s2021_r01\\best.pt",
+      "best_sha256": "99564c5df52579222b3944a660b82e96650f9dec9896723ddc383342e0f7ad79",
+      "selected_epoch": 14,
+      "selected_val_domain_macro_f1": 0.9138291896809297
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_entertainment_M2_cfmask_s2021_r01",
+      "variant_id": "cirm_v2_cfmask_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_weibo21_entertainment_M2_cfmask_s2021_r01\\best.pt",
+      "best_sha256": "7986a977b3ed665a2f0b5456a59ef01dab9c8aa86114a9a9c57023128d1a48b3",
+      "selected_epoch": 17,
+      "selected_val_domain_macro_f1": 0.9204088858362574
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_entertainment_M3_full_s2021_r01",
+      "variant_id": "cirm_v2_full_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_weibo21_entertainment_M3_full_s2021_r01\\best.pt",
+      "best_sha256": "a5ca5a759c2da4b39be8e0ddf4072fbffd8a42dce2aa8aed7a231f7a346b05e4",
+      "selected_epoch": 19,
+      "selected_val_domain_macro_f1": 0.9246085502452828
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_disasters_M1_loramoe_s2021_r01",
+      "variant_id": "cirm_v2_loramoe_anchor_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_weibo21_disasters_M1_loramoe_s2021_r01\\best.pt",
+      "best_sha256": "df3bcb97d0e600e7440f0a85e76269cd371d48c41701adbdf743da133c35edbc",
+      "selected_epoch": 14,
+      "selected_val_domain_macro_f1": 0.894281345969697
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_disasters_M2_cfmask_s2021_r01",
+      "variant_id": "cirm_v2_cfmask_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_weibo21_disasters_M2_cfmask_s2021_r01\\best.pt",
+      "best_sha256": "0da23b6bdf6c0b58f2d861cb0f57cff6579b743f004598f63b71c9f7e25c9552",
+      "selected_epoch": 16,
+      "selected_val_domain_macro_f1": 0.8973610464422555
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_disasters_M3_full_s2021_r01",
+      "variant_id": "cirm_v2_full_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_weibo21_disasters_M3_full_s2021_r01\\best.pt",
+      "best_sha256": "a88fac644751e9e02b3c20c14d9d5eb1940f7303a8e278af479a73c0a1aea647",
+      "selected_epoch": 11,
+      "selected_val_domain_macro_f1": 0.8967774423130406
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_finance_M1_loramoe_s2021_r01",
+      "variant_id": "cirm_v2_loramoe_anchor_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_weibo21_finance_M1_loramoe_s2021_r01\\best.pt",
+      "best_sha256": "21dd59a1df53330e451c87bf0f83d7b85d571f2e9b7f86fceb5724aed2e7e5ed",
+      "selected_epoch": 12,
+      "selected_val_domain_macro_f1": 0.9118553190892561
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_finance_M2_cfmask_s2021_r01",
+      "variant_id": "cirm_v2_cfmask_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_weibo21_finance_M2_cfmask_s2021_r01\\best.pt",
+      "best_sha256": "5ae167973b2b98666c05ce8d586e16c0a17ce466469a357c064e79fa2ef12af6",
+      "selected_epoch": 9,
+      "selected_val_domain_macro_f1": 0.9175754530129461
+    },
+    {
+      "run_id": "issue-10_s1_weibo21_finance_M3_full_s2021_r01",
+      "variant_id": "cirm_v2_full_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_weibo21_finance_M3_full_s2021_r01\\best.pt",
+      "best_sha256": "b831cd5d5a99e490c7c5a6c399bbadcf007afbbd7ed7dba73e96d565089ef0ba",
+      "selected_epoch": 17,
+      "selected_val_domain_macro_f1": 0.9160674612348177
+    },
+    {
+      "run_id": "issue-10_s1_en3_politifact_M1_loramoe_s2021_r01",
+      "variant_id": "cirm_v2_loramoe_anchor_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_en3_politifact_M1_loramoe_s2021_r01\\best.pt",
+      "best_sha256": "fd17c5537d868f9b4e5d6592762ce36294fbb71a061deccc0e6ff9847a2e9ba6",
+      "selected_epoch": 8,
+      "selected_val_domain_macro_f1": 0.8752162688902991
+    },
+    {
+      "run_id": "issue-10_s1_en3_politifact_M2_cfmask_s2021_r01",
+      "variant_id": "cirm_v2_cfmask_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_en3_politifact_M2_cfmask_s2021_r01\\best.pt",
+      "best_sha256": "a3ad6bbd7e5a4edcc276db14de386092e1285492b88527cd9b99a3a011b19037",
+      "selected_epoch": 9,
+      "selected_val_domain_macro_f1": 0.8765355161417772
+    },
+    {
+      "run_id": "issue-10_s1_en3_politifact_M3_full_s2021_r01",
+      "variant_id": "cirm_v2_full_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_en3_politifact_M3_full_s2021_r01\\best.pt",
+      "best_sha256": "c3012e56eb340fb958883026d76f8c075b408c1556e690e5f6e8998d70384898",
+      "selected_epoch": 11,
+      "selected_val_domain_macro_f1": 0.8777828228035243
+    },
+    {
+      "run_id": "issue-10_s1_en3_gossipcop_M1_loramoe_s2021_r01",
+      "variant_id": "cirm_v2_loramoe_anchor_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_en3_gossipcop_M1_loramoe_s2021_r01\\best.pt",
+      "best_sha256": "7995db56e1e7cd01e2b32afedc5b2699256572c843b34ace70fe32564cefff9a",
+      "selected_epoch": 5,
+      "selected_val_domain_macro_f1": 0.909303316290009
+    },
+    {
+      "run_id": "issue-10_s1_en3_gossipcop_M2_cfmask_s2021_r01",
+      "variant_id": "cirm_v2_cfmask_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_en3_gossipcop_M2_cfmask_s2021_r01\\best.pt",
+      "best_sha256": "45376a784b4bf9f973790b249ed2d07acc0f8b420da193d40dccbc1c1b30172e",
+      "selected_epoch": 6,
+      "selected_val_domain_macro_f1": 0.9032879014071404
+    },
+    {
+      "run_id": "issue-10_s1_en3_gossipcop_M3_full_s2021_r01",
+      "variant_id": "cirm_v2_full_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_en3_gossipcop_M3_full_s2021_r01\\best.pt",
+      "best_sha256": "2de55a6542d8c6a112d4b3bddc39d91550e081b7fbad87e64ea4bcf1e23908fb",
+      "selected_epoch": 2,
+      "selected_val_domain_macro_f1": 0.8987853270027443
+    },
+    {
+      "run_id": "issue-10_s1_en3_covid_M1_loramoe_s2021_r01",
+      "variant_id": "cirm_v2_loramoe_anchor_v1",
+      "best_path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage1\\issue-10_s1_en3_covid_M1_loramoe_s2021_r01\\best.pt",
+      "best_sha256": "7bc9e3c6c07fd5d0e9e1aa6566d35fe15ca966f6bd59f70f4bda4f9a09f6f4d4",
+      "selected_epoch": 4,
+      "selected_val_domain_macro_f1": 0.8508952613492922
+    }
+  ]
+}

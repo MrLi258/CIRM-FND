@@ -1,0 +1,1774 @@
+{
+  "attempt_id": "issue-10",
+  "stage": "stage15",
+  "evaluated_at": "2026-12-18T01:59:44.812870+08:00",
+  "execution_code_ref": "c21ebf481b44d073b3a855710bb4fc1309238d30",
+  "plan_sha256": "3d4e1281bfcabe4c00efa779d6394752a6232826fc3ca35c119959cebd841804",
+  "gpu_total_hours": 4.614742359951225,
+  "eval_seconds": 709.9328796999907,
+  "completed_count": 9,
+  "provisional_count": 1,
+  "runs": [
+    {
+      "run_id": "issue-10_s15_weibo21_disasters_V1_llrd_moe_s2021_r01",
+      "provisional_budget_stopped": false,
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "cell": "V1_llrd_moe",
+      "variant_id": "cirm_v2_llrd_loramoe_v1",
+      "selected_epoch": 8,
+      "source_kind": "top3_source_val_soup",
+      "soup_adopted": true,
+      "source_val_domain_macro_f1": 0.9034795852165238,
+      "source_val_auroc": 0.9767886722731907,
+      "source_val_bce": 0.2775417567386474,
+      "source_val_reload_diff": 0.0,
+      "target_n": 749,
+      "target_macro_f1": 0.8315882438844602,
+      "target_auroc": 0.9304042179261863,
+      "target_accuracy": 0.8704939919893191,
+      "target_bce": 0.46522764584343557,
+      "target_ece": 0.10295924012329889,
+      "target_real_fpr": 0.18888888888888888,
+      "target_fake_recall": 0.8892794376098418,
+      "target_pred_fake_rate": 0.7209612817089452,
+      "target_logit_std": 4.478859454996069,
+      "target_logit_median": 4.964120388031006,
+      "confusion_matrix": [
+        [
+          146,
+          34
+        ],
+        [
+          63,
+          506
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 3.206047519604094,
+      "diagnostic_oracle_t": -3.5,
+      "diagnostic_oracle_f1": 0.8636487190805011,
+      "routing_target": {
+        "num_moe_modules": 16,
+        "num_experts": 4,
+        "mean_effective_experts": 3.9213528633117676,
+        "min_effective_experts": 3.603801727294922,
+        "max_single_expert_share": 0.380710244178772,
+        "per_module_effective_experts": [
+          3.88,
+          3.997,
+          3.953,
+          3.997,
+          3.965,
+          3.991,
+          3.977,
+          3.961,
+          3.881,
+          3.979,
+          4.0,
+          3.908,
+          3.829,
+          3.98,
+          3.604,
+          3.842
+        ],
+        "per_module_mean_gates": [
+          [
+            0.1695,
+            0.2287,
+            0.2617,
+            0.3401
+          ],
+          [
+            0.2328,
+            0.2604,
+            0.2527,
+            0.2541
+          ],
+          [
+            0.2003,
+            0.2692,
+            0.3016,
+            0.2289
+          ],
+          [
+            0.2546,
+            0.2465,
+            0.2353,
+            0.2636
+          ],
+          [
+            0.204,
+            0.2923,
+            0.2371,
+            0.2666
+          ],
+          [
+            0.2381,
+            0.2324,
+            0.2764,
+            0.2532
+          ],
+          [
+            0.2875,
+            0.2586,
+            0.2131,
+            0.2408
+          ],
+          [
+            0.2982,
+            0.2681,
+            0.224,
+            0.2097
+          ],
+          [
+            0.2592,
+            0.3059,
+            0.1522,
+            0.2827
+          ],
+          [
+            0.2091,
+            0.2514,
+            0.2636,
+            0.2759
+          ],
+          [
+            0.2456,
+            0.2505,
+            0.252,
+            0.2519
+          ],
+          [
+            0.2326,
+            0.1912,
+            0.2355,
+            0.3407
+          ],
+          [
+            0.2745,
+            0.3557,
+            0.1574,
+            0.2124
+          ],
+          [
+            0.2695,
+            0.2206,
+            0.2789,
+            0.2309
+          ],
+          [
+            0.3807,
+            0.1674,
+            0.1149,
+            0.337
+          ],
+          [
+            0.2169,
+            0.1547,
+            0.2905,
+            0.3379
+          ]
+        ]
+      },
+      "diagnostics": {
+        "n_eval": 512,
+        "lexicon_mode": "cjk_bigram",
+        "cf_masked_doc_frac": 0.75,
+        "cf_masked_tok_frac": 0.035,
+        "cf_pred_flip_rate": 0.0365,
+        "cf_logit_mae": 0.5201,
+        "expert0_knockout_f1_drop_pp": 0.821,
+        "expert0_knockout_logit_mae": 0.3768,
+        "expert0_knockout_flip_rate": 0.0195,
+        "source_val_ortho_w_cos2": 0.03583,
+        "source_val_logit_parity_var": 0.25968
+      }
+    },
+    {
+      "run_id": "issue-10_s15_weibo21_disasters_V2_causal_ortho_s2021_r01",
+      "provisional_budget_stopped": false,
+      "dataset": "weibo21",
+      "target_domain": "disasters",
+      "cell": "V2_causal_ortho",
+      "variant_id": "cirm_v2_causal_ortho_v1",
+      "selected_epoch": 7,
+      "source_kind": "single_epoch",
+      "soup_adopted": false,
+      "source_val_domain_macro_f1": 0.9049993682055697,
+      "source_val_auroc": 0.9716265290519877,
+      "source_val_bce": 0.26649810736735247,
+      "source_val_reload_diff": 0.0,
+      "target_n": 749,
+      "target_macro_f1": 0.8147186147186147,
+      "target_auroc": 0.9218609646553407,
+      "target_accuracy": 0.8504672897196262,
+      "target_bce": 0.5331538000345671,
+      "target_ece": 0.1257324173696232,
+      "target_real_fpr": 0.14444444444444443,
+      "target_fake_recall": 0.8488576449912126,
+      "target_pred_fake_rate": 0.6795727636849133,
+      "target_logit_std": 3.9836262087620935,
+      "target_logit_median": 3.5972492694854736,
+      "confusion_matrix": [
+        [
+          154,
+          26
+        ],
+        [
+          86,
+          483
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 3.3709156140663055,
+      "diagnostic_oracle_t": -4.5,
+      "diagnostic_oracle_f1": 0.8484277708592778,
+      "routing_target": {
+        "num_moe_modules": 16,
+        "num_experts": 4,
+        "mean_effective_experts": 3.9418346881866455,
+        "min_effective_experts": 3.8732337951660156,
+        "max_single_expert_share": 0.33122846484184265,
+        "per_module_effective_experts": [
+          3.931,
+          3.957,
+          3.996,
+          3.98,
+          3.98,
+          3.966,
+          3.934,
+          3.991,
+          3.904,
+          3.953,
+          3.91,
+          3.906,
+          3.958,
+          3.914,
+          3.917,
+          3.873
+        ],
+        "per_module_mean_gates": [
+          [
+            0.1824,
+            0.245,
+            0.2606,
+            0.312
+          ],
+          [
+            0.2236,
+            0.2951,
+            0.2053,
+            0.276
+          ],
+          [
+            0.2421,
+            0.2374,
+            0.2673,
+            0.2532
+          ],
+          [
+            0.2216,
+            0.2518,
+            0.2368,
+            0.2898
+          ],
+          [
+            0.2143,
+            0.257,
+            0.2457,
+            0.283
+          ],
+          [
+            0.2301,
+            0.2781,
+            0.2843,
+            0.2075
+          ],
+          [
+            0.3035,
+            0.2604,
+            0.1794,
+            0.2566
+          ],
+          [
+            0.252,
+            0.2694,
+            0.2548,
+            0.2239
+          ],
+          [
+            0.2007,
+            0.2863,
+            0.1921,
+            0.3208
+          ],
+          [
+            0.2888,
+            0.2858,
+            0.2237,
+            0.2018
+          ],
+          [
+            0.2198,
+            0.1829,
+            0.2735,
+            0.3238
+          ],
+          [
+            0.2929,
+            0.1925,
+            0.1998,
+            0.3148
+          ],
+          [
+            0.2724,
+            0.2896,
+            0.1949,
+            0.2431
+          ],
+          [
+            0.2086,
+            0.1976,
+            0.2626,
+            0.3312
+          ],
+          [
+            0.2973,
+            0.222,
+            0.1811,
+            0.2996
+          ],
+          [
+            0.1666,
+            0.2131,
+            0.3163,
+            0.304
+          ]
+        ]
+      },
+      "diagnostics": {
+        "n_eval": 512,
+        "lexicon_mode": "cjk_bigram",
+        "cf_masked_doc_frac": 0.75,
+        "cf_masked_tok_frac": 0.035,
+        "cf_pred_flip_rate": 0.0286,
+        "cf_logit_mae": 0.2494,
+        "expert0_knockout_f1_drop_pp": 0.017,
+        "expert0_knockout_logit_mae": 0.227,
+        "expert0_knockout_flip_rate": 0.0117,
+        "source_val_ortho_w_cos2": 0.018133,
+        "source_val_logit_parity_var": 0.18068
+      }
+    },
+    {
+      "run_id": "issue-10_s15_weibo21_finance_V1_llrd_moe_s2021_r01",
+      "provisional_budget_stopped": false,
+      "dataset": "weibo21",
+      "target_domain": "finance",
+      "cell": "V1_llrd_moe",
+      "variant_id": "cirm_v2_llrd_loramoe_v1",
+      "selected_epoch": 10,
+      "source_kind": "top3_source_val_soup",
+      "soup_adopted": true,
+      "source_val_domain_macro_f1": 0.9255801191224067,
+      "source_val_auroc": 0.9776585106517639,
+      "source_val_bce": 0.2579236733762179,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1270,
+      "target_macro_f1": 0.8485311095632926,
+      "target_auroc": 0.9402626950137658,
+      "target_accuracy": 0.8818897637795275,
+      "target_bce": 0.39212244180348077,
+      "target_ece": 0.08813620521151697,
+      "target_real_fpr": 0.08137044967880086,
+      "target_fake_recall": 0.7797619047619048,
+      "target_pred_fake_rate": 0.26614173228346455,
+      "target_logit_std": 4.2794865623847445,
+      "target_logit_median": -4.948832988739014,
+      "confusion_matrix": [
+        [
+          858,
+          76
+        ],
+        [
+          74,
+          262
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 1.455370321700622,
+      "diagnostic_oracle_t": 2.0,
+      "diagnostic_oracle_f1": 0.8630848127802988,
+      "routing_target": {
+        "num_moe_modules": 16,
+        "num_experts": 4,
+        "mean_effective_experts": 3.9187393188476562,
+        "min_effective_experts": 3.58121657371521,
+        "max_single_expert_share": 0.46460407972335815,
+        "per_module_effective_experts": [
+          3.984,
+          3.989,
+          3.939,
+          3.982,
+          3.95,
+          3.988,
+          3.975,
+          3.994,
+          3.95,
+          3.98,
+          3.904,
+          3.985,
+          3.909,
+          3.902,
+          3.581,
+          3.687
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2142,
+            0.2666,
+            0.2699,
+            0.2493
+          ],
+          [
+            0.2513,
+            0.2565,
+            0.2206,
+            0.2716
+          ],
+          [
+            0.2071,
+            0.3132,
+            0.2103,
+            0.2695
+          ],
+          [
+            0.2269,
+            0.2899,
+            0.2415,
+            0.2417
+          ],
+          [
+            0.213,
+            0.3092,
+            0.2137,
+            0.2642
+          ],
+          [
+            0.2401,
+            0.2366,
+            0.2844,
+            0.239
+          ],
+          [
+            0.2846,
+            0.2262,
+            0.2704,
+            0.2188
+          ],
+          [
+            0.2352,
+            0.2638,
+            0.2379,
+            0.263
+          ],
+          [
+            0.2455,
+            0.1891,
+            0.2748,
+            0.2906
+          ],
+          [
+            0.2291,
+            0.2811,
+            0.2673,
+            0.2225
+          ],
+          [
+            0.2913,
+            0.162,
+            0.2913,
+            0.2554
+          ],
+          [
+            0.2218,
+            0.2796,
+            0.2582,
+            0.2404
+          ],
+          [
+            0.295,
+            0.1999,
+            0.3114,
+            0.1937
+          ],
+          [
+            0.2175,
+            0.2895,
+            0.3155,
+            0.1776
+          ],
+          [
+            0.2053,
+            0.1702,
+            0.4646,
+            0.1599
+          ],
+          [
+            0.1578,
+            0.3348,
+            0.3633,
+            0.144
+          ]
+        ]
+      },
+      "diagnostics": {
+        "n_eval": 512,
+        "lexicon_mode": "cjk_bigram",
+        "cf_masked_doc_frac": 0.7676,
+        "cf_masked_tok_frac": 0.0365,
+        "cf_pred_flip_rate": 0.0229,
+        "cf_logit_mae": 0.3906,
+        "expert0_knockout_f1_drop_pp": 0.974,
+        "expert0_knockout_logit_mae": 0.3638,
+        "expert0_knockout_flip_rate": 0.0176,
+        "source_val_ortho_w_cos2": 0.032496,
+        "source_val_logit_parity_var": 0.24145
+      }
+    },
+    {
+      "run_id": "issue-10_s15_weibo21_finance_V2_causal_ortho_s2021_r01",
+      "provisional_budget_stopped": false,
+      "dataset": "weibo21",
+      "target_domain": "finance",
+      "cell": "V2_causal_ortho",
+      "variant_id": "cirm_v2_causal_ortho_v1",
+      "selected_epoch": 10,
+      "source_kind": "top3_source_val_soup",
+      "soup_adopted": true,
+      "source_val_domain_macro_f1": 0.9287391601594184,
+      "source_val_auroc": 0.9781901494917785,
+      "source_val_bce": 0.2403755963635182,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1270,
+      "target_macro_f1": 0.8510340815254109,
+      "target_auroc": 0.9385292393188538,
+      "target_accuracy": 0.8818897637795275,
+      "target_bce": 0.38259589699770846,
+      "target_ece": 0.08580740162475912,
+      "target_real_fpr": 0.09100642398286937,
+      "target_fake_recall": 0.8065476190476191,
+      "target_pred_fake_rate": 0.2803149606299213,
+      "target_logit_std": 4.025850979030443,
+      "target_logit_median": -4.407376289367676,
+      "confusion_matrix": [
+        [
+          849,
+          85
+        ],
+        [
+          65,
+          271
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 1.205073125488787,
+      "diagnostic_oracle_t": 2.5,
+      "diagnostic_oracle_f1": 0.8630848127802988,
+      "routing_target": {
+        "num_moe_modules": 16,
+        "num_experts": 4,
+        "mean_effective_experts": 3.930419445037842,
+        "min_effective_experts": 3.7669851779937744,
+        "max_single_expert_share": 0.4022637605667114,
+        "per_module_effective_experts": [
+          3.881,
+          3.965,
+          3.984,
+          3.972,
+          3.928,
+          3.987,
+          3.965,
+          3.988,
+          3.903,
+          3.985,
+          3.887,
+          3.982,
+          3.93,
+          3.865,
+          3.767,
+          3.898
+        ],
+        "per_module_mean_gates": [
+          [
+            0.151,
+            0.2765,
+            0.2695,
+            0.3029
+          ],
+          [
+            0.2426,
+            0.2432,
+            0.2106,
+            0.3036
+          ],
+          [
+            0.2296,
+            0.288,
+            0.2401,
+            0.2423
+          ],
+          [
+            0.2191,
+            0.2605,
+            0.2944,
+            0.2261
+          ],
+          [
+            0.2102,
+            0.3244,
+            0.2044,
+            0.261
+          ],
+          [
+            0.2327,
+            0.2399,
+            0.2853,
+            0.2421
+          ],
+          [
+            0.2793,
+            0.2825,
+            0.2339,
+            0.2042
+          ],
+          [
+            0.2833,
+            0.2469,
+            0.2338,
+            0.2361
+          ],
+          [
+            0.2622,
+            0.1637,
+            0.2636,
+            0.3105
+          ],
+          [
+            0.2168,
+            0.2768,
+            0.2505,
+            0.2559
+          ],
+          [
+            0.3165,
+            0.16,
+            0.2427,
+            0.2808
+          ],
+          [
+            0.2272,
+            0.2529,
+            0.2884,
+            0.2315
+          ],
+          [
+            0.2925,
+            0.2253,
+            0.2961,
+            0.1861
+          ],
+          [
+            0.2626,
+            0.301,
+            0.291,
+            0.1454
+          ],
+          [
+            0.1946,
+            0.2307,
+            0.4023,
+            0.1724
+          ],
+          [
+            0.1707,
+            0.2443,
+            0.33,
+            0.255
+          ]
+        ]
+      },
+      "diagnostics": {
+        "n_eval": 512,
+        "lexicon_mode": "cjk_bigram",
+        "cf_masked_doc_frac": 0.7676,
+        "cf_masked_tok_frac": 0.0365,
+        "cf_pred_flip_rate": 0.0102,
+        "cf_logit_mae": 0.2343,
+        "expert0_knockout_f1_drop_pp": 1.556,
+        "expert0_knockout_logit_mae": 0.477,
+        "expert0_knockout_flip_rate": 0.0273,
+        "source_val_ortho_w_cos2": 0.017004,
+        "source_val_logit_parity_var": 0.16033
+      }
+    },
+    {
+      "run_id": "issue-10_s15_weibo21_entertainment_V1_llrd_moe_s2021_r01",
+      "provisional_budget_stopped": false,
+      "dataset": "weibo21",
+      "target_domain": "entertainment",
+      "cell": "V1_llrd_moe",
+      "variant_id": "cirm_v2_llrd_loramoe_v1",
+      "selected_epoch": 11,
+      "source_kind": "top3_source_val_soup",
+      "soup_adopted": true,
+      "source_val_domain_macro_f1": 0.9245706978998952,
+      "source_val_auroc": 0.9747861382518737,
+      "source_val_bce": 0.280869462678653,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1386,
+      "target_macro_f1": 0.8279826770464298,
+      "target_auroc": 0.9148910777450212,
+      "target_accuracy": 0.8636363636363636,
+      "target_bce": 0.4782352096741498,
+      "target_ece": 0.10682101912340303,
+      "target_real_fpr": 0.07396149949341439,
+      "target_fake_recall": 0.7092731829573935,
+      "target_pred_fake_rate": 0.25685425685425683,
+      "target_logit_std": 4.019976431245935,
+      "target_logit_median": -4.983237981796265,
+      "confusion_matrix": [
+        [
+          914,
+          73
+        ],
+        [
+          116,
+          283
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.09142166661451068,
+      "diagnostic_oracle_t": -0.75,
+      "diagnostic_oracle_f1": 0.8288968937125749,
+      "routing_target": {
+        "num_moe_modules": 16,
+        "num_experts": 4,
+        "mean_effective_experts": 3.927682638168335,
+        "min_effective_experts": 3.5064456462860107,
+        "max_single_expert_share": 0.4743006229400635,
+        "per_module_effective_experts": [
+          3.984,
+          3.991,
+          3.995,
+          3.988,
+          4.0,
+          3.993,
+          3.999,
+          3.997,
+          3.938,
+          3.994,
+          3.918,
+          3.995,
+          3.887,
+          3.962,
+          3.506,
+          3.696
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2201,
+            0.2472,
+            0.249,
+            0.2837
+          ],
+          [
+            0.2778,
+            0.2314,
+            0.2497,
+            0.241
+          ],
+          [
+            0.2307,
+            0.251,
+            0.262,
+            0.2563
+          ],
+          [
+            0.2437,
+            0.2329,
+            0.2405,
+            0.2829
+          ],
+          [
+            0.2445,
+            0.2514,
+            0.2495,
+            0.2546
+          ],
+          [
+            0.2588,
+            0.2252,
+            0.259,
+            0.2571
+          ],
+          [
+            0.2543,
+            0.2527,
+            0.2409,
+            0.2521
+          ],
+          [
+            0.2573,
+            0.2547,
+            0.2335,
+            0.2545
+          ],
+          [
+            0.2638,
+            0.1826,
+            0.2507,
+            0.3029
+          ],
+          [
+            0.2344,
+            0.2612,
+            0.2657,
+            0.2388
+          ],
+          [
+            0.2751,
+            0.1679,
+            0.2608,
+            0.2962
+          ],
+          [
+            0.2554,
+            0.2683,
+            0.2402,
+            0.2362
+          ],
+          [
+            0.3275,
+            0.2215,
+            0.2806,
+            0.1704
+          ],
+          [
+            0.264,
+            0.2297,
+            0.2076,
+            0.2987
+          ],
+          [
+            0.125,
+            0.226,
+            0.4743,
+            0.1747
+          ],
+          [
+            0.3048,
+            0.2202,
+            0.364,
+            0.1109
+          ]
+        ]
+      },
+      "diagnostics": {
+        "n_eval": 512,
+        "lexicon_mode": "cjk_bigram",
+        "cf_masked_doc_frac": 0.8379,
+        "cf_masked_tok_frac": 0.0376,
+        "cf_pred_flip_rate": 0.0163,
+        "cf_logit_mae": 0.4104,
+        "expert0_knockout_f1_drop_pp": 0.001,
+        "expert0_knockout_logit_mae": 0.3289,
+        "expert0_knockout_flip_rate": 0.0117,
+        "source_val_ortho_w_cos2": 0.043068,
+        "source_val_logit_parity_var": 0.40589
+      }
+    },
+    {
+      "run_id": "issue-10_s15_weibo21_entertainment_V2_causal_ortho_s2021_r01",
+      "provisional_budget_stopped": false,
+      "dataset": "weibo21",
+      "target_domain": "entertainment",
+      "cell": "V2_causal_ortho",
+      "variant_id": "cirm_v2_causal_ortho_v1",
+      "selected_epoch": 12,
+      "source_kind": "single_epoch",
+      "soup_adopted": false,
+      "source_val_domain_macro_f1": 0.9290169853907986,
+      "source_val_auroc": 0.97328640126545,
+      "source_val_bce": 0.2857565639520548,
+      "source_val_reload_diff": 0.0,
+      "target_n": 1386,
+      "target_macro_f1": 0.821026875436639,
+      "target_auroc": 0.9101502489760368,
+      "target_accuracy": 0.8593073593073594,
+      "target_bce": 0.5140909422650133,
+      "target_ece": 0.1140964521717997,
+      "target_real_fpr": 0.07193515704154002,
+      "target_fake_recall": 0.6892230576441103,
+      "target_pred_fake_rate": 0.24963924963924963,
+      "target_logit_std": 3.9685041048779888,
+      "target_logit_median": -5.01102614402771,
+      "confusion_matrix": [
+        [
+          916,
+          71
+        ],
+        [
+          124,
+          275
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 0.9015192367351599,
+      "diagnostic_oracle_t": -3.0,
+      "diagnostic_oracle_f1": 0.8300420678039906,
+      "routing_target": {
+        "num_moe_modules": 16,
+        "num_experts": 4,
+        "mean_effective_experts": 3.8994979858398438,
+        "min_effective_experts": 3.3424885272979736,
+        "max_single_expert_share": 0.5024574398994446,
+        "per_module_effective_experts": [
+          3.978,
+          3.989,
+          3.988,
+          3.999,
+          3.991,
+          3.993,
+          3.984,
+          3.989,
+          3.954,
+          3.991,
+          3.933,
+          3.951,
+          3.872,
+          3.938,
+          3.342,
+          3.499
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2141,
+            0.2375,
+            0.2825,
+            0.2658
+          ],
+          [
+            0.2816,
+            0.2364,
+            0.2466,
+            0.2353
+          ],
+          [
+            0.2244,
+            0.2423,
+            0.2768,
+            0.2565
+          ],
+          [
+            0.2546,
+            0.2527,
+            0.251,
+            0.2418
+          ],
+          [
+            0.2272,
+            0.2744,
+            0.2545,
+            0.2438
+          ],
+          [
+            0.2554,
+            0.2253,
+            0.2589,
+            0.2604
+          ],
+          [
+            0.2769,
+            0.2433,
+            0.2172,
+            0.2627
+          ],
+          [
+            0.2306,
+            0.281,
+            0.2426,
+            0.2459
+          ],
+          [
+            0.2387,
+            0.1962,
+            0.2662,
+            0.2989
+          ],
+          [
+            0.2684,
+            0.2437,
+            0.2624,
+            0.2255
+          ],
+          [
+            0.2703,
+            0.1878,
+            0.2312,
+            0.3106
+          ],
+          [
+            0.2937,
+            0.2536,
+            0.2646,
+            0.1882
+          ],
+          [
+            0.3156,
+            0.217,
+            0.3034,
+            0.164
+          ],
+          [
+            0.2105,
+            0.305,
+            0.2028,
+            0.2817
+          ],
+          [
+            0.1164,
+            0.2536,
+            0.5025,
+            0.1275
+          ],
+          [
+            0.1821,
+            0.2007,
+            0.4838,
+            0.1334
+          ]
+        ]
+      },
+      "diagnostics": {
+        "n_eval": 512,
+        "lexicon_mode": "cjk_bigram",
+        "cf_masked_doc_frac": 0.8379,
+        "cf_masked_tok_frac": 0.0376,
+        "cf_pred_flip_rate": 0.021,
+        "cf_logit_mae": 0.2312,
+        "expert0_knockout_f1_drop_pp": 1.172,
+        "expert0_knockout_logit_mae": 0.2155,
+        "expert0_knockout_flip_rate": 0.0117,
+        "source_val_ortho_w_cos2": 0.025071,
+        "source_val_logit_parity_var": 0.25317
+      }
+    },
+    {
+      "run_id": "issue-10_s15_en3_gossipcop_V1_llrd_moe_s2021_r01",
+      "provisional_budget_stopped": false,
+      "dataset": "en3",
+      "target_domain": "gossipcop",
+      "cell": "V1_llrd_moe",
+      "variant_id": "cirm_v2_llrd_loramoe_v1",
+      "selected_epoch": 3,
+      "source_kind": "single_epoch",
+      "soup_adopted": false,
+      "source_val_domain_macro_f1": 0.9255394515243787,
+      "source_val_auroc": 0.9794859567974822,
+      "source_val_bce": 0.1409565069891134,
+      "source_val_reload_diff": 0.0,
+      "target_n": 19756,
+      "target_macro_f1": 0.34850132869961237,
+      "target_auroc": 0.6452543984291483,
+      "target_accuracy": 0.3506782749544442,
+      "target_bce": 1.7327530906231503,
+      "target_ece": 0.553616157519669,
+      "target_real_fpr": 0.8115309446254072,
+      "target_fake_recall": 0.915796640944167,
+      "target_pred_fake_rate": 0.8347843693055275,
+      "target_logit_std": 2.02334546789754,
+      "target_logit_median": 2.0435208082199097,
+      "confusion_matrix": [
+        [
+          2893,
+          12457
+        ],
+        [
+          371,
+          4035
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 23.733794479547765,
+      "diagnostic_oracle_t": 3.5,
+      "diagnostic_oracle_f1": 0.58583927349509,
+      "routing_target": {
+        "num_moe_modules": 16,
+        "num_experts": 4,
+        "mean_effective_experts": 3.7305643558502197,
+        "min_effective_experts": 3.122953414916992,
+        "max_single_expert_share": 0.47472506761550903,
+        "per_module_effective_experts": [
+          3.975,
+          3.821,
+          3.778,
+          3.643,
+          3.958,
+          3.855,
+          3.914,
+          3.929,
+          3.902,
+          3.935,
+          3.944,
+          3.828,
+          3.123,
+          3.754,
+          3.186,
+          3.143
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2755,
+            0.2349,
+            0.2118,
+            0.2778
+          ],
+          [
+            0.152,
+            0.3325,
+            0.3103,
+            0.2052
+          ],
+          [
+            0.2121,
+            0.2189,
+            0.1699,
+            0.399
+          ],
+          [
+            0.4344,
+            0.1637,
+            0.1553,
+            0.2466
+          ],
+          [
+            0.2209,
+            0.2557,
+            0.2152,
+            0.3082
+          ],
+          [
+            0.3675,
+            0.2047,
+            0.2388,
+            0.189
+          ],
+          [
+            0.2283,
+            0.2318,
+            0.1997,
+            0.3403
+          ],
+          [
+            0.1832,
+            0.2397,
+            0.2642,
+            0.313
+          ],
+          [
+            0.2249,
+            0.268,
+            0.1782,
+            0.3289
+          ],
+          [
+            0.1807,
+            0.2616,
+            0.3035,
+            0.2542
+          ],
+          [
+            0.2437,
+            0.2724,
+            0.1868,
+            0.2971
+          ],
+          [
+            0.3726,
+            0.2548,
+            0.1904,
+            0.1822
+          ],
+          [
+            0.0651,
+            0.4437,
+            0.389,
+            0.1022
+          ],
+          [
+            0.1193,
+            0.2757,
+            0.356,
+            0.249
+          ],
+          [
+            0.4747,
+            0.2118,
+            0.2771,
+            0.0364
+          ],
+          [
+            0.439,
+            0.0853,
+            0.3926,
+            0.0831
+          ]
+        ]
+      },
+      "diagnostics": {
+        "n_eval": 512,
+        "lexicon_mode": "en_subword",
+        "cf_masked_doc_frac": 0.8906,
+        "cf_masked_tok_frac": 0.0237,
+        "cf_pred_flip_rate": 0.0066,
+        "cf_logit_mae": 0.1592,
+        "expert0_knockout_f1_drop_pp": 0.289,
+        "expert0_knockout_logit_mae": 0.2645,
+        "expert0_knockout_flip_rate": 0.002,
+        "source_val_ortho_w_cos2": 0.042229,
+        "source_val_logit_parity_var": 0.18149
+      }
+    },
+    {
+      "run_id": "issue-10_s15_en3_gossipcop_V2_causal_ortho_s2021_r01",
+      "provisional_budget_stopped": false,
+      "dataset": "en3",
+      "target_domain": "gossipcop",
+      "cell": "V2_causal_ortho",
+      "variant_id": "cirm_v2_causal_ortho_v1",
+      "selected_epoch": 3,
+      "source_kind": "top3_source_val_soup",
+      "soup_adopted": true,
+      "source_val_domain_macro_f1": 0.9197418176128516,
+      "source_val_auroc": 0.9877608761305294,
+      "source_val_bce": 0.13927211060386338,
+      "source_val_reload_diff": 0.0,
+      "target_n": 19756,
+      "target_macro_f1": 0.3823395690331295,
+      "target_auroc": 0.6110220073012668,
+      "target_accuracy": 0.382415468718364,
+      "target_bce": 1.8417125531255036,
+      "target_ece": 0.5411174900428242,
+      "target_real_fpr": 0.761042345276873,
+      "target_fake_recall": 0.8822060826146164,
+      "target_pred_fake_rate": 0.7880643855031383,
+      "target_logit_std": 2.3569066840337416,
+      "target_logit_median": 2.529244303703308,
+      "confusion_matrix": [
+        [
+          3668,
+          11682
+        ],
+        [
+          519,
+          3887
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 16.92693301157968,
+      "diagnostic_oracle_t": 3.5,
+      "diagnostic_oracle_f1": 0.5516088991489263,
+      "routing_target": {
+        "num_moe_modules": 16,
+        "num_experts": 4,
+        "mean_effective_experts": 3.70137882232666,
+        "min_effective_experts": 2.7347466945648193,
+        "max_single_expert_share": 0.47768735885620117,
+        "per_module_effective_experts": [
+          3.961,
+          3.875,
+          3.921,
+          3.764,
+          3.932,
+          3.849,
+          3.779,
+          3.958,
+          3.878,
+          3.949,
+          3.952,
+          3.751,
+          2.796,
+          3.707,
+          2.735,
+          3.415
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2344,
+            0.2022,
+            0.2697,
+            0.2937
+          ],
+          [
+            0.2217,
+            0.1623,
+            0.3056,
+            0.3105
+          ],
+          [
+            0.1934,
+            0.2515,
+            0.2247,
+            0.3303
+          ],
+          [
+            0.2565,
+            0.1166,
+            0.3338,
+            0.2932
+          ],
+          [
+            0.1937,
+            0.2764,
+            0.2188,
+            0.3111
+          ],
+          [
+            0.3728,
+            0.2191,
+            0.188,
+            0.2202
+          ],
+          [
+            0.1772,
+            0.2149,
+            0.2071,
+            0.4008
+          ],
+          [
+            0.1912,
+            0.2539,
+            0.2846,
+            0.2703
+          ],
+          [
+            0.2507,
+            0.3279,
+            0.1579,
+            0.2635
+          ],
+          [
+            0.1917,
+            0.2821,
+            0.2902,
+            0.236
+          ],
+          [
+            0.2117,
+            0.3141,
+            0.2239,
+            0.2503
+          ],
+          [
+            0.3267,
+            0.1171,
+            0.3203,
+            0.2358
+          ],
+          [
+            0.0318,
+            0.4777,
+            0.4116,
+            0.0789
+          ],
+          [
+            0.1729,
+            0.4234,
+            0.1771,
+            0.2266
+          ],
+          [
+            0.465,
+            0.0708,
+            0.436,
+            0.0282
+          ],
+          [
+            0.3151,
+            0.1178,
+            0.4486,
+            0.1185
+          ]
+        ]
+      },
+      "diagnostics": {
+        "n_eval": 512,
+        "lexicon_mode": "en_subword",
+        "cf_masked_doc_frac": 0.8906,
+        "cf_masked_tok_frac": 0.0237,
+        "cf_pred_flip_rate": 0.0022,
+        "cf_logit_mae": 0.0962,
+        "expert0_knockout_f1_drop_pp": -0.283,
+        "expert0_knockout_logit_mae": 0.3026,
+        "expert0_knockout_flip_rate": 0.002,
+        "source_val_ortho_w_cos2": 0.034626,
+        "source_val_logit_parity_var": 0.489
+      }
+    },
+    {
+      "run_id": "issue-10_s15_en3_politifact_V1_llrd_moe_s2021_r01",
+      "provisional_budget_stopped": false,
+      "dataset": "en3",
+      "target_domain": "politifact",
+      "cell": "V1_llrd_moe",
+      "variant_id": "cirm_v2_llrd_loramoe_v1",
+      "selected_epoch": 4,
+      "source_kind": "single_epoch",
+      "soup_adopted": false,
+      "source_val_domain_macro_f1": 0.8667020132065548,
+      "source_val_auroc": 0.9235056590881539,
+      "source_val_bce": 0.2715105817610426,
+      "source_val_reload_diff": 0.0,
+      "target_n": 617,
+      "target_macro_f1": 0.5109875698483294,
+      "target_auroc": 0.6524583955734153,
+      "target_accuracy": 0.5494327390599676,
+      "target_bce": 0.848010263978513,
+      "target_ece": 0.23594526696975318,
+      "target_real_fpr": 0.7214765100671141,
+      "target_fake_recall": 0.8025078369905956,
+      "target_pred_fake_rate": 0.7633711507293355,
+      "target_logit_std": 1.6592949868313884,
+      "target_logit_median": 1.1449626684188843,
+      "confusion_matrix": [
+        [
+          83,
+          215
+        ],
+        [
+          63,
+          256
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 12.501034795842703,
+      "diagnostic_oracle_t": 1.75,
+      "diagnostic_oracle_f1": 0.6359979178067564,
+      "routing_target": {
+        "num_moe_modules": 16,
+        "num_experts": 4,
+        "mean_effective_experts": 3.8623127937316895,
+        "min_effective_experts": 3.284067392349243,
+        "max_single_expert_share": 0.40172457695007324,
+        "per_module_effective_experts": [
+          3.999,
+          3.98,
+          3.94,
+          3.955,
+          3.883,
+          3.989,
+          3.913,
+          3.964,
+          3.91,
+          3.985,
+          3.646,
+          3.982,
+          3.822,
+          3.829,
+          3.284,
+          3.715
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2565,
+            0.2468,
+            0.2521,
+            0.2446
+          ],
+          [
+            0.2448,
+            0.2226,
+            0.242,
+            0.2907
+          ],
+          [
+            0.2259,
+            0.3273,
+            0.2302,
+            0.2166
+          ],
+          [
+            0.19,
+            0.2666,
+            0.2546,
+            0.2888
+          ],
+          [
+            0.3075,
+            0.2336,
+            0.2987,
+            0.1602
+          ],
+          [
+            0.2406,
+            0.2815,
+            0.2427,
+            0.2352
+          ],
+          [
+            0.3363,
+            0.1972,
+            0.215,
+            0.2515
+          ],
+          [
+            0.2172,
+            0.262,
+            0.2205,
+            0.3004
+          ],
+          [
+            0.2885,
+            0.2862,
+            0.262,
+            0.1633
+          ],
+          [
+            0.2792,
+            0.2387,
+            0.2607,
+            0.2215
+          ],
+          [
+            0.0865,
+            0.2799,
+            0.2866,
+            0.347
+          ],
+          [
+            0.2861,
+            0.2225,
+            0.2542,
+            0.2372
+          ],
+          [
+            0.2767,
+            0.1291,
+            0.2903,
+            0.3039
+          ],
+          [
+            0.2203,
+            0.31,
+            0.1464,
+            0.3233
+          ],
+          [
+            0.3979,
+            0.4017,
+            0.078,
+            0.1223
+          ],
+          [
+            0.3608,
+            0.1529,
+            0.3279,
+            0.1584
+          ]
+        ]
+      },
+      "diagnostics": {
+        "n_eval": 512,
+        "lexicon_mode": "en_subword",
+        "cf_masked_doc_frac": 0.9004,
+        "cf_masked_tok_frac": 0.0116,
+        "cf_pred_flip_rate": 0.013,
+        "cf_logit_mae": 0.1164,
+        "expert0_knockout_f1_drop_pp": 0.634,
+        "expert0_knockout_logit_mae": 0.2,
+        "expert0_knockout_flip_rate": 0.0098,
+        "source_val_ortho_w_cos2": 0.152811,
+        "source_val_logit_parity_var": 1.69696
+      }
+    },
+    {
+      "run_id": "issue-10_s15_en3_politifact_V2_causal_ortho_s2021_r01",
+      "provisional_budget_stopped": true,
+      "dataset": "en3",
+      "target_domain": "politifact",
+      "cell": "V2_causal_ortho",
+      "variant_id": "cirm_v2_causal_ortho_v1",
+      "selected_epoch": 3,
+      "source_kind": "single_epoch",
+      "soup_adopted": false,
+      "source_val_domain_macro_f1": 0.8540045580115732,
+      "source_val_auroc": 0.9110334034979447,
+      "source_val_bce": 0.29696766730479585,
+      "source_val_reload_diff": 0.0,
+      "target_n": 617,
+      "target_macro_f1": 0.5034945752487282,
+      "target_auroc": 0.6601165555111401,
+      "target_accuracy": 0.5364667747163695,
+      "target_bce": 0.7710572094795741,
+      "target_ece": 0.23056093396225563,
+      "target_real_fpr": 0.7114093959731543,
+      "target_fake_recall": 0.768025078369906,
+      "target_pred_fake_rate": 0.7406807131280388,
+      "target_logit_std": 1.450374792606836,
+      "target_logit_median": 0.9081003665924072,
+      "confusion_matrix": [
+        [
+          86,
+          212
+        ],
+        [
+          74,
+          245
+        ]
+      ],
+      "diagnostic_offset_gap_pp": 14.704190115827586,
+      "diagnostic_oracle_t": 1.25,
+      "diagnostic_oracle_f1": 0.6505364764070041,
+      "routing_target": {
+        "num_moe_modules": 16,
+        "num_experts": 4,
+        "mean_effective_experts": 3.86995267868042,
+        "min_effective_experts": 3.1558589935302734,
+        "max_single_expert_share": 0.43498343229293823,
+        "per_module_effective_experts": [
+          3.949,
+          3.996,
+          3.92,
+          3.822,
+          3.944,
+          3.999,
+          3.869,
+          3.981,
+          3.898,
+          3.99,
+          3.96,
+          3.947,
+          3.966,
+          3.745,
+          3.156,
+          3.777
+        ],
+        "per_module_mean_gates": [
+          [
+            0.2032,
+            0.2595,
+            0.3104,
+            0.2269
+          ],
+          [
+            0.2535,
+            0.2337,
+            0.264,
+            0.2489
+          ],
+          [
+            0.246,
+            0.2112,
+            0.2074,
+            0.3355
+          ],
+          [
+            0.2278,
+            0.2556,
+            0.3635,
+            0.1532
+          ],
+          [
+            0.2408,
+            0.2179,
+            0.3229,
+            0.2184
+          ],
+          [
+            0.244,
+            0.2521,
+            0.2457,
+            0.2582
+          ],
+          [
+            0.3274,
+            0.1604,
+            0.2244,
+            0.2878
+          ],
+          [
+            0.2293,
+            0.2498,
+            0.2307,
+            0.2901
+          ],
+          [
+            0.3251,
+            0.2709,
+            0.2327,
+            0.1713
+          ],
+          [
+            0.2792,
+            0.2364,
+            0.2514,
+            0.233
+          ],
+          [
+            0.1917,
+            0.2582,
+            0.2774,
+            0.2728
+          ],
+          [
+            0.1914,
+            0.2412,
+            0.3028,
+            0.2646
+          ],
+          [
+            0.2715,
+            0.1961,
+            0.2746,
+            0.2579
+          ],
+          [
+            0.1805,
+            0.2686,
+            0.1576,
+            0.3933
+          ],
+          [
+            0.3917,
+            0.435,
+            0.0684,
+            0.105
+          ],
+          [
+            0.203,
+            0.1462,
+            0.3717,
+            0.279
+          ]
+        ]
+      },
+      "diagnostics": {
+        "n_eval": 512,
+        "lexicon_mode": "en_subword",
+        "cf_masked_doc_frac": 0.9004,
+        "cf_masked_tok_frac": 0.0116,
+        "cf_pred_flip_rate": 0.013,
+        "cf_logit_mae": 0.1126,
+        "expert0_knockout_f1_drop_pp": 0.489,
+        "expert0_knockout_logit_mae": 0.181,
+        "expert0_knockout_flip_rate": 0.0059,
+        "source_val_ortho_w_cos2": 0.004268,
+        "source_val_logit_parity_var": 0.10104
+      }
+    }
+  ],
+  "incomplete_jobs": [
+    {
+      "id": "issue-10_s15_en3_politifact_V2_causal_ortho_s2021_r01",
+      "dataset": "en3",
+      "target_domain": "politifact",
+      "cell": "V2_causal_ortho",
+      "status": "budget_stopped_provisional",
+      "best_epoch": 3,
+      "source_val_domain_macro_f1": 0.8540045580115732
+    }
+  ]
+}

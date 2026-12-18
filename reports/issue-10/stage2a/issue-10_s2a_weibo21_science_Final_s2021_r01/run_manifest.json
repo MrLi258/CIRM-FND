@@ -1,0 +1,356 @@
+{
+  "run_id": "issue-10_s2a_weibo21_science_Final_s2021_r01",
+  "identity": {
+    "attempt_id": "issue-10",
+    "stage": "stage2a",
+    "task_revision": 4,
+    "execution_code_ref": "46efe8fde77811aa95ccb20a5be15ab3c68c4cb5",
+    "plan_sha256": "a2c097f05426bf2043400fb23b781639d9fda6bb94bd1ef7a47dbe93c17576b0",
+    "run_id": "issue-10_s2a_weibo21_science_Final_s2021_r01",
+    "variant_id": "cirm_v2_final_loramoe_v1",
+    "encoder_lock": {
+      "repo": "hfl/chinese-roberta-wwm-ext",
+      "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+      "path": "pretrained\\zh",
+      "assets": {
+        "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+        "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+        "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+        "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+      }
+    },
+    "source_train_manifest_sha256": "06fc87e4a670c345ad5f084863e40e4df1e1a8e6187035172e15ef177465ab77",
+    "source_val_manifest_sha256": "06fc87e4a670c345ad5f084863e40e4df1e1a8e6187035172e15ef177465ab77",
+    "source_hashes": {
+      "issue10/__init__.py": "f1eae49a264ebc93af849211555c644c6abf6de50ce6123a34c5b71d1072d7df",
+      "issue10/status_io.py": "217e374331a245e9fb69d2b0c9b1ca24431d5f0a0621f0ece1622abf6546e0d4",
+      "issue10/console.py": "c6b20862edd67b73d4fb65da6e6ac81cd39b5e29949d521022b9483c5ba6e3c6",
+      "issue10/stage1_console.py": "d46dc3bee570b0f04d5b195281e9e167f02bbe6889b92c452f7360230a386f23",
+      "issue10/runner.py": "290f147bf965373cb44820e62b560607475b4e92c0257a83787f1820f0bfeeeb",
+      "issue10/resources.py": "843df58e9478c860187b5b2f1b300dde29a2e67b9bf97c24c30746a48b50df03",
+      "issue10/data.py": "8f2039987da799295bf7ac49215358040db31846d171d497464ea20721faa89d",
+      "issue10/model.py": "799d0f684b1697f93fe9e93da958d93e96a7dbecccd7534009a0bd2c1327f6a8",
+      "issue10/stage1_model.py": "93b970ba8b90fb7fe7d51f88ad023324364b3e6a3af710c459e058b8764e0c1b",
+      "issue10/stage15_cf.py": "3cda7bb2017692b8201c0e7b327dd3379424344d11e8f4b63d4737c1c363a6ab",
+      "issue10/stage2a_model.py": "6cbbf532da507bbbf11a342b5f61f76e94b0f523925277d582af346462a4169d",
+      "issue10/stage2a_runner.py": "e34b8bbbc237f508a0d7cdd7acfb029cba901f74b9650d1eb8f3e01b69e14a1e",
+      "issue10/stage2a_preflight.py": "9f50fcc2456b84ba4b1f815bf4aff77a8dfc498d2296c26d8fcb15d91c07b8fb",
+      "issue10/stage2a_console.py": "97abe06dca2b5c000ba49b1abaea3be4fa31e61218f713162a96a0448234122e",
+      "START_ISSUE10_STAGE2A.cmd": "ebc70d2de2f236be2fdccee65a2202ce16606075b0a567366b0fb07b245521a7",
+      "scripts/run_issue10_stage2a_console.ps1": "cabf626e613ffe2411c438776dedd9761d6f788f6b70e2f8d2ff058189044a7d",
+      "scripts/start_issue10_stage2a_from_explorer.ps1": "9b1907a53f1df396de3e7c704bdfd0a5be294df8e4d82309699ea0440f69df9c",
+      "CIRM-FND/variants/cirm_v2_llrd_loramoe_v1/METHOD.md": "faf9ae96f4bae3ab011a833562fb4773959e749ee838d750743863a926c548ee",
+      "CIRM-FND/variants/cirm_v2_final_loramoe_v1/METHOD.md": "f643492100032e366d1037e3d60219343b21319867428188e69dfe04b7b7f6bb",
+      "requirements-lock.txt": "845ba0ec2d48e91a5f0e337dc2bcc98b139567c2e1a5950ae164dbc3141e25cf"
+    }
+  },
+  "cfg": {
+    "seed": 2021,
+    "split_seed": 2021,
+    "dataset": "weibo21",
+    "protocol": "weibo21_lodo_v1",
+    "target_domain": "science",
+    "num_domains": 8,
+    "moe_start_layer": 4,
+    "num_experts": 4,
+    "top_k": 2,
+    "r_expert": 12,
+    "alpha_expert": 24.0,
+    "lora_dropout": 0.1,
+    "router_noise_std": 0.1,
+    "drop_expert_prob": 0.1,
+    "mix_layers": 8,
+    "dropout": 0.1,
+    "base_top_lr": 2e-05,
+    "llrd_decay": 0.85,
+    "adapter_lr": 0.00015,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "grad_clip": 1.0,
+    "use_bf16": true,
+    "sampler_gamma": 0.0,
+    "l2sp_weight": 0.0,
+    "adapter_drop": 0.1,
+    "tr_weight": 0.01,
+    "r_attn": 8,
+    "bal_weight": 0.01,
+    "orth_weight": 0.01,
+    "label_smoothing": 0.01,
+    "logit_l2": 5e-05,
+    "view2_sub_frac": 0.25,
+    "rdrop_pred_weight": 0.4,
+    "rdrop_route_weight": 0.1,
+    "use_top3_soup": true,
+    "batch_size": 128,
+    "encoder_token_budget": 4096,
+    "grad_checkpointing": true,
+    "max_epochs": 6,
+    "patience": 4,
+    "max_steps_per_epoch": null,
+    "cell": "Final",
+    "variant_id": "cirm_v2_final_loramoe_v1",
+    "use_precision_cf": true,
+    "cf_lexicon_top_k": 150,
+    "cf_lexicon_min_df": 12,
+    "cf_lexicon_max_df_frac": 0.45,
+    "cf_lexicon_min_log_odds": 1.2,
+    "cf_p_mask": 0.5,
+    "cf_max_frac": 0.25,
+    "ortho_w_weight": 0.5,
+    "logit_parity_weight": 0.0,
+    "mixup_weight": 0.0,
+    "mixup_alpha": 0.4
+  },
+  "param_counts": {
+    "total": 110230299,
+    "trainable": 8553243,
+    "frozen": 101677056,
+    "moe_adapter_params": 3072016,
+    "trainable_pct": 7.759430100067133
+  },
+  "sampler_allocation": {
+    "0": 16,
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 16,
+    "5": 16,
+    "6": 16,
+    "7": 16
+  },
+  "source_train_coverage": {
+    "n": 6791,
+    "body_tokens": 780170,
+    "longest_total_tokens": 3037,
+    "over_window_docs": 65,
+    "total_chunks": 6884,
+    "max_chunks": 6,
+    "truncated": 0
+  },
+  "source_val_coverage": {
+    "n": 1697,
+    "body_tokens": 193983,
+    "longest_total_tokens": 1955,
+    "over_window_docs": 18,
+    "total_chunks": 1724,
+    "max_chunks": 4,
+    "truncated": 0
+  },
+  "source_domain_lexicon_mode": "cjk_bigram",
+  "source_domain_lexicon_sha256": "5355426b76b50f886a0ccb2408694e144a4872bbb51888c5b2b271a04b108a95",
+  "source_domain_lexicon_top15": [
+    "学生",
+    "监会",
+    "证监",
+    "遭美",
+    "艺遭",
+    "公司",
+    "病毒",
+    "学校",
+    "国证",
+    "大学",
+    "疫情",
+    "奇艺",
+    "爱奇",
+    "新冠",
+    "公安"
+  ],
+  "selection_rule": "source_val_domain_macro_f1_then_neg_bce_then_earlier",
+  "attempts": [
+    {
+      "retry_id": 0,
+      "claim": "claim-issue-10_s2a_weibo21_science_Final_s2021_r01-r0-71d6fe12",
+      "worker": {
+        "pid": 6120,
+        "created_unix": 1797568190.8048637,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue10.stage2a_runner",
+          "worker",
+          "--run-id",
+          "issue-10_s2a_weibo21_science_Final_s2021_r01",
+          "--claim",
+          "claim-issue-10_s2a_weibo21_science_Final_s2021_r01-r0-71d6fe12",
+          "--retry-id",
+          "0",
+          "--deadline",
+          "1797578522.7472785"
+        ],
+        "parent_pid": 22748,
+        "run_id": "issue-10_s2a_weibo21_science_Final_s2021_r01",
+        "claim": "claim-issue-10_s2a_weibo21_science_Final_s2021_r01-r0-71d6fe12",
+        "retry_id": 0,
+        "code": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\issue10\\stage2a_runner.py",
+        "output": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage2a\\issue-10_s2a_weibo21_science_Final_s2021_r01",
+        "started_at": "2026-12-18T12:29:52.257942+08:00"
+      },
+      "started_at": "2026-12-18T12:29:56.616869+08:00",
+      "status": "completed",
+      "resumed_from_epoch": 0,
+      "resumed_from_step": 0,
+      "ended_at": "2026-12-18T12:39:13.656577+08:00",
+      "elapsed_seconds": 557.0222918000072,
+      "final_step": 324
+    }
+  ],
+  "status": "completed",
+  "completed_at": "2026-12-18T12:39:13.657079+08:00",
+  "selected_epoch": 6,
+  "selected_step": 324,
+  "selected_source_kind": "single_epoch",
+  "selected_val_domain_macro_f1": 0.894203324661162,
+  "selected_val_bce": 0.23835327772036882,
+  "soup": {
+    "attempted": true,
+    "adopted": false,
+    "member_epochs": [
+      6,
+      4,
+      5
+    ],
+    "soup_val_domain_macro_f1": 0.8895072408065412,
+    "soup_val_bce": 0.23982723326956149,
+    "single_best_val_domain_macro_f1": 0.894203324661162,
+    "single_best_val_bce": 0.23835327772036882
+  },
+  "selected_routing_source_val": {
+    "num_moe_modules": 16,
+    "num_experts": 4,
+    "mean_effective_experts": 3.9324393272399902,
+    "min_effective_experts": 3.804384469985962,
+    "max_single_expert_share": 0.38451725244522095,
+    "per_module_effective_experts": [
+      3.804,
+      3.984,
+      3.953,
+      3.908,
+      3.818,
+      3.919,
+      3.977,
+      3.86,
+      3.989,
+      3.956,
+      3.968,
+      3.963,
+      3.979,
+      3.912,
+      3.944,
+      3.984
+    ],
+    "per_module_mean_gates": [
+      [
+        0.334,
+        0.1425,
+        0.3114,
+        0.2121
+      ],
+      [
+        0.247,
+        0.2233,
+        0.2447,
+        0.285
+      ],
+      [
+        0.2523,
+        0.2665,
+        0.1897,
+        0.2916
+      ],
+      [
+        0.3073,
+        0.165,
+        0.2668,
+        0.2609
+      ],
+      [
+        0.3845,
+        0.1817,
+        0.2053,
+        0.2285
+      ],
+      [
+        0.1706,
+        0.2995,
+        0.2506,
+        0.2793
+      ],
+      [
+        0.2897,
+        0.2577,
+        0.2341,
+        0.2185
+      ],
+      [
+        0.2298,
+        0.3673,
+        0.1904,
+        0.2124
+      ],
+      [
+        0.2417,
+        0.283,
+        0.2385,
+        0.2368
+      ],
+      [
+        0.313,
+        0.2426,
+        0.23,
+        0.2144
+      ],
+      [
+        0.2134,
+        0.2589,
+        0.2973,
+        0.2304
+      ],
+      [
+        0.2128,
+        0.257,
+        0.3028,
+        0.2273
+      ],
+      [
+        0.227,
+        0.2326,
+        0.2933,
+        0.2471
+      ],
+      [
+        0.1884,
+        0.2797,
+        0.3205,
+        0.2114
+      ],
+      [
+        0.2273,
+        0.2286,
+        0.2193,
+        0.3248
+      ],
+      [
+        0.2795,
+        0.2639,
+        0.2279,
+        0.2286
+      ]
+    ]
+  },
+  "embeddings_param_max_delta": 0.0,
+  "lora_param_max_delta": 0.014579321257770061,
+  "reload_max_abs_logit_diff": 0.0,
+  "peak_allocated_gib": 7.434046268463135,
+  "peak_reserved_gib": 8.361328125,
+  "best": {
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage2a\\issue-10_s2a_weibo21_science_Final_s2021_r01\\best.pt",
+    "sha256": "740ec13419a1e40970a1580b310efe4c66f36307e702a7806b3bc64f71c257bd",
+    "size_bytes": 34276071,
+    "status": "retained_local",
+    "backed_up": false
+  }
+}
