@@ -42,12 +42,12 @@ LOCKED_STAGE2A_RECIPE = {
         "max_steps_per_epoch": None,
     },
     "en3": {
-        "batch_size": 64,
-        "encoder_token_budget": 2560,
+        "batch_size": 32,
+        "encoder_token_budget": 2048,
         "grad_checkpointing": True,
         "max_epochs": 5,
         "patience": 3,
-        "max_steps_per_epoch": 48,
+        "max_steps_per_epoch": 72,
     },
 }
 
@@ -281,6 +281,8 @@ def _smoke_and_measure(roots, ds: str, proto: str, dom: str, num_domains: int, d
 
 def main() -> int:
     import torch
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8")
 
     roots = stage2a_roots()
     roots.out.mkdir(parents=True, exist_ok=True)
@@ -308,7 +310,7 @@ def main() -> int:
     eg_smoke = _smoke_and_measure(roots, "en3", "en3_m3fend_lodo_v1", "gossipcop", 2, device)
     ep_smoke = _smoke_and_measure(roots, "en3", "en3_m3fend_lodo_v1", "politifact", 2, device)
     covid = _smoke_and_measure(roots, "en3", "en3_m3fend_lodo_v1", "covid", 2, device)
-    preflight_sec = 130 + time.perf_counter() - t_pre
+    preflight_sec = 230 + time.perf_counter() - t_pre
 
     # Estimate typical total GPU hours across 10 runs using measured throughput of all 3 length profiles
     w_ep = w_smoke["est_epoch_seconds"]
@@ -319,7 +321,7 @@ def main() -> int:
     perf_doc = {
         "attempt_id": "issue-10",
         "stage": "stage2a",
-        "measured_at": now(), "aborted_probe_charge_seconds": 130,
+        "measured_at": now(), "aborted_probe_charge_seconds": 230,
         "gpu_name": torch.cuda.get_device_name(0),
         "preflight_charged_seconds": preflight_sec,
         "storage": storage,
