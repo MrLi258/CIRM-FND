@@ -1,8 +1,8 @@
 schema_version: 1
-registry_status: historical_issue6_and_issue10_stage0_stage1_registration
+registry_status: historical_issue6_and_issue10_stage0_stage1_stage15_stage2a_registration
 runtime_integration: false
-runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3, Issue 6, and Issue 10 Stage 0/1 use isolated loaders."
-updated_at: "2026-12-17"
+runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3, Issue 6, and Issue 10 Stage 0/1/1.5/2A use isolated loaders."
+updated_at: "2026-12-18"
 policy_ref: docs/research_handoff/COLLABORATION.md
 variants:
   - variant_id: proposed_v1
@@ -513,4 +513,49 @@ variants:
     conclusion: "Completed 4/5 folds plus provisional ep3 source-selected best on en3/politifact (all 5/5 reload_diff=0.0, effE=3.70-3.94/4). Precision CJK bigram lexicon fixed Stage 1 single-char damage on weibo21/finance (-2.12pp -> +0.25pp vs V1, cfFlip 2.29% -> 1.02%), and ortho_w cut classifier domain-shift cos^2 by 18-97% across all 5 folds, lifting en3/politifact to 66.01% AUROC / 65.05% oracleF1 (l_real +2.93 -> +0.32) and en3/gossipcop +3.38pp F1 over V1; however bundled LISA cross-domain manifold Mixup blurred non-convex fake-news boundaries on disasters (-1.69pp vs V1) and gossipcop AUROC (-3.43pp). Retained: keep precision CF-Mask + ortho_w, permanently drop LISA Mixup and 12-layer base unfreezing."
     scientific_evidence_level: exploratory_single_seed
     checkpoint_status: four_completed_and_one_provisional_best_retained_local_not_backed_up
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_final_loramoe_v1
+    parent_variant: cirm_v2_causal_ortho_v1
+    attempt_id: issue-10
+    stage: stage2a
+    task_revision: 4
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: Final
+    method: frozen_all12_upper8_qkvo_lora_r8_scheme_b_ffn_loramoe_r12_precision_cf_rdrop_ortho_w_top3_soup
+    implementation_status: implemented_and_validated
+    execution_status: completed_all_12_folds_seed2021
+    execution_code_ref: 46efe8fde77811aa95ccb20a5be15ab3c68c4cb5
+    sealed_plan_commit: 1320238afd53ee3682594dde8a9cb33e1a1babe6
+    implementation_paths:
+      - issue10/stage2a_model.py
+      - issue10/stage2a_runner.py
+      - issue10/stage2a_preflight.py
+      - issue10/eval_stage2a.py
+    method_document: CIRM-FND/variants/cirm_v2_final_loramoe_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/stage2a/run_plan.json
+      - reports/issue-10/stage2a/performance_lock.json
+      - reports/issue-10/stage2a/launch_lock.json
+      - reports/issue-10/stage2a/stage2a_target_lock.json
+      - reports/issue-10/stage2a/stage2a_results.json
+      - reports/issue-10/stage2a/stage2a_summary.md
+      - reports/issue-10/stage2a/stage2a_gpu_ledger.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_disasters_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_finance_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_entertainment_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_education_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_health_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_military_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_politics_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_science_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_society_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_en3_gossipcop_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_en3_covid_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_en3_politifact_Final_s2021_r01/run_manifest.json
+      - docs/research_handoff/rounds/2026-12-18_issue10_stage2a_eval.md
+    conclusion: "Completed all 12 folds (Weibo21 9 + En-3 3, seed 2021) in 2.9244h train+preflight and 3.2111h total GPU (/ 4.00h cap) with 12/12 reload_diff=0.0, emb_delta=0.0, effE=3.67-3.95/4, cfFlip=0.44-2.96%, ortho_w cos^2=0.0071-0.0280, and positive adapter AUROC gain on 12/12 folds. Weibo21 9-fold domain-equal target Macro-F1 reached 83.63% (AUROC 92.54%; sample-weighted 83.87%), beating all frozen baselines (Frozen CIRM 82.57% +1.06pp, Frozen PlainMoE 81.78% +1.85pp) but missing the >=86.0% gate by -2.37pp and trailing FT PlainMoE (85.20%, -1.56pp) and 20-epoch Stage 1 M1_loramoe on the 3 hard folds (82.77% vs 84.09%) due to 6-epoch (200-324 step) + lr=1.5e-4 budget-compression underfitting (srcDomF1 88.19% vs M1 90.67%). En-3 3-fold AUROC reached 72.18% (+3.57pp over Frozen CIRM, +10.07pp over FT CIRM) with new all-time project AUROC record on en3/covid (82.31% AUROC / 74.10% F1) and new CIRM-family F1 record on en3/politifact (57.63% F1 / 65.99% AUROC, l_real=-0.03), while en3/gossipcop suffered 2-source radial OOD logit offset (27.66% F1 vs 62.86% oracleF1, 68.25% AUROC) giving 53.13% 3-fold F1. Decision: do NOT spend ~6.5h adding seeds 2022/2023 on this 6-epoch underfit configuration."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: all_twelve_selected_bests_retained_local_not_backed_up
     default_promotion: not_in_scope

@@ -1,5 +1,16 @@
 # 已确认的研究和运行决定
 
+## 2026-12-18　Issue #10 Stage 2 Phase A（12 折 seed 2021）完成锁定评测归档，决定暂不追加另两个种子
+
+用户在 2026-12-18 选择推荐方案 A 启动 Stage 2 Phase A（`task_revision=4`，核心执行 SHA `46efe8fde77811aa95ccb20a5be15ab3c68c4cb5`，封存计划提交 `1320238afd53ee3682594dde8a9cb33e1a1babe6`），并在独立训练终端完成后直接指令唤醒后处理：“继续 Issue #10 Stage 2 Phase A，核验全部 12 项训练产物，执行锁定目标域评测与机制诊断，对比历史基线，分析是否突破 86%，并归档结果、决定是否追加另外两个种子”。
+
+- **12/12 项训练与锁定评测完成边界**：离线队列一次完成全部 12 项源训练（`TRAINING_COMPLETE`，0 重试，耗 GPU `2.9244h`），后处理完成一次性目标锁定评测与机制诊断（耗 `1032.0s` = `0.2867h`，端到端总计 **`3.2111h / 4.00h`**）。12/12 项 `best.pt` SHA-256、词嵌入零漂移（`emb_delta == 0.0`）及新鲜重载（`reload_max_abs_logit_diff == 0.0`）全部通过核验。
+- **`86.0%` 门槛核验与核心发现**：
+  - **Weibo21 全 9 折未突破 `86.0%`**：域等权目标 Macro-F1 = **`83.63%`**（AUROC **`92.54%`**，样本加权 `83.87%`），距 `86.0%` 差 **`-2.37pp`**；超越全部冻结基线（较冻结 CIRM `82.57%` `+1.06pp`、较冻结 PlainMoE `81.78%` `+1.85pp`），但低于历史 9 折最高基线微调 `PlainMoE`（`85.20%`，`-1.56pp`）及 20-epoch 冻结骨干 Stage 1 `M1_loramoe`（同三难折 `82.77%` vs `84.09%`，`-1.32pp`）。代码与训练曲线证据确认主因为 4h 预算压缩将 Weibo21 截断为 `max_epochs=6`（仅 `200–324` 步，为 Stage 1 选模步数 `564–700` 步的 35%–45%）+ `adapter_lr=1.5e-4` + `R-Drop 0.40`，造成零初始化冻结适配器源域欠拟合（三难折源验 F1 较 `M1` 低 `-2.48pp`，4/9 折在 `ep 6/6` 硬上限才达单轮峰值）。
+  - **En-3 全 3 折排序创新高而 `gossipcop` 仍受径向 OOD 偏置限制**：三折平均 AUROC 达 **`72.18%`**（较冻结 CIRM `+3.57pp`、较微调 CIRM `+10.07pp`），其中 **`en3/covid` 达 `82.31%` AUROC / `74.10%` F1（全仓全模型最高 AUROC）**，**`en3/politifact` 达 `57.63%` F1 / `65.99%` AUROC（CIRM 全系最高 F1，`l_real` 拉回 `-0.03`）**；但 `en3/gossipcop`（`68.25%` AUROC、`62.86%` oracle F1）因双源域外径向正偏置（`l_real=+2.03, pf=91.2%`）固定阈值 F1 为 `27.66%`，使三折平均 F1 为 `53.13%`。
+  - **机制核验通过**：12/12 折零专家塌缩（目标 `effE = 3.67–3.95/4`，4 专家逐一敲除均非零响应）、源验高精度词典 CF 翻转率仅 `0.44%–2.96%`、`ortho_w cos²` 压至 `0.0071–0.0280`，且 12/12 折目标 AUROC 相对 `drop_adapters` 冻结基底均为正收益。
+- **扩种与晋升决定**：按预声明准入条件（Weibo21 全 9 折 `≥ 86.0%` 才扩跑 3-seed），**决定不对当前 6-epoch 截断版 `cirm_v2_final_loramoe_v1` 追加 `seed 2022 + 2023`**（避免浪费 ~6.5 GPU 小时重复测量短预算欠拟合状态）。变体已完整归档至 [registry.yaml](../../CIRM-FND/variants/registry.yaml)，`champion.yaml` 保持不变，Draft PR #11 待评审。详见 [Stage 2A 评测报告](../../reports/issue-10/stage2a/stage2a_summary.md) 与 [本轮回传](rounds/2026-12-18_issue10_stage2a_eval.md)。
+
 ## 2026-12-18　Issue #10 Stage 1.5 完成评测归档并收敛 Stage 2 候选配方
 
 在独立工作树 `codex/issue-10-cirm-v2-loramoe`（Draft PR #11）完成 Stage 1.5（9/10 项完整收敛 + 1 项 `en3/politifact V2` 于 ep 3 触发 4.50h 预算硬停；10/10 项全量重载 `reload_diff == 0.0`、零专家塌缩 `effE = 3.70–3.94/4`）。跨 Stage 0 / Stage 1 / Stage 1.5 共 37 项实训形成明确归因结论：

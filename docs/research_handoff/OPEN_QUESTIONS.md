@@ -1,6 +1,12 @@
 # 科学问题和建议验证
 
-## 2026-12-18　Issue #10 Stage 2 定型与 Weibo21 `86%+` 实测待决（proposed，尚未授权启动）
+## 2026-12-18　Issue #10 Stage 2 Phase A 实测闭环后的两项瓶颈与最小验证建议（proposed，尚未授权新训练）
+
+Stage 2 Phase A（12 折 seed 2021）已用实测数据回答了 `86.0%` 门槛问题：当前 6-epoch 截断配方在 Weibo21 全 9 折得 **`83.63%` F1 / `92.54%` AUROC**（未达 `86.0%`），在 En-3 全 3 折得 **`53.13%` F1 / `72.18%` AUROC**（`covid` `82.31%` AUROC 与 `politifact` `57.63%` F1 创纪录），因此已正式决定暂不在该 6-epoch 配方上追加 `seed 2022/2023`。若后续用户希望在扩跑 3-seed 前攻克剩余差距，仅剩两项因果边界清晰的待验证问题（均保持 `proposed`）：
+1. **解除 Weibo21 短预算欠拟合与适度顶层适应能否跨过 `85.5%–86.0%+`**：Stage 2A 将 Weibo21 限制在 `max_epochs=6`（`200–324` 步）+ `adapter_lr=1.5e-4` + `R-Drop 0.40`，导致三难折源验 F1 较 20-epoch Stage 1 `M1`（`564–700` 步）低 `-2.48pp`、目标 F1 低 `-1.32pp`（`finance` `-2.44pp`）。建议最小验证：在 `finance + science + society` 3 折恢复 `max_epochs=16, patience=5, adapter_lr=2.5e-4, rdrop_pred_weight=0.15`（可选对照仅解冻顶层 2 层 `layers 10..11` `lr=1.5e-5`），确认源验与目标回升后再铺开 9 折与 3-seed。
+2. **双源域 `en3/gossipcop` 径向 OOD 正偏置的零泄露消除**：`ortho_w` 已消除源域差方向投影（`cos² = 0.0123`，并使 `politifact` `l_real = -0.03`），但 2 源域仅约束 1 个差分方向，无法约束与之垂直的窄源共性轴径向偏移（`gossipcop` `l_real = +2.03`，`68.25%` AUROC / `62.86%` oracle F1 vs `27.66%` 固定阈值 F1）。建议最小验证：在严格不接触 `target_test` 的前提下，检验无偏置有界余弦分类头或基于源域留一（Leave-One-Source-Domain-Out）的伪 OOD 温度/阈值校准能否将 `gossipcop` 固定阈值 F1 恢复至 `55%+`。详见 [Stage 2A 评测报告](../../reports/issue-10/stage2a/stage2a_summary.md)。
+
+## 2026-12-18　Issue #10 Stage 2 定型与 Weibo21 `86%+` 实测待决（已由 Stage 2 Phase A 实测回答）
 
 Stage 0/1/1.5（37 项单 seed 探索）已完成机制拆分，剩余两大核心待验问题需在 Stage 2 回答：
 1. **Weibo21 全 9 折真实 Macro-F1 是否稳超 `86.0%`**：此前仅测试了最难 3 折（`entertainment/disasters/finance`，历史全 9 折均值比这 3 折高 `+1.42~2.18pp`）。融合全部正收益的冻结骨干配方 `cirm_v2_final_loramoe_v1`（冻结基础权重 + 上 8 层 `4..11` `(q,k,v,o)` LoRA + 方案 B FFN LoRA-MoE + 精准 `cjk_bigram`/`en_subword` 25% CF-Mask + 轻量 `ortho_w=0.5` + Top-3 Soup，剔除 LISA Mixup）在 Weibo21 全 9 折 + En-3 全 3 折（先跑 seed 2021 共 12 项，约 `~3.0–3.5h`）上能否实测跨过 `86.0%` 并在 En-3 全面刷新纪录？
