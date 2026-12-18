@@ -2,13 +2,13 @@
 
 远程仓库：https://github.com/MrLi258/CIRM-FND 。默认分支为 `main`，远程名称为 `origin`。
 
-自 2026-11-17 起，日常研究变更默认通过**任务分支 → PR → 按已有授权合并**交付；完整约定见 [协作规范 v0.3](docs/research_handoff/COLLABORATION.md)。一次 Issue 可以完成实现、验证、已授权训练、分析和归档，不按阶段重复建单。此前按旧规则完成的合法备份继续保留，不追溯否定。
+自 2026-11-17 起，日常研究变更默认通过**任务分支 → PR → 按已有授权合并**交付；完整约定见 [协作规范 v0.4](docs/research_handoff/COLLABORATION.md)。一次 Issue 可以完成实现、验证、已授权训练、分析和归档，不按阶段重复建单。此前按旧规则完成的合法备份继续保留，不追溯否定。
 
 后续训练默认遵循 [实验执行约定](docs/research_handoff/EXECUTION_POLICY.md)：启动前固定代码与有限计划；独立本地队列不依赖 GitHub 在线推进；启动验收后交还用户，联网并再次唤起时回传实际证据。回执暂未推送就记待同步，不把等待网络放进训练关键路径。
 
 ## 备份范围与渠道
 
-Git 跟踪代码、模型配置、脚本、测试、依赖清单、论文文件、项目文档和 `reports/` 中的实验报告与代码快照。后续 Codex 与网页版 ChatGPT 只通过本仓库交接；旧原生会话、研究 Page 和回执保留为历史。当前没有后台自动上传或轮询服务。
+Git 跟踪代码、模型配置、脚本、测试、依赖清单、论文文件、项目文档和 `reports/` 中的实验报告与代码快照。后续 Antigravity Gemini（山海 / SCI-Skills）与 Codex 只通过本仓库交接工程书、代码、证据与评审；旧原生会话、研究 Page 和回执保留为历史。当前没有后台自动上传或轮询服务。
 
 已完成的微调全文作业可在拥有实际运行资产的本地环境中，用 `scripts/export_finetune_records.py --snapshot <新日期或名称>` 导出轻量元数据。它保留实际配置、指标和逐文件哈希，不复制 checkpoint 或原始新闻；已发布的日期快照保持原样。见 [2026-11-17 运行归档](reports/finetune_fulltext_20261113/completed_records_20261117/README.md)。
 

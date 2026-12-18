@@ -1,6 +1,6 @@
 # 执行回传与研究评审模板
 
-**适用规范：[COLLABORATION.md](COLLABORATION.md) v0.3；生效日期：2026-11-18。**
+**适用规范：[COLLABORATION.md](COLLABORATION.md) v0.4；生效日期：2026-12-19。**
 
 模板用于记录已实际发生的接手、执行、交付和审阅，不是新增运行授权。按任务范围填写，不适用写明，不造运行、证据或 SHA。角色前缀用于辨识发言用途；同账号下不能据此前缀判断用户批准。
 
@@ -13,6 +13,7 @@
 Issue / task_revision / attempt_id：
 variant_id / parent_variant（适用时）：
 已读取规则版本、Issue 当前修订及最新评论：
+已核验工程书（engineering_spec_ref）与文件白名单：
 授权来源与本次允许动作／阶段：
 base_commit（完整 SHA，已远端核验）：
 任务分支 / 独立工作树：
@@ -59,6 +60,7 @@ queue_state_at_observation / observed_at（含时区）：
 队列/worker PID、创建时间、命令行及身份核验：
 实际训练终端标题与角色（训练拥有者 / 仅查看器）：
 独立启动方式、验证覆盖及尚未验证边界：
+Windows 终端 QuickEdit 禁用与独立启动验证范围：
 离线资产核验结果与日志：
 真实源数据optimizer步、有限loss与状态更新证据：
 逻辑batch / 执行微批 / precision / 吞吐试跑依据：
@@ -113,6 +115,7 @@ execution_code_ref（含实际封存导入路径／源码摘要）：
 完整解析配置／环境／encoder 与 tokenizer revision：
 checkpoint 身份、best/last、epoch/step（适用时）：
 已执行验证 / 未执行验证及原因：
+工程书白名单与前置门禁测试核对结果：
 
 三、结果与解释
 核心观测及结果位置：
@@ -151,11 +154,13 @@ delivery_commit：
 
 缺权重时明确“可按代码与配置重新训练，当前不能直接加载历史权重”。低 JS、分散路由或源验证高分不单独证明因果不变、专家语义分工或未见域泛化。基于已观察目标做新方法选择应写探索性质，不把同一目标改名后当独立确认。
 
-## 4. ChatGPT 研究评审
+## 4. 山海 / Gemini 研究与工程评审（SCI-Skills）
 
 ```text
-[ChatGPT 研究评审]
+[山海 / Gemini 研究与工程评审]
 Issue / task_revision / attempt_id / variant_id：
+SCI-Skills 阶段与专家调用回执（INLINE）：
+对照工程书（engineering_spec_ref）与实际 git diff 一致性核查：
 reviewed_head_sha：
 evidence_snapshot_commit：
 实际读取的文件、函数和结果：
@@ -173,6 +178,8 @@ evidence_snapshot_commit：
 7. 归档验收与默认模型晋升分别判定：
 8. 下一次交接摘要：
 ```
+
+注：历史上已发布的 [ChatGPT 研究评审] 记录原样有效，不回溯修改。
 
 评审明确证据范围，不把未读取的附件当作已审计。不以代理评审替代用户授权。PR head 更新若涉及执行逻辑、配置或证据，需要核查相应差异；纯非实质格式变更可说明原结论仍适用的范围，不能把旧 head 审批自动扩展到所有新代码。
 
