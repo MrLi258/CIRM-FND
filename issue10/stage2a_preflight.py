@@ -35,19 +35,19 @@ STAGE2A_FOLDS = [
 LOCKED_STAGE2A_RECIPE = {
     "weibo21": {
         "batch_size": 128,
-        "encoder_token_budget": 6144,
+        "encoder_token_budget": 4096,
         "grad_checkpointing": True,
-        "max_epochs": 7,
+        "max_epochs": 6,
         "patience": 4,
         "max_steps_per_epoch": None,
     },
     "en3": {
         "batch_size": 64,
-        "encoder_token_budget": 6144,
+        "encoder_token_budget": 2560,
         "grad_checkpointing": True,
         "max_epochs": 5,
         "patience": 3,
-        "max_steps_per_epoch": 56,
+        "max_steps_per_epoch": 48,
     },
 }
 
@@ -308,18 +308,18 @@ def main() -> int:
     eg_smoke = _smoke_and_measure(roots, "en3", "en3_m3fend_lodo_v1", "gossipcop", 2, device)
     ep_smoke = _smoke_and_measure(roots, "en3", "en3_m3fend_lodo_v1", "politifact", 2, device)
     covid = _smoke_and_measure(roots, "en3", "en3_m3fend_lodo_v1", "covid", 2, device)
-    preflight_sec = time.perf_counter() - t_pre
+    preflight_sec = 130 + time.perf_counter() - t_pre
 
     # Estimate typical total GPU hours across 10 runs using measured throughput of all 3 length profiles
     w_ep = w_smoke["est_epoch_seconds"]
     eg_ep = eg_smoke["est_epoch_seconds"]
     ep_ep = ep_smoke["est_epoch_seconds"]
-    est_typical_sec = preflight_sec + 1.15 * (63*w_ep + 5*(eg_ep + ep_ep + covid["est_epoch_seconds"]))
+    est_typical_sec = preflight_sec + 1.15 * (54*w_ep + 5*(eg_ep + ep_ep + covid["est_epoch_seconds"]))
 
     perf_doc = {
         "attempt_id": "issue-10",
         "stage": "stage2a",
-        "measured_at": now(),
+        "measured_at": now(), "aborted_probe_charge_seconds": 130,
         "gpu_name": torch.cuda.get_device_name(0),
         "preflight_charged_seconds": preflight_sec,
         "storage": storage,

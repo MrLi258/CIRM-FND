@@ -242,7 +242,7 @@ class CIRMv2Stage2AModel(nn.Module):
 
     def _encode_chunk_bucket_core(
         self, ids: torch.Tensor, mask: torch.Tensor
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         """Single non-nested per-bucket forward: frozen embeddings + all 12 layers + MultiLayerMix + QueryAttentionPool.
         Only compact chunk-level outputs [B_c, 768] survive across buckets (zero token-level [L, B_c, T, H] cross-bucket VRAM!).
         """
@@ -291,11 +291,13 @@ class CIRMv2Stage2AModel(nn.Module):
         drift = bal_loss.new_zeros(()) if dropped else torch.stack([
             (mod._last_tr * m_f).sum() / tok_total for mod in self.attn_adapters + self.moe_adapters
         ]).mean()
+        for mod in self.attn_adapters + self.moe_adapters:
+            mod._last_tr = None
         return pooled, bal_loss, drift, chunk_gates, layer_gates
 
     def _encode_chunk_bucket(
         self, ids: torch.Tensor, mask: torch.Tensor
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         if self.training and torch.is_grad_enabled() and self.grad_checkpointing:
             return checkpoint(
                 self._encode_chunk_bucket_core,
