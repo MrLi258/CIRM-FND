@@ -1,0 +1,199 @@
+{
+  "as_of": "2026-12-19T02:46:03.016947+08:00",
+  "track_b": {
+    "status": "waiting_for_external_asset",
+    "missing": [
+      "train.json",
+      "val.json",
+      "test.json"
+    ]
+  },
+  "local_files_only": true,
+  "offline": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "WANDB_MODE": "disabled",
+    "WANDB_DISABLED": "true",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TOKENIZERS_PARALLELISM": "false"
+  },
+  "encoder_lock": {
+    "repo": "hfl/chinese-roberta-wwm-ext",
+    "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+    "path": "pretrained\\zh",
+    "assets": {
+      "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+      "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+      "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+      "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+    }
+  },
+  "source_splits": {
+    "disasters": [
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+        "manifest_sha256": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792",
+        "ids_sha256": "b747243a36a3fc8e711d526a9ffaecca990594a064f7f03ce5b4ea063a80cb38",
+        "jsonl_sha256": "f7a66a9dc95309dc902a2e7bd5d337a57f76cca90ae166468bc580e1e082b525",
+        "mapping_sha256": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+        "n": 6372
+      },
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\disasters",
+        "manifest_sha256": "50deff5eb8c2d4b5f276e6bfc9be39031cfc33cd58273632175782598dd8a792",
+        "ids_sha256": "a3c86c3dc0280b055f31ef9ae5c8678f51bb4757dc432072d8a9041fb74563d1",
+        "jsonl_sha256": "8141b9fd92d0546e907186b3b41621314fa2d37ee0998ead3112f9335d5e02ae",
+        "mapping_sha256": "aa5e78a59e621a2876398d2d0e833a4e31b7981f56d56b6aff276ce542a0b7c0",
+        "n": 1592
+      }
+    ],
+    "finance": [
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\finance",
+        "manifest_sha256": "ce700b4e5d7fca5fd050cc4bcb87c1488d3beebc2229100fbfbcc69e54a5a4a7",
+        "ids_sha256": "22d8bdef364800f1b4e6ae5e880ebf41a1c8fe8e4eb2b816575d746f48549f87",
+        "jsonl_sha256": "d3a01cb733e985969209774ee02813e8142b6cb2f35a05c981c3682eba858422",
+        "mapping_sha256": "36d1a8cfa0338a49b2f13e8befdf144b54d5ae9f47fc9e33c450076dd5f392f0",
+        "n": 5955
+      },
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\finance",
+        "manifest_sha256": "ce700b4e5d7fca5fd050cc4bcb87c1488d3beebc2229100fbfbcc69e54a5a4a7",
+        "ids_sha256": "1048bb6c8bc614266a99ba085584f9494dfa6515744a4484aa7248b021e5abb9",
+        "jsonl_sha256": "2b22f92753fda2706c873063ff2918e4adbc5ab4805b92f5b2fe9bc4cc1a9d28",
+        "mapping_sha256": "36d1a8cfa0338a49b2f13e8befdf144b54d5ae9f47fc9e33c450076dd5f392f0",
+        "n": 1488
+      }
+    ],
+    "entertainment": [
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\entertainment",
+        "manifest_sha256": "69b5ec4bd054fada4a714a0182e30e9887694d368b4653c12308e2d571137f39",
+        "ids_sha256": "691d4de60fdfc0ea4c77c44942ea528f9fb5d8e8857402126afc0a2881a04348",
+        "jsonl_sha256": "6bf4c360afce3823c4010b9225a73415e7a2868ef3b2fc0a84f59df45aee3b9f",
+        "mapping_sha256": "2de20a2b5dc34a422f6269baa8b344bb1df52ea33048c157fa22510506e3b712",
+        "n": 5862
+      },
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\entertainment",
+        "manifest_sha256": "69b5ec4bd054fada4a714a0182e30e9887694d368b4653c12308e2d571137f39",
+        "ids_sha256": "87af5b5af4f0e73ad82ad0f53ebef92f3e6bc512e4b0899470b07fc8488956d8",
+        "jsonl_sha256": "251797362da22af6a2b3f36dd12e39f2e27e6f363a934d04ab270f777c566e8e",
+        "mapping_sha256": "2de20a2b5dc34a422f6269baa8b344bb1df52ea33048c157fa22510506e3b712",
+        "n": 1465
+      }
+    ],
+    "education": [
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\education",
+        "manifest_sha256": "5a3c9aa87b86fe3af6630e9bac31bff93cab4fa41a6b958c413d392998dab518",
+        "ids_sha256": "27d57cbfc2c4566b95df92ba278ecbb478fbabb6eb9eb835a059252a12dc5d62",
+        "jsonl_sha256": "066dfd108e112e0df48af8a4255e35637ecb1376f9c1085fb4d4bd9f8de4424c",
+        "mapping_sha256": "7c8a911d3d7872a257caff855ab7c95867e468e685b153d163057d131d61e6cd",
+        "n": 6592
+      },
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\education",
+        "manifest_sha256": "5a3c9aa87b86fe3af6630e9bac31bff93cab4fa41a6b958c413d392998dab518",
+        "ids_sha256": "69e1d3387923ab53c26f23a400fb46c7d1757c3b888a806b42182b634c8c5e4f",
+        "jsonl_sha256": "6220426062931b0436179fe9b8c0319e0e69a60afb028c869bff4caa0a193c60",
+        "mapping_sha256": "7c8a911d3d7872a257caff855ab7c95867e468e685b153d163057d131d61e6cd",
+        "n": 1648
+      }
+    ],
+    "health": [
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\health",
+        "manifest_sha256": "b9a8546adff20b220cad4c64bdc11a7e1069ea22c13fa344dd575578ea602f89",
+        "ids_sha256": "419c63fcc09d3cf7f25cfc65ddca633cd16849b61a8051d2f42550a3a31a70dc",
+        "jsonl_sha256": "b96f5d7d3deae20ee499dee0802ac26e076e70caf17e4e4e1380a58bbbf15bf9",
+        "mapping_sha256": "ec199e1aa7e8621b90731fcacf56b2abbf8c6f6427ef1e3d68b138477f7011f8",
+        "n": 6207
+      },
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\health",
+        "manifest_sha256": "b9a8546adff20b220cad4c64bdc11a7e1069ea22c13fa344dd575578ea602f89",
+        "ids_sha256": "dd7d90e99070ea4976f894cbe62cf23e52ab87e6c8b29e30d248b12c71df1b4f",
+        "jsonl_sha256": "8d67d6e6675b2581a55e7790a88222c6ba849577ee278a30a03e8f764f546c28",
+        "mapping_sha256": "ec199e1aa7e8621b90731fcacf56b2abbf8c6f6427ef1e3d68b138477f7011f8",
+        "n": 1551
+      }
+    ],
+    "military": [
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\military",
+        "manifest_sha256": "10a5f2f62cad080bd2e5d75f96fe677dc704bee3d083e5f3a715028bf6913b05",
+        "ids_sha256": "ce144775d1699c8de0518ccc979068860876b2469292bc33f9fd55c9adf572ab",
+        "jsonl_sha256": "e3bc109d573770a5294363c160f339a96138dc529d5cb1d1b973f0ca7ed56de5",
+        "mapping_sha256": "081efdc09b4ef67062c6259b0c4fd36d79a9e44fe00137fb395ebe3e81462f4d",
+        "n": 6716
+      },
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\military",
+        "manifest_sha256": "10a5f2f62cad080bd2e5d75f96fe677dc704bee3d083e5f3a715028bf6913b05",
+        "ids_sha256": "f8e252eb2f4753f466c61ad242ffe24010903c8e4c5130db6931d72f926134d9",
+        "jsonl_sha256": "6ff699ac3d259bbb7cd3ba19289644ed4b3c19cdb8637daccd982eaf7aca011c",
+        "mapping_sha256": "081efdc09b4ef67062c6259b0c4fd36d79a9e44fe00137fb395ebe3e81462f4d",
+        "n": 1678
+      }
+    ],
+    "politics": [
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\politics",
+        "manifest_sha256": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+        "ids_sha256": "52eb3c1e085ac1aa3355a60ab083215edfc283f36fb62c1e38d5075c7abc347d",
+        "jsonl_sha256": "72614d5154890aafd86259566f0efca2861f953aa38f147af8a49f9c858848e8",
+        "mapping_sha256": "9a84dbad5d95c2c431d3e062cc5460c9e283495831bd9e2470a7191f74d43b4e",
+        "n": 6334
+      },
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\politics",
+        "manifest_sha256": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+        "ids_sha256": "0a8782cfa259dbaf36a5211bfbca1bc3efd04545f7f34e7266ffbb4e55032134",
+        "jsonl_sha256": "1cd04710aa2d0e9c52c6eca85f8abcec32afb1e247b91f905dddc195bebb8990",
+        "mapping_sha256": "9a84dbad5d95c2c431d3e062cc5460c9e283495831bd9e2470a7191f74d43b4e",
+        "n": 1583
+      }
+    ],
+    "science": [
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\science",
+        "manifest_sha256": "06fc87e4a670c345ad5f084863e40e4df1e1a8e6187035172e15ef177465ab77",
+        "ids_sha256": "0d368fdcf848366efaeb641f4223d882c85a572be71d44689d1feb1eec9b1760",
+        "jsonl_sha256": "80b706e4b503954865cab4f6b7b4f129f7579aeae908fe795ab7fd1007cc227a",
+        "mapping_sha256": "7d0dcb4d067f014da8fab71b8d78bc9dd2125695c7cdf11eec4c145b22c6186f",
+        "n": 6791
+      },
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\science",
+        "manifest_sha256": "06fc87e4a670c345ad5f084863e40e4df1e1a8e6187035172e15ef177465ab77",
+        "ids_sha256": "b415788ae8f77ebbba5bd8b4823b7b5b742ec432bd8961c62b027fa267fc9128",
+        "jsonl_sha256": "4b04aa6b42a2d42e0ab1ab97319d2055983fc405fe7fc7f258a582f60e114c67",
+        "mapping_sha256": "7d0dcb4d067f014da8fab71b8d78bc9dd2125695c7cdf11eec4c145b22c6186f",
+        "n": 1697
+      }
+    ],
+    "society": [
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\society",
+        "manifest_sha256": "f33bbea77d0fe865d702b25b56e643a4537047cde7a8224434efaba643cef96c",
+        "ids_sha256": "6ad4a87d6e7324f2c39778740a9de32117cb3f597362ee64f77e590a29e39acd",
+        "jsonl_sha256": "2e5a4a65df214012241362e83b97be001817ec1ad03a05681b4d75f1d3e531ff",
+        "mapping_sha256": "a16192c56392a0cc605bcf1e353d28743dbdea486a69f210f0a6914a3dd23d1b",
+        "n": 4939
+      },
+      {
+        "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\society",
+        "manifest_sha256": "f33bbea77d0fe865d702b25b56e643a4537047cde7a8224434efaba643cef96c",
+        "ids_sha256": "8da931e9b5ea18b42d9113b2a4f0790c35870a4a532cbf4800157b39689c5d98",
+        "jsonl_sha256": "962158fea0fa492d703cc23ede267551284149a9f155be45094f87140da61f17",
+        "mapping_sha256": "a16192c56392a0cc605bcf1e353d28743dbdea486a69f210f0a6914a3dd23d1b",
+        "n": 1234
+      }
+    ]
+  }
+}
