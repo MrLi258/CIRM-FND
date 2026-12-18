@@ -19,8 +19,8 @@
   "maintenance": "on_material_research_work",
   "unattended_sync": false,
   "collaboration": {
-    "version": "v0.2",
-    "effective_date": "2026-11-17",
+    "version": "v0.4",
+    "effective_date": "2026-12-19",
     "policy_path": "docs/research_handoff/COLLABORATION.md",
     "task_template_path": "docs/research_handoff/TASK_TEMPLATE.md",
     "result_template_path": "docs/research_handoff/RESULT_TEMPLATE.md",
@@ -31,7 +31,18 @@
     "task_unit": "bounded_multi_stage_research_attempt",
     "metadata_runtime_integration": false,
     "registration_issue": "https://github.com/MrLi258/CIRM-FND/issues/1",
-    "snapshot_refresh_note": "GitHub-only documentation publication retains existing generated snapshot timestamps; refresh from verified local experiment metadata when available."
+    "snapshot_refresh_note": "GitHub-only documentation publication retains existing generated snapshot timestamps; refresh from verified local experiment metadata when available.",
+    "v04_authorization_date": "2026-12-19",
+    "v04_authorization_scope": "启用山海（Antigravity Gemini / SCI-Skills 5.0.2）出方案写工程书与评审、Codex 负责具体代码编辑与实验执行的双模型协作规范 v0.4；保留 GitHub 与 docs/research_handoff/ 为唯一权威总账。",
+    "execution_policy_path": "docs/research_handoff/EXECUTION_POLICY.md",
+    "execution_policy_version": "v1.1",
+    "session_prompts_path": "docs/research_handoff/SESSION_PROMPTS.md",
+    "dual_model_roles": {
+      "planner_spec_reviewer": "antigravity-gemini (sci-skills-5.0.2)",
+      "code_experiment_executor": "codex",
+      "single_ledger_policy": "github_and_docs_research_handoff_only",
+      "sci_skills_cache_gitignored": true
+    }
   },
   "historical_native": {
     "status": "retired",
