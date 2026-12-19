@@ -51,4 +51,4 @@ G1 相对 Stage 2A 同时改变了批量、秩、损失及更新预算。G2 相�
 
 本轮执行工程与统计两项 INLINE 检查。训练前 9 项测试，补充排他认领、诊断权重恢复及配对统计后 12 项通过。执行命令为 `python -m pytest -q -p no:cacheprovider tests/test_issue10_stage2b.py`，CPU 归档为 `python reports/issue-10/stage2b/analyze.py`。代码变更限评估器、测试及报告目录。依再接手任务补充 OPEN_QUESTIONS.md。未更改 Stage 2A、champion、原训练入口或生成式快照。
 
-归档与晋升分开。两代变体见[注册表](../../../CIRM-FND/variants/registry.yaml)，保留父版本与历史负结果。新 Draft PR 及远程证据 SHA 由 Issue #10 执行回传记录。未合并，待山海按工程书审阅，新增种子、模型晋升须另获授权。
+归档与晋升分开。两代变体见[注册表](../../../CIRM-FND/variants/registry.yaml)，保留父版本与历史负结果。[Draft PR #13](https://github.com/MrLi258/CIRM-FND/pull/13) 的证据快照为 `90446f6bf8fef35386eed4725250028a84ae05e5`，两个 arch 标签均指向此快照。最终交付 SHA 由 Issue #10 执行回传记录。未合并，待山海按工程书审阅，新增种子、模型晋升须另获授权。
