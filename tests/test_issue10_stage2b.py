@@ -172,3 +172,27 @@ def test_source_diagnostics_restore():
     scores = class_metrics([dict(label=0, prediction=1, logit=0), dict(label=1, prediction=1, logit=2)])
     assert scores == dict(f1_real=0, f1_fake=2/3, l_real=0, l_fake=2)
 
+
+
+def test_paired_inference_and_weighting():
+    import runpy
+    from pathlib import Path
+
+    script = Path(__file__).resolve().parents[1] / "reports/issue-10/stage2b/analyze.py"
+    analysis = runpy.run_path(str(script))
+    fold = FOLDS[0]
+    def row(n, score):
+        return dict(n=n, **dict.fromkeys(analysis["KEYS"], score))
+
+    averages = analysis["means"]({"a": row(1, 1), "b": row(3, 0)})
+    assert averages["domain_equal"]["macro_f1"] == 0.5
+    assert averages["sample_weighted"]["macro_f1"] == 0.25
+    metrics = {"a": {fold: row(2, 1)}, "b": {fold: row(2, 0)}}
+    pairs = {"a": {fold: [("1", 0, 0), ("2", 1, 1)]}, "b": {fold: [("1", 0, 1), ("2", 1, 0)]}}
+    result = analysis["paired"]("a", "b", metrics, pairs)
+    assert result["wins"] == 1 and result["delta_f1_pp"] == 100
+    assert result["paired_counts"][fold] == [0, 1, 0, 0, 0, 0, 1, 0]
+    assert result["percentile95_pp"] == [50, 100]
+    pairs["b"][fold].reverse()
+    with pytest.raises(ValueError, match="Unpaired"):
+        analysis["paired"]("a", "b", metrics, pairs)

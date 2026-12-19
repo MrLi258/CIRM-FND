@@ -9,7 +9,6 @@ from .status_io import now, read_json, sha, write_json
 import gc
 import random
 from itertools import combinations
-from pathlib import Path
 
 import torch
 from .data import build_tokenized_split, verify_encoder_lock
@@ -217,6 +216,10 @@ def evaluate():
                         or read_json(rd / "mechanisms.json")["run_id"] != run):
                     raise RuntimeError("Incomplete previous claim")
                 continue
+            # The archive contains the results but deliberately excludes local process locks.
+            if any((rd / name).exists() for name in ("metrics_target_test.json",
+                                                      "predictions_target_test.jsonl", "mechanisms.json")):
+                raise RuntimeError("Existing target evidence without a local claim, refusing replay")
             phase = ledger.claim("evaluation", run, lock_sha)
             guard = WorkerGuard(phase["deadline"], roots)
             status = "failed"
@@ -231,4 +234,3 @@ def evaluate():
                 guard.watchdog.cancel()
                 ledger.finish(status)
             print(now(), run, status, ledger.spent(), flush=True)
-

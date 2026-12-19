@@ -1,5 +1,10 @@
 # 研究交接维护日志
 
+## 2026-12-19　Issue #10 Stage 2B（修订 5）
+
+按 main e8f4e68 的 v0.4 / v1.1 完成再接手，训练和预检 32,671.41 秒，评估与诊断 760.64 秒。源域锁定 G2 的目标域等权 Macro-F1 为 85.43%，Accuracy 为 86.85%。G1 分别为 86.20% 和 87.53%。主候选 86% 门槛判定 NOT_PASSED，双候选总评 PARTIAL。核对 18 项单次认领和源重载，归档代码、配对对照和负结果，权重仅保留本地。任务树没有主目录的完整实时汇总输入，本次按工程书只更新人工入口，保留 CURRENT_STATE.md 与 HANDOFF_CURRENT.md 及原时间戳。[本轮回传](rounds/2026-12-19_issue10_stage2b_eval.md)。
+
+
 ## 2026-11-18：新MMD研究Issue #6与固定任务契约
 
 - 按用户本次直接授权创建Issue #6并定稿task_revision 1；基准与指定提示词均为c88f7bf306ea63ae93adf4cf850f369a8cf957d9。旧Issue #3实际closed/completed，PR #4 merged，归档SHA 99b34a6d4ca3fdb36b8f9ba3453abb619527813d；只引用原证据，不重启。
