@@ -140,3 +140,35 @@ def test_lock(tmp_path):
         lock_winner(tmp_path, dict(jobs=jobs[:-1]), "p")
     lock_winner(tmp_path, dict(jobs=jobs), "p")
     assert read_json(tmp_path / "source_only_winner_lock.json")["G_star"] == "G2"
+
+
+def test_exclusive_claim(tmp_path):
+    from issue10.eval_stage2b import claim_target
+    from issue10.status_io import sha
+    roots = SimpleNamespace(report=tmp_path, out=tmp_path)
+    run = tmp_path / "run"
+    run.mkdir()
+    write_json(tmp_path / "run_plan.json", {})
+    write_json(run / "best.pt", {})
+    lock = tmp_path / "source_only_winner_lock.json"
+    write_json(lock, dict(plan_sha256=sha(tmp_path / "run_plan.json"),
+                          inputs={"run": dict(best_sha256=sha(run / "best.pt"))}))
+    with pytest.raises(ValueError):
+        claim_target(roots, dict(id="run"), "wrong")
+    claim_target(roots, dict(id="run"), sha(lock))
+    with pytest.raises(FileExistsError):
+        claim_target(roots, dict(id="run"), sha(lock))
+
+
+def test_source_diagnostics_restore():
+    from issue10.eval_stage2b import source_diagnostics, class_metrics
+    model = CIRMv2Stage2BModel(_TinyBackbone(n_layers=12), 0, use_bf16=False).eval()
+    va = SimpleNamespace(records=[{}]*4, doc_chunks=[[[1, 2, 3, 4]]]*4, y=[0, 1, 0, 1], d=[0, 0, 1, 1])
+    tok = SimpleNamespace(mask_token_id=5, all_special_ids=[1, 4])
+    weights = [m.lora_b.detach().clone() for m in model.moe_adapters]
+    res = source_diagnostics(model, va, tok, dict(mode="cjk_bigram", items=[[2, 3]]), torch.device("cpu"))
+    assert res["cf_hits"] == 4 and len(res["per_expert_knockout"]) == 4 and res["centroid_pairs"] == 2
+    assert all(torch.equal(m.lora_b, b) for m, b in zip(model.moe_adapters, weights))
+    scores = class_metrics([dict(label=0, prediction=1, logit=0), dict(label=1, prediction=1, logit=2)])
+    assert scores == dict(f1_real=0, f1_fake=2/3, l_real=0, l_fake=2)
+
