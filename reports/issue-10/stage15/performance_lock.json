@@ -1,0 +1,546 @@
+{
+  "attempt_id": "issue-10",
+  "stage": "stage15",
+  "measured_at": "2026-12-17T18:24:38.800031+08:00",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+  "preflight_charged_seconds": 80.44559180000215,
+  "storage": {
+    "used_bytes": 37209,
+    "free_bytes": 109544693760,
+    "cap_bytes": 16106127360,
+    "floor_bytes": 26843545600
+  },
+  "weibo21_smoke": {
+    "dataset": "weibo21",
+    "probe_fold": "disasters",
+    "lexicon_mode": "cjk_bigram",
+    "lexicon_count": 150,
+    "lexicon_top15": [
+      "会调",
+      "遭美",
+      "监会",
+      "证监",
+      "艺遭",
+      "学生",
+      "国证",
+      "奇艺",
+      "爱奇",
+      "学校",
+      "公司",
+      "孩子",
+      "感染",
+      "新冠",
+      "大学"
+    ],
+    "param_counts": {
+      "total": 109837083,
+      "trainable": 93214491,
+      "frozen": 16622592,
+      "moe_adapter_params": 3072016,
+      "trainable_pct": 84.86613851535004
+    },
+    "ckpt_size_mib": 193.6,
+    "mean_step_seconds": 1.485,
+    "steps_per_epoch": 50,
+    "est_epoch_seconds": 74.3,
+    "peak_allocated_gib": 9.75,
+    "free_gib": 4.47,
+    "total_gib": 15.93,
+    "emb_delta": 0.0,
+    "lora_delta": 0.000601,
+    "reload_max_diff": 0.0,
+    "last_step_stats": {
+      "loss": 0.93158,
+      "task_loss": 0.72904,
+      "raw_bce": 0.74134,
+      "l2sp": 1e-05,
+      "bal": 1.03233,
+      "orth": 5e-05,
+      "cons_pred": 0.01536,
+      "cons_route": 0.00051,
+      "ortho_w": 0.00287,
+      "parity": 0.02709,
+      "mixup": 0.727,
+      "logit_std": 0.40281
+    },
+    "routing_smoke": {
+      "num_moe_modules": 16,
+      "num_experts": 4,
+      "mean_effective_experts": 3.743586540222168,
+      "min_effective_experts": 3.041992425918579,
+      "max_single_expert_share": 0.5596011877059937,
+      "per_module_effective_experts": [
+        3.119,
+        3.99,
+        3.749,
+        3.991,
+        3.042,
+        3.955,
+        3.468,
+        3.951,
+        3.421,
+        3.992,
+        3.863,
+        3.983,
+        3.642,
+        3.914,
+        3.849,
+        3.969
+      ],
+      "per_module_mean_gates": [
+        [
+          0.453,
+          0.302,
+          0.2235,
+          0.0214
+        ],
+        [
+          0.2534,
+          0.2289,
+          0.2775,
+          0.2401
+        ],
+        [
+          0.2178,
+          0.1402,
+          0.2508,
+          0.3912
+        ],
+        [
+          0.249,
+          0.2518,
+          0.2261,
+          0.2731
+        ],
+        [
+          0.5596,
+          0.0701,
+          0.25,
+          0.1204
+        ],
+        [
+          0.2186,
+          0.2066,
+          0.2844,
+          0.2904
+        ],
+        [
+          0.1236,
+          0.211,
+          0.4881,
+          0.1773
+        ],
+        [
+          0.2669,
+          0.3022,
+          0.1967,
+          0.2341
+        ],
+        [
+          0.4519,
+          0.094,
+          0.301,
+          0.1531
+        ],
+        [
+          0.2606,
+          0.2599,
+          0.256,
+          0.2236
+        ],
+        [
+          0.1752,
+          0.2197,
+          0.2473,
+          0.3579
+        ],
+        [
+          0.2219,
+          0.2599,
+          0.2365,
+          0.2817
+        ],
+        [
+          0.0902,
+          0.2491,
+          0.359,
+          0.3017
+        ],
+        [
+          0.2578,
+          0.1742,
+          0.3184,
+          0.2495
+        ],
+        [
+          0.1403,
+          0.303,
+          0.2574,
+          0.2992
+        ],
+        [
+          0.2804,
+          0.255,
+          0.1995,
+          0.265
+        ]
+      ]
+    }
+  },
+  "en3_gossipcop_smoke": {
+    "dataset": "en3",
+    "probe_fold": "gossipcop",
+    "lexicon_mode": "en_subword",
+    "lexicon_count": 200,
+    "lexicon_top15": [
+      "irus",
+      "Ġcoron",
+      "VID",
+      "ĠObama",
+      "emic",
+      "Ġpand",
+      "ĠRepublican",
+      "Ġvirus",
+      "Ġpic",
+      "Ġoutbreak",
+      "ARS",
+      "ĠClinton",
+      "ĠBarack",
+      "ĠCov",
+      "Ġlaw"
+    ],
+    "param_counts": {
+      "total": 132215067,
+      "trainable": 93214491,
+      "frozen": 39000576,
+      "moe_adapter_params": 3072016,
+      "trainable_pct": 70.50216977161915
+    },
+    "ckpt_size_mib": 193.6,
+    "mean_step_seconds": 5.58,
+    "steps_per_epoch": 80,
+    "est_epoch_seconds": 446.4,
+    "peak_allocated_gib": 10.11,
+    "free_gib": 4.34,
+    "total_gib": 15.93,
+    "emb_delta": 0.0,
+    "lora_delta": 0.000602,
+    "reload_max_diff": 0.0,
+    "last_step_stats": {
+      "loss": 0.77516,
+      "task_loss": 0.60497,
+      "raw_bce": 0.5884,
+      "l2sp": 1e-05,
+      "bal": 1.04482,
+      "orth": 5e-05,
+      "cons_pred": 0.00609,
+      "cons_route": 0.00124,
+      "ortho_w": 0.00504,
+      "parity": 0.00624,
+      "mixup": 0.60722,
+      "logit_std": 0.25818
+    },
+    "routing_smoke": {
+      "num_moe_modules": 16,
+      "num_experts": 4,
+      "mean_effective_experts": 3.618551731109619,
+      "min_effective_experts": 2.4274911880493164,
+      "max_single_expert_share": 0.6052046418190002,
+      "per_module_effective_experts": [
+        3.241,
+        3.969,
+        3.075,
+        3.98,
+        3.962,
+        3.977,
+        3.527,
+        3.985,
+        2.427,
+        3.983,
+        3.067,
+        3.97,
+        3.693,
+        3.987,
+        3.118,
+        3.934
+      ],
+      "per_module_mean_gates": [
+        [
+          0.1165,
+          0.3184,
+          0.0846,
+          0.4805
+        ],
+        [
+          0.2473,
+          0.2821,
+          0.269,
+          0.2017
+        ],
+        [
+          0.3823,
+          0.2611,
+          0.0078,
+          0.3488
+        ],
+        [
+          0.2572,
+          0.2827,
+          0.2465,
+          0.2136
+        ],
+        [
+          0.2088,
+          0.2287,
+          0.3009,
+          0.2616
+        ],
+        [
+          0.2294,
+          0.2527,
+          0.2934,
+          0.2246
+        ],
+        [
+          0.21,
+          0.2231,
+          0.1081,
+          0.4588
+        ],
+        [
+          0.2397,
+          0.2875,
+          0.239,
+          0.2339
+        ],
+        [
+          0.3049,
+          0.6052,
+          0.0892,
+          0.0007
+        ],
+        [
+          0.2162,
+          0.2671,
+          0.2423,
+          0.2744
+        ],
+        [
+          0.079,
+          0.3028,
+          0.5256,
+          0.0927
+        ],
+        [
+          0.2168,
+          0.2449,
+          0.3006,
+          0.2377
+        ],
+        [
+          0.3688,
+          0.1363,
+          0.1708,
+          0.3241
+        ],
+        [
+          0.2181,
+          0.2681,
+          0.2665,
+          0.2473
+        ],
+        [
+          0.3849,
+          0.3299,
+          0.2743,
+          0.0108
+        ],
+        [
+          0.319,
+          0.1905,
+          0.246,
+          0.2445
+        ]
+      ]
+    }
+  },
+  "en3_politifact_smoke": {
+    "dataset": "en3",
+    "probe_fold": "politifact",
+    "lexicon_mode": "en_subword",
+    "lexicon_count": 200,
+    "lexicon_top15": [
+      "VID",
+      "irus",
+      "Ġvirus",
+      "Ġpand",
+      "emic",
+      "Ġactress",
+      "Ġsinger",
+      "ĠKardashian",
+      "Ġvaccine",
+      "Ġtransmission",
+      "Ġromance",
+      "Ġstars",
+      "ĠCDC",
+      "Ġmarried",
+      "Ġdivorce"
+    ],
+    "param_counts": {
+      "total": 132215067,
+      "trainable": 93214491,
+      "frozen": 39000576,
+      "moe_adapter_params": 3072016,
+      "trainable_pct": 70.50216977161915
+    },
+    "ckpt_size_mib": 193.6,
+    "mean_step_seconds": 2.872,
+    "steps_per_epoch": 80,
+    "est_epoch_seconds": 229.8,
+    "peak_allocated_gib": 9.93,
+    "free_gib": 3.86,
+    "total_gib": 15.93,
+    "emb_delta": 0.0,
+    "lora_delta": 0.000602,
+    "reload_max_diff": 0.0,
+    "last_step_stats": {
+      "loss": 0.60359,
+      "task_loss": 0.47104,
+      "raw_bce": 0.42696,
+      "l2sp": 1e-05,
+      "bal": 1.04506,
+      "orth": 5e-05,
+      "cons_pred": 0.02175,
+      "cons_route": 0.00072,
+      "ortho_w": 0.00386,
+      "parity": 0.01247,
+      "mixup": 0.43518,
+      "logit_std": 0.31059
+    },
+    "routing_smoke": {
+      "num_moe_modules": 16,
+      "num_experts": 4,
+      "mean_effective_experts": 3.627499580383301,
+      "min_effective_experts": 2.462500810623169,
+      "max_single_expert_share": 0.6005471348762512,
+      "per_module_effective_experts": [
+        3.382,
+        3.985,
+        3.07,
+        3.996,
+        3.978,
+        3.997,
+        3.416,
+        3.842,
+        2.463,
+        3.899,
+        3.205,
+        3.929,
+        3.837,
+        3.995,
+        3.121,
+        3.924
+      ],
+      "per_module_mean_gates": [
+        [
+          0.1385,
+          0.2906,
+          0.1005,
+          0.4705
+        ],
+        [
+          0.2406,
+          0.2648,
+          0.2747,
+          0.2199
+        ],
+        [
+          0.3596,
+          0.2553,
+          0.0078,
+          0.3773
+        ],
+        [
+          0.2369,
+          0.2682,
+          0.2465,
+          0.2484
+        ],
+        [
+          0.2448,
+          0.2096,
+          0.2761,
+          0.2694
+        ],
+        [
+          0.2524,
+          0.2589,
+          0.2345,
+          0.2542
+        ],
+        [
+          0.1889,
+          0.254,
+          0.086,
+          0.4712
+        ],
+        [
+          0.2619,
+          0.3638,
+          0.1905,
+          0.1837
+        ],
+        [
+          0.3018,
+          0.6005,
+          0.0965,
+          0.0012
+        ],
+        [
+          0.2187,
+          0.264,
+          0.3349,
+          0.1824
+        ],
+        [
+          0.0863,
+          0.3046,
+          0.4981,
+          0.1109
+        ],
+        [
+          0.2821,
+          0.2462,
+          0.295,
+          0.1767
+        ],
+        [
+          0.3311,
+          0.1766,
+          0.1807,
+          0.3116
+        ],
+        [
+          0.2384,
+          0.247,
+          0.27,
+          0.2446
+        ],
+        [
+          0.3862,
+          0.3183,
+          0.2847,
+          0.0107
+        ],
+        [
+          0.2343,
+          0.2693,
+          0.1821,
+          0.3143
+        ]
+      ]
+    }
+  },
+  "estimated_typical_hours": 3.39,
+  "authorized_stage15_gpu_budget_hours": 4.5
+}

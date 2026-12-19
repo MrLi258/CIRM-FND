@@ -1,5 +1,10 @@
 # 研究交接维护日志
 
+## 2026-12-19　Issue #10 Stage 2B（修订 5）
+
+按 main e8f4e68 的 v0.4 / v1.1 完成再接手，训练和预检 32,671.41 秒，评估与诊断 760.64 秒。源域锁定 G2 的目标域等权 Macro-F1 为 85.43%，Accuracy 为 86.85%。G1 分别为 86.20% 和 87.53%。主候选 86% 门槛判定 NOT_PASSED，双候选总评 PARTIAL。核对 18 项单次认领和源重载，归档代码、配对对照和负结果，权重仅保留本地。任务树没有主目录的完整实时汇总输入，本次按工程书只更新人工入口，保留 CURRENT_STATE.md 与 HANDOFF_CURRENT.md 及原时间戳。[本轮回传](rounds/2026-12-19_issue10_stage2b_eval.md)。
+
+
 ## 2026-12-19：双模型协作规范 v0.4 落地（Gemini 工程书 + Codex 执行交付）
 
 - 依据用户 2026-12-19 直接指令，完成 `SCI-Skills 5.0.2`（山海 / Antigravity Gemini）与 Codex 双模型分工及 GitHub 单一总账治理规范升级（`COLLABORATION.md v0.4`、`EXECUTION_POLICY.md v1.1`），同步更新 `AGENTS.md`、`TASK_TEMPLATE.md`、`RESULT_TEMPLATE.md`、`SESSION_PROMPTS.md`、`README.md`、`route.json`、`DECISIONS.md`、`GIT_BACKUP.md` 与 `.gitignore`（加入 `.sci-skills/`）。

@@ -1,0 +1,206 @@
+{
+  "observed_at": "2026-12-19T02:48:46.670713+08:00",
+  "status": "verified_started",
+  "agent_state": "handed_back_to_user",
+  "awaiting_user_resume": true,
+  "execution_mode": "launch_and_handoff",
+  "task_revision": 5,
+  "queue": {
+    "status": "running",
+    "stage": "stage2b_train",
+    "task_revision": 5,
+    "plan_sha256": "cbd921c757ac9f5d8e4be4c704f7f0001701778e95eeeec9dd0a83508f7d2252",
+    "owner": {
+      "pid": 41928,
+      "created_unix": 1797619717.2014053,
+      "cmdline": [
+        "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+        "-B",
+        "-u",
+        "-m",
+        "issue10.stage2b_runner",
+        "queue"
+      ],
+      "parent_pid": 37740,
+      "created_at": "2026-12-19T02:48:37.201405+08:00",
+      "ancestry": [
+        [
+          37740,
+          "python.exe"
+        ],
+        [
+          11008,
+          "python.exe"
+        ],
+        [
+          34320,
+          "python.exe"
+        ],
+        [
+          32444,
+          "powershell.exe"
+        ],
+        [
+          41152,
+          "conhost.exe"
+        ],
+        [
+          11640,
+          "explorer.exe"
+        ]
+      ]
+    },
+    "active_run": "issue-10_s2b_weibo21_disasters_G1_s2021_r01",
+    "retry_id": 0,
+    "claim": "claim-issue-10_s2b_weibo21_disasters_G1_s2021_r01-r0-2143649b",
+    "completed": [],
+    "total_jobs": 18,
+    "updated_at": "2026-12-19T02:48:38.650014+08:00"
+  },
+  "worker": {
+    "pid": 31384,
+    "created_unix": 1797619718.6679695,
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-u",
+      "-m",
+      "issue10.stage2b_runner",
+      "worker",
+      "--run-id",
+      "issue-10_s2b_weibo21_disasters_G1_s2021_r01",
+      "--claim",
+      "claim-issue-10_s2b_weibo21_disasters_G1_s2021_r01-r0-2143649b",
+      "--retry-id",
+      "0",
+      "--deadline",
+      "1797667150.9780147"
+    ],
+    "parent_pid": 41404,
+    "run_id": "issue-10_s2b_weibo21_disasters_G1_s2021_r01",
+    "claim": "claim-issue-10_s2b_weibo21_disasters_G1_s2021_r01-r0-2143649b",
+    "retry_id": 0,
+    "code": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2b-maxperf\\issue10\\stage2b_runner.py",
+    "output": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2b-maxperf\\outputs\\issue-10\\stage2b\\issue-10_s2b_weibo21_disasters_G1_s2021_r01",
+    "started_at": "2026-12-19T02:48:40.131380+08:00",
+    "created_at": "2026-12-19T02:48:38.667969+08:00",
+    "ancestry": [
+      [
+        41404,
+        "python.exe"
+      ],
+      [
+        41928,
+        "python.exe"
+      ],
+      [
+        37740,
+        "python.exe"
+      ],
+      [
+        11008,
+        "python.exe"
+      ],
+      [
+        34320,
+        "python.exe"
+      ],
+      [
+        32444,
+        "powershell.exe"
+      ],
+      [
+        41152,
+        "conhost.exe"
+      ],
+      [
+        11640,
+        "explorer.exe"
+      ]
+    ]
+  },
+  "live": {
+    "at": "2026-12-19T02:48:45.613993+08:00",
+    "run_id": "issue-10_s2b_weibo21_disasters_G1_s2021_r01",
+    "retry_id": 0,
+    "epoch": 1,
+    "step": 1,
+    "step_in_epoch": 1,
+    "steps_per_epoch": 200,
+    "lr_adapter": 8.680555555555555e-07,
+    "lr_base_top": 5.208333333333333e-08,
+    "samples": 32,
+    "tokens": 3476,
+    "loss": 0.7354382872581482,
+    "task_loss": 0.7240024209022522,
+    "raw_bce": 0.714357852935791,
+    "l2sp": 0.0,
+    "bal": 1.0416579246520996,
+    "orth": 5.5150536354631186e-05,
+    "cons_pred": 0.0066481707617640495,
+    "cons_route": 0.00035307183861732483,
+    "ortho_w": 0.0,
+    "drift": 0.0,
+    "logit_std": 0.25910529494285583,
+    "masked_doc_frac": 0.75,
+    "masked_tok_frac": 0.042088854247856584,
+    "grad_norm": 2.386476516723633,
+    "view2_n": 8,
+    "checkpoint_long_view1": true,
+    "checkpoint_long_view2": false
+  },
+  "console": {
+    "observed_at": "2026-12-19T02:48:37.192257+08:00",
+    "title": "CIRM-FND Issue 10 - Stage 2B G1 G2 training",
+    "hwnd": 5246680,
+    "visible": true,
+    "session_id": 1,
+    "desktop_session": 1,
+    "current_process_in_job": true,
+    "ancestors": [
+      {
+        "pid": 11008,
+        "ppid": 34320,
+        "name": "python.exe",
+        "in_job": true,
+        "created_unix": 1797619715.7215765
+      },
+      {
+        "pid": 34320,
+        "ppid": 32444,
+        "name": "python.exe",
+        "in_job": false,
+        "created_unix": 1797619715.7134824
+      },
+      {
+        "pid": 32444,
+        "ppid": 41152,
+        "name": "powershell.exe",
+        "in_job": false,
+        "created_unix": 1797619715.4898088
+      },
+      {
+        "pid": 41152,
+        "ppid": 11640,
+        "name": "conhost.exe",
+        "in_job": false,
+        "created_unix": 1797619715.4799223
+      },
+      {
+        "pid": 11640,
+        "ppid": 10872,
+        "name": "explorer.exe",
+        "in_job": false,
+        "created_unix": 1797400779.474856
+      }
+    ],
+    "worktree": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2b-maxperf",
+    "python": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+    "quick_edit_disabled": true,
+    "mode_before": 503,
+    "mode_after": 439
+  },
+  "verified_remote_plan_commit": "0410e86728238d044701fb751771b7fb72eb816d",
+  "test_count": 9,
+  "scope": "Explorer launch command returned; no reboot, sleep, host exit or window closure tested"
+}

@@ -1,0 +1,292 @@
+{
+  "attempt_id": "issue-10",
+  "stage": "stage0",
+  "started_at": "2026-12-15T16:25:53.547800+08:00",
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "datasets": {
+    "weibo21": {
+      "representative_fold": "weibo21/disasters",
+      "candidates": [
+        {
+          "candidate": {
+            "batch_size": 64,
+            "encoder_token_budget": 16384,
+            "grad_checkpointing": true
+          },
+          "passed": true,
+          "error": null,
+          "normal_step_seconds": 0.49653389999972813,
+          "normal_samples_per_second": 128.89351562911423,
+          "normal_body_tokens_per_second": 15220.511630734856,
+          "stress_body_tokens": 60314,
+          "steps_per_epoch": 100,
+          "estimated_epoch_seconds": 49.653389999972816,
+          "peak_allocated_gib": 5.212233543395996,
+          "peak_reserved_gib": 5.365234375,
+          "free_vram_after_stress_gib": 9.404296875,
+          "total_vram_gib": 15.92828369140625,
+          "charged_seconds": 6.43678230000296
+        },
+        {
+          "candidate": {
+            "batch_size": 128,
+            "encoder_token_budget": 16384,
+            "grad_checkpointing": true
+          },
+          "passed": true,
+          "error": null,
+          "normal_step_seconds": 0.6753204333332784,
+          "normal_samples_per_second": 189.53965211479172,
+          "normal_body_tokens_per_second": 22334.58260037034,
+          "stress_body_tokens": 88691,
+          "steps_per_epoch": 50,
+          "estimated_epoch_seconds": 33.76602166666392,
+          "peak_allocated_gib": 5.336282730102539,
+          "peak_reserved_gib": 5.583984375,
+          "free_vram_after_stress_gib": 9.185546875,
+          "total_vram_gib": 15.92828369140625,
+          "charged_seconds": 8.270328200000222
+        },
+        {
+          "candidate": {
+            "batch_size": 128,
+            "encoder_token_budget": 32768,
+            "grad_checkpointing": true
+          },
+          "passed": true,
+          "error": null,
+          "normal_step_seconds": 0.9908183000000766,
+          "normal_samples_per_second": 129.18614845929883,
+          "normal_body_tokens_per_second": 15222.77091571566,
+          "stress_body_tokens": 88691,
+          "steps_per_epoch": 50,
+          "estimated_epoch_seconds": 49.540915000003835,
+          "peak_allocated_gib": 9.717465877532959,
+          "peak_reserved_gib": 9.96875,
+          "free_vram_after_stress_gib": 4.80078125,
+          "total_vram_gib": 15.92828369140625,
+          "charged_seconds": 10.956225599999016
+        },
+        {
+          "candidate": {
+            "batch_size": 64,
+            "encoder_token_budget": 8192,
+            "grad_checkpointing": false
+          },
+          "passed": false,
+          "error": "RuntimeError: Insufficient free VRAM headroom after stress step: 0.00 GiB",
+          "charged_seconds": 8.62993650000135
+        }
+      ],
+      "selected": {
+        "candidate": {
+          "batch_size": 128,
+          "encoder_token_budget": 16384,
+          "grad_checkpointing": true
+        },
+        "passed": true,
+        "error": null,
+        "normal_step_seconds": 0.6753204333332784,
+        "normal_samples_per_second": 189.53965211479172,
+        "normal_body_tokens_per_second": 22334.58260037034,
+        "stress_body_tokens": 88691,
+        "steps_per_epoch": 50,
+        "estimated_epoch_seconds": 33.76602166666392,
+        "peak_allocated_gib": 5.336282730102539,
+        "peak_reserved_gib": 5.583984375,
+        "free_vram_after_stress_gib": 9.185546875,
+        "total_vram_gib": 15.92828369140625,
+        "charged_seconds": 8.270328200000222
+      },
+      "smoke": {
+        "S0_plain": {
+          "losses": [
+            0.7122055888175964,
+            0.6719321608543396
+          ],
+          "base_param_max_delta": 0.0,
+          "lora_param_max_delta": 0.00040024484042078257,
+          "reload_max_abs_logit_diff": 0.0,
+          "trainable_checkpoint_mib": 27.03,
+          "param_counts": {
+            "total": 108752649,
+            "trainable": 7075593,
+            "frozen": 101677056,
+            "trainable_pct": 6.506133933344465
+          },
+          "passed": true
+        },
+        "S0_deconf": {
+          "losses": [
+            0.6882176399230957,
+            0.6349549293518066
+          ],
+          "base_param_max_delta": 0.0,
+          "lora_param_max_delta": 0.0004002440837211907,
+          "reload_max_abs_logit_diff": 0.0,
+          "trainable_checkpoint_mib": 27.03,
+          "param_counts": {
+            "total": 108752650,
+            "trainable": 7075594,
+            "frozen": 101677056,
+            "trainable_pct": 6.506134793037227
+          },
+          "passed": true
+        },
+        "charged_seconds": 4.473387699999876
+      }
+    },
+    "en3": {
+      "representative_fold": "en3/covid",
+      "candidates": [
+        {
+          "candidate": {
+            "batch_size": 64,
+            "encoder_token_budget": 8192,
+            "grad_checkpointing": true
+          },
+          "passed": true,
+          "error": null,
+          "normal_step_seconds": 1.739323733333246,
+          "normal_samples_per_second": 36.79591025722979,
+          "normal_body_tokens_per_second": 37635.79607338765,
+          "stress_body_tokens": 1196903,
+          "steps_per_epoch": 128,
+          "estimated_epoch_seconds": 222.6334378666555,
+          "peak_allocated_gib": 6.331509113311768,
+          "peak_reserved_gib": 6.458984375,
+          "free_vram_after_stress_gib": 8.310546875,
+          "total_vram_gib": 15.92828369140625,
+          "charged_seconds": 43.81726200000048
+        },
+        {
+          "candidate": {
+            "batch_size": 64,
+            "encoder_token_budget": 16384,
+            "grad_checkpointing": true
+          },
+          "passed": true,
+          "error": null,
+          "normal_step_seconds": 1.8698530499999226,
+          "normal_samples_per_second": 34.2272886096598,
+          "normal_body_tokens_per_second": 35008.544298888104,
+          "stress_body_tokens": 1196903,
+          "steps_per_epoch": 128,
+          "estimated_epoch_seconds": 239.3411903999901,
+          "peak_allocated_gib": 8.578606128692627,
+          "peak_reserved_gib": 10.291015625,
+          "free_vram_after_stress_gib": 4.478515625,
+          "total_vram_gib": 15.92828369140625,
+          "charged_seconds": 46.21650460000092
+        },
+        {
+          "candidate": {
+            "batch_size": 128,
+            "encoder_token_budget": 16384,
+            "grad_checkpointing": true
+          },
+          "passed": true,
+          "error": null,
+          "normal_step_seconds": 3.6018985166671578,
+          "normal_samples_per_second": 35.53681465696557,
+          "normal_body_tokens_per_second": 35579.986334146495,
+          "stress_body_tokens": 1890751,
+          "steps_per_epoch": 128,
+          "estimated_epoch_seconds": 461.0430101333962,
+          "peak_allocated_gib": 10.557583332061768,
+          "peak_reserved_gib": 12.119140625,
+          "free_vram_after_stress_gib": 1.7073974609375,
+          "total_vram_gib": 15.92828369140625,
+          "charged_seconds": 78.59673529999782
+        },
+        {
+          "candidate": {
+            "batch_size": 64,
+            "encoder_token_budget": 12288,
+            "grad_checkpointing": true
+          },
+          "passed": true,
+          "error": null,
+          "normal_step_seconds": 1.8148217666663793,
+          "normal_samples_per_second": 35.26517103525858,
+          "normal_body_tokens_per_second": 36070.11693141494,
+          "stress_body_tokens": 1196903,
+          "steps_per_epoch": 128,
+          "estimated_epoch_seconds": 232.29718613329655,
+          "peak_allocated_gib": 7.453392505645752,
+          "peak_reserved_gib": 7.52734375,
+          "free_vram_after_stress_gib": 7.240234375,
+          "total_vram_gib": 15.92828369140625,
+          "charged_seconds": 44.88376369999969
+        }
+      ],
+      "selected": {
+        "candidate": {
+          "batch_size": 64,
+          "encoder_token_budget": 8192,
+          "grad_checkpointing": true
+        },
+        "passed": true,
+        "error": null,
+        "normal_step_seconds": 1.739323733333246,
+        "normal_samples_per_second": 36.79591025722979,
+        "normal_body_tokens_per_second": 37635.79607338765,
+        "stress_body_tokens": 1196903,
+        "steps_per_epoch": 128,
+        "estimated_epoch_seconds": 222.6334378666555,
+        "peak_allocated_gib": 6.331509113311768,
+        "peak_reserved_gib": 6.458984375,
+        "free_vram_after_stress_gib": 8.310546875,
+        "total_vram_gib": 15.92828369140625,
+        "charged_seconds": 43.81726200000048
+      },
+      "smoke": {
+        "S0_plain": {
+          "losses": [
+            0.7256588935852051,
+            0.682678759098053
+          ],
+          "base_param_max_delta": 0.0,
+          "lora_param_max_delta": 0.0004002494097221643,
+          "reload_max_abs_logit_diff": 0.0,
+          "trainable_checkpoint_mib": 27.03,
+          "param_counts": {
+            "total": 131130633,
+            "trainable": 7075593,
+            "frozen": 124055040,
+            "trainable_pct": 5.395835311799341
+          },
+          "passed": true
+        },
+        "S0_deconf": {
+          "losses": [
+            0.6231092214584351,
+            0.6388604640960693
+          ],
+          "base_param_max_delta": 0.0,
+          "lora_param_max_delta": 0.0004002512141596526,
+          "reload_max_abs_logit_diff": 0.0,
+          "trainable_checkpoint_mib": 27.03,
+          "param_counts": {
+            "total": 131130634,
+            "trainable": 7075594,
+            "frozen": 124055040,
+            "trainable_pct": 5.395836033249103
+          },
+          "passed": true
+        },
+        "charged_seconds": 10.501387799999065
+      }
+    }
+  },
+  "total_charged_seconds": 262.7823137000014,
+  "feasibility": {
+    "gpu_budget_hours": 4.0,
+    "preflight_hours": 0.07299508713888928,
+    "estimated_typical_hours": 3.0554708030350186,
+    "estimated_worst_max_epochs_hours": 5.357524542247853,
+    "fits_4h_budget_typical": true,
+    "fits_4h_budget_worst": false
+  },
+  "completed_at": "2026-12-15T16:30:39.248894+08:00"
+}
