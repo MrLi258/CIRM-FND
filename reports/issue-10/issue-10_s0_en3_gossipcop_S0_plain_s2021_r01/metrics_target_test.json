@@ -1,0 +1,56 @@
+{
+  "run_id": "issue-10_s0_en3_gossipcop_S0_plain_s2021_r01",
+  "evaluated_at": "2026-12-15T22:39:37.090075+08:00",
+  "best_sha256": "93b0c9b5cbff007cf12895dad4fda8ba18bad725bedf2cee69713c45c54e0ef6",
+  "source_val_reload_max_abs_logit_diff": 0.0,
+  "target_coverage": {
+    "n": 19756,
+    "body_tokens": 15883500,
+    "longest_total_tokens": 26971,
+    "over_window_docs": 9495,
+    "total_chunks": 41595,
+    "max_chunks": 53,
+    "truncated": 0
+  },
+  "target_metrics": {
+    "n": 19756,
+    "domain_macro_f1": 0.5128606407576398,
+    "macro_f1": 0.5128606407576398,
+    "accuracy": 0.544138489572788,
+    "auroc": 0.621224832586893,
+    "bce": 1.8400641946373302,
+    "ece": 0.37273392972075703,
+    "real_fpr": 0.4867752442996743,
+    "fake_recall": 0.651838402178847,
+    "pred_fake_rate": 0.5235877708038065,
+    "logit_mean": 0.9436055968130337,
+    "logit_std": 4.226846409294315,
+    "logit_median": 0.27573342621326447,
+    "confusion_matrix": [
+      [
+        7878,
+        7472
+      ],
+      [
+        1534,
+        2872
+      ]
+    ],
+    "per_domain": {
+      "gossipcop": {
+        "n": 19756,
+        "macro_f1": 0.5128606407576398,
+        "accuracy": 0.544138489572788,
+        "auroc": 0.621224832586893,
+        "pred_fake_rate": 0.5235877708038065,
+        "true_fake_rate": 0.22302085442397246
+      }
+    }
+  },
+  "diagnostic_offset_analysis_not_for_selection": {
+    "formal_f1_at_0": 0.5128606407576398,
+    "diagnostic_oracle_t": 4.5,
+    "diagnostic_oracle_f1": 0.5702346648358421,
+    "diagnostic_offset_gap_pp": 5.737402407820225
+  }
+}

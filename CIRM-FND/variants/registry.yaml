@@ -1,8 +1,8 @@
 schema_version: 1
-registry_status: historical_and_issue6_implementation_registration
+registry_status: historical_issue6_and_issue10_stage0_stage1_stage15_stage2a_registration
 runtime_integration: false
-runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3 used its isolated loader."
-updated_at: "2026-11-18"
+runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3, Issue 6, and Issue 10 Stage 0/1/1.5/2A use isolated loaders."
+updated_at: "2026-12-18"
 policy_ref: docs/research_handoff/COLLABORATION.md
 variants:
   - variant_id: proposed_v1
@@ -292,4 +292,270 @@ variants:
       - reports/issue-6/task_contract.md
       - reports/issue-6/run_plan.json
       - reports/issue-6/performance_lock.json
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_s0_plain_v1
+    parent_variant: proposed_v1
+    attempt_id: issue-10
+    stage: stage0
+    task_revision: 1
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: S0_plain
+    method: frozen_lower_upper_lora_multilayer_length_invariant_pool_linear_bce
+    implementation_status: implemented_and_validated
+    execution_status: completed_all_5_folds_10_runs
+    execution_code_ref: ce1116b81ae6ebdaf409bda2e6b69f187389874a
+    continuation_code_ref: cd177c13da66cd7ced602b63d994b7d4334d1b63
+    implementation_paths:
+      - issue10/model.py
+      - issue10/data.py
+      - issue10/runner.py
+      - issue10/eval_stage0.py
+    method_document: CIRM-FND/variants/cirm_v2_s0_plain_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/run_plan.json
+      - reports/issue-10/stage0_continuation_lock.json
+      - reports/issue-10/performance_lock.json
+      - reports/issue-10/stage0_target_lock.json
+      - reports/issue-10/stage0_results.json
+      - reports/issue-10/stage0_summary.md
+      - reports/issue-10/stage0_gpu_ledger.json
+      - reports/issue-10/issue-10_s0_weibo21_disasters_S0_plain_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_weibo21_finance_S0_plain_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_en3_covid_S0_plain_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_en3_gossipcop_S0_plain_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_en3_politifact_S0_plain_s2021_r01/run_manifest.json
+    conclusion: "Completed all 5 folds (weibo21/disasters 82.41%, weibo21/finance 86.33% [2-fold avg 84.37%]; en3/covid 73.56%, en3/gossipcop 51.29%, en3/politifact 46.58% [En-3 full 3-fold avg 57.14%, +11.31pp over FT CIRM and +2.70pp over Frozen CIRM]). Beat S0_deconf on 5/5 folds. Adopted as Stage 1 anchor while exposing 2-domain pretrained feature distortion on en3/politifact (AUROC 54.53% vs frozen_groupdro 76.79%)."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: all_five_selected_bests_retained_local_not_backed_up
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_base_deconf_v1
+    parent_variant: cirm_v2_s0_plain_v1
+    attempt_id: issue-10
+    stage: stage0
+    task_revision: 1
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: S0_deconf
+    method: uncentered_prior_adjust_logitnorm_damped_sampler_ema_soup
+    implementation_status: implemented_and_validated
+    execution_status: completed_all_5_folds_10_runs
+    execution_code_ref: ce1116b81ae6ebdaf409bda2e6b69f187389874a
+    continuation_code_ref: cd177c13da66cd7ced602b63d994b7d4334d1b63
+    implementation_paths:
+      - issue10/model.py
+      - issue10/data.py
+      - issue10/runner.py
+      - issue10/eval_stage0.py
+    method_document: CIRM-FND/variants/cirm_v2_base_deconf_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/run_plan.json
+      - reports/issue-10/stage0_continuation_lock.json
+      - reports/issue-10/performance_lock.json
+      - reports/issue-10/stage0_target_lock.json
+      - reports/issue-10/stage0_results.json
+      - reports/issue-10/stage0_summary.md
+      - reports/issue-10/stage0_gpu_ledger.json
+      - reports/issue-10/issue-10_s0_weibo21_disasters_S0_deconf_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_weibo21_finance_S0_deconf_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_en3_covid_S0_deconf_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_en3_gossipcop_S0_deconf_s2021_r01/run_manifest.json
+      - reports/issue-10/issue-10_s0_en3_politifact_S0_deconf_s2021_r01/run_manifest.json
+    conclusion: "Negative target Macro-F1 result vs S0_plain on all 5 folds (-0.38pp disasters, -2.70pp finance, -3.09pp covid, -21.91pp gossipcop, -4.64pp politifact; En-3 3-fold avg 47.26% vs 57.14%) despite higher AUROC on 3/5 folds (disasters +1.27pp, gossipcop +0.65pp, politifact +1.47pp). Uncentered delta_d + bounded LogitNorm (s~8) caused systematic positive threshold drift on low-fake target domains (gossipcop pred_fake=89.4%, politifact pred_fake=85.7%). Retained as negative evidence and rejected for Stage 1."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: all_five_selected_bests_retained_local_not_backed_up
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_loramoe_anchor_v1
+    parent_variant: cirm_v2_s0_plain_v1
+    attempt_id: issue-10
+    stage: stage1
+    task_revision: 2
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: M1_loramoe
+    method: scheme_b_pretrained_anchored_internal_gmoe_loramoe
+    implementation_status: implemented_and_validated
+    execution_status: completed_all_6_folds
+    execution_code_ref: 08d89b9e908bf4ede70322c105732d813987e7f2
+    continuation_code_ref: cd4bd2639a95c80dd8adbf8e2e1ecc29c4974e74
+    implementation_paths:
+      - issue10/stage1_model.py
+      - issue10/stage1_runner.py
+      - issue10/eval_stage1.py
+    method_document: CIRM-FND/variants/cirm_v2_loramoe_anchor_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/stage1/run_plan.json
+      - reports/issue-10/stage1/performance_lock.json
+      - reports/issue-10/stage1/stage1_target_lock.json
+      - reports/issue-10/stage1/stage1_results.json
+      - reports/issue-10/stage1/stage1_summary.md
+      - reports/issue-10/stage1/stage1_gpu_ledger.json
+    conclusion: "Completed all 6 Stage 1 folds with zero expert collapse (effE=3.77-3.96/4). Achieved new 3-hard-fold Weibo21 record (84.09% avg: entertainment 83.58%, disasters 83.22%, finance 85.45%) and recovered en3/gossipcop AUROC by +7.68pp (62.12% -> 69.80%, oracleF1 63.28%), but heavy adapter_drop=0.25 + frozen layers 0-5 capped Weibo21 finance AUC (93.62%) and inherited pretrained RoBERTa positive OOD shift on gossipcop (pf=73.0%, F1=43.34%)."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: all_six_selected_bests_retained_local_not_backed_up
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_cfmask_v1
+    parent_variant: cirm_v2_loramoe_anchor_v1
+    attempt_id: issue-10
+    stage: stage1
+    task_revision: 2
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: M2_cfmask
+    method: scheme_b_loramoe_plus_source_only_domain_token_cf_masking
+    implementation_status: implemented_and_validated
+    execution_status: completed_5_of_6_folds_budget_stopped_at_covid_ep3
+    execution_code_ref: 08d89b9e908bf4ede70322c105732d813987e7f2
+    continuation_code_ref: cd4bd2639a95c80dd8adbf8e2e1ecc29c4974e74
+    implementation_paths:
+      - issue10/stage1_cf.py
+      - issue10/stage1_model.py
+      - issue10/stage1_runner.py
+      - issue10/eval_stage1.py
+    method_document: CIRM-FND/variants/cirm_v2_cfmask_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/stage1/run_plan.json
+      - reports/issue-10/stage1/stage1_target_lock.json
+      - reports/issue-10/stage1/stage1_results.json
+      - reports/issue-10/stage1/stage1_summary.md
+    conclusion: "Completed 5/6 folds (en3/covid stopped cleanly at ep3 under BUDGET_STOPPED). Cut source_val domain-token CF flip rate by 50-60% across folds, achieved new all-time project record on weibo21/disasters (84.83% F1 / 93.66% AUROC, +2.42pp over M0, +6.60pp over FT CIRM) and highest Weibo21 3-fold AUROC (93.26%), and improved gossipcop (+2.29pp over M1) & politifact (+2.23pp AUC over M1); however Chinese char-level top_k=400 lexicon over-masked common finance chars (-2.12pp on finance)."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: five_selected_bests_and_covid_last_retained_local_not_backed_up
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_full_v1
+    parent_variant: cirm_v2_cfmask_v1
+    attempt_id: issue-10
+    stage: stage1
+    task_revision: 2
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: M3_full
+    method: scheme_b_loramoe_cfmask_plus_warmup_vrex_mild_calibration
+    implementation_status: implemented_and_validated
+    execution_status: completed_5_of_6_folds_covid_not_started_under_budget_stop
+    execution_code_ref: 08d89b9e908bf4ede70322c105732d813987e7f2
+    continuation_code_ref: cd4bd2639a95c80dd8adbf8e2e1ecc29c4974e74
+    implementation_paths:
+      - issue10/stage1_cf.py
+      - issue10/stage1_model.py
+      - issue10/stage1_runner.py
+      - issue10/eval_stage1.py
+    method_document: CIRM-FND/variants/cirm_v2_full_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/stage1/run_plan.json
+      - reports/issue-10/stage1/stage1_target_lock.json
+      - reports/issue-10/stage1/stage1_results.json
+      - reports/issue-10/stage1/stage1_summary.md
+    conclusion: "Completed 5/6 folds (en3/covid not started under BUDGET_STOPPED). Achieved best ECE calibration across 4/5 folds (finance 0.0617, entertainment 0.0798, politifact 0.3318), highest en3/politifact F1 (+2.41pp over M0 -> 48.99%, AUC 56.24%) and highest en3/gossipcop oracleF1 (64.24%), but stopped early at ep2 on gossipcop with severe positive OOD offset (pf=90.6%, F1=27.88%, gap +36.36pp) and slightly trailed M1/M2 on Weibo21 disasters/entertainment F1."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: five_selected_bests_retained_local_not_backed_up
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_llrd_loramoe_v1
+    parent_variant: cirm_v2_loramoe_anchor_v1
+    attempt_id: issue-10
+    stage: stage15
+    task_revision: 3
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: V1_llrd_moe
+    method: frozen_embeddings_all12_llrd_l2sp_upper8_scheme_b_loramoe_rdrop_top3_soup
+    implementation_status: implemented_and_validated
+    execution_status: completed_all_5_stage15_folds
+    execution_code_ref: c21ebf481b44d073b3a855710bb4fc1309238d30
+    implementation_paths:
+      - issue10/stage15_model.py
+      - issue10/stage15_runner.py
+      - issue10/eval_stage15.py
+    method_document: CIRM-FND/variants/cirm_v2_llrd_loramoe_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/stage15/run_plan.json
+      - reports/issue-10/stage15/performance_lock.json
+      - reports/issue-10/stage15/stage15_target_lock.json
+      - reports/issue-10/stage15/stage15_results.json
+      - reports/issue-10/stage15/stage15_summary.md
+      - reports/issue-10/stage15/stage15_gpu_ledger.json
+    conclusion: "Completed all 5 Stage 1.5 folds with reload_diff=0.0 and zero expert collapse (effE=3.73-3.93/4). Delivered major breakthrough on en3/politifact (51.10% F1 / 65.25% AUROC, +13.45pp AUROC over Stage 1 M1 and +5.87pp F1 over FT CIRM) and adopted Top-3 Source-Val Soup on 3/5 folds; however unfreezing all 12 encoder layers (93.2M trainable) caused source-domain overfitting on Weibo21 (srcF1 +2.0pp but target 3-fold avg dropped from M1 84.09% to 83.60%, ECE worsened) and small-source en3/gossipcop (AUROC 69.80% -> 64.53%, F1 34.85%). Proves frozen-backbone LoRA-MoE is superior for LODO generalization."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: all_five_selected_bests_retained_local_not_backed_up
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_causal_ortho_v1
+    parent_variant: cirm_v2_llrd_loramoe_v1
+    attempt_id: issue-10
+    stage: stage15
+    task_revision: 3
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: V2_causal_ortho
+    method: v1_plus_precision_cjk_bigram_en_subword_cf_ortho_w_parity_lisa_mixup
+    implementation_status: implemented_and_validated
+    execution_status: completed_4_of_5_folds_budget_stopped_provisional_at_politifact_ep3
+    execution_code_ref: c21ebf481b44d073b3a855710bb4fc1309238d30
+    implementation_paths:
+      - issue10/stage15_cf.py
+      - issue10/stage15_model.py
+      - issue10/stage15_runner.py
+      - issue10/eval_stage15.py
+    method_document: CIRM-FND/variants/cirm_v2_causal_ortho_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/stage15/run_plan.json
+      - reports/issue-10/stage15/performance_lock.json
+      - reports/issue-10/stage15/stage15_target_lock.json
+      - reports/issue-10/stage15/stage15_results.json
+      - reports/issue-10/stage15/stage15_summary.md
+      - reports/issue-10/stage15/stage15_gpu_ledger.json
+    conclusion: "Completed 4/5 folds plus provisional ep3 source-selected best on en3/politifact (all 5/5 reload_diff=0.0, effE=3.70-3.94/4). Precision CJK bigram lexicon fixed Stage 1 single-char damage on weibo21/finance (-2.12pp -> +0.25pp vs V1, cfFlip 2.29% -> 1.02%), and ortho_w cut classifier domain-shift cos^2 by 18-97% across all 5 folds, lifting en3/politifact to 66.01% AUROC / 65.05% oracleF1 (l_real +2.93 -> +0.32) and en3/gossipcop +3.38pp F1 over V1; however bundled LISA cross-domain manifold Mixup blurred non-convex fake-news boundaries on disasters (-1.69pp vs V1) and gossipcop AUROC (-3.43pp). Retained: keep precision CF-Mask + ortho_w, permanently drop LISA Mixup and 12-layer base unfreezing."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: four_completed_and_one_provisional_best_retained_local_not_backed_up
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_final_loramoe_v1
+    parent_variant: cirm_v2_causal_ortho_v1
+    attempt_id: issue-10
+    stage: stage2a
+    task_revision: 4
+    implementation_revision: 1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/11
+    cell: Final
+    method: frozen_all12_upper8_qkvo_lora_r8_scheme_b_ffn_loramoe_r12_precision_cf_rdrop_ortho_w_top3_soup
+    implementation_status: implemented_and_validated
+    execution_status: completed_all_12_folds_seed2021
+    execution_code_ref: 46efe8fde77811aa95ccb20a5be15ab3c68c4cb5
+    sealed_plan_commit: 1320238afd53ee3682594dde8a9cb33e1a1babe6
+    implementation_paths:
+      - issue10/stage2a_model.py
+      - issue10/stage2a_runner.py
+      - issue10/stage2a_preflight.py
+      - issue10/eval_stage2a.py
+    method_document: CIRM-FND/variants/cirm_v2_final_loramoe_v1/METHOD.md
+    evidence_paths:
+      - reports/issue-10/stage2a/run_plan.json
+      - reports/issue-10/stage2a/performance_lock.json
+      - reports/issue-10/stage2a/launch_lock.json
+      - reports/issue-10/stage2a/stage2a_target_lock.json
+      - reports/issue-10/stage2a/stage2a_results.json
+      - reports/issue-10/stage2a/stage2a_summary.md
+      - reports/issue-10/stage2a/stage2a_gpu_ledger.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_disasters_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_finance_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_entertainment_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_education_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_health_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_military_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_politics_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_science_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_weibo21_society_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_en3_gossipcop_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_en3_covid_Final_s2021_r01/run_manifest.json
+      - reports/issue-10/stage2a/issue-10_s2a_en3_politifact_Final_s2021_r01/run_manifest.json
+      - docs/research_handoff/rounds/2026-12-18_issue10_stage2a_eval.md
+    conclusion: "Completed all 12 folds (Weibo21 9 + En-3 3, seed 2021) in 2.9244h train+preflight and 3.2111h total GPU (/ 4.00h cap) with 12/12 reload_diff=0.0, emb_delta=0.0, effE=3.67-3.95/4, cfFlip=0.44-2.96%, ortho_w cos^2=0.0071-0.0280, and positive adapter AUROC gain on 12/12 folds. Weibo21 9-fold domain-equal target Macro-F1 reached 83.63% (AUROC 92.54%; sample-weighted 83.87%), beating all frozen baselines (Frozen CIRM 82.57% +1.06pp, Frozen PlainMoE 81.78% +1.85pp) but missing the >=86.0% gate by -2.37pp and trailing FT PlainMoE (85.20%, -1.56pp) and 20-epoch Stage 1 M1_loramoe on the 3 hard folds (82.77% vs 84.09%) due to 6-epoch (200-324 step) + lr=1.5e-4 budget-compression underfitting (srcDomF1 88.19% vs M1 90.67%). En-3 3-fold AUROC reached 72.18% (+3.57pp over Frozen CIRM, +10.07pp over FT CIRM) with new all-time project AUROC record on en3/covid (82.31% AUROC / 74.10% F1) and new CIRM-family F1 record on en3/politifact (57.63% F1 / 65.99% AUROC, l_real=-0.03), while en3/gossipcop suffered 2-source radial OOD logit offset (27.66% F1 vs 62.86% oracleF1, 68.25% AUROC) giving 53.13% 3-fold F1. Decision: do NOT spend ~6.5h adding seeds 2022/2023 on this 6-epoch underfit configuration."
+    scientific_evidence_level: exploratory_single_seed
+    checkpoint_status: all_twelve_selected_bests_retained_local_not_backed_up
     default_promotion: not_in_scope

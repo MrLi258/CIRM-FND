@@ -1,0 +1,24 @@
+{
+  "attempt_id": "issue-10",
+  "stage": "stage1",
+  "continuation_revision": 2,
+  "status": "locked",
+  "created_at": "2026-12-17T08:50:00+08:00",
+  "authorization_source": "user_chat_2026-12-17: 方案B（追加 ~6.0 GPU 小时补齐 Stage 1 剩余 6 项：en3/gossipcop 3 项 + en3/covid 3 项，并自动禁用 QuickEdit 防误点）",
+  "base_execution_code_ref": "08d89b9e908bf4ede70322c105732d813987e7f2",
+  "continuation_code_ref": "cd4bd2639a95c80dd8adbf8e2e1ecc29c4974e74",
+  "base_plan_sha256": "45a472eba93b797099822f440c31059102e3e8cf3b29dfe9a5bd05ebb2aa005c",
+  "prior_spent_gpu_hours": 9.4186,
+  "authorized_extra_gpu_hours": 6.0814,
+  "authorized_total_gpu_seconds": 55800,
+  "active_training_window_hours_excluding_5m_reserve": 5.9981,
+  "note_on_prior_wallclock": "Includes ~1.35h Windows QuickEdit stdout pause during weibo21/entertainment M3_full; QuickEdit is now disabled automatically in stage1_console.py.",
+  "remaining_jobs": [
+    "issue-10_s1_en3_gossipcop_M1_loramoe_s2021_r01",
+    "issue-10_s1_en3_gossipcop_M2_cfmask_s2021_r01",
+    "issue-10_s1_en3_gossipcop_M3_full_s2021_r01",
+    "issue-10_s1_en3_covid_M1_loramoe_s2021_r01",
+    "issue-10_s1_en3_covid_M2_cfmask_s2021_r01",
+    "issue-10_s1_en3_covid_M3_full_s2021_r01"
+  ]
+}

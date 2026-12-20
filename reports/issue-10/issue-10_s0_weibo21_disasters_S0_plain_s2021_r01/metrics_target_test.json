@@ -1,0 +1,56 @@
+{
+  "run_id": "issue-10_s0_weibo21_disasters_S0_plain_s2021_r01",
+  "evaluated_at": "2026-12-15T22:33:40.167585+08:00",
+  "best_sha256": "46f21ce1d761fc088996ae0aa402b67d2e343ca5aef2959bf478692889027fb4",
+  "source_val_reload_max_abs_logit_diff": 0.0,
+  "target_coverage": {
+    "n": 749,
+    "body_tokens": 67412,
+    "longest_total_tokens": 443,
+    "over_window_docs": 0,
+    "total_chunks": 749,
+    "max_chunks": 1,
+    "truncated": 0
+  },
+  "target_metrics": {
+    "n": 749,
+    "domain_macro_f1": 0.8240544984731031,
+    "macro_f1": 0.8240544984731031,
+    "accuracy": 0.8651535380507344,
+    "auroc": 0.9203280609256004,
+    "bce": 0.7965820233784184,
+    "ece": 0.1182655186946722,
+    "real_fpr": 0.20555555555555555,
+    "fake_recall": 0.8875219683655536,
+    "pred_fake_rate": 0.7236315086782377,
+    "logit_mean": 3.593496655152541,
+    "logit_std": 8.611088904598882,
+    "logit_median": 7.755465507507324,
+    "confusion_matrix": [
+      [
+        143,
+        37
+      ],
+      [
+        64,
+        505
+      ]
+    ],
+    "per_domain": {
+      "disasters": {
+        "n": 749,
+        "macro_f1": 0.8240544984731031,
+        "accuracy": 0.8651535380507344,
+        "auroc": 0.9203280609256004,
+        "pred_fake_rate": 0.7236315086782377,
+        "true_fake_rate": 0.7596795727636849
+      }
+    }
+  },
+  "diagnostic_offset_analysis_not_for_selection": {
+    "formal_f1_at_0": 0.8240544984731031,
+    "diagnostic_oracle_t": -6.5,
+    "diagnostic_oracle_f1": 0.8465289730349972,
+    "diagnostic_offset_gap_pp": 2.247447456189411
+  }
+}

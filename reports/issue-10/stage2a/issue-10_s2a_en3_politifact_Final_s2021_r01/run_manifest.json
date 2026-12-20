@@ -1,0 +1,350 @@
+{
+  "run_id": "issue-10_s2a_en3_politifact_Final_s2021_r01",
+  "identity": {
+    "attempt_id": "issue-10",
+    "stage": "stage2a",
+    "task_revision": 4,
+    "execution_code_ref": "46efe8fde77811aa95ccb20a5be15ab3c68c4cb5",
+    "plan_sha256": "a2c097f05426bf2043400fb23b781639d9fda6bb94bd1ef7a47dbe93c17576b0",
+    "run_id": "issue-10_s2a_en3_politifact_Final_s2021_r01",
+    "variant_id": "cirm_v2_final_loramoe_v1",
+    "encoder_lock": {
+      "repo": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "path": "pretrained\\en",
+      "assets": {
+        "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+        "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+      }
+    },
+    "source_train_manifest_sha256": "908d20b7c63921233efe9d4cc1478b2196a2b38c27653607ef29e9140bbeb81f",
+    "source_val_manifest_sha256": "908d20b7c63921233efe9d4cc1478b2196a2b38c27653607ef29e9140bbeb81f",
+    "source_hashes": {
+      "issue10/__init__.py": "f1eae49a264ebc93af849211555c644c6abf6de50ce6123a34c5b71d1072d7df",
+      "issue10/status_io.py": "217e374331a245e9fb69d2b0c9b1ca24431d5f0a0621f0ece1622abf6546e0d4",
+      "issue10/console.py": "c6b20862edd67b73d4fb65da6e6ac81cd39b5e29949d521022b9483c5ba6e3c6",
+      "issue10/stage1_console.py": "d46dc3bee570b0f04d5b195281e9e167f02bbe6889b92c452f7360230a386f23",
+      "issue10/runner.py": "290f147bf965373cb44820e62b560607475b4e92c0257a83787f1820f0bfeeeb",
+      "issue10/resources.py": "843df58e9478c860187b5b2f1b300dde29a2e67b9bf97c24c30746a48b50df03",
+      "issue10/data.py": "8f2039987da799295bf7ac49215358040db31846d171d497464ea20721faa89d",
+      "issue10/model.py": "799d0f684b1697f93fe9e93da958d93e96a7dbecccd7534009a0bd2c1327f6a8",
+      "issue10/stage1_model.py": "93b970ba8b90fb7fe7d51f88ad023324364b3e6a3af710c459e058b8764e0c1b",
+      "issue10/stage15_cf.py": "3cda7bb2017692b8201c0e7b327dd3379424344d11e8f4b63d4737c1c363a6ab",
+      "issue10/stage2a_model.py": "6cbbf532da507bbbf11a342b5f61f76e94b0f523925277d582af346462a4169d",
+      "issue10/stage2a_runner.py": "e34b8bbbc237f508a0d7cdd7acfb029cba901f74b9650d1eb8f3e01b69e14a1e",
+      "issue10/stage2a_preflight.py": "9f50fcc2456b84ba4b1f815bf4aff77a8dfc498d2296c26d8fcb15d91c07b8fb",
+      "issue10/stage2a_console.py": "97abe06dca2b5c000ba49b1abaea3be4fa31e61218f713162a96a0448234122e",
+      "START_ISSUE10_STAGE2A.cmd": "ebc70d2de2f236be2fdccee65a2202ce16606075b0a567366b0fb07b245521a7",
+      "scripts/run_issue10_stage2a_console.ps1": "cabf626e613ffe2411c438776dedd9761d6f788f6b70e2f8d2ff058189044a7d",
+      "scripts/start_issue10_stage2a_from_explorer.ps1": "9b1907a53f1df396de3e7c704bdfd0a5be294df8e4d82309699ea0440f69df9c",
+      "CIRM-FND/variants/cirm_v2_llrd_loramoe_v1/METHOD.md": "faf9ae96f4bae3ab011a833562fb4773959e749ee838d750743863a926c548ee",
+      "CIRM-FND/variants/cirm_v2_final_loramoe_v1/METHOD.md": "f643492100032e366d1037e3d60219343b21319867428188e69dfe04b7b7f6bb",
+      "requirements-lock.txt": "845ba0ec2d48e91a5f0e337dc2bcc98b139567c2e1a5950ae164dbc3141e25cf"
+    }
+  },
+  "cfg": {
+    "seed": 2021,
+    "split_seed": 2021,
+    "dataset": "en3",
+    "protocol": "en3_m3fend_lodo_v1",
+    "target_domain": "politifact",
+    "num_domains": 2,
+    "moe_start_layer": 4,
+    "num_experts": 4,
+    "top_k": 2,
+    "r_expert": 12,
+    "alpha_expert": 24.0,
+    "lora_dropout": 0.1,
+    "router_noise_std": 0.1,
+    "drop_expert_prob": 0.1,
+    "mix_layers": 8,
+    "dropout": 0.1,
+    "base_top_lr": 2e-05,
+    "llrd_decay": 0.85,
+    "adapter_lr": 0.00015,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "grad_clip": 1.0,
+    "use_bf16": true,
+    "sampler_gamma": 0.0,
+    "l2sp_weight": 0.0,
+    "adapter_drop": 0.1,
+    "tr_weight": 0.01,
+    "r_attn": 8,
+    "bal_weight": 0.01,
+    "orth_weight": 0.01,
+    "label_smoothing": 0.01,
+    "logit_l2": 5e-05,
+    "view2_sub_frac": 0.25,
+    "rdrop_pred_weight": 0.4,
+    "rdrop_route_weight": 0.1,
+    "use_top3_soup": true,
+    "batch_size": 32,
+    "encoder_token_budget": 2048,
+    "grad_checkpointing": true,
+    "max_epochs": 5,
+    "patience": 3,
+    "max_steps_per_epoch": 72,
+    "cell": "Final",
+    "variant_id": "cirm_v2_final_loramoe_v1",
+    "use_precision_cf": true,
+    "cf_lexicon_top_k": 200,
+    "cf_lexicon_min_df": 12,
+    "cf_lexicon_max_df_frac": 0.45,
+    "cf_lexicon_min_log_odds": 1.2,
+    "cf_p_mask": 0.5,
+    "cf_max_frac": 0.25,
+    "ortho_w_weight": 0.5,
+    "logit_parity_weight": 0.0,
+    "mixup_weight": 0.0,
+    "mixup_alpha": 0.4
+  },
+  "param_counts": {
+    "total": 132608283,
+    "trainable": 8553243,
+    "frozen": 124055040,
+    "moe_adapter_params": 3072016,
+    "trainable_pct": 6.450006595741836
+  },
+  "sampler_allocation": {
+    "0": 16,
+    "1": 16
+  },
+  "source_train_coverage": {
+    "n": 20579,
+    "body_tokens": 14459727,
+    "longest_total_tokens": 27002,
+    "over_window_docs": 8555,
+    "total_chunks": 40362,
+    "max_chunks": 53,
+    "truncated": 0
+  },
+  "source_val_coverage": {
+    "n": 5145,
+    "body_tokens": 3683794,
+    "longest_total_tokens": 26971,
+    "over_window_docs": 2158,
+    "total_chunks": 10247,
+    "max_chunks": 53,
+    "truncated": 0
+  },
+  "source_domain_lexicon_mode": "en_subword",
+  "source_domain_lexicon_sha256": "941b6917c3a51f4c05389e71830d602d3eda0747dc4319a8501057ae549da303",
+  "source_domain_lexicon_top15": [
+    "VID",
+    "irus",
+    "Ġvirus",
+    "Ġpand",
+    "emic",
+    "Ġactress",
+    "Ġsinger",
+    "ĠKardashian",
+    "Ġvaccine",
+    "Ġtransmission",
+    "Ġromance",
+    "Ġstars",
+    "ĠCDC",
+    "Ġmarried",
+    "Ġdivorce"
+  ],
+  "selection_rule": "source_val_domain_macro_f1_then_neg_bce_then_earlier",
+  "attempts": [
+    {
+      "retry_id": 0,
+      "claim": "claim-issue-10_s2a_en3_politifact_Final_s2021_r01-r0-81f0f05b",
+      "worker": {
+        "pid": 39444,
+        "created_unix": 1797573429.718684,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue10.stage2a_runner",
+          "worker",
+          "--run-id",
+          "issue-10_s2a_en3_politifact_Final_s2021_r01",
+          "--claim",
+          "claim-issue-10_s2a_en3_politifact_Final_s2021_r01-r0-81f0f05b",
+          "--retry-id",
+          "0",
+          "--deadline",
+          "1797578522.755777"
+        ],
+        "parent_pid": 6992,
+        "run_id": "issue-10_s2a_en3_politifact_Final_s2021_r01",
+        "claim": "claim-issue-10_s2a_en3_politifact_Final_s2021_r01-r0-81f0f05b",
+        "retry_id": 0,
+        "code": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\issue10\\stage2a_runner.py",
+        "output": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage2a\\issue-10_s2a_en3_politifact_Final_s2021_r01",
+        "started_at": "2026-12-18T13:57:11.290613+08:00"
+      },
+      "started_at": "2026-12-18T13:57:39.115133+08:00",
+      "status": "completed",
+      "resumed_from_epoch": 0,
+      "resumed_from_step": 0,
+      "ended_at": "2026-12-18T14:17:30.011550+08:00",
+      "elapsed_seconds": 1190.8843064999965,
+      "final_step": 360
+    }
+  ],
+  "status": "completed",
+  "completed_at": "2026-12-18T14:17:30.011550+08:00",
+  "selected_epoch": 4,
+  "selected_step": 288,
+  "selected_source_kind": "single_epoch",
+  "selected_val_domain_macro_f1": 0.8258352530981046,
+  "selected_val_bce": 0.3249063922009825,
+  "soup": {
+    "attempted": true,
+    "adopted": false,
+    "member_epochs": [
+      4,
+      5,
+      3
+    ],
+    "soup_val_domain_macro_f1": 0.8207693723707555,
+    "soup_val_bce": 0.3276412741787085,
+    "single_best_val_domain_macro_f1": 0.8258352530981046,
+    "single_best_val_bce": 0.3249063922009825
+  },
+  "selected_routing_source_val": {
+    "num_moe_modules": 16,
+    "num_experts": 4,
+    "mean_effective_experts": 3.907217502593994,
+    "min_effective_experts": 3.515714168548584,
+    "max_single_expert_share": 0.3674599826335907,
+    "per_module_effective_experts": [
+      3.866,
+      3.516,
+      3.918,
+      3.943,
+      3.954,
+      3.978,
+      3.962,
+      3.982,
+      3.901,
+      3.841,
+      3.956,
+      3.924,
+      3.838,
+      3.948,
+      3.999,
+      3.989
+    ],
+    "per_module_mean_gates": [
+      [
+        0.2907,
+        0.3007,
+        0.1456,
+        0.263
+      ],
+      [
+        0.3667,
+        0.0851,
+        0.1845,
+        0.3637
+      ],
+      [
+        0.2507,
+        0.1717,
+        0.2702,
+        0.3074
+      ],
+      [
+        0.2631,
+        0.1846,
+        0.2529,
+        0.2993
+      ],
+      [
+        0.207,
+        0.243,
+        0.3128,
+        0.2372
+      ],
+      [
+        0.2328,
+        0.2162,
+        0.2739,
+        0.2771
+      ],
+      [
+        0.2433,
+        0.2776,
+        0.1973,
+        0.2818
+      ],
+      [
+        0.2543,
+        0.2131,
+        0.2534,
+        0.2792
+      ],
+      [
+        0.306,
+        0.1625,
+        0.2791,
+        0.2524
+      ],
+      [
+        0.1711,
+        0.3675,
+        0.2166,
+        0.2448
+      ],
+      [
+        0.3096,
+        0.2545,
+        0.2141,
+        0.2218
+      ],
+      [
+        0.309,
+        0.2082,
+        0.2872,
+        0.1956
+      ],
+      [
+        0.1693,
+        0.3606,
+        0.2037,
+        0.2664
+      ],
+      [
+        0.2793,
+        0.2233,
+        0.2982,
+        0.1993
+      ],
+      [
+        0.2425,
+        0.2529,
+        0.2577,
+        0.247
+      ],
+      [
+        0.2714,
+        0.2292,
+        0.2339,
+        0.2655
+      ]
+    ]
+  },
+  "embeddings_param_max_delta": 0.0,
+  "lora_param_max_delta": 0.014452527277171612,
+  "reload_max_abs_logit_diff": 0.0,
+  "peak_allocated_gib": 8.42785930633545,
+  "peak_reserved_gib": 8.990234375,
+  "best": {
+    "path": "D:\\course_files\\mentor_group\\graduate_paper\\cirm-issue-10\\outputs\\issue-10\\stage2a\\issue-10_s2a_en3_politifact_Final_s2021_r01\\best.pt",
+    "sha256": "e0a7296fa6ca8511c587ae6086223c4a53357b28dc8047d4ec6a7bf1dc46705f",
+    "size_bytes": 34275559,
+    "status": "retained_local",
+    "backed_up": false
+  }
+}
