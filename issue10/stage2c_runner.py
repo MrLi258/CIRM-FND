@@ -7,6 +7,7 @@ import gc
 import math
 import os
 import random
+import re
 import subprocess
 import sys
 import time
@@ -15,7 +16,7 @@ import uuid
 from pathlib import Path
 
 from .data import DampedDomainSampler, build_tokenized_split, verify_encoder_lock
-from .model import average_state_dicts, load_base_encoder
+from .model import average_state_dicts, length_buckets, load_base_encoder
 from .resources import (
     OFFLINE_ENV,
     BudgetStop,
@@ -86,7 +87,7 @@ def train_step(model, opt, tr, ix, tok, lexicon, tracker, cf_rng, cfg, device, e
     y = torch.tensor([tr.y[i] for i in ix], device=device)
     d = torch.tensor(domains, device=device)
     model.set_drop_adapters(False)
-    out = model.forward_chunks(chunks, device)
+    out = primary_forward(model, chunks, device, cfg)
     idx = stratified_indices(domains, cfg["view2_sub_frac"], cf_rng)
     masked, _, mask_stats = mask_precision_domain_spans(
         [chunks[i] for i in idx],
@@ -145,10 +146,122 @@ def train_step(model, opt, tr, ix, tok, lexicon, tracker, cf_rng, cfg, device, e
     }, masked
 
 
-def verify_code(roots, plan):
-    for rel, wanted in plan["source_hashes"].items():
+CONTINUATION_FILES = {
+    "issue10/stage2c_runner.py",
+    "issue10/eval_stage2c.py",
+    "tests/test_issue10_stage2c.py",
+}
+MEMORY_OVERRIDE = {"grad_checkpointing": True, "encoder_token_budget": 2048}
+CONTINUATION_FILE = "stage2c_continuation_lock.json"
+
+
+def load_continuation(roots, plan_sha):
+    path = roots.report / CONTINUATION_FILE
+    if not path.exists():
+        return None
+    lock = read_json(path)
+    if (
+        lock["status"] != "locked"
+        or lock["base_plan_sha256"] != plan_sha
+        or lock["task_revision"] != 6
+        or lock["continuation_revision"] != 1
+        or lock["authorized_train_budget_seconds"] != 73800
+        or lock["authorized_total_gpu_budget_seconds"] != 77400
+        or lock["en3_execution_memory_override"] != MEMORY_OVERRIDE
+        or not re.fullmatch("[a-f0-9]{40}", lock["continuation_code_ref"])
+        or not 0 < lock["probe_seconds"] < 12600
+    ):
+        raise RuntimeError("Invalid Stage 2C continuation lock")
+    return lock
+
+
+def verify_code(roots, plan, cont_lock=None):
+    base = plan["source_hashes"]
+    expected = cont_lock["source_hashes"] if cont_lock else base
+    if expected.keys() != base.keys() or any(
+        expected[k] != base[k] for k in base.keys() - CONTINUATION_FILES
+    ):
+        raise RuntimeError("Continuation changed the sealed file set or unrelated code")
+    for rel, wanted in expected.items():
         if sha(roots.code / rel) != wanted:
             raise RuntimeError(f"Code changed: {rel}")
+    if cont_lock:
+        subprocess.run(
+            ["git", "diff", "--quiet", cont_lock["continuation_code_ref"], "--", *sorted(CONTINUATION_FILES)],
+            cwd=roots.code, check=True,
+        )
+
+
+def continuation_metadata(roots, lock, cfg):
+    if not lock:
+        return {}
+    return dict(
+        continuation_lock_sha256=sha(roots.report / CONTINUATION_FILE),
+        continuation_code_ref=lock["continuation_code_ref"],
+        execution_memory_override=lock["en3_execution_memory_override"] if cfg["dataset"] == "en3" else None,
+    )
+
+
+def retry_ids(phases, run_id, max_retries):
+    prior = [p for p in phases if p["run_id"] == run_id]
+    used = sum(p["status"] != "budget_stopped" for p in prior)
+    return range(len(prior), len(prior) + max_retries + 1 - used)
+
+
+def apply_continuation(ledger, lock, digest):
+    # GPULedger's constructor sets BOTH its deadline budget and its persisted cap.
+    if ledger.data.get("continuation_lock_sha256"):
+        if ledger.data["continuation_lock_sha256"] != digest:
+            raise RuntimeError("Continuation changed since first launch")
+        return
+    ledger.data["continuation_lock_sha256"] = digest
+    ledger.data["preflight_seconds"] += lock["probe_seconds"]
+    ledger.data["charged_seconds"] = ledger.spent()
+    write_json(ledger.path, ledger.data)
+
+
+def primary_forward(model, chunks, device, cfg):
+    """Keep the original nonlinear balance statistic across smaller encoder buckets."""
+    if model.encoder_token_budget == cfg["encoder_token_budget"] or not cfg["bal_weight"]:
+        return model.forward_chunks(chunks, device)
+
+    # The frozen Stage 2B implementation reduces mean(prob) * mean(selected)
+    # per bucket. Keep only tiny router outputs, never hidden states. Hooks do
+    # no tensor work, so checkpoint recomputation needs no side effects.
+    router = []
+
+    def capture(module, inputs, output):
+        router.append((module._last_probs, module._last_gates))
+
+    handles = [m.register_forward_hook(capture) for m in model.moe_adapters]
+    try:
+        out = model.forward_chunks(chunks, device)
+    finally:
+        for handle in handles:
+            handle.remove()
+
+    lengths = [len(c) for doc in chunks for c in doc]
+    n = len(handles)
+    rows = []
+    for b, indices in enumerate(length_buckets(lengths, model.encoder_token_budget)):
+        probs, gates = zip(*router[b * n : (b + 1) * n])
+        lens = torch.tensor([lengths[i] for i in indices], device=device)
+        valid = torch.arange(probs[0].size(1), device=device)[None, :] < lens[:, None]
+        prob_sum = (torch.stack(probs) * valid[None, :, :, None]).sum(2)
+        count = ((torch.stack(gates) > 0) & valid[None, :, :, None]).sum(2)
+        rows.append(torch.stack((prob_sum, count.float())))
+    # Both packings use stable descending length order. Regroup by original
+    # chunk boundaries before multiplying the two sufficient statistics.
+    groups = list(length_buckets(lengths, cfg["encoder_token_budget"]))
+    parts = torch.cat(rows, dim=2).split([len(g) for g in groups], dim=2)
+    total = sum(lengths)
+    balance = 0.0
+    for group, part in zip(groups, parts, strict=True):
+        tokens = sum(lengths[i] for i in group)
+        p, f = part.sum(2).unbind()
+        balance = balance + (p * f).sum(-1).mean() / tokens
+    out.bal_loss = balance * model.num_experts / (total * model.top_k)
+    return out
 
 
 def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> int:
@@ -164,7 +277,8 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
         raise RuntimeError("Sealed Stage 2C plan SHA-256 mismatch in worker")
 
     plan = read_json(plan_path)
-    verify_code(roots, plan)
+    cont_lock = load_continuation(roots, plan_sha)
+    verify_code(roots, plan, cont_lock)
     active = read_json(roots.out / "gpu_ledger.json")["active"]
     if not active or (active["claim"], active["run_id"], active["deadline"]) != (claim_id, run_id, deadline):
         raise RuntimeError("Invalid worker claim")
@@ -175,6 +289,12 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
     if cfg["variant_id"] != G1 or cfg["split_seed"] != 2021:
         raise ValueError("G1 only")
 
+    provenance = continuation_metadata(roots, cont_lock, cfg)
+    if provenance.get("continuation_lock_sha256") != read_json(roots.out / "gpu_ledger.json").get(
+        "continuation_lock_sha256"
+    ):
+        raise RuntimeError("Worker continuation lock mismatch")
+    override = provenance.get("execution_memory_override")
     rd = roots.report / run_id
     od = roots.out / run_id
     rd.mkdir(parents=True, exist_ok=True)
@@ -228,7 +348,9 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
     lexicon = lexicon_for(tr, tok, cfg)
     write_json(rd / "source_domain_lexicon.json", lexicon)
     seed_all(cfg["seed"])
-    model = build_stage2b_model(enc, tok, cfg, device, grad_checkpointing=cfg["grad_checkpointing"])
+    execution = override or cfg
+    model = build_stage2b_model(enc, tok, cfg, device, grad_checkpointing=execution["grad_checkpointing"])
+    model.encoder_token_budget = execution["encoder_token_budget"]
     if not isinstance(model, CIRMv2Stage2BModel) or any(
         p.requires_grad and not is_adapter(n) for n, p in model.encoder.named_parameters()
     ):
@@ -279,6 +401,7 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
     if manifest["attempts"] and manifest["attempts"][-1]["status"] == "running":
         manifest["attempts"][-1].update(status="interrupted", detected_at=now())
     attempt_rec = {
+        **provenance,
         "retry_id": retry_id,
         "claim": claim_id,
         "worker": ident,
@@ -292,11 +415,27 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
 
     if manifest["identity"] != identity:
         raise RuntimeError("Manifest identity changed")
-    last_ckpt = od / "last.pt"
+    # Keep the original epoch-6 files immutable, including after successful completion.
+    ckpts = od / "continuation_r1" if override and cfg["target_domain"] == "gossipcop" else od
+    ckpts.mkdir(exist_ok=True)
+    last_ckpt = ckpts / "last.pt"
+    resume = last_ckpt if last_ckpt.exists() else od / "last.pt"
+
+    def top_path(epoch):
+        name = f"top_ep{epoch:02}.pt"
+        return ckpts / name if (ckpts / name).exists() else od / name
+
     curve, top = [], []
     stale, reference = 0, -1.0
-    if last_ckpt.exists():
-        prev = torch.load(last_ckpt, map_location="cpu", weights_only=False)
+    if ckpts != od and not resume.exists():
+        raise RuntimeError("Required GossipCop resume checkpoint is missing")
+    if resume.exists():
+        prev = torch.load(resume, map_location="cpu", weights_only=False)
+        if ckpts != od and resume.parent == od and (
+            sha(resume) != cont_lock["resume_sha256"]
+            or (prev["epoch"], prev["step"], prev["stale"]) != (6, 720, 1)
+        ):
+            raise RuntimeError("Unexpected base GossipCop checkpoint")
         if prev["identity"] != identity:
             raise RuntimeError("Resume identity mismatch")
         model.load_trainable_state_dict(prev["trainable_state"])
@@ -307,7 +446,8 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
         tracker.load_state_dict(prev["tracker"])
         curve, top, stale, reference = (prev[k] for k in ("curve", "top", "stale", "reference"))
         attempt_rec.update(
-            resumed_from_epoch=prev["epoch"], resumed_from_step=prev["step"], resume_sha256=sha(last_ckpt)
+            resumed_from_epoch=prev["epoch"], resumed_from_step=prev["step"], resumed_stale=stale,
+            resume_sha256=sha(resume), resume_path=str(resume),
         )
         del prev
     write_json(manifest_path, manifest)
@@ -316,6 +456,7 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
     for epoch in range(len(curve) + 1, cfg["max_epochs"] + 1):
         if stale >= cfg["patience"]:
             break
+        model.encoder_token_budget = execution["encoder_token_budget"]
         started = time.perf_counter()
         losses = []
         for step_in_ep in range(1, steps_per_epoch + 1):
@@ -326,6 +467,8 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
             )
             ix = sampler.next()
             stats, _ = train_step(model, opt, tr, ix, tok, lexicon, tracker, cf_rng, cfg, device, epoch, mult)
+            if override and torch.cuda.memory_reserved(device) >= 14.5 * 2**30:
+                torch.cuda.empty_cache()
             global_step += 1
             losses.append(stats["loss"])
             if global_step == 1 or global_step % 10 == 0 or step_in_ep == steps_per_epoch:
@@ -338,6 +481,9 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
                     "epoch": epoch,
                     "step": global_step,
                     "step_in_epoch": step_in_ep,
+                    "epoch_elapsed_seconds": time.perf_counter() - started,
+                    "peak_allocated_bytes": torch.cuda.max_memory_allocated(device),
+                    "peak_reserved_bytes": torch.cuda.max_memory_reserved(device),
                     "steps_per_epoch": steps_per_epoch,
                     "lr_adapter": cfg["adapter_lr"] * mult,
                     "lr_base_top": cfg["base_top_lr"] * mult,
@@ -352,6 +498,10 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
                     flush=True,
                 )
         guard.check()
+        if override:
+            torch.cuda.empty_cache()
+        # Use the original validation packing for old top epochs and fresh reloads.
+        model.encoder_token_budget = cfg["encoder_token_budget"]
         metrics, _, _ = evaluate_stage2b_split(model, va, device, cfg.get("eval_batch", 32))
         row = dict(
             epoch=epoch,
@@ -371,7 +521,7 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
         state = model.trainable_state_dict()
         top = sorted(top + [row], key=rank, reverse=True)[:5]
         if row in top:
-            atomic_torch_save(od / f"top_ep{epoch:02}.pt", state, roots)
+            atomic_torch_save(ckpts / f"top_ep{epoch:02}.pt", state, roots)
         check_storage(roots, extra_bytes=600 * 2**20)
         atomic_torch_save(
             last_ckpt,
@@ -394,7 +544,7 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
         )
         # Only evict after the new resume record is durable.
         keep = {f"top_ep{r['epoch']:02}.pt" for r in top}
-        for p in od.glob("top_ep??.pt"):
+        for p in ckpts.glob("top_ep??.pt"):
             if p.name not in keep:
                 p.unlink()
         write_json(rd / "learning_curve.json", curve)
@@ -406,7 +556,7 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
     freeze = verify_freeze(model, frozen)
     audit = audit_convergence(curve, dict(cfg, stop_reason=reason))
     states = [
-        torch.load(od / f"top_ep{r['epoch']:02}.pt", map_location="cpu", weights_only=True) for r in top
+        torch.load(top_path(r["epoch"]), map_location="cpu", weights_only=True) for r in top
     ]
     choices = []
     for k in (1, 3, 5):
@@ -475,7 +625,7 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
     )
     write_json(manifest_path, manifest)
     last_ckpt.unlink(missing_ok=True)
-    for p in od.glob("top_ep??.pt"):
+    for p in ckpts.glob("top_ep??.pt"):
         p.unlink()
     return 0
 
@@ -493,7 +643,8 @@ def run_queue() -> int:
 
     with queue_ownership(roots):
         check_storage(roots)
-        verify_code(roots, plan)
+        cont_lock = load_continuation(roots, plan_sha)
+        verify_code(roots, plan, cont_lock)
         auth_budget_seconds = plan["training_budget_seconds"]
         if (
             len(plan["jobs"]) != 21
@@ -511,11 +662,23 @@ def run_queue() -> int:
                 and psutil.Process(ident["pid"]).create_time() == ident["created_unix"]
             ):
                 raise RuntimeError("Active prior worker")
+        if cont_lock:
+            auth_budget_seconds = float(cont_lock["authorized_train_budget_seconds"])
+            prior = read_json(roots.out / "gpu_ledger.json")
+            digest = sha(roots.report / CONTINUATION_FILE)
+            if prior.get("continuation_lock_sha256") not in (None, digest):
+                raise RuntimeError("Unexpected continuation ledger")
+            if not prior.get("continuation_lock_sha256") and (
+                prior["active"] or sha(roots.out / "gpu_ledger.json") != cont_lock["base_ledger_sha256"]
+            ):
+                raise RuntimeError("Missing or changed budget-stop evidence")
         ledger = GPULedger(
             roots,
             preflight_seconds=float(plan.get("preflight_charged_seconds", 0.0)),
             budget_seconds=auth_budget_seconds,
         )
+        if cont_lock:
+            apply_continuation(ledger, cont_lock, digest)
         owner = process_identity()
         qlog = roots.out / "queue.log"
         qstate_path = roots.out / "queue_state.json"
@@ -552,8 +715,10 @@ def run_queue() -> int:
 
             max_retries = int(plan.get("max_retries_per_run", 1))
             succeeded = False
-            used = sum(p["run_id"] == run_id for p in ledger.data["phases"])
-            if used > max_retries:
+            if cont_lock and job["cfg"]["dataset"] != "en3":
+                raise RuntimeError("Continuation cannot restart Weibo21")
+            retries = retry_ids(ledger.data["phases"], run_id, max_retries)
+            if not retries:
                 marker = dict(
                     status="BUDGET_STOPPED", failed_run=run_id, reason="resume limit", ended_at=now()
                 )
@@ -561,7 +726,7 @@ def run_queue() -> int:
                 write_json(qstate_path, marker)
                 log_line("BUDGET_STOPPED: resume limit")
                 return 75
-            for retry_id in range(used, max_retries + 1):
+            for retry_id in retries:
                 claim_id = f"claim-{run_id}-r{retry_id}-{uuid.uuid4().hex[:8]}"
                 try:
                     active = ledger.claim("train", run_id, claim_id)
@@ -668,7 +833,7 @@ def run_queue() -> int:
                 else:
                     ledger.finish("failed")
                     log_line(f"FAIL {run_id} (retry={retry_id}, exit={rc})")
-                    if retry_id == max_retries or rc == 76:
+                    if retry_id == retries[-1] or rc == 76:
                         marker = {
                             "status": "FAILED",
                             "stage": "stage2c_train",

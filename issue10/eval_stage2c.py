@@ -16,7 +16,10 @@ from .resources import GPULedger, WorkerGuard, queue_ownership
 from .runner import seed_all
 from .stage2b_runner import build_stage2b_model, evaluate_stage2b_split
 from .stage2b_schedule import audit_convergence
-from .stage2c_runner import stage2c_roots, verify_code, FOLDS, EN_FOLDS
+from .stage2c_runner import (
+    EN_FOLDS, FOLDS, CONTINUATION_FILE, continuation_metadata,
+    load_continuation, stage2c_roots, verify_code,
+)
 from .stage2c_preflight import historical
 from .stage2c_calibration import fit_source_temperature, audit_temperature
 from .status_io import read_jsonl, write_jsonl, read_json, write_json, now, sha
@@ -64,12 +67,20 @@ def claim_target(roots, job, lock_sha):
 
 
 def verify_training(roots, plan, digest):
+    cont_lock = load_continuation(roots, digest)
+    verify_code(roots, plan, cont_lock)
     completed = read_json(roots.out / "TRAINING_COMPLETE")
     ledger = read_json(roots.out / "gpu_ledger.json")
     if (
         completed["completed"] != [j["id"] for j in plan["jobs"]]
         or completed["plan_sha256"] != digest
         or ledger["active"]
+        or ledger.get("continuation_lock_sha256") != (
+            sha(roots.report / CONTINUATION_FILE) if cont_lock else None
+        )
+        or ledger["budget_seconds"] != (
+            cont_lock["authorized_train_budget_seconds"] if cont_lock else plan["training_budget_seconds"]
+        )
         or plan["task_revision"] != 6
         or plan["status"] != "locked"
     ):
@@ -79,6 +90,19 @@ def verify_training(roots, plan, digest):
         rd = roots.report / run
         m = read_json(rd / "run_manifest.json")
         cfg = m["cfg"]
+        if cont_lock and cfg["dataset"] == "en3":
+            expected = continuation_metadata(roots, cont_lock, cfg)
+            if not m["attempts"] or m["attempts"][-1]["status"] != "completed":
+                raise ValueError(f"Missing successful continuation for {run}")
+            for attempt in m["attempts"]:
+                if (
+                    attempt["status"] == "budget_stopped"
+                    and attempt["retry_id"] == 0
+                    and cfg["target_domain"] == "gossipcop"
+                ):
+                    continue
+                if any(attempt.get(k) != v for k, v in expected.items()):
+                    raise ValueError(f"Unverified continuation for {run}")
         audit = audit_convergence(
             read_json(rd / "learning_curve.json"), dict(cfg, stop_reason=m["stop_reason"])
         )
@@ -88,6 +112,7 @@ def verify_training(roots, plan, digest):
             or cfg != job["cfg"]
             or m["identity"]["execution_code_ref"] != plan["execution_code_ref"]
             or m["identity"]["plan_sha256"] != digest
+            or m["identity"]["source_hashes"] != plan["source_hashes"]
             or audit != m["convergence"]
             or sha(roots.out / run / "best.pt") != m["best_sha256"]
             or m["best_sha256"] != read_json(rd / "metrics_source_val.json")["best_sha256"]
@@ -95,6 +120,7 @@ def verify_training(roots, plan, digest):
             or (cfg["cell"] == "G1" and m["base_encoder_max_delta"] != 0)
         ):
             raise ValueError(f"Training audit failed for {run}")
+    return cont_lock
 
 
 def evaluate_one(roots, job, lock_sha):
@@ -163,8 +189,7 @@ def evaluate():
         plan, digest = read_json(path), sha(path)
         if read_json(roots.report / "launch_lock.json")["plan_sha256"] != digest or len(plan["jobs"]) != 21:
             raise ValueError("Bad plan")
-        verify_code(roots, plan)
-        verify_training(roots, plan, digest)
+        cont_lock = verify_training(roots, plan, digest)
         if historical(roots) != plan["stage2b_reuse"]:
             raise ValueError("Legacy drift")
         locks = {k: verify_encoder_lock(roots.asset, k) for k in ("en3", "weibo21")}
@@ -179,7 +204,8 @@ def evaluate():
         accounting = replace(roots, out=roots.out / "evaluation")
         accounting.out.mkdir(exist_ok=True)
         spent = read_json(roots.out / "gpu_ledger.json")["charged_seconds"]
-        budget = min(plan["postprocessing_seconds"], plan["gpu_budget_seconds"] - spent)
+        cap = cont_lock["authorized_total_gpu_budget_seconds"] if cont_lock else plan["gpu_budget_seconds"]
+        budget = min(plan["postprocessing_seconds"], cap - spent)
         if not 0 < budget <= 3600:
             raise ValueError("Invalid evaluation budget")
         ledger = GPULedger(accounting, budget_seconds=budget)

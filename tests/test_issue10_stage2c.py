@@ -207,3 +207,83 @@ def test_paired_estimands():
     result = paired(pairs)
     assert result["single_model_seed_mean"]["delta"] == pytest.approx(-1 / 3)
     assert result["probability_ensemble"]["delta"] == 0.0
+
+
+def test_continuation_lock(tmp_path):
+    from issue10.stage2c_runner import (
+        CONTINUATION_FILE, MEMORY_OVERRIDE, continuation_metadata, load_continuation, verify_code,
+    )
+    from issue10.status_io import sha, write_json
+
+    roots = SimpleNamespace(report=tmp_path, code=tmp_path)
+    assert load_continuation(roots, "plan") is None
+    path = tmp_path / CONTINUATION_FILE
+    lock = dict(
+        task_revision=6, continuation_revision=1, status="locked", base_plan_sha256="plan",
+        continuation_code_ref="a" * 40, en3_execution_memory_override=MEMORY_OVERRIDE,
+        authorized_train_budget_seconds=73800, authorized_total_gpu_budget_seconds=77400,
+        probe_seconds=25, source_hashes={"unchanged": "old"},
+    )
+    write_json(path, lock)
+    assert load_continuation(roots, "plan") == lock
+    metadata = continuation_metadata(roots, lock, dict(dataset="en3"))
+    assert metadata["continuation_lock_sha256"] == sha(path)
+    assert metadata["execution_memory_override"] == dict(grad_checkpointing=True, encoder_token_budget=2048)
+    assert continuation_metadata(roots, lock, dict(dataset="weibo21"))["execution_memory_override"] is None
+    for change in [
+        dict(status="draft"), dict(base_plan_sha256="other"), dict(authorized_train_budget_seconds=73801),
+        dict(authorized_total_gpu_budget_seconds=77401), dict(en3_execution_memory_override={}),
+    ]:
+        write_json(path, dict(lock, **change))
+        with pytest.raises(RuntimeError):
+            load_continuation(roots, "plan")
+    for hashes in [{}, {"other": "old"}, {"unchanged": "new"}]:
+        with pytest.raises(RuntimeError):
+            verify_code(roots, lock, dict(lock, source_hashes=hashes))
+
+
+def test_continuation_accounting(tmp_path):
+    from issue10.resources import GPULedger
+    from issue10.stage2c_runner import apply_continuation, retry_ids
+    from issue10.status_io import write_json
+
+    roots = SimpleNamespace(out=tmp_path)
+    phases = [dict(run_id="g", status="budget_stopped", seconds=61000)]
+    write_json(tmp_path / "gpu_ledger.json", dict(
+        budget_seconds=61200, active=None, phases=phases, preflight_seconds=200,
+    ))
+    for _ in range(2):
+        ledger = GPULedger(roots, budget_seconds=73800)
+        apply_continuation(ledger, dict(probe_seconds=25), "sealed")
+        assert ledger.data["budget_seconds"] == 73800
+        assert ledger.remaining() == 12575
+    with pytest.raises(RuntimeError):
+        apply_continuation(ledger, {}, "different")
+    assert list(retry_ids(phases, "g", 1)) == [1, 2]
+    assert list(retry_ids(phases, "other", 1)) == [0, 1]
+    phases.append(dict(run_id="g", status="failed"))
+    assert list(retry_ids(phases, "g", 1)) == [2]
+    phases.append(dict(run_id="g", status="interrupted"))
+    assert not retry_ids(phases, "g", 1)
+
+
+def test_balance_preserved_across_encoder_buckets():
+    from issue10.stage2c_runner import primary_forward
+
+    seed_all(2021)
+    cfg = dict(config("en3", "gossipcop", 2021), use_bf16=False, encoder_token_budget=20,
+               router_noise_std=0., drop_expert_prob=0., dropout=0., lora_dropout=0.)
+    device = torch.device("cpu")
+    model = build_stage2b_model(
+        _TinyBackbone(n_layers=12), SimpleNamespace(pad_token_id=1), cfg, device, grad_checkpointing=True,
+    )
+    docs = [[[4, 5, 6, 3], [7, 6]], [[3, 4, 5, 6, 7]], [[2, 4, 3], [3, 4, 5, 6, 7]]]
+    results = []
+    for budget in (20, 10):
+        model.zero_grad(set_to_none=True)
+        model.encoder_token_budget = budget
+        out = primary_forward(model, docs, device, cfg)
+        out.bal_loss.backward()
+        results.append((out.bal_loss.detach(), model.moe_adapters[0].router_weight.grad.clone()))
+    assert results[0][1].abs().max() > 0
+    torch.testing.assert_close(results[0], results[1], atol=1e-6, rtol=1e-5)
