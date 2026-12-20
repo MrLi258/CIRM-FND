@@ -1,8 +1,8 @@
 schema_version: 1
-registry_status: historical_issue6_and_issue10_stage0_stage1_stage15_stage2a_stage2b_registration
+registry_status: historical_issue6_and_issue10_stage0_stage1_stage15_stage2a_stage2b_stage2c_registration
 runtime_integration: false
-runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3, Issue 6, and Issue 10 Stage 0/1/1.5/2A/2B use isolated loaders."
-updated_at: "2026-12-19"
+runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3, Issue 6, and Issue 10 Stage 0/1/1.5/2A/2B/2C use isolated loaders."
+updated_at: "2026-12-20"
 policy_ref: docs/research_handoff/COLLABORATION.md
 variants:
   - variant_id: proposed_v1
@@ -651,3 +651,87 @@ variants:
     conclusion: Source-locked candidate. Missed the domain-equal 86% Macro-F1 gate. Single seed only.
     scientific_evidence_level: exploratory_single_seed
     default_promotion: not_in_scope
+  - variant_id: cirm_v2_b32_anchored_r16_v1
+    parent_variant: cirm_v2_final_loramoe_v1
+    attempt_id: issue-10
+    stage: stage2c
+    cell: G1
+    task_revision: 6
+    implementation_revision: 1
+    continuation_revision: 2
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/14
+    archive_tag: arch/cirm_v2_b32_anchored_r16_v1-s2c-r1
+    evidence_snapshot_commit: e418a32fb1fce63402f559e35103a99fe51723cb
+    implementation_status: implemented_and_validated
+    execution_status: completed_27_weibo21_and_3_en3
+    method: Frozen base with upper-eight rank-16 LoRA-MoE, B32 and source-only checkpoint and temperature selection
+    execution_code_ref: d376a2710123383c3713b15c00416ae9a9bbafea
+    sealed_plan_commit: 566ea38295a59264f478fabe0b19302ee7ef217c
+    reused_stage2b_execution_code_ref: fe0f4834294a550cf54e295cf8fbcec81de7883a
+    reused_stage2b_evaluation_code_ref: 23e59ecd74499ed190c2109c4e2f3550e076bb0d
+    continuations:
+    - revision: 1
+      execution_code_ref: ed6826abbcad7bf18abeb9c86c5331fa6ea752e2
+      lock_commit: 1759230b02f89881477c24a4264ee345a9e1c295
+    - revision: 2
+      execution_code_ref: 333c579a0b6af3f5b672eda04f6811c13bf674f0
+      lock_commit: acd9a8f061d8ad1b1cb0ba4986653084e4e07ce8
+    evaluation_code_ref: 333c579a0b6af3f5b672eda04f6811c13bf674f0
+    implementation_paths:
+    - issue10/stage2b_model.py
+    - issue10/stage2c_runner.py
+    - issue10/stage2c_calibration.py
+    - issue10/eval_stage2c.py
+    - scripts/issue10_stage2c_report.py
+    method_document: docs/research_handoff/rounds/2026-12-20_issue10_stage2c_eval.md
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-10/stage2c/<run_id>/best.pt
+    reused_checkpoint_location: issue-10-stage2b-maxperf/outputs/issue-10/stage2b/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-10/stage2c/confirmation.json#runs
+    scientific_evidence_level: multi_seed_confirmed
+    evidence_scope: Weibo21 exploratory three-seed stability. En-3 fixed G1 at seed 2021 only.
+    conclusion: Single-model mean below 86 percent. No clear advantage over PlainMoE or G2. Ensemble reported separately.
+    default_promotion: pending_user_decision
+    evidence_paths:
+    - reports/issue-10/stage2c/run_plan.json
+    - reports/issue-10/stage2c/before_r2/stage2c_continuation_lock.json
+    - reports/issue-10/stage2c/before_r2/immutable_sha256.json
+    - reports/issue-10/stage2c/stage2c_continuation_lock.json
+    - reports/issue-10/stage2c/training_receipt.json
+    - reports/issue-10/stage2c/TRAINING_COMPLETE
+    - reports/issue-10/stage2c/gpu_ledger.json
+    - reports/issue-10/stage2c/source_lock.json
+    - reports/issue-10/stage2c/evaluation_gpu_ledger.json
+    - reports/issue-10/stage2c/confirmation.json
+    - reports/issue-10/stage2c/stage2c_summary.md
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_disasters_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_finance_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_entertainment_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_education_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_health_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_military_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_politics_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_science_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_society_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_disasters_G1_s2022_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_finance_G1_s2022_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_entertainment_G1_s2022_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_education_G1_s2022_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_health_G1_s2022_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_military_G1_s2022_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_politics_G1_s2022_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_science_G1_s2022_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_society_G1_s2022_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_disasters_G1_s2023_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_finance_G1_s2023_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_entertainment_G1_s2023_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_education_G1_s2023_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_health_G1_s2023_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_military_G1_s2023_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_politics_G1_s2023_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_science_G1_s2023_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_weibo21_society_G1_s2023_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_en3_gossipcop_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_en3_covid_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2c/issue-10_s2c_en3_politifact_G1_s2021_r01/run_manifest.json
