@@ -4,7 +4,7 @@
 
 # CIRM-FND 当前研究状态
 
-整理时间：2026-11-19T18:01:57+08:00。进度来源时间：2026-11-17 12:29:03 +0800。结果快照时间：2026-11-16 17:23:27 +0800。
+整理时间：2026-12-20T23:57:38+08:00。进度来源时间：2026-11-17 12:29:03 +0800。结果快照时间：2026-11-16 17:23:27 +0800。
 
 ## 已保存的实验进度
 
@@ -37,7 +37,7 @@ seed 2021 完成 183/226，剩余 43 项。
 
 ## 版本与证据
 
-- 本地 Git HEAD：`656eeff3ade3d056dc51fe4a9815d34aeab2712b`；已有跟踪文件改动：true。此 HEAD 只标识当前工作区基底，不代表各次训练实际源码。
+- 本地 Git HEAD：`a7a6611a9c1828a18f623a57120d657e3425bd84`；已有跟踪文件改动：false。此 HEAD 只标识当前工作区基底，不代表各次训练实际源码。
 - 实际训练版本以 run manifest、封存 runtime_source 和源码哈希为准。
 - 结果与诊断快照：`output/cirm_chatgpt_handoff_20261116`；证据 SHA-256 见 `evidence.json` 和原包 `manifest.json`。
 - 进度源：`reports/finetune_fulltext_20261113/progress_seed2021.json`；旧批次与新批次分别保留。
@@ -59,6 +59,20 @@ seed 2021 完成 183/226，剩余 43 项。
 源训练队列于 2026-11-19T03:41:07.134516+08:00 完成。已核验 8 个源选 best；预检至训练累计 GPU 阶段 9.5892 小时。见[训练验收](../../reports/issue-6/postprocess/training_acceptance.json)和[本轮交付](rounds/20261118_issue-6_conditional-mmd/delivery.md)。
 
 后处理于 2026-11-19T10:14:23.118334+08:00 完成，包括 480 个可评价探针，其中 478 个达到预声明收敛条件。八格目标指标、逐折机制判断和归档恢复见[最终报告](../../reports/issue-6/final/report.md)与[关闭账本](../../reports/issue-6/postprocess/phase_ledger.json)。
+
+## Issue #10 CIRM-FND v2（冻结底座 LoRA-MoE 与 3-Seed + En-3 确认）
+
+G1 共 30 项，含复用的 Stage 2B 九项。Weibo21 每个种子九折，单模型报告种子 2021、2022、2023 的均值 ± 样本标准差。
+
+| 数据与汇总口径 | Accuracy | Macro-F1 |
+|---|---:|---:|
+| Weibo21 域等权 | 86.95% ± 0.69% | 85.55% ± 0.72% |
+| Weibo21 按各折样本数加权 | 87.28% ± 0.37% | 85.92% ± 0.34% |
+| En-3 三折域等权（仅 seed 2021） | 59.83% | 55.37% |
+
+Weibo21 域等权 ECE 经源域温度 `T_src` 校准由 11.63% 降至 6.83%。三种子概率集成的域等权 Macro-F1 为 86.04%，单列供参考。
+
+G1 的选择参考了 Weibo21 目标域结果，本轮只检验跨种子稳定性。单模型域等权 Macro-F1 未达到预设的 86% 门槛，未晋升，`champion.yaml` 保持不变。见[结果汇总](../../reports/issue-10/stage2c/stage2c_summary.md)和[执行回传](rounds/2026-12-20_issue10_stage2c_eval.md)。
 
 
 ---
@@ -96,6 +110,47 @@ CIRM-FND 仅凭新闻正文判断真假（0 真、1 假）。主问题是领域�
 ---
 
 # 已确认的研究和运行决定
+
+## 2026-12-20　Issue #10 归档合并入 main 与收单
+
+用户于 2026-12-20 选择“路线A吧”（Codex 转录，Issue #10 修订 6、续训修订 2 收尾），批准按 #11 → #13 → #14 顺序用普通合并提交将归档纳入 `main`，保留执行 SHA 和固定 `arch/*` 标签，在本机刷新交接快照，远端核验后回执并关闭 [Issue #10](https://github.com/MrLi258/CIRM-FND/issues/10)。
+
+G1 在参考 Weibo21 目标域结果后入选，九折三种子单模型域等权 Macro-F1 为 85.552% ± 0.718%，未达到预设的 86% 门槛。三种子概率集成单列。Stage 2C 登记为 `default_promotion: not_promoted`，沿用 `champion.yaml` 的 `proposed_v1`（`legacy_default_unranked`，`metadata_only`），运行入口不变。下方“待用户决定”为当时记录。
+
+## 2026-12-20　Issue #10 Stage 2C（修订 6，续训修订 2）
+
+用户于 2026-12-20 选择选项 A，授权 PolitiFact 尾程追加 2,700 秒并直通评估和归档。G1 完成 Weibo21 九折三种子与 En-3 三折单种子。Weibo21 域等权单模型 Macro-F1 为 85.552% ± 0.718 个百分点，只有 2021 达到 86%。概率集成 86.038% 单列。保留 Stage 2B 的 G2 源选记录，G1 多种子证据限于探索后的稳定性。默认晋升待用户决定，未改 champion 或运行入口。[执行回传](rounds/2026-12-20_issue10_stage2c_eval.md)。
+
+## 2026-12-19　Issue #10 Stage 2B（修订 5）
+
+源域锁定 G2 的目标域等权 Macro-F1 为 85.43%，Accuracy 为 86.85%。G1 分别为 86.20% 和 87.53%。主候选 86% 门槛判定 NOT_PASSED，双候选总评 PARTIAL。按用户再唤起指令保留两组全部 18 个源选 best 和结果。维持 G2 主候选身份，禁止用本次目标表现回选。当前单种子探索证据仅用于归档，未授权自动扩种、合并或修改默认模型。[本轮回传](rounds/2026-12-19_issue10_stage2b_eval.md)。
+
+## 2026-12-18　Issue #10 Stage 2 Phase A（12 折 seed 2021）完成锁定评测归档，决定暂不追加另两个种子
+
+用户在 2026-12-18 选择推荐方案 A 启动 Stage 2 Phase A（`task_revision=4`，核心执行 SHA `46efe8fde77811aa95ccb20a5be15ab3c68c4cb5`，封存计划提交 `1320238afd53ee3682594dde8a9cb33e1a1babe6`），并在独立训练终端完成后直接指令唤醒后处理：“继续 Issue #10 Stage 2 Phase A，核验全部 12 项训练产物，执行锁定目标域评测与机制诊断，对比历史基线，分析是否突破 86%，并归档结果、决定是否追加另外两个种子”。
+
+- **12/12 项训练与锁定评测完成边界**：离线队列一次完成全部 12 项源训练（`TRAINING_COMPLETE`，0 重试，耗 GPU `2.9244h`），后处理完成一次性目标锁定评测与机制诊断（耗 `1032.0s` = `0.2867h`，端到端总计 **`3.2111h / 4.00h`**）。12/12 项 `best.pt` SHA-256、词嵌入零漂移（`emb_delta == 0.0`）及新鲜重载（`reload_max_abs_logit_diff == 0.0`）全部通过核验。
+- **`86.0%` 门槛核验与核心发现**：
+  - **Weibo21 全 9 折未突破 `86.0%`**：域等权目标 Macro-F1 = **`83.63%`**（AUROC **`92.54%`**，样本加权 `83.87%`），距 `86.0%` 差 **`-2.37pp`**；超越全部冻结基线（较冻结 CIRM `82.57%` `+1.06pp`、较冻结 PlainMoE `81.78%` `+1.85pp`），但低于历史 9 折最高基线微调 `PlainMoE`（`85.20%`，`-1.56pp`）及 20-epoch 冻结骨干 Stage 1 `M1_loramoe`（同三难折 `82.77%` vs `84.09%`，`-1.32pp`）。代码与训练曲线证据确认主因为 4h 预算压缩将 Weibo21 截断为 `max_epochs=6`（仅 `200–324` 步，为 Stage 1 选模步数 `564–700` 步的 35%–45%）+ `adapter_lr=1.5e-4` + `R-Drop 0.40`，造成零初始化冻结适配器源域欠拟合（三难折源验 F1 较 `M1` 低 `-2.48pp`，4/9 折在 `ep 6/6` 硬上限才达单轮峰值）。
+  - **En-3 全 3 折排序创新高而 `gossipcop` 仍受径向 OOD 偏置限制**：三折平均 AUROC 达 **`72.18%`**（较冻结 CIRM `+3.57pp`、较微调 CIRM `+10.07pp`），其中 **`en3/covid` 达 `82.31%` AUROC / `74.10%` F1（全仓全模型最高 AUROC）**，**`en3/politifact` 达 `57.63%` F1 / `65.99%` AUROC（CIRM 全系最高 F1，`l_real` 拉回 `-0.03`）**；但 `en3/gossipcop`（`68.25%` AUROC、`62.86%` oracle F1）因双源域外径向正偏置（`l_real=+2.03, pf=91.2%`）固定阈值 F1 为 `27.66%`，使三折平均 F1 为 `53.13%`。
+  - **机制核验通过**：12/12 折零专家塌缩（目标 `effE = 3.67–3.95/4`，4 专家逐一敲除均非零响应）、源验高精度词典 CF 翻转率仅 `0.44%–2.96%`、`ortho_w cos²` 压至 `0.0071–0.0280`，且 12/12 折目标 AUROC 相对 `drop_adapters` 冻结基底均为正收益。
+- **扩种与晋升决定**：按预声明准入条件（Weibo21 全 9 折 `≥ 86.0%` 才扩跑 3-seed），**决定不对当前 6-epoch 截断版 `cirm_v2_final_loramoe_v1` 追加 `seed 2022 + 2023`**（避免浪费 ~6.5 GPU 小时重复测量短预算欠拟合状态）。变体已完整归档至 [registry.yaml](../../CIRM-FND/variants/registry.yaml)，`champion.yaml` 保持不变，Draft PR #11 待评审。详见 [Stage 2A 评测报告](../../reports/issue-10/stage2a/stage2a_summary.md) 与 [本轮回传](rounds/2026-12-18_issue10_stage2a_eval.md)。
+
+## 2026-12-18　Issue #10 Stage 1.5 完成评测归档并收敛 Stage 2 候选配方
+
+在独立工作树 `codex/issue-10-cirm-v2-loramoe`（Draft PR #11）完成 Stage 1.5（9/10 项完整收敛 + 1 项 `en3/politifact V2` 于 ep 3 触发 4.50h 预算硬停；10/10 项全量重载 `reload_diff == 0.0`、零专家塌缩 `effE = 3.70–3.94/4`）。跨 Stage 0 / Stage 1 / Stage 1.5 共 37 项实训形成明确归因结论：
+- **不采纳全 12 层 93M 基础权重解冻**：Weibo21 三折源验 +2.0pp 但目标 Macro-F1 低于冻结骨干 Stage 1 `M1`（`83.60%` vs `84.09%`）且 ECE 恶化；小源域 `en3/gossipcop` 目标 AUROC 从 `69.80%` 降至 `64.53%`。
+- **采纳高精度双字/实体反事实词典 + 分类头域正交 $\mathcal{L}_{\text{ortho-}w}$ + Source-Val Top-3 Soup，永久剔除 LISA 流形 Mixup**：中文双字词典修复 `finance` 单字误伤（`-2.12pp → +0.25pp`）；`ortho_w` 将 `politifact` 推至 `66.01%` AUROC / `51.10%` F1（`V1`）新高并压降 5 折 `cos²` 18%–97%；LISA Mixup 因假新闻流形非凸导致 `disasters` 与 `gossipcop` 排序掉点。
+- 两项变体（`cirm_v2_llrd_loramoe_v1`、`cirm_v2_causal_ortho_v1`）已登记至 [registry.yaml](../../CIRM-FND/variants/registry.yaml)，`champion.yaml` 不变。Stage 2 融合方案（`cirm_v2_final_loramoe_v1`：冻结基础权重 + 上 8 层 `(q,k,v,o)` LoRA + 方案 B FFN LoRA-MoE + 精准 CF-Mask + 轻量 `ortho_w` + Top-3 Soup）保持 `proposed`，待用户批准后启动全 9+3 折实测。详见 [Stage 1.5 评测报告](../../reports/issue-10/stage15/stage15_summary.md) 与 [本轮归档](rounds/2026-12-18_issue10_stage15_eval.md)。
+
+## 2026-12-19：启用山海（Antigravity Gemini / SCI-Skills 5.0.2）—Codex 双模型科研协作规范（v0.4）
+
+用户在 2026-12-19 本地 T3 Code 会话中明确批准将 `SCI-Skills 5.0.2`（山海）与现有 GitHub 实验留档体系融合为 `v0.4`，并指定双模型明确分工：“后续出方案写工程书我会让 antigravity 的 gemini 去做，然后具体代码的编辑执行我会让 codex 去做，也就是让两个不同类型的大模型有一个明确的分工，利用好他们各自的优势”，同时拍板先基于 `main` 落盘 `v0.4` 规范 PR，暂不动 `cirm-issue-10` 工作树。本段由 Antigravity Gemini（山海）起草工程书转录，由 Codex 在独立文档分支实施交付。
+
+- **双模型写权限隔离**：Antigravity Gemini（山海 / `SCI-Skills 5.0.2`）承担 `M1–M7` 文献一手核验、方案设计、可执行《工程书》撰写、实验差异与统计评审及论文写作规划，对实验代码、配置与训练队列保持只读；Codex 承担独立 worktree 代码/配置编辑、门禁测试、有限吞吐预检、独立可见终端 `launch_and_handoff` 训练启动、锁定评测与全版本 PR 归档。两者的方案或评审均不自动构成用户计算或合并授权。
+- **单一权威总账**：继续以 GitHub（`MrLi258/CIRM-FND`）、`docs/research_handoff/`、`CIRM-FND/variants/registry.yaml` 与 `reports/` 为唯一科研与实验总账；不建立 `.sci-skills/` 平行实验台账，并将 `.sci-skills/` 加入 `.gitignore`。`M6–M7` 论文图表、表格与声明必须硬绑定已归档 `run_manifest.json` 与远端核验 commit SHA。
+- **执行细节延续与微调**：延续 `v0.3` 全部授权边界、`launch_and_handoff` 节奏与负结果必归档规则；在 [EXECUTION_POLICY.md](EXECUTION_POLICY.md) `v1.1` 中固化《工程书》前置门禁核验及 Windows 独立可见终端禁用 `QuickEdit` 模式要求。
+- **本次发布边界**：本次仅为纯治理文档更新（基准 `21e4f97458aa2fc87081b13d2ed598b32b0f8479`），不授权任何新 GPU 训练或探针计算，不触碰 `cirm-issue-10`（Draft PR #11）及主目录未提交历史快照，不修改 `champion.yaml` 或模型源码，也不伪造 `CURRENT_STATE.md` / `HANDOFF_CURRENT.md` 刷新时间。
 
 ## 2026-11-19　Issue #6 科学评审呈现修订
 
@@ -203,6 +258,30 @@ CIRM-FND 仅凭新闻正文判断真假（0 真、1 假）。主问题是领域�
 ---
 
 # 科学问题和建议验证
+
+## 2026-12-20　Issue #10 收单决定
+
+归档与默认晋升已定。按用户选择的路线 A 合并 #11、#13、#14，G1 未晋升，保留 `proposed_v1`。下列跨种子差异与 En-3 泛化问题仍待研究，不阻碍收单，也未授权新计算。
+
+## 2026-12-20　Issue #10 Stage 2C（修订 6，续训修订 2）
+
+G1 的单模型均值距 86% 差 0.448 个百分点，与微调 PlainMoE、G2 的配对区间均跨零。相同训练种子与预算下能否复现观测差值仍待验证。En-3 只有一个种子，GossipCop 的真实类误报率达 74.87%，应如何在纯源条件下识别固定阈值偏移仍未解决。历史微调 ERM 缺 PolitiFact，不能估计其完整三折均值。上述问题不授权新训练或重新使用目标域调参。[执行回传](rounds/2026-12-20_issue10_stage2c_eval.md)。
+
+## 2026-12-19　Issue #10 Stage 2B（修订 5）
+
+G2 相对 G1 的域等权 Macro-F1 差为 -0.771 pp，2 胜 0 平 7 负，配对 bootstrap 95% 区间 [-1.501, -0.074] pp，双侧 p=0.03475，折级符号翻转 p=0.13672。差异能否跨种子重现，各域分类阈值偏移与排序质量变化能否解释分歧，仍待独立验证。历史测试域已参与方案形成，不能作为新鲜确认集。ARG-CN 官方三份资产仍缺失。后续研究均为建议，不自动执行。[本轮回传](rounds/2026-12-19_issue10_stage2b_eval.md)。
+
+## 2026-12-18　Issue #10 Stage 2 Phase A 实测闭环后的两项瓶颈与最小验证建议（proposed，尚未授权新训练）
+
+Stage 2 Phase A（12 折 seed 2021）已用实测数据回答了 `86.0%` 门槛问题：当前 6-epoch 截断配方在 Weibo21 全 9 折得 **`83.63%` F1 / `92.54%` AUROC**（未达 `86.0%`），在 En-3 全 3 折得 **`53.13%` F1 / `72.18%` AUROC**（`covid` `82.31%` AUROC 与 `politifact` `57.63%` F1 创纪录），因此已正式决定暂不在该 6-epoch 配方上追加 `seed 2022/2023`。若后续用户希望在扩跑 3-seed 前攻克剩余差距，仅剩两项因果边界清晰的待验证问题（均保持 `proposed`）：
+1. **解除 Weibo21 短预算欠拟合与适度顶层适应能否跨过 `85.5%–86.0%+`**：Stage 2A 将 Weibo21 限制在 `max_epochs=6`（`200–324` 步）+ `adapter_lr=1.5e-4` + `R-Drop 0.40`，导致三难折源验 F1 较 20-epoch Stage 1 `M1`（`564–700` 步）低 `-2.48pp`、目标 F1 低 `-1.32pp`（`finance` `-2.44pp`）。建议最小验证：在 `finance + science + society` 3 折恢复 `max_epochs=16, patience=5, adapter_lr=2.5e-4, rdrop_pred_weight=0.15`（可选对照仅解冻顶层 2 层 `layers 10..11` `lr=1.5e-5`），确认源验与目标回升后再铺开 9 折与 3-seed。
+2. **双源域 `en3/gossipcop` 径向 OOD 正偏置的零泄露消除**：`ortho_w` 已消除源域差方向投影（`cos² = 0.0123`，并使 `politifact` `l_real = -0.03`），但 2 源域仅约束 1 个差分方向，无法约束与之垂直的窄源共性轴径向偏移（`gossipcop` `l_real = +2.03`，`68.25%` AUROC / `62.86%` oracle F1 vs `27.66%` 固定阈值 F1）。建议最小验证：在严格不接触 `target_test` 的前提下，检验无偏置有界余弦分类头或基于源域留一（Leave-One-Source-Domain-Out）的伪 OOD 温度/阈值校准能否将 `gossipcop` 固定阈值 F1 恢复至 `55%+`。详见 [Stage 2A 评测报告](../../reports/issue-10/stage2a/stage2a_summary.md)。
+
+## 2026-12-18　Issue #10 Stage 2 定型与 Weibo21 `86%+` 实测待决（已由 Stage 2 Phase A 实测回答）
+
+Stage 0/1/1.5（37 项单 seed 探索）已完成机制拆分，剩余两大核心待验问题需在 Stage 2 回答：
+1. **Weibo21 全 9 折真实 Macro-F1 是否稳超 `86.0%`**：此前仅测试了最难 3 折（`entertainment/disasters/finance`，历史全 9 折均值比这 3 折高 `+1.42~2.18pp`）。融合全部正收益的冻结骨干配方 `cirm_v2_final_loramoe_v1`（冻结基础权重 + 上 8 层 `4..11` `(q,k,v,o)` LoRA + 方案 B FFN LoRA-MoE + 精准 `cjk_bigram`/`en_subword` 25% CF-Mask + 轻量 `ortho_w=0.5` + Top-3 Soup，剔除 LISA Mixup）在 Weibo21 全 9 折 + En-3 全 3 折（先跑 seed 2021 共 12 项，约 `~3.0–3.5h`）上能否实测跨过 `86.0%` 并在 En-3 全面刷新纪录？
+2. **多 seed 稳定性与外部独立确认**：全 12 折 seed 2021 达标后，追加 `seed 2022/2023`（共 36 项）验证跨种子方差与配对显著性，并在独立未见数据上完成 Stage 3 最终确认。详见 [Stage 1.5 评测报告](../../reports/issue-10/stage15/stage15_summary.md)。
 
 ## 2026-11-19　Issue #6 的机制边界
 

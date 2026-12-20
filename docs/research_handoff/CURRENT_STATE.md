@@ -1,6 +1,6 @@
 # CIRM-FND 当前研究状态
 
-整理时间：2026-11-19T18:01:57+08:00。进度来源时间：2026-11-17 12:29:03 +0800。结果快照时间：2026-11-16 17:23:27 +0800。
+整理时间：2026-12-20T23:57:38+08:00。进度来源时间：2026-11-17 12:29:03 +0800。结果快照时间：2026-11-16 17:23:27 +0800。
 
 ## 已保存的实验进度
 
@@ -33,7 +33,7 @@ seed 2021 完成 183/226，剩余 43 项。
 
 ## 版本与证据
 
-- 本地 Git HEAD：`656eeff3ade3d056dc51fe4a9815d34aeab2712b`；已有跟踪文件改动：true。此 HEAD 只标识当前工作区基底，不代表各次训练实际源码。
+- 本地 Git HEAD：`a7a6611a9c1828a18f623a57120d657e3425bd84`；已有跟踪文件改动：false。此 HEAD 只标识当前工作区基底，不代表各次训练实际源码。
 - 实际训练版本以 run manifest、封存 runtime_source 和源码哈希为准。
 - 结果与诊断快照：`output/cirm_chatgpt_handoff_20261116`；证据 SHA-256 见 `evidence.json` 和原包 `manifest.json`。
 - 进度源：`reports/finetune_fulltext_20261113/progress_seed2021.json`；旧批次与新批次分别保留。
@@ -55,3 +55,17 @@ seed 2021 完成 183/226，剩余 43 项。
 源训练队列于 2026-11-19T03:41:07.134516+08:00 完成。已核验 8 个源选 best；预检至训练累计 GPU 阶段 9.5892 小时。见[训练验收](../../reports/issue-6/postprocess/training_acceptance.json)和[本轮交付](rounds/20261118_issue-6_conditional-mmd/delivery.md)。
 
 后处理于 2026-11-19T10:14:23.118334+08:00 完成，包括 480 个可评价探针，其中 478 个达到预声明收敛条件。八格目标指标、逐折机制判断和归档恢复见[最终报告](../../reports/issue-6/final/report.md)与[关闭账本](../../reports/issue-6/postprocess/phase_ledger.json)。
+
+## Issue #10 CIRM-FND v2（冻结底座 LoRA-MoE 与 3-Seed + En-3 确认）
+
+G1 共 30 项，含复用的 Stage 2B 九项。Weibo21 每个种子九折，单模型报告种子 2021、2022、2023 的均值 ± 样本标准差。
+
+| 数据与汇总口径 | Accuracy | Macro-F1 |
+|---|---:|---:|
+| Weibo21 域等权 | 86.95% ± 0.69% | 85.55% ± 0.72% |
+| Weibo21 按各折样本数加权 | 87.28% ± 0.37% | 85.92% ± 0.34% |
+| En-3 三折域等权（仅 seed 2021） | 59.83% | 55.37% |
+
+Weibo21 域等权 ECE 经源域温度 `T_src` 校准由 11.63% 降至 6.83%。三种子概率集成的域等权 Macro-F1 为 86.04%，单列供参考。
+
+G1 的选择参考了 Weibo21 目标域结果，本轮只检验跨种子稳定性。单模型域等权 Macro-F1 未达到预设的 86% 门槛，未晋升，`champion.yaml` 保持不变。见[结果汇总](../../reports/issue-10/stage2c/stage2c_summary.md)和[执行回传](rounds/2026-12-20_issue10_stage2c_eval.md)。
