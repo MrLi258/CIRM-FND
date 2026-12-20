@@ -1,0 +1,284 @@
+{
+  "issue": 10,
+  "task_revision": 6,
+  "continuation_revision": 1,
+  "attempt_id": "issue-10",
+  "execution_mode": "launch_and_handoff",
+  "agent_state": "handed_back_to_user",
+  "awaiting_user_resume": true,
+  "launch_status": "verified_started",
+  "observed_at": "2026-12-20T14:32:35.434076+08:00",
+  "queue_state_at_observation": "running",
+  "console": {
+    "observed_at": "2026-12-20T14:30:56.954437+08:00",
+    "title": "CIRM-FND Issue 10 - Stage 2C G1 training",
+    "hwnd": 3344890,
+    "visible": true,
+    "session_id": 1,
+    "desktop_session": 1,
+    "current_process_in_job": true,
+    "ancestors": [
+      {
+        "pid": 10136,
+        "ppid": 34952,
+        "name": "python.exe",
+        "in_job": true,
+        "created_unix": 1797748255.3440776
+      },
+      {
+        "pid": 34952,
+        "ppid": 30792,
+        "name": "python.exe",
+        "in_job": false,
+        "created_unix": 1797748255.3369985
+      },
+      {
+        "pid": 30792,
+        "ppid": 21728,
+        "name": "powershell.exe",
+        "in_job": false,
+        "created_unix": 1797748255.1288383
+      },
+      {
+        "pid": 21728,
+        "ppid": 11640,
+        "name": "conhost.exe",
+        "in_job": false,
+        "created_unix": 1797748255.1154296
+      },
+      {
+        "pid": 11640,
+        "ppid": 10872,
+        "name": "explorer.exe",
+        "in_job": false,
+        "created_unix": 1797400779.474856
+      }
+    ],
+    "worktree": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm",
+    "python": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+    "quick_edit_disabled": true,
+    "mode_before": 503,
+    "mode_after": 439
+  },
+  "owner": {
+    "pid": 22400,
+    "created_unix": 1797748256.9651842,
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-u",
+      "-m",
+      "issue10.stage2c_runner",
+      "queue"
+    ],
+    "parent_pid": 38828
+  },
+  "worker": {
+    "pid": 16132,
+    "created_unix": 1797748259.1905177,
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-u",
+      "-m",
+      "issue10.stage2c_runner",
+      "worker",
+      "--run-id",
+      "issue-10_s2c_en3_gossipcop_G1_s2021_r01",
+      "--claim",
+      "claim-issue-10_s2c_en3_gossipcop_G1_s2021_r01-r1-8694ca52",
+      "--retry-id",
+      "1",
+      "--deadline",
+      "1797760827.3555748"
+    ],
+    "parent_pid": 19976,
+    "run_id": "issue-10_s2c_en3_gossipcop_G1_s2021_r01",
+    "claim": "claim-issue-10_s2c_en3_gossipcop_G1_s2021_r01-r1-8694ca52",
+    "retry_id": 1,
+    "code": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\issue10\\stage2c_runner.py",
+    "output": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\outputs\\issue-10\\stage2c\\issue-10_s2c_en3_gossipcop_G1_s2021_r01",
+    "started_at": "2026-12-20T14:31:00.814220+08:00"
+  },
+  "process_identity_verified": true,
+  "independence_scope": "Explorer -> conhost outside caller job, interactive visible training console, QuickEdit off. No reboot or sign-out survival test.",
+  "base_plan_sha256": "929e76ed2a37312c44b73bed06fc2f4169b6290e0c54f9f7fd26b0fad45e422a",
+  "continuation_lock_sha256": "2aa9b926ba4d670d534b5805c530143b2bedd598b0a8f4de1c9ae9502e0c59e1",
+  "continuation_code_ref": "ed6826abbcad7bf18abeb9c86c5331fa6ea752e2",
+  "seal_commit": "1759230b02f89881477c24a4264ee345a9e1c295",
+  "remote_branch_verified": "origin/codex/issue-10-stage2c-3seed-confirm",
+  "remote_head": "1759230b02f89881477c24a4264ee345a9e1c295",
+  "receipt_publication": "local only",
+  "weibo_skipped": [
+    "issue-10_s2c_weibo21_disasters_G1_s2022_r01",
+    "issue-10_s2c_weibo21_finance_G1_s2022_r01",
+    "issue-10_s2c_weibo21_entertainment_G1_s2022_r01",
+    "issue-10_s2c_weibo21_education_G1_s2022_r01",
+    "issue-10_s2c_weibo21_health_G1_s2022_r01",
+    "issue-10_s2c_weibo21_military_G1_s2022_r01",
+    "issue-10_s2c_weibo21_politics_G1_s2022_r01",
+    "issue-10_s2c_weibo21_science_G1_s2022_r01",
+    "issue-10_s2c_weibo21_society_G1_s2022_r01",
+    "issue-10_s2c_weibo21_disasters_G1_s2023_r01",
+    "issue-10_s2c_weibo21_finance_G1_s2023_r01",
+    "issue-10_s2c_weibo21_entertainment_G1_s2023_r01",
+    "issue-10_s2c_weibo21_education_G1_s2023_r01",
+    "issue-10_s2c_weibo21_health_G1_s2023_r01",
+    "issue-10_s2c_weibo21_military_G1_s2023_r01",
+    "issue-10_s2c_weibo21_politics_G1_s2023_r01",
+    "issue-10_s2c_weibo21_science_G1_s2023_r01",
+    "issue-10_s2c_weibo21_society_G1_s2023_r01"
+  ],
+  "weibo_manifest_and_best_hashes_unchanged": true,
+  "original_checkpoints_unchanged": true,
+  "resume_attempt": {
+    "continuation_lock_sha256": "2aa9b926ba4d670d534b5805c530143b2bedd598b0a8f4de1c9ae9502e0c59e1",
+    "continuation_code_ref": "ed6826abbcad7bf18abeb9c86c5331fa6ea752e2",
+    "execution_memory_override": {
+      "grad_checkpointing": true,
+      "encoder_token_budget": 2048
+    },
+    "retry_id": 1,
+    "claim": "claim-issue-10_s2c_en3_gossipcop_G1_s2021_r01-r1-8694ca52",
+    "worker": {
+      "pid": 16132,
+      "created_unix": 1797748259.1905177,
+      "cmdline": [
+        "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+        "-B",
+        "-u",
+        "-m",
+        "issue10.stage2c_runner",
+        "worker",
+        "--run-id",
+        "issue-10_s2c_en3_gossipcop_G1_s2021_r01",
+        "--claim",
+        "claim-issue-10_s2c_en3_gossipcop_G1_s2021_r01-r1-8694ca52",
+        "--retry-id",
+        "1",
+        "--deadline",
+        "1797760827.3555748"
+      ],
+      "parent_pid": 19976,
+      "run_id": "issue-10_s2c_en3_gossipcop_G1_s2021_r01",
+      "claim": "claim-issue-10_s2c_en3_gossipcop_G1_s2021_r01-r1-8694ca52",
+      "retry_id": 1,
+      "code": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\issue10\\stage2c_runner.py",
+      "output": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\outputs\\issue-10\\stage2c\\issue-10_s2c_en3_gossipcop_G1_s2021_r01",
+      "started_at": "2026-12-20T14:31:00.814220+08:00"
+    },
+    "started_at": "2026-12-20T14:31:09.105240+08:00",
+    "status": "running",
+    "resumed_from_epoch": 6,
+    "resumed_from_step": 720,
+    "resumed_stale": 1,
+    "resume_sha256": "69a428309cd1e9a96e51def875530a5af8cb74550941914fe3fa9706a086a882",
+    "resume_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\outputs\\issue-10\\stage2c\\issue-10_s2c_en3_gossipcop_G1_s2021_r01\\last.pt"
+  },
+  "verified_step": {
+    "optimizer_step": 730,
+    "source_split": "source_train",
+    "at": "2026-12-20T14:31:47.207985+08:00",
+    "run_id": "issue-10_s2c_en3_gossipcop_G1_s2021_r01",
+    "retry_id": 1,
+    "epoch": 7,
+    "step": 730,
+    "step_in_epoch": 10,
+    "epoch_elapsed_seconds": 37.8282007999951,
+    "peak_allocated_bytes": 10370270208,
+    "peak_reserved_bytes": 10859053056,
+    "steps_per_epoch": 120,
+    "lr_adapter": 0.00011579660917634586,
+    "lr_base_top": 8.684745688225938e-06,
+    "samples": 32,
+    "tokens": 19255,
+    "loss": 0.05116991698741913,
+    "task_loss": 0.0364980585873127,
+    "raw_bce": 0.010234171524643898,
+    "l2sp": 0.0,
+    "bal": 1.0207557678222656,
+    "orth": 0.00021928854403086007,
+    "cons_pred": 0.006027392577379942,
+    "cons_route": 0.000745368015486747,
+    "ortho_w": 0.0037769502960145473,
+    "drift": 0.02040099911391735,
+    "logit_std": 5.312371253967285,
+    "masked_doc_frac": 1.0,
+    "masked_tok_frac": 0.022898631667132085,
+    "grad_norm": 0.312168687582016,
+    "view2_n": 8,
+    "checkpoint_long_view1": true,
+    "checkpoint_long_view2": false
+  },
+  "seconds_per_step": 3.78282007999951,
+  "ten_steps_within_expected_range": false,
+  "batch_size": 32,
+  "domain_allocation": [
+    16,
+    16
+  ],
+  "precision": "BF16",
+  "source_only": true,
+  "target_test_accessed": false,
+  "train_cap_seconds": 73800.0,
+  "gpu_cap_seconds": 77400,
+  "charged_before_claim": 61231.824921993015,
+  "claim": {
+    "stage": "train",
+    "run_id": "issue-10_s2c_en3_gossipcop_G1_s2021_r01",
+    "claim": "claim-issue-10_s2c_en3_gossipcop_G1_s2021_r01-r1-8694ca52",
+    "started_at": "2026-12-20T14:30:59.180497+08:00",
+    "start": 1797748259.180497,
+    "deadline": 1797760827.3555748
+  },
+  "software_tests": "16 passed",
+  "offline_probe": {
+    "at": "2026-12-20T14:27:58.699421+08:00",
+    "seconds": 30.978940500004683,
+    "run": "issue-10_s2c_en3_gossipcop_G1_s2021_r01",
+    "split": "source_train",
+    "allocation": {
+      "0": 16,
+      "1": 16
+    },
+    "settings": {
+      "grad_checkpointing": true,
+      "encoder_token_budget": 2048
+    },
+    "steps": [
+      {
+        "tokens": 35103,
+        "seconds": 4.471285299980082,
+        "loss": 0.8652172088623047,
+        "bal": 1.0481038093566895,
+        "allocated_gib": 4.667342662811279,
+        "reserved_gib": 4.923828125
+      },
+      {
+        "tokens": 34825,
+        "seconds": 4.250748999998905,
+        "loss": 0.7443188428878784,
+        "bal": 1.0369664430618286,
+        "allocated_gib": 6.821512222290039,
+        "reserved_gib": 7.302734375
+      }
+    ]
+  },
+  "offline_checks": "Original offline_assets and performance_lock hashes matched. Worker verified local encoder and source splits.",
+  "paths": {
+    "queue_log": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\outputs\\issue-10\\stage2c\\queue.log",
+    "state": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\outputs\\issue-10\\stage2c\\queue_state.json",
+    "ledger": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\outputs\\issue-10\\stage2c\\gpu_ledger.json",
+    "worker_log": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\reports\\issue-10\\stage2c\\issue-10_s2c_en3_gossipcop_G1_s2021_r01\\worker.log",
+    "steps": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\reports\\issue-10\\stage2c\\issue-10_s2c_en3_gossipcop_G1_s2021_r01\\steps.jsonl",
+    "resume": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\outputs\\issue-10\\stage2c\\issue-10_s2c_en3_gossipcop_G1_s2021_r01\\last.pt",
+    "rolling_checkpoint": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\outputs\\issue-10\\stage2c\\issue-10_s2c_en3_gossipcop_G1_s2021_r01\\continuation_r1\\last.pt",
+    "selected": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\outputs\\issue-10\\stage2c\\issue-10_s2c_en3_gossipcop_G1_s2021_r01\\best.pt"
+  },
+  "stop_markers": [
+    "TRAINING_COMPLETE",
+    "FAILED",
+    "BUDGET_STOPPED"
+  ],
+  "next_action": "User reawakens Codex after console stops. Recheck queue and source-only selection before postprocessing."
+}

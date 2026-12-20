@@ -1,5 +1,13 @@
 # 研究交接维护日志
 
+## 2026-12-20　Issue #10 归档合并入 main 与收单
+
+按用户“路线A吧”授权，依次通过 #11、#13、#14 归档，保留 v0.4 规范、各阶段记录、执行 SHA 和固定标签。核对 Stage 2C 的 30 项结果后，由隔离工作树读取本机旧资产与树内 `confirmation.json`，刷新当前状态、精简交接和证据摘要。G1 未晋升，未训练或复评。最终合并 SHA 与收单状态见 [Issue #10 回执](https://github.com/MrLi258/CIRM-FND/issues/10)。
+
+## 2026-12-20　Issue #10 Stage 2C（修订 6，续训修订 2）
+
+按选项 A 完成修订 2 尾程，核验前 20 项和原始 PolitiFact 断点共 66 个摘要未变，21 个目标认领均晚于源锁。训练与评测账本合计 76,509.43 秒。复用 Stage 2B 九项后共 30 项。证据提交 e418a32fb1fce63402f559e35103a99fe51723cb 已回读，Draft PR #14。仅在 Stage 2C 隔离工作树维护人工入口，该树不具备主目录完整实时输入，保留 CURRENT_STATE.md、HANDOFF_CURRENT.md 与原时间戳，未运行跨目录刷新。[执行回传](rounds/2026-12-20_issue10_stage2c_eval.md)。
+
 ## 2026-12-19　Issue #10 Stage 2B（修订 5）
 
 按 main e8f4e68 的 v0.4 / v1.1 完成再接手，训练和预检 32,671.41 秒，评估与诊断 760.64 秒。源域锁定 G2 的目标域等权 Macro-F1 为 85.43%，Accuracy 为 86.85%。G1 分别为 86.20% 和 87.53%。主候选 86% 门槛判定 NOT_PASSED，双候选总评 PARTIAL。核对 18 项单次认领和源重载，归档代码、配对对照和负结果，权重仅保留本地。任务树没有主目录的完整实时汇总输入，本次按工程书只更新人工入口，保留 CURRENT_STATE.md 与 HANDOFF_CURRENT.md 及原时间戳。[本轮回传](rounds/2026-12-19_issue10_stage2b_eval.md)。

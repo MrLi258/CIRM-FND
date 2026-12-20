@@ -1,0 +1,46 @@
+{
+  "n": 1318,
+  "domain_macro_f1": 0.9291988066789719,
+  "macro_f1": 0.9463061219168796,
+  "accuracy": 0.9620637329286799,
+  "auroc": 0.9890992322731391,
+  "bce": 0.1405075956953207,
+  "ece": 0.02572572292208277,
+  "real_fpr": 0.013930348258706468,
+  "fake_recall": 0.8849840255591054,
+  "pred_fake_rate": 0.22078907435508346,
+  "logit_mean": -3.1814037859779027,
+  "logit_std": 4.426954978824957,
+  "logit_median": -5.509282350540161,
+  "confusion_matrix": [
+    [
+      991,
+      14
+    ],
+    [
+      36,
+      277
+    ]
+  ],
+  "per_domain": {
+    "covid": {
+      "n": 1194,
+      "macro_f1": 0.9480931483089532,
+      "accuracy": 0.9673366834170855,
+      "auroc": 0.9908586727863836,
+      "pred_fake_rate": 0.18257956448911222,
+      "true_fake_rate": 0.20854271356783918
+    },
+    "politifact": {
+      "n": 124,
+      "macro_f1": 0.9103044650489907,
+      "accuracy": 0.9112903225806451,
+      "auroc": 0.94609375,
+      "pred_fake_rate": 0.5887096774193549,
+      "true_fake_rate": 0.5161290322580645
+    }
+  },
+  "run_id": "issue-10_s2c_en3_gossipcop_G1_s2021_r01",
+  "plan_sha256": "929e76ed2a37312c44b73bed06fc2f4169b6290e0c54f9f7fd26b0fad45e422a",
+  "best_sha256": "defceb9ac4c81a795b2fb62be7b47f1cb69c5e1aeadfc9be052255f645c28e0b"
+}
