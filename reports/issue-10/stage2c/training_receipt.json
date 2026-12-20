@@ -1,0 +1,103 @@
+{
+  "verified_at": "2026-12-20T19:17:00.096473+08:00",
+  "completed": 21,
+  "plan_sha256": "929e76ed2a37312c44b73bed06fc2f4169b6290e0c54f9f7fd26b0fad45e422a",
+  "verified_immutable_files": 66,
+  "continuation_sha256": "b75fd59485b9fb78efc9e72195b8a29dd21c829cffe00a1975684636475fe7e6",
+  "charged_seconds": 74177.13338508963,
+  "pre_evaluation_target_claims": 0,
+  "training_complete_sha256": "b53b36de9ad01a0c1a86198a7042c5cbd3f5e7b3094fab835f3e9e814b6b0cca",
+  "ledger_sha256": "7023a5180afdb1e2e79d3d04da087d124e88e57a72482dd994e18eca931300f1",
+  "attempts": [
+    {
+      "continuation_lock_sha256": "2aa9b926ba4d670d534b5805c530143b2bedd598b0a8f4de1c9ae9502e0c59e1",
+      "continuation_code_ref": "ed6826abbcad7bf18abeb9c86c5331fa6ea752e2",
+      "execution_memory_override": {
+        "grad_checkpointing": true,
+        "encoder_token_budget": 2048
+      },
+      "retry_id": 0,
+      "claim": "claim-issue-10_s2c_en3_politifact_G1_s2021_r01-r0-94b04d10",
+      "worker": {
+        "pid": 12828,
+        "created_unix": 1797757315.5297062,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue10.stage2c_runner",
+          "worker",
+          "--run-id",
+          "issue-10_s2c_en3_politifact_G1_s2021_r01",
+          "--claim",
+          "claim-issue-10_s2c_en3_politifact_G1_s2021_r01-r0-94b04d10",
+          "--retry-id",
+          "0",
+          "--deadline",
+          "1797760827.359581"
+        ],
+        "parent_pid": 24572,
+        "run_id": "issue-10_s2c_en3_politifact_G1_s2021_r01",
+        "claim": "claim-issue-10_s2c_en3_politifact_G1_s2021_r01-r0-94b04d10",
+        "retry_id": 0,
+        "code": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\issue10\\stage2c_runner.py",
+        "output": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\outputs\\issue-10\\stage2c\\issue-10_s2c_en3_politifact_G1_s2021_r01",
+        "started_at": "2026-12-20T17:01:57.401976+08:00"
+      },
+      "started_at": "2026-12-20T17:02:25.347670+08:00",
+      "status": "budget_stopped",
+      "resumed_from_epoch": 0,
+      "resumed_from_step": 0,
+      "exit_code": 75,
+      "ended_at": "2026-12-20T17:55:31.476145+08:00"
+    },
+    {
+      "continuation_lock_sha256": "b75fd59485b9fb78efc9e72195b8a29dd21c829cffe00a1975684636475fe7e6",
+      "continuation_code_ref": "333c579a0b6af3f5b672eda04f6811c13bf674f0",
+      "execution_memory_override": {
+        "grad_checkpointing": true,
+        "encoder_token_budget": 2048
+      },
+      "retry_id": 1,
+      "claim": "claim-issue-10_s2c_en3_politifact_G1_s2021_r01-r1-4cadd084",
+      "worker": {
+        "pid": 19424,
+        "created_unix": 1797764736.331796,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue10.stage2c_runner",
+          "worker",
+          "--run-id",
+          "issue-10_s2c_en3_politifact_G1_s2021_r01",
+          "--claim",
+          "claim-issue-10_s2c_en3_politifact_G1_s2021_r01-r1-4cadd084",
+          "--retry-id",
+          "1",
+          "--deadline",
+          "1797767732.2042048"
+        ],
+        "parent_pid": 34588,
+        "run_id": "issue-10_s2c_en3_politifact_G1_s2021_r01",
+        "claim": "claim-issue-10_s2c_en3_politifact_G1_s2021_r01-r1-4cadd084",
+        "retry_id": 1,
+        "code": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\issue10\\stage2c_runner.py",
+        "output": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\outputs\\issue-10\\stage2c\\issue-10_s2c_en3_politifact_G1_s2021_r01",
+        "started_at": "2026-12-20T19:05:37.934942+08:00"
+      },
+      "started_at": "2026-12-20T19:06:12.276466+08:00",
+      "status": "completed",
+      "resumed_from_epoch": 10,
+      "resumed_from_step": 1200,
+      "resumed_stale": 3,
+      "resume_sha256": "aa379dce3ba60736924862455197b69576f11d2c6792437927829a7c6baf9eb8",
+      "resume_path": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2c-3seed-confirm\\outputs\\issue-10\\stage2c\\issue-10_s2c_en3_politifact_G1_s2021_r01\\last.pt",
+      "ended_at": "2026-12-20T19:16:48.434219+08:00",
+      "final_step": 1320
+    }
+  ],
+  "tests_passed": 30
+}

@@ -1,0 +1,62 @@
+{
+  "n": 225,
+  "domain_macro_f1": 0.87772004956414,
+  "macro_f1": 0.87772004956414,
+  "accuracy": 0.8888888888888888,
+  "auroc": 0.9350420168067227,
+  "bce": 0.4523473391092509,
+  "ece": 0.09492856932392055,
+  "real_fpr": 0.04285714285714286,
+  "fake_recall": 0.7764705882352941,
+  "pred_fake_rate": 0.32,
+  "logit_mean": -1.869423844549391,
+  "logit_std": 4.800413969688969,
+  "logit_median": -5.328708648681641,
+  "confusion_matrix": [
+    [
+      134,
+      6
+    ],
+    [
+      19,
+      66
+    ]
+  ],
+  "per_domain": {
+    "science": {
+      "n": 225,
+      "macro_f1": 0.87772004956414,
+      "accuracy": 0.8888888888888888,
+      "auroc": 0.9350420168067227,
+      "pred_fake_rate": 0.32,
+      "true_fake_rate": 0.37777777777777777
+    }
+  },
+  "f1_real": 0.9146757679180887,
+  "l_real": -4.867506152817181,
+  "f1_fake": 0.8407643312101911,
+  "l_fake": 3.0685940749504987,
+  "formal_f1_at_0": 0.87772004956414,
+  "diagnostic_oracle_t": -1.5,
+  "diagnostic_oracle_f1": 0.8984504287648563,
+  "diagnostic_offset_gap_pp": 2.07303792007163,
+  "threshold": 0.5,
+  "run_id": "issue-10_s2c_weibo21_science_G1_s2023_r01",
+  "target_split": {
+    "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\science",
+    "manifest_sha256": "06fc87e4a670c345ad5f084863e40e4df1e1a8e6187035172e15ef177465ab77",
+    "ids_sha256": "e66ffd9c1fb9b2920234115a643b5a4b3d799bbbafa8182e85cea38ffb6c092e",
+    "jsonl_sha256": "1fd3a01975f7ee6cd5a71933f0762b892928cd2e34bd364512151aed037c2c49",
+    "mapping_sha256": "7d0dcb4d067f014da8fab71b8d78bc9dd2125695c7cdf11eec4c145b22c6186f",
+    "n": 225
+  },
+  "best_sha256": "9365152d92449f3a65790a62d3607de4ece6189705797e4e8adcc2749784e21d",
+  "lock_sha256": "0d2247402b993dcd293957963be52edc47abff4f28bc6b35e46528d88a600637",
+  "reload_max_abs_logit_diff": 0.0,
+  "epochs": [
+    11
+  ],
+  "predictions_sha256": "5e8801b7ce0fa9a3ecfc81787cdfbd1f840e1fcd2cf70ea9afc773aeade3fc94",
+  "evaluator_sha256": "d73dcd682de9532d7fb20b38eb2caf03ba62ffa5a817a95fd189825785d17956",
+  "evaluated_at": "2026-12-20T19:29:08.881413+08:00"
+}

@@ -29,4 +29,3 @@ def test_historical_temperature_independent_of_target(tmp_path):
     assert historical_metrics(tmp_path, flipped)["T_src"] == t
     with pytest.raises(ValueError):
         historical_metrics(tmp_path, [dict(row, prediction=1) for row in rows])
-

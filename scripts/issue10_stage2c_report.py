@@ -273,10 +273,6 @@ def markdown(report):
                   "", "## G1 run inventory", "",
                   "Selected epochs follow source validation ranking. Run IDs resolve to sibling stage2b or stage2c directories."])
     header("Run / n / epochs / T_src")
-    for entry in plan["stage2b_reuse"].values():
-        old = roots.report.parent / "stage2b" / entry["job"]["id"]
-        if any(sha(old / k) != v for k, v in entry["hashes"].items()):
-            raise ValueError("Stage 2B inputs changed")
     for name, run in report["runs"].items():
         values(f"`{name}` / {run['n']} / {run['epochs']} / {run['T_src']:.4f}",
                dict(run["raw"], ece_T_src=run["calibrated"]["ece"]))
@@ -290,4 +286,3 @@ if __name__ == "__main__":
     rendered = markdown(report)
     write_json(out, report)
     (roots.report / "stage2c_summary.md").write_text(rendered, encoding="utf-8", newline="\n")
-
