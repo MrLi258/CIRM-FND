@@ -26,6 +26,15 @@
 - **采纳高精度双字/实体反事实词典 + 分类头域正交 $\mathcal{L}_{\text{ortho-}w}$ + Source-Val Top-3 Soup，永久剔除 LISA 流形 Mixup**：中文双字词典修复 `finance` 单字误伤（`-2.12pp → +0.25pp`）；`ortho_w` 将 `politifact` 推至 `66.01%` AUROC / `51.10%` F1（`V1`）新高并压降 5 折 `cos²` 18%–97%；LISA Mixup 因假新闻流形非凸导致 `disasters` 与 `gossipcop` 排序掉点。
 - 两项变体（`cirm_v2_llrd_loramoe_v1`、`cirm_v2_causal_ortho_v1`）已登记至 [registry.yaml](../../CIRM-FND/variants/registry.yaml)，`champion.yaml` 不变。Stage 2 融合方案（`cirm_v2_final_loramoe_v1`：冻结基础权重 + 上 8 层 `(q,k,v,o)` LoRA + 方案 B FFN LoRA-MoE + 精准 CF-Mask + 轻量 `ortho_w` + Top-3 Soup）保持 `proposed`，待用户批准后启动全 9+3 折实测。详见 [Stage 1.5 评测报告](../../reports/issue-10/stage15/stage15_summary.md) 与 [本轮归档](rounds/2026-12-18_issue10_stage15_eval.md)。
 
+## 2026-12-19：启用山海（Antigravity Gemini / SCI-Skills 5.0.2）—Codex 双模型科研协作规范（v0.4）
+
+用户在 2026-12-19 本地 T3 Code 会话中明确批准将 `SCI-Skills 5.0.2`（山海）与现有 GitHub 实验留档体系融合为 `v0.4`，并指定双模型明确分工：“后续出方案写工程书我会让 antigravity 的 gemini 去做，然后具体代码的编辑执行我会让 codex 去做，也就是让两个不同类型的大模型有一个明确的分工，利用好他们各自的优势”，同时拍板先基于 `main` 落盘 `v0.4` 规范 PR，暂不动 `cirm-issue-10` 工作树。本段由 Antigravity Gemini（山海）起草工程书转录，由 Codex 在独立文档分支实施交付。
+
+- **双模型写权限隔离**：Antigravity Gemini（山海 / `SCI-Skills 5.0.2`）承担 `M1–M7` 文献一手核验、方案设计、可执行《工程书》撰写、实验差异与统计评审及论文写作规划，对实验代码、配置与训练队列保持只读；Codex 承担独立 worktree 代码/配置编辑、门禁测试、有限吞吐预检、独立可见终端 `launch_and_handoff` 训练启动、锁定评测与全版本 PR 归档。两者的方案或评审均不自动构成用户计算或合并授权。
+- **单一权威总账**：继续以 GitHub（`MrLi258/CIRM-FND`）、`docs/research_handoff/`、`CIRM-FND/variants/registry.yaml` 与 `reports/` 为唯一科研与实验总账；不建立 `.sci-skills/` 平行实验台账，并将 `.sci-skills/` 加入 `.gitignore`。`M6–M7` 论文图表、表格与声明必须硬绑定已归档 `run_manifest.json` 与远端核验 commit SHA。
+- **执行细节延续与微调**：延续 `v0.3` 全部授权边界、`launch_and_handoff` 节奏与负结果必归档规则；在 [EXECUTION_POLICY.md](EXECUTION_POLICY.md) `v1.1` 中固化《工程书》前置门禁核验及 Windows 独立可见终端禁用 `QuickEdit` 模式要求。
+- **本次发布边界**：本次仅为纯治理文档更新（基准 `21e4f97458aa2fc87081b13d2ed598b32b0f8479`），不授权任何新 GPU 训练或探针计算，不触碰 `cirm-issue-10`（Draft PR #11）及主目录未提交历史快照，不修改 `champion.yaml` 或模型源码，也不伪造 `CURRENT_STATE.md` / `HANDOFF_CURRENT.md` 刷新时间。
+
 ## 2026-11-19　Issue #6 科学评审呈现修订
 
 采纳首次评审的逐槽收敛标记修正与分折解释。冻结契约及机器判定继续作为本次科学证据，修订后的报告和交付说明提交 PR #7 第二次复审。[评审及逐项答复](rounds/20261118_issue-6_conditional-mmd/response.md)

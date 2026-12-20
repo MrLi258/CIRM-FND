@@ -1,6 +1,6 @@
 # GitHub 任务模板
 
-**适用规范：[COLLABORATION.md](COLLABORATION.md) v0.3；生效日期：2026-11-18。**
+**适用规范：[COLLABORATION.md](COLLABORATION.md) v0.4；生效日期：2026-12-19。**
 
 本文件是待填写模板，不是实际任务或运行授权。所有占位符、示例身份、阶段和预算均须根据用户本次指令填写。字段用于记录既有授权，不能由代理填写来产生用户授权。
 
@@ -17,6 +17,10 @@ Issue 标题建议：`[研究尝试] <要检验的具体改良>`。以下 YAML �
 ```yaml
 task_revision: 1
 task_kind: research_attempt
+sci_skills_stage: "<如 M3-M5 / M1-M2 / M6-M7 / maintenance>"
+engineering_spec_author: "antigravity-gemini (山海 / SCI-Skills 5.0.2)"
+engineering_spec_ref: "<工程书文件路径或 Issue 锚点>"
+planned_experts: []
 attempt_id: "issue-<创建后填写编号>"
 variant_id: "<新方法ID；无方法变化则沿用已有ID>"
 parent_variant: "<父方法ID；可为历史版本>"
@@ -113,6 +117,13 @@ acceptance: []
 stop_conditions: []
 ```
 
+### 2.0 工程书硬契约要素（Gemini 填写、Codex 逐项核验）
+
+- 锁定修改文件与函数白名单、接口签名，以及受保护、禁止触碰的模块和历史资产。
+- 写明数学公式、张量维度、精度边界、`detach()` 位置与梯度路径；批耦合损失须注明完整逻辑批语义。
+- 列出前置门禁断言：相关单元测试、参数冻结 `emb_delta == 0.0`、`best.pt` 重载 `reload_max_abs_logit_diff == 0.0`、`local_files_only` 离线加载；按任务适用性填写，不伪造验证。
+- 给出匹配对照与锁定运行矩阵、资源预算、支持/反驳/停损判据及一键派发给 Codex 的执行指令块；完整八项标准见 [COLLABORATION.md](COLLABORATION.md) §2.6。
+
 ### 2.1 运行清单
 
 每一项可解析到真实配置，不以“跑完整实验”替代有限范围。以下行均为占位格式：
@@ -151,6 +162,7 @@ stop_conditions: []
 任务标题：
 task_revision：
 task_kind：review / maintenance（只用于分类）
+engineering_spec_ref / sci_skills_stage（可选）：
 attempt_id：issue-<编号>
 目标与范围：
 授权来源、时间与记录者：

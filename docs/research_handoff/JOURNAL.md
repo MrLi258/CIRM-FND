@@ -9,6 +9,12 @@
 按 main e8f4e68 的 v0.4 / v1.1 完成再接手，训练和预检 32,671.41 秒，评估与诊断 760.64 秒。源域锁定 G2 的目标域等权 Macro-F1 为 85.43%，Accuracy 为 86.85%。G1 分别为 86.20% 和 87.53%。主候选 86% 门槛判定 NOT_PASSED，双候选总评 PARTIAL。核对 18 项单次认领和源重载，归档代码、配对对照和负结果，权重仅保留本地。任务树没有主目录的完整实时汇总输入，本次按工程书只更新人工入口，保留 CURRENT_STATE.md 与 HANDOFF_CURRENT.md 及原时间戳。[本轮回传](rounds/2026-12-19_issue10_stage2b_eval.md)。
 
 
+## 2026-12-19：双模型协作规范 v0.4 落地（Gemini 工程书 + Codex 执行交付）
+
+- 依据用户 2026-12-19 直接指令，完成 `SCI-Skills 5.0.2`（山海 / Antigravity Gemini）与 Codex 双模型分工及 GitHub 单一总账治理规范升级（`COLLABORATION.md v0.4`、`EXECUTION_POLICY.md v1.1`），同步更新 `AGENTS.md`、`TASK_TEMPLATE.md`、`RESULT_TEMPLATE.md`、`SESSION_PROMPTS.md`、`README.md`、`route.json`、`DECISIONS.md`、`GIT_BACKUP.md` 与 `.gitignore`（加入 `.sci-skills/`）。
+- 本次任务由 Antigravity Gemini（山海）只读审计后撰写工程书，由 Codex 在基于 `21e4f97458aa2fc87081b13d2ed598b32b0f8479` 新建的独立文档 worktree 中实施编辑、核验并提交 PR；未修改主工作区历史未提交文件，未触碰 `cirm-issue-10`（Draft PR #11）等既有实验工作树。
+- 本次为纯规范/文档维护，未访问 GPU、未启动训练或探针计算、未改动模型代码或 `champion.yaml`。按规则保留 `CURRENT_STATE.md`、`HANDOFF_CURRENT.md` 及历史证据原时间戳，未运行刷新脚本、不伪造本地快照更新。最终 PR 与交付 SHA 在推送远端读回后的回执中记录，不在本文预填自身未来 SHA。
+
 ## 2026-11-18：新MMD研究Issue #6与固定任务契约
 
 - 按用户本次直接授权创建Issue #6并定稿task_revision 1；基准与指定提示词均为c88f7bf306ea63ae93adf4cf850f369a8cf957d9。旧Issue #3实际closed/completed，PR #4 merged，归档SHA 99b34a6d4ca3fdb36b8f9ba3453abb619527813d；只引用原证据，不重启。
