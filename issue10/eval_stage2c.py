@@ -66,6 +66,28 @@ def claim_target(roots, job, lock_sha):
         f.write(f"{now()} {lock_sha}")
 
 
+def verify_attempts(roots, lock, cfg, attempts):
+    current = continuation_metadata(roots, lock, cfg)
+    prior = lock["prior_continuation_locks"][0]
+    historical_meta = dict(current, continuation_lock_sha256=prior["sha256"],
+                           continuation_code_ref=prior["continuation_code_ref"])
+    fold = cfg["target_domain"]
+    sequence = {"gossipcop": [None, historical_meta], "covid": [historical_meta],
+                "politifact": [historical_meta, current]}[fold]
+    for i, (a, expected) in enumerate(zip(attempts, sequence, strict=True)):
+        status = "completed" if i == len(sequence) - 1 else "budget_stopped"
+        if a["retry_id"] != i or a["status"] != status or any(
+            a.get(k) != (expected or {}).get(k) for k in current
+        ):
+            raise ValueError(f"Unverified continuation for {fold} attempt {i}")
+        if i:
+            base = lock if fold == "politifact" else read_json(roots.report / "before_r2" / CONTINUATION_FILE)
+            if (a["resumed_from_epoch"], a["resumed_from_step"], a["resumed_stale"], a["resume_sha256"]) != (
+                base["resume_epoch"], base["resume_step"], base["resume_stale"], base["resume_sha256"]
+            ):
+                raise ValueError(f"Wrong resume for {fold}")
+
+
 def verify_training(roots, plan, digest):
     cont_lock = load_continuation(roots, digest)
     verify_code(roots, plan, cont_lock)
@@ -91,18 +113,7 @@ def verify_training(roots, plan, digest):
         m = read_json(rd / "run_manifest.json")
         cfg = m["cfg"]
         if cont_lock and cfg["dataset"] == "en3":
-            expected = continuation_metadata(roots, cont_lock, cfg)
-            if not m["attempts"] or m["attempts"][-1]["status"] != "completed":
-                raise ValueError(f"Missing successful continuation for {run}")
-            for attempt in m["attempts"]:
-                if (
-                    attempt["status"] == "budget_stopped"
-                    and attempt["retry_id"] == 0
-                    and cfg["target_domain"] == "gossipcop"
-                ):
-                    continue
-                if any(attempt.get(k) != v for k, v in expected.items()):
-                    raise ValueError(f"Unverified continuation for {run}")
+            verify_attempts(roots, cont_lock, cfg, m["attempts"])
         audit = audit_convergence(
             read_json(rd / "learning_curve.json"), dict(cfg, stop_reason=m["stop_reason"])
         )
@@ -198,6 +209,7 @@ def evaluate():
         lock_sha = source_lock(roots, plan, digest)
         if not torch.cuda.is_bf16_supported():
             raise RuntimeError("BF16 CUDA required")
+        print(now(), "source_lock verified before target claims", lock_sha, flush=True)
         # Separate evaluation ledger. Keep the training ledger immutable.
         from dataclasses import replace
 
@@ -219,7 +231,7 @@ def evaluate():
                 ):
                     raise RuntimeError("Incomplete previous claim")
                 continue
-            # The archive contains the results but deliberately excludes local process locks.
+            # Refuse replay even when a local claim has gone missing.
             if any(
                 (rd / name).exists()
                 for name in ("metrics_target_test.json", "predictions_target_test.jsonl", "mechanisms.json")

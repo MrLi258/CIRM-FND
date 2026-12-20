@@ -155,18 +155,38 @@ MEMORY_OVERRIDE = {"grad_checkpointing": True, "encoder_token_budget": 2048}
 CONTINUATION_FILE = "stage2c_continuation_lock.json"
 
 
+R1 = dict(
+    continuation_revision=1,
+    sha256="2aa9b926ba4d670d534b5805c530143b2bedd598b0a8f4de1c9ae9502e0c59e1",
+    continuation_code_ref="ed6826abbcad7bf18abeb9c86c5331fa6ea752e2",
+)
+TAIL = "issue-10_s2c_en3_politifact_G1_s2021_r01"
+
+
 def load_continuation(roots, plan_sha):
     path = roots.report / CONTINUATION_FILE
     if not path.exists():
         return None
     lock = read_json(path)
+    rev = lock["continuation_revision"]
+    if rev == 2 and (
+        lock["prior_continuation_locks"] != [R1]
+        or sha(roots.report / "before_r2" / CONTINUATION_FILE) != R1["sha256"]
+        or lock["additional_seconds"] != 2700
+        or lock["postprocessing_seconds"] != 3600
+        or lock["resume_run"] != TAIL
+        or lock["politifact_resume_sha256"] != "aa379dce3ba60736924862455197b69576f11d2c6792437927829a7c6baf9eb8"
+        or lock["resume_sha256"] != lock["politifact_resume_sha256"]
+        or (lock["resume_epoch"], lock["resume_step"], lock["resume_stale"]) != (10, 1200, 3)
+    ):
+        raise RuntimeError("Invalid tail lock")
     if (
         lock["status"] != "locked"
         or lock["base_plan_sha256"] != plan_sha
         or lock["task_revision"] != 6
-        or lock["continuation_revision"] != 1
-        or lock["authorized_train_budget_seconds"] != 73800
-        or lock["authorized_total_gpu_budget_seconds"] != 77400
+        or rev not in (1, 2)
+        or lock["authorized_train_budget_seconds"] != (76500 if rev == 2 else 73800)
+        or lock["authorized_total_gpu_budget_seconds"] != (80100 if rev == 2 else 77400)
         or lock["en3_execution_memory_override"] != MEMORY_OVERRIDE
         or not re.fullmatch("[a-f0-9]{40}", lock["continuation_code_ref"])
         or not 0 < lock["probe_seconds"] < 12600
@@ -210,12 +230,18 @@ def retry_ids(phases, run_id, max_retries):
 
 def apply_continuation(ledger, lock, digest):
     # GPULedger's constructor sets BOTH its deadline budget and its persisted cap.
-    if ledger.data.get("continuation_lock_sha256"):
-        if ledger.data["continuation_lock_sha256"] != digest:
-            raise RuntimeError("Continuation changed since first launch")
+    previous = ledger.data.get("continuation_lock_sha256")
+    if previous == digest:
         return
+    if lock.get("continuation_revision") == 2:
+        if previous != R1["sha256"]:
+            raise RuntimeError("Missing prior continuation charge")
+        # The probe was charged once at the transition to revision 1.
+    elif previous:
+        raise RuntimeError("Continuation changed since first launch")
+    else:
+        ledger.data["preflight_seconds"] += lock["probe_seconds"]
     ledger.data["continuation_lock_sha256"] = digest
-    ledger.data["preflight_seconds"] += lock["probe_seconds"]
     ledger.data["charged_seconds"] = ledger.spent()
     write_json(ledger.path, ledger.data)
 
@@ -417,6 +443,11 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
         raise RuntimeError("Manifest identity changed")
     # Keep the original epoch-6 files immutable, including after successful completion.
     ckpts = od / "continuation_r1" if override and cfg["target_domain"] == "gossipcop" else od
+    tail = cont_lock and cont_lock["continuation_revision"] == 2
+    if tail:
+        if run_id != TAIL or retry_id != 1:
+            raise ValueError("Only the locked PolitiFact continuation is authorized")
+        ckpts = od / "continuation_r2"
     ckpts.mkdir(exist_ok=True)
     last_ckpt = ckpts / "last.pt"
     resume = last_ckpt if last_ckpt.exists() else od / "last.pt"
@@ -427,11 +458,15 @@ def run_worker(run_id: str, claim_id: str, retry_id: int, deadline: float) -> in
 
     curve, top = [], []
     stale, reference = 0, -1.0
+    if tail and (resume.parent != od or sha(resume) != cont_lock["politifact_resume_sha256"]):
+        raise ValueError("Invalid PolitiFact checkpoint")
     if ckpts != od and not resume.exists():
         raise RuntimeError("Required GossipCop resume checkpoint is missing")
     if resume.exists():
         prev = torch.load(resume, map_location="cpu", weights_only=False)
-        if ckpts != od and resume.parent == od and (
+        if tail and (prev["epoch"], prev["step"], prev["stale"]) != (10, 1200, 3):
+            raise ValueError("Unexpected PolitiFact resume state")
+        if not tail and ckpts != od and resume.parent == od and (
             sha(resume) != cont_lock["resume_sha256"]
             or (prev["epoch"], prev["step"], prev["stale"]) != (6, 720, 1)
         ):
@@ -666,9 +701,13 @@ def run_queue() -> int:
             auth_budget_seconds = float(cont_lock["authorized_train_budget_seconds"])
             prior = read_json(roots.out / "gpu_ledger.json")
             digest = sha(roots.report / CONTINUATION_FILE)
-            if prior.get("continuation_lock_sha256") not in (None, digest):
+            is_tail = cont_lock["continuation_revision"] == 2
+            previous = R1["sha256"] if is_tail else None
+            if is_tail and (prior["active"] or prior.get("continuation_lock_sha256") != previous):
+                raise RuntimeError("Tail continuation is single-use")
+            if prior.get("continuation_lock_sha256") not in (previous, digest):
                 raise RuntimeError("Unexpected continuation ledger")
-            if not prior.get("continuation_lock_sha256") and (
+            if prior.get("continuation_lock_sha256") == previous and (
                 prior["active"] or sha(roots.out / "gpu_ledger.json") != cont_lock["base_ledger_sha256"]
             ):
                 raise RuntimeError("Missing or changed budget-stop evidence")
@@ -718,6 +757,10 @@ def run_queue() -> int:
             if cont_lock and job["cfg"]["dataset"] != "en3":
                 raise RuntimeError("Continuation cannot restart Weibo21")
             retries = retry_ids(ledger.data["phases"], run_id, max_retries)
+            if cont_lock and is_tail:
+                if run_id != TAIL or retries.start != 1 or len(completed_ids) != 20:
+                    raise RuntimeError("Unexpected tail job")
+                retries = range(1, 2)
             if not retries:
                 marker = dict(
                     status="BUDGET_STOPPED", failed_run=run_id, reason="resume limit", ended_at=now()
@@ -862,6 +905,7 @@ def run_queue() -> int:
             "gpu_spent_seconds": ledger.spent(),
         }
         write_json(roots.out / "TRAINING_COMPLETE", marker)
+        (roots.out / "BUDGET_STOPPED").unlink(missing_ok=True)
         write_json(qstate_path, {**marker, "owner": owner})
         log_line(
             f"TRAINING_COMPLETE: {len(completed_ids)}/{len(plan['jobs'])} runs finished in {ledger.spent()/3600:.2f}h GPU"

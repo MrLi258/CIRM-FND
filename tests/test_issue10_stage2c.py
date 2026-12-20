@@ -287,3 +287,34 @@ def test_balance_preserved_across_encoder_buckets():
         results.append((out.bal_loss.detach(), model.moe_adapters[0].router_weight.grad.clone()))
     assert results[0][1].abs().max() > 0
     torch.testing.assert_close(results[0], results[1], atol=1e-6, rtol=1e-5)
+
+def test_r2_charge_and_attempt_identity(tmp_path):
+    from issue10.resources import GPULedger
+    from issue10.stage2c_runner import R1, MEMORY_OVERRIDE, CONTINUATION_FILE, apply_continuation
+    from issue10.eval_stage2c import verify_attempts
+    from issue10.status_io import write_json, sha
+
+    roots = SimpleNamespace(out=tmp_path, report=tmp_path)
+    ledger = GPULedger(roots, budget_seconds=76500, preflight_seconds=50)
+    lock = dict(continuation_revision=2, prior_continuation_locks=[R1],
+                en3_execution_memory_override=MEMORY_OVERRIDE, continuation_code_ref="a" * 40,
+                resume_sha256="b" * 64, resume_epoch=10, resume_step=1200, resume_stale=3)
+    path = tmp_path / CONTINUATION_FILE
+    write_json(path, lock)
+    with pytest.raises(RuntimeError):
+        apply_continuation(ledger, lock, sha(path))
+    ledger.data["continuation_lock_sha256"] = R1["sha256"]
+    apply_continuation(ledger, lock, sha(path))
+    assert ledger.remaining() == 76450
+    first = dict(retry_id=0, status="budget_stopped", continuation_lock_sha256=R1["sha256"],
+                 continuation_code_ref=R1["continuation_code_ref"], execution_memory_override=MEMORY_OVERRIDE)
+    last = dict(first, retry_id=1, status="completed", continuation_lock_sha256=sha(path),
+                continuation_code_ref=lock["continuation_code_ref"], resumed_from_epoch=10,
+                resumed_from_step=1200, resumed_stale=3, resume_sha256=lock["resume_sha256"])
+    cfg = dict(dataset="en3", target_domain="politifact")
+    verify_attempts(roots, lock, cfg, [first, last])
+    for bad in ([last], [first, dict(last, resumed_stale=2)],
+                [dict(first, continuation_lock_sha256=sha(path)), last],
+                [first, dict(last, continuation_code_ref=R1["continuation_code_ref"])]):
+        with pytest.raises(ValueError):
+            verify_attempts(roots, lock, cfg, bad)
