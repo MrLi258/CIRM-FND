@@ -1,0 +1,645 @@
+{
+  "run_id": "issue-10_s2b_weibo21_military_G1_s2021_r01",
+  "identity": {
+    "attempt_id": "issue-10",
+    "stage": "stage2b",
+    "task_revision": 5,
+    "execution_code_ref": "fe0f4834294a550cf54e295cf8fbcec81de7883a",
+    "plan_sha256": "cbd921c757ac9f5d8e4be4c704f7f0001701778e95eeeec9dd0a83508f7d2252",
+    "run_id": "issue-10_s2b_weibo21_military_G1_s2021_r01",
+    "variant_id": "cirm_v2_b32_anchored_r16_v1",
+    "encoder_lock": {
+      "repo": "hfl/chinese-roberta-wwm-ext",
+      "revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+      "path": "pretrained\\zh",
+      "assets": {
+        "config.json": "61609babfbada201546297d62f7f3a642d8fd2f1cefec5571c6cbd1e2e2132d9",
+        "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+        "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+        "pytorch_model.bin": "1ded5a5a1c7841dee6e47942f7b5bf2bcf6f73ff19197580f852f7f638f86b35"
+      }
+    },
+    "source_train_manifest_sha256": "10a5f2f62cad080bd2e5d75f96fe677dc704bee3d083e5f3a715028bf6913b05",
+    "source_val_manifest_sha256": "10a5f2f62cad080bd2e5d75f96fe677dc704bee3d083e5f3a715028bf6913b05",
+    "source_hashes": {
+      "issue10/__init__.py": "f1eae49a264ebc93af849211555c644c6abf6de50ce6123a34c5b71d1072d7df",
+      "issue10/arg_cn_data.py": "36a283546dbda765406aa3a0b5c06f25652421288a76584ebd83ff5ae7bfa64a",
+      "issue10/console.py": "c6b20862edd67b73d4fb65da6e6ac81cd39b5e29949d521022b9483c5ba6e3c6",
+      "issue10/data.py": "8f2039987da799295bf7ac49215358040db31846d171d497464ea20721faa89d",
+      "issue10/eval_stage0.py": "a1518697f9a6a9a289256894c8f96c5e34f4f9e22121ae11f737f65b7db0b10c",
+      "issue10/eval_stage1.py": "20ebd38b4334a62a0305339df1297645355624dc4e57ad5e13d15946abe1d761",
+      "issue10/eval_stage15.py": "427abc84eb318d72b62de53b78359326d9ef15b0aa1f6a8c8e24c87c99c7b598",
+      "issue10/eval_stage2a.py": "edee73a0b2df89298155c60033cb22d0b60d50bdd2f0b9cc4e3af5d666186dc1",
+      "issue10/eval_stage2b.py": "c073575e162c932cf9b05018bb1b77a43fbb1a056fe6eb5b559bedde754f3622",
+      "issue10/intake.py": "68276f1960ef20bb3c22195060318489ec31501059ade8359af7a0df89fcf325",
+      "issue10/model.py": "799d0f684b1697f93fe9e93da958d93e96a7dbecccd7534009a0bd2c1327f6a8",
+      "issue10/preflight.py": "62585b238b264fabd5627ac589035ecf3cc64eebc2016be0591e549159c7a357",
+      "issue10/resources.py": "843df58e9478c860187b5b2f1b300dde29a2e67b9bf97c24c30746a48b50df03",
+      "issue10/runner.py": "290f147bf965373cb44820e62b560607475b4e92c0257a83787f1820f0bfeeeb",
+      "issue10/stage15_cf.py": "3cda7bb2017692b8201c0e7b327dd3379424344d11e8f4b63d4737c1c363a6ab",
+      "issue10/stage15_console.py": "24cc7f3458d39be37d137afadc827e8d0828e37a6d5347141dbbe77925223aa9",
+      "issue10/stage15_model.py": "0a8dffd4fc4a0be56c9e561e7bd763004a104fce6975da44f40656b74a491973",
+      "issue10/stage15_preflight.py": "193c2ad6ee060c9b87801898ff78718828ff5309faf4af6dcec9418a2be62348",
+      "issue10/stage15_runner.py": "7c09209097f0b4190547c7d665bb3646d855712db44123e4b7e5997f6e741812",
+      "issue10/stage1_cf.py": "790187f6919435b5cc766ba38ea7699f420d484f1e8a86350cdb522ed09b0863",
+      "issue10/stage1_console.py": "d46dc3bee570b0f04d5b195281e9e167f02bbe6889b92c452f7360230a386f23",
+      "issue10/stage1_model.py": "93b970ba8b90fb7fe7d51f88ad023324364b3e6a3af710c459e058b8764e0c1b",
+      "issue10/stage1_preflight.py": "42de39a98762498eeb6cd10dc31caf8542ec4dc1fdcec31dabaa5447d9464014",
+      "issue10/stage1_runner.py": "2faf1008dd75a581048809caea5913ff2f695a4b088f5d0a4171460a9531d743",
+      "issue10/stage2a_console.py": "97abe06dca2b5c000ba49b1abaea3be4fa31e61218f713162a96a0448234122e",
+      "issue10/stage2a_model.py": "6cbbf532da507bbbf11a342b5f61f76e94b0f523925277d582af346462a4169d",
+      "issue10/stage2a_preflight.py": "9f50fcc2456b84ba4b1f815bf4aff77a8dfc498d2296c26d8fcb15d91c07b8fb",
+      "issue10/stage2a_runner.py": "e34b8bbbc237f508a0d7cdd7acfb029cba901f74b9650d1eb8f3e01b69e14a1e",
+      "issue10/stage2b_console.py": "cbfc430623800a2bcfee606a8a149a9b31346f812f1dd11895381092cf5b4187",
+      "issue10/stage2b_model.py": "3082c9c770b2d3ecc2df1adf29de6a2951e669adba7b59db5c7046fdddb02b59",
+      "issue10/stage2b_preflight.py": "0ff139d763e2cb1c62cd4421f9ddd0ffade29f8609f949518ed2410aca931978",
+      "issue10/stage2b_runner.py": "6485323c68ee6c735060049a1ef47d89b83ee2d65d7bd6491b30a323ad716353",
+      "issue10/stage2b_schedule.py": "35ac20e6ff872241c265b14c09c4ea81b5a7c016d440e33997b6f8c07153c0f8",
+      "issue10/status_io.py": "217e374331a245e9fb69d2b0c9b1ca24431d5f0a0621f0ece1622abf6546e0d4",
+      "requirements-lock.txt": "845ba0ec2d48e91a5f0e337dc2bcc98b139567c2e1a5950ae164dbc3141e25cf",
+      "scripts/run_issue10_stage2b_console.ps1": "5579ab38b93046b9585bfd609cb58d8a64dec3d572fa97b818d25d1546184711",
+      "scripts/start_issue10_stage2b_from_explorer.ps1": "988b279b020f27e8f5dfa60c9e12786a620e10892ee9738a56a428a4d22075a8",
+      "tests/test_issue10_stage2b.py": "7b9c244a01d578132e7bbd79cf14210aaf81493d5815a2f2626ad31009b56647"
+    }
+  },
+  "cfg": {
+    "cell": "G1",
+    "variant_id": "cirm_v2_b32_anchored_r16_v1",
+    "parent_variant": "cirm_v2_final_loramoe_v1",
+    "seed": 2021,
+    "split_seed": 2021,
+    "dataset": "weibo21",
+    "protocol": "weibo21_lodo_v1",
+    "target_domain": "military",
+    "num_domains": 8,
+    "moe_start_layer": 4,
+    "num_experts": 4,
+    "top_k": 2,
+    "r_attn": 16,
+    "alpha_attn": 32.0,
+    "r_expert": 16,
+    "alpha_expert": 32.0,
+    "lora_dropout": 0.1,
+    "router_noise_std": 0.1,
+    "drop_expert_prob": 0.1,
+    "mix_layers": 8,
+    "dropout": 0.1,
+    "unfreeze_top_layers": 0,
+    "base_top_lr": 1.5e-05,
+    "llrd_decay": 0.85,
+    "adapter_lr": 0.00025,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.08,
+    "cosine_epochs": 18,
+    "min_lr_ratio": 0.05,
+    "grad_clip": 1.0,
+    "use_bf16": true,
+    "sampler_gamma": 0.0,
+    "sampler": "DampedDomainSampler one global pool, cyclic natural shuffle",
+    "domain_loss_mode": "sample_mean",
+    "l2sp_weight": 0.0,
+    "anchor_drop_prob": 0.0,
+    "adapter_drop": 0.0,
+    "tr_weight": 0.005,
+    "bal_weight": 0.01,
+    "orth_weight": 0.01,
+    "label_smoothing": 0.01,
+    "logit_l2": 5e-05,
+    "view2_sub_frac": 0.25,
+    "rdrop_pred_weight": 0.15,
+    "rdrop_route_weight": 0.05,
+    "temperature": 1.5,
+    "cf_lexicon_top_k": 150,
+    "cf_lexicon_min_df": 12,
+    "cf_lexicon_max_df_frac": 0.45,
+    "cf_lexicon_min_log_odds": 1.2,
+    "cf_p_mask": 0.5,
+    "cf_max_frac": 0.25,
+    "ortho_w_weight": 0.3,
+    "momentum": 0.95,
+    "batch_size": 32,
+    "encoder_token_budget": 4096,
+    "grad_checkpointing": false,
+    "long_checkpoint_tokens": 6000,
+    "max_epochs": 24,
+    "patience": 6,
+    "min_delta": 0.0005,
+    "soup": [
+      3,
+      5
+    ],
+    "threshold": 0.5,
+    "optimizer": "fused AdamW"
+  },
+  "param_counts": {
+    "total": 111606555,
+    "trainable": 9929499,
+    "frozen": 101677056,
+    "moe_adapter_params": 4055056,
+    "trainable_pct": 8.896877965635621
+  },
+  "sampler_allocation": {
+    "0": 32
+  },
+  "source_train_coverage": {
+    "n": 6716,
+    "body_tokens": 773571,
+    "longest_total_tokens": 3037,
+    "over_window_docs": 70,
+    "total_chunks": 6819,
+    "max_chunks": 6,
+    "truncated": 0
+  },
+  "source_val_coverage": {
+    "n": 1678,
+    "body_tokens": 190732,
+    "longest_total_tokens": 1955,
+    "over_window_docs": 15,
+    "total_chunks": 1697,
+    "max_chunks": 4,
+    "truncated": 0
+  },
+  "source_domain_lexicon_mode": "cjk_bigram",
+  "source_domain_lexicon_sha256": "a84b5ce48f66f8426227f6c93cc5235cc96cd0215ca466c04906e77e7e9041fe",
+  "source_domain_lexicon_top15": [
+    "会调",
+    "监会",
+    "证监",
+    "学生",
+    "遭美",
+    "艺遭",
+    "国证",
+    "奇艺",
+    "爱奇",
+    "病毒",
+    "公安",
+    "公司",
+    "大学",
+    "学校",
+    "埃塞"
+  ],
+  "selection_rule": "source_val_domain_macro_f1_then_neg_bce_then_earlier",
+  "attempts": [
+    {
+      "retry_id": 0,
+      "claim": "claim-issue-10_s2b_weibo21_military_G1_s2021_r01-r0-2d02b0b1",
+      "worker": {
+        "pid": 14544,
+        "created_unix": 1797627671.407579,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "issue10.stage2b_runner",
+          "worker",
+          "--run-id",
+          "issue-10_s2b_weibo21_military_G1_s2021_r01",
+          "--claim",
+          "claim-issue-10_s2b_weibo21_military_G1_s2021_r01-r0-2d02b0b1",
+          "--retry-id",
+          "0",
+          "--deadline",
+          "1797667150.984014"
+        ],
+        "parent_pid": 26184,
+        "run_id": "issue-10_s2b_weibo21_military_G1_s2021_r01",
+        "claim": "claim-issue-10_s2b_weibo21_military_G1_s2021_r01-r0-2d02b0b1",
+        "retry_id": 0,
+        "code": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2b-maxperf\\issue10\\stage2b_runner.py",
+        "output": "D:\\course_files\\mentor_group\\graduate_paper\\experiments-worktrees\\issue-10-stage2b-maxperf\\outputs\\issue-10\\stage2b\\issue-10_s2b_weibo21_military_G1_s2021_r01",
+        "started_at": "2026-12-19T05:01:12.973512+08:00"
+      },
+      "started_at": "2026-12-19T05:01:17.421043+08:00",
+      "status": "completed",
+      "resumed_from_epoch": 0,
+      "resumed_from_step": 0,
+      "ended_at": "2026-12-19T05:33:16.066193+08:00",
+      "final_step": 3570
+    }
+  ],
+  "status": "completed",
+  "ended_at": "2026-12-19T05:33:16.066193+08:00",
+  "stop_reason": "early_stopped",
+  "convergence": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C4_role": "expected range only, never a stop or selection rule",
+    "min_val_bce_epoch": 4,
+    "best_step": 2310,
+    "best_epoch": 11,
+    "val_f1_gain_vs_epoch1": 0.07011453454629868,
+    "lr_at_best": 0.00010272309354395879,
+    "lr_at_stop": 1.4631224608575717e-05,
+    "last_epoch": 17,
+    "stop_reason": "early_stopped"
+  },
+  "best_sha256": "bbe17f569374360cc4fc09b549c017134a665e24c27b4ba521780557919b45d4",
+  "best_epoch": 11,
+  "best_step": 2310,
+  "best_kind": "single_epoch",
+  "soup_candidates": [
+    {
+      "k": 1,
+      "epochs": [
+        11
+      ],
+      "metrics": {
+        "n": 1678,
+        "domain_macro_f1": 0.9307188342401379,
+        "macro_f1": 0.9306706406647138,
+        "accuracy": 0.930870083432658,
+        "auroc": 0.9709591695698948,
+        "bce": 0.30857777449644136,
+        "ece": 0.0607894665594757,
+        "real_fpr": 0.06666666666666667,
+        "fake_recall": 0.9281210592686002,
+        "pred_fake_rate": 0.47377830750893923,
+        "logit_mean": -0.3749919546561602,
+        "logit_std": 5.245183237693272,
+        "logit_median": -4.424968481063843,
+        "confusion_matrix": [
+          [
+            826,
+            59
+          ],
+          [
+            57,
+            736
+          ]
+        ],
+        "per_domain": {
+          "disasters": {
+            "n": 150,
+            "macro_f1": 0.9269005847953216,
+            "accuracy": 0.9466666666666667,
+            "auroc": 0.989522417153996,
+            "pred_fake_rate": 0.76,
+            "true_fake_rate": 0.76
+          },
+          "education": {
+            "n": 94,
+            "macro_f1": 0.9468024900962082,
+            "accuracy": 0.9468085106382979,
+            "auroc": 0.9873188405797101,
+            "pred_fake_rate": 0.5,
+            "true_fake_rate": 0.48936170212765956
+          },
+          "entertainment": {
+            "n": 277,
+            "macro_f1": 0.925576470216364,
+            "accuracy": 0.9386281588447654,
+            "auroc": 0.9839467005076142,
+            "pred_fake_rate": 0.2924187725631769,
+            "true_fake_rate": 0.2888086642599278
+          },
+          "finance": {
+            "n": 254,
+            "macro_f1": 0.9290446164897438,
+            "accuracy": 0.9448818897637795,
+            "auroc": 0.9619283262830234,
+            "pred_fake_rate": 0.2637795275590551,
+            "true_fake_rate": 0.2637795275590551
+          },
+          "health": {
+            "n": 191,
+            "macro_f1": 0.9109850042492529,
+            "accuracy": 0.9109947643979057,
+            "auroc": 0.967632214175993,
+            "pred_fake_rate": 0.4973821989528796,
+            "true_fake_rate": 0.5130890052356021
+          },
+          "politics": {
+            "n": 159,
+            "macro_f1": 0.9114585564360677,
+            "accuracy": 0.9182389937106918,
+            "auroc": 0.9523569023569025,
+            "pred_fake_rate": 0.6540880503144654,
+            "true_fake_rate": 0.6226415094339622
+          },
+          "science": {
+            "n": 45,
+            "macro_f1": 0.9760765550239234,
+            "accuracy": 0.9777777777777777,
+            "auroc": 0.9600840336134454,
+            "pred_fake_rate": 0.35555555555555557,
+            "true_fake_rate": 0.37777777777777777
+          },
+          "society": {
+            "n": 508,
+            "macro_f1": 0.9189063966142214,
+            "accuracy": 0.9192913385826772,
+            "auroc": 0.9576271186440679,
+            "pred_fake_rate": 0.5334645669291339,
+            "true_fake_rate": 0.5354330708661418
+          }
+        }
+      }
+    },
+    {
+      "k": 3,
+      "epochs": [
+        11,
+        12,
+        17
+      ],
+      "metrics": {
+        "n": 1678,
+        "domain_macro_f1": 0.9279494170805289,
+        "macro_f1": 0.9294568141915771,
+        "accuracy": 0.929678188319428,
+        "auroc": 0.9713652652802417,
+        "bce": 0.30141324341654396,
+        "ece": 0.06008559365106085,
+        "real_fpr": 0.0655367231638418,
+        "fake_recall": 0.9243379571248423,
+        "pred_fake_rate": 0.47139451728247916,
+        "logit_mean": -0.3445626812231093,
+        "logit_std": 5.242448319695598,
+        "logit_median": -4.253629922866821,
+        "confusion_matrix": [
+          [
+            827,
+            58
+          ],
+          [
+            60,
+            733
+          ]
+        ],
+        "per_domain": {
+          "disasters": {
+            "n": 150,
+            "macro_f1": 0.9354203825573528,
+            "accuracy": 0.9533333333333334,
+            "auroc": 0.9892787524366472,
+            "pred_fake_rate": 0.7666666666666667,
+            "true_fake_rate": 0.76
+          },
+          "education": {
+            "n": 94,
+            "macro_f1": 0.9468024900962082,
+            "accuracy": 0.9468085106382979,
+            "auroc": 0.9850543478260869,
+            "pred_fake_rate": 0.5,
+            "true_fake_rate": 0.48936170212765956
+          },
+          "entertainment": {
+            "n": 277,
+            "macro_f1": 0.9338428469070934,
+            "accuracy": 0.9458483754512635,
+            "auroc": 0.9863578680203046,
+            "pred_fake_rate": 0.2851985559566787,
+            "true_fake_rate": 0.2888086642599278
+          },
+          "finance": {
+            "n": 254,
+            "macro_f1": 0.9290446164897438,
+            "accuracy": 0.9448818897637795,
+            "auroc": 0.9601724000319259,
+            "pred_fake_rate": 0.2637795275590551,
+            "true_fake_rate": 0.2637795275590551
+          },
+          "health": {
+            "n": 191,
+            "macro_f1": 0.9057565789473685,
+            "accuracy": 0.9057591623036649,
+            "auroc": 0.9678516567917489,
+            "pred_fake_rate": 0.49214659685863876,
+            "true_fake_rate": 0.5130890052356021
+          },
+          "politics": {
+            "n": 159,
+            "macro_f1": 0.9050017070672585,
+            "accuracy": 0.9119496855345912,
+            "auroc": 0.9468013468013468,
+            "pred_fake_rate": 0.6477987421383647,
+            "true_fake_rate": 0.6226415094339622
+          },
+          "science": {
+            "n": 45,
+            "macro_f1": 0.9527310924369747,
+            "accuracy": 0.9555555555555556,
+            "auroc": 0.9495798319327731,
+            "pred_fake_rate": 0.37777777777777777,
+            "true_fake_rate": 0.37777777777777777
+          },
+          "society": {
+            "n": 508,
+            "macro_f1": 0.9149956221422317,
+            "accuracy": 0.9153543307086615,
+            "auroc": 0.9593563060817546,
+            "pred_fake_rate": 0.5295275590551181,
+            "true_fake_rate": 0.5354330708661418
+          }
+        }
+      }
+    },
+    {
+      "k": 5,
+      "epochs": [
+        11,
+        12,
+        17,
+        16,
+        13
+      ],
+      "metrics": {
+        "n": 1678,
+        "domain_macro_f1": 0.9271747621874156,
+        "macro_f1": 0.93004035598792,
+        "accuracy": 0.9302741358760429,
+        "auroc": 0.9711515306958486,
+        "bce": 0.30091291318991203,
+        "ece": 0.05952303499697442,
+        "real_fpr": 0.06327683615819209,
+        "fake_recall": 0.9230769230769231,
+        "pred_fake_rate": 0.4696066746126341,
+        "logit_mean": -0.35926513404488847,
+        "logit_std": 5.237713344474689,
+        "logit_median": -4.411383390426636,
+        "confusion_matrix": [
+          [
+            829,
+            56
+          ],
+          [
+            61,
+            732
+          ]
+        ],
+        "per_domain": {
+          "disasters": {
+            "n": 150,
+            "macro_f1": 0.9354203825573528,
+            "accuracy": 0.9533333333333334,
+            "auroc": 0.9887914230019493,
+            "pred_fake_rate": 0.7666666666666667,
+            "true_fake_rate": 0.76
+          },
+          "education": {
+            "n": 94,
+            "macro_f1": 0.9361413043478262,
+            "accuracy": 0.9361702127659575,
+            "auroc": 0.9850543478260869,
+            "pred_fake_rate": 0.48936170212765956,
+            "true_fake_rate": 0.48936170212765956
+          },
+          "entertainment": {
+            "n": 277,
+            "macro_f1": 0.9380194348548778,
+            "accuracy": 0.9494584837545126,
+            "auroc": 0.9868654822335026,
+            "pred_fake_rate": 0.2815884476534296,
+            "true_fake_rate": 0.2888086642599278
+          },
+          "finance": {
+            "n": 254,
+            "macro_f1": 0.9337944862155388,
+            "accuracy": 0.9488188976377953,
+            "auroc": 0.9608907334982839,
+            "pred_fake_rate": 0.25984251968503935,
+            "true_fake_rate": 0.2637795275590551
+          },
+          "health": {
+            "n": 191,
+            "macro_f1": 0.9057565789473685,
+            "accuracy": 0.9057591623036649,
+            "auroc": 0.967741935483871,
+            "pred_fake_rate": 0.49214659685863876,
+            "true_fake_rate": 0.5130890052356021
+          },
+          "politics": {
+            "n": 159,
+            "macro_f1": 0.898584003061615,
+            "accuracy": 0.9056603773584906,
+            "auroc": 0.9466329966329967,
+            "pred_fake_rate": 0.6415094339622641,
+            "true_fake_rate": 0.6226415094339622
+          },
+          "science": {
+            "n": 45,
+            "macro_f1": 0.9527310924369747,
+            "accuracy": 0.9555555555555556,
+            "auroc": 0.9516806722689075,
+            "pred_fake_rate": 0.37777777777777777,
+            "true_fake_rate": 0.37777777777777777
+          },
+          "society": {
+            "n": 508,
+            "macro_f1": 0.916950815077771,
+            "accuracy": 0.9173228346456693,
+            "auroc": 0.9589668494516451,
+            "pred_fake_rate": 0.531496062992126,
+            "true_fake_rate": 0.5354330708661418
+          }
+        }
+      }
+    }
+  ],
+  "source_val": {
+    "n": 1678,
+    "domain_macro_f1": 0.9307188342401379,
+    "macro_f1": 0.9306706406647138,
+    "accuracy": 0.930870083432658,
+    "auroc": 0.9709591695698948,
+    "bce": 0.30857777449644136,
+    "ece": 0.0607894665594757,
+    "real_fpr": 0.06666666666666667,
+    "fake_recall": 0.9281210592686002,
+    "pred_fake_rate": 0.47377830750893923,
+    "logit_mean": -0.3749919546561602,
+    "logit_std": 5.245183237693272,
+    "logit_median": -4.424968481063843,
+    "confusion_matrix": [
+      [
+        826,
+        59
+      ],
+      [
+        57,
+        736
+      ]
+    ],
+    "per_domain": {
+      "disasters": {
+        "n": 150,
+        "macro_f1": 0.9269005847953216,
+        "accuracy": 0.9466666666666667,
+        "auroc": 0.989522417153996,
+        "pred_fake_rate": 0.76,
+        "true_fake_rate": 0.76
+      },
+      "education": {
+        "n": 94,
+        "macro_f1": 0.9468024900962082,
+        "accuracy": 0.9468085106382979,
+        "auroc": 0.9873188405797101,
+        "pred_fake_rate": 0.5,
+        "true_fake_rate": 0.48936170212765956
+      },
+      "entertainment": {
+        "n": 277,
+        "macro_f1": 0.925576470216364,
+        "accuracy": 0.9386281588447654,
+        "auroc": 0.9839467005076142,
+        "pred_fake_rate": 0.2924187725631769,
+        "true_fake_rate": 0.2888086642599278
+      },
+      "finance": {
+        "n": 254,
+        "macro_f1": 0.9290446164897438,
+        "accuracy": 0.9448818897637795,
+        "auroc": 0.9619283262830234,
+        "pred_fake_rate": 0.2637795275590551,
+        "true_fake_rate": 0.2637795275590551
+      },
+      "health": {
+        "n": 191,
+        "macro_f1": 0.9109850042492529,
+        "accuracy": 0.9109947643979057,
+        "auroc": 0.967632214175993,
+        "pred_fake_rate": 0.4973821989528796,
+        "true_fake_rate": 0.5130890052356021
+      },
+      "politics": {
+        "n": 159,
+        "macro_f1": 0.9114585564360677,
+        "accuracy": 0.9182389937106918,
+        "auroc": 0.9523569023569025,
+        "pred_fake_rate": 0.6540880503144654,
+        "true_fake_rate": 0.6226415094339622
+      },
+      "science": {
+        "n": 45,
+        "macro_f1": 0.9760765550239234,
+        "accuracy": 0.9777777777777777,
+        "auroc": 0.9600840336134454,
+        "pred_fake_rate": 0.35555555555555557,
+        "true_fake_rate": 0.37777777777777777
+      },
+      "society": {
+        "n": 508,
+        "macro_f1": 0.9189063966142214,
+        "accuracy": 0.9192913385826772,
+        "auroc": 0.9576271186440679,
+        "pred_fake_rate": 0.5334645669291339,
+        "true_fake_rate": 0.5354330708661418
+      }
+    }
+  },
+  "optimizer_steps": 3570,
+  "exposures": 114240,
+  "steps_per_epoch": 210,
+  "warmup_steps": 303,
+  "cosine_steps": 3780,
+  "reload_max_abs_logit_diff": 0.0,
+  "peak_allocated_bytes": 8601885184,
+  "emb_delta": 0.0,
+  "lower9_max_delta": 0.0,
+  "base_encoder_max_delta": 0.0
+}

@@ -1,0 +1,64 @@
+{
+  "n": 319,
+  "domain_macro_f1": 0.8577586206896552,
+  "macro_f1": 0.8577586206896552,
+  "accuracy": 0.8683385579937304,
+  "auroc": 0.9289002557544758,
+  "bce": 0.5159530825503834,
+  "ece": 0.11302687141604906,
+  "real_fpr": 0.17391304347826086,
+  "fake_recall": 0.8921568627450981,
+  "pred_fake_rate": 0.6332288401253918,
+  "logit_mean": 1.2562260374683758,
+  "logit_std": 4.636063191462521,
+  "logit_median": 4.340050220489502,
+  "confusion_matrix": [
+    [
+      95,
+      20
+    ],
+    [
+      22,
+      182
+    ]
+  ],
+  "per_domain": {
+    "military": {
+      "n": 319,
+      "macro_f1": 0.8577586206896552,
+      "accuracy": 0.8683385579937304,
+      "auroc": 0.9289002557544758,
+      "pred_fake_rate": 0.6332288401253918,
+      "true_fake_rate": 0.6394984326018809
+    }
+  },
+  "f1_real": 0.8189655172413793,
+  "l_real": -3.4028297958166704,
+  "f1_fake": 0.896551724137931,
+  "l_fake": 3.8826545709378872,
+  "formal_f1_at_0": 0.8577586206896552,
+  "diagnostic_oracle_t": -3.75,
+  "diagnostic_oracle_f1": 0.8702182637858046,
+  "diagnostic_offset_gap_pp": 1.245964309614933,
+  "threshold": 0.5,
+  "run_id": "issue-10_s2b_weibo21_military_G2_s2021_r01",
+  "target_split": {
+    "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\military",
+    "manifest_sha256": "10a5f2f62cad080bd2e5d75f96fe677dc704bee3d083e5f3a715028bf6913b05",
+    "ids_sha256": "de980dfa6fbc17d64f3ad7e26f0b500fecfcbdcf748b009e79077f905c92aca8",
+    "jsonl_sha256": "330f00c2f89c325dae5b32879627fe64dc7d6251cdca28e38f41c040be82f100",
+    "mapping_sha256": "081efdc09b4ef67062c6259b0c4fd36d79a9e44fe00137fb395ebe3e81462f4d",
+    "n": 319
+  },
+  "best_sha256": "3b9af58995250604f70f8f8e8cef5cada0bda40cb324d279825e219b749a5481",
+  "lock_sha256": "a582af689415b9b7c350a87b5de031aa4b023d808999d49f85fdbf1234d1e02d",
+  "reload_max_abs_logit_diff": 0.0,
+  "epochs": [
+    5,
+    10,
+    7
+  ],
+  "predictions_sha256": "9ebc09505ef124331b410e15b20ae7465d0d9888fa0cb075c2029294bf79f3d4",
+  "evaluator_sha256": "ef5118b0c0aea70d3bc7f385c482079909bd54af978b533cfd84a4c54f367aad",
+  "evaluated_at": "2026-12-19T12:12:35.567880+08:00"
+}

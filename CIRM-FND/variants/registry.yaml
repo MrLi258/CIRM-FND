@@ -1,8 +1,8 @@
 schema_version: 1
-registry_status: historical_issue6_and_issue10_stage0_stage1_stage15_stage2a_registration
+registry_status: historical_issue6_and_issue10_stage0_stage1_stage15_stage2a_stage2b_registration
 runtime_integration: false
-runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3, Issue 6, and Issue 10 Stage 0/1/1.5/2A use isolated loaders."
-updated_at: "2026-12-18"
+runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3, Issue 6, and Issue 10 Stage 0/1/1.5/2A/2B use isolated loaders."
+updated_at: "2026-12-19"
 policy_ref: docs/research_handoff/COLLABORATION.md
 variants:
   - variant_id: proposed_v1
@@ -558,4 +558,96 @@ variants:
     conclusion: "Completed all 12 folds (Weibo21 9 + En-3 3, seed 2021) in 2.9244h train+preflight and 3.2111h total GPU (/ 4.00h cap) with 12/12 reload_diff=0.0, emb_delta=0.0, effE=3.67-3.95/4, cfFlip=0.44-2.96%, ortho_w cos^2=0.0071-0.0280, and positive adapter AUROC gain on 12/12 folds. Weibo21 9-fold domain-equal target Macro-F1 reached 83.63% (AUROC 92.54%; sample-weighted 83.87%), beating all frozen baselines (Frozen CIRM 82.57% +1.06pp, Frozen PlainMoE 81.78% +1.85pp) but missing the >=86.0% gate by -2.37pp and trailing FT PlainMoE (85.20%, -1.56pp) and 20-epoch Stage 1 M1_loramoe on the 3 hard folds (82.77% vs 84.09%) due to 6-epoch (200-324 step) + lr=1.5e-4 budget-compression underfitting (srcDomF1 88.19% vs M1 90.67%). En-3 3-fold AUROC reached 72.18% (+3.57pp over Frozen CIRM, +10.07pp over FT CIRM) with new all-time project AUROC record on en3/covid (82.31% AUROC / 74.10% F1) and new CIRM-family F1 record on en3/politifact (57.63% F1 / 65.99% AUROC, l_real=-0.03), while en3/gossipcop suffered 2-source radial OOD logit offset (27.66% F1 vs 62.86% oracleF1, 68.25% AUROC) giving 53.13% 3-fold F1. Decision: do NOT spend ~6.5h adding seeds 2022/2023 on this 6-epoch underfit configuration."
     scientific_evidence_level: exploratory_single_seed
     checkpoint_status: all_twelve_selected_bests_retained_local_not_backed_up
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_b32_anchored_r16_v1
+    parent_variant: cirm_v2_final_loramoe_v1
+    attempt_id: issue-10
+    stage: stage2b
+    task_revision: 5
+    implementation_revision: 1
+    cell: G1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/13
+    evidence_snapshot_commit: 90446f6bf8fef35386eed4725250028a84ae05e5
+    implementation_status: implemented_and_validated
+    execution_status: completed_9_folds_seed2021
+    method: B32 rank-16 upper-eight LoRA-MoE, sample-mean BCE, source-only soup, frozen backbone
+    execution_code_ref: fe0f4834294a550cf54e295cf8fbcec81de7883a
+    sealed_plan_commit: 0410e86728238d044701fb751771b7fb72eb816d
+    evaluation_code_ref: 23e59ecd74499ed190c2109c4e2f3550e076bb0d
+    archive_tag: arch/cirm_v2_b32_anchored_r16_v1-r1
+    implementation_paths:
+    - issue10/stage2b_model.py
+    - issue10/stage2b_schedule.py
+    - issue10/stage2b_runner.py
+    - issue10/stage2b_preflight.py
+    - issue10/eval_stage2b.py
+    method_document: docs/research_handoff/rounds/2026-12-19_issue10_stage2b_eval.md
+    evidence_paths:
+    - reports/issue-10/stage2b/run_plan.json
+    - reports/issue-10/stage2b/source_only_winner_lock.json
+    - reports/issue-10/stage2b/training_receipt.json
+    - reports/issue-10/stage2b/stage2b_gpu_ledger.json
+    - reports/issue-10/stage2b/stage2b_results.json
+    - reports/issue-10/stage2b/stage2b_summary.md
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_disasters_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_finance_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_entertainment_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_education_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_health_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_military_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_politics_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_science_G1_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_society_G1_s2021_r01/run_manifest.json
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-10/stage2b/<run_id>/best.pt
+    checkpoint_sha256_ref: <run_id>/run_manifest.json#best_sha256
+    conclusion: Prespecified comparator. Reached the domain-equal 86% Macro-F1 gate. Single seed only.
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: not_in_scope
+  - variant_id: cirm_v2_b32_top3_hybrid_r16_v1
+    parent_variant: cirm_v2_b32_anchored_r16_v1
+    attempt_id: issue-10
+    stage: stage2b
+    task_revision: 5
+    implementation_revision: 1
+    cell: G2
+    issue: https://github.com/MrLi258/CIRM-FND/issues/10
+    pull_request: https://github.com/MrLi258/CIRM-FND/pull/13
+    evidence_snapshot_commit: 90446f6bf8fef35386eed4725250028a84ae05e5
+    implementation_status: implemented_and_validated
+    execution_status: completed_9_folds_seed2021
+    method: B32 rank-16 upper-eight LoRA-MoE, sample-mean BCE, source-only soup, top-three fine-tuning with L2-SP
+    execution_code_ref: fe0f4834294a550cf54e295cf8fbcec81de7883a
+    sealed_plan_commit: 0410e86728238d044701fb751771b7fb72eb816d
+    evaluation_code_ref: 23e59ecd74499ed190c2109c4e2f3550e076bb0d
+    archive_tag: arch/cirm_v2_b32_top3_hybrid_r16_v1-r1
+    implementation_paths:
+    - issue10/stage2b_model.py
+    - issue10/stage2b_schedule.py
+    - issue10/stage2b_runner.py
+    - issue10/stage2b_preflight.py
+    - issue10/eval_stage2b.py
+    method_document: docs/research_handoff/rounds/2026-12-19_issue10_stage2b_eval.md
+    evidence_paths:
+    - reports/issue-10/stage2b/run_plan.json
+    - reports/issue-10/stage2b/source_only_winner_lock.json
+    - reports/issue-10/stage2b/training_receipt.json
+    - reports/issue-10/stage2b/stage2b_gpu_ledger.json
+    - reports/issue-10/stage2b/stage2b_results.json
+    - reports/issue-10/stage2b/stage2b_summary.md
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_disasters_G2_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_finance_G2_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_entertainment_G2_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_education_G2_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_health_G2_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_military_G2_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_politics_G2_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_science_G2_s2021_r01/run_manifest.json
+    - reports/issue-10/stage2b/issue-10_s2b_weibo21_society_G2_s2021_r01/run_manifest.json
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-10/stage2b/<run_id>/best.pt
+    checkpoint_sha256_ref: <run_id>/run_manifest.json#best_sha256
+    conclusion: Source-locked candidate. Missed the domain-equal 86% Macro-F1 gate. Single seed only.
+    scientific_evidence_level: exploratory_single_seed
     default_promotion: not_in_scope
