@@ -1,5 +1,9 @@
 # CIRM-FND 研究档案与 GitHub 协作
 
+## 最新协作架构：山海（Gemini / SCI-Skills）—Codex 双模型规范 v0.4（2026-12-19）
+
+Antigravity Gemini（山海 / `SCI-Skills 5.0.2`）负责只读研究审计、方案与《工程书》、证据评审及论文指导；Codex 按已批准契约负责独立 worktree 的具体编辑、验证、有限执行和 PR 归档。GitHub、`docs/research_handoff/`、`CIRM-FND/variants/registry.yaml` 与 `reports/` 保持唯一权威总账，`.sci-skills/` 不作第二实验总账。四段可复制的接续口令见 [SESSION_PROMPTS.md](SESSION_PROMPTS.md)。本次仅更新治理文档，未启动计算、未刷新生成快照，也未改动 `cirm-issue-10` 等独立实验 worktree。
+
 ## 最新执行约定与直接接续（2026-11-18）
 
 用户新增要求已形成 [实验执行约定](EXECUTION_POLICY.md)：有限预检后选择实测更快的配置，独立可见终端启动验收后交还，用户再次唤起才做约定后处理。实际训练队列须独立，源验证/早停/保存自动运行，助手不实时监督。下一会话直接使用 [三段提示词](SESSION_PROMPTS.md)。本次只改规则/模板，未创建MMD新Issue、未启动计算。
@@ -10,13 +14,13 @@
 
 旧四格尝试已通过研究归档验收。用户要求先处理旧 Issue/PR，下一会话再处理类别条件 MMD 新 Issue。请先读[收尾与下一会话入口](rounds/20261118_issue-3_closeout/NEXT_SESSION.md)，再读 [Issue #3 最新回执](https://github.com/MrLi258/CIRM-FND/issues/3) 和 [PR #4](https://github.com/MrLi258/CIRM-FND/pull/4) 的实际状态。归档合并不代表默认模型晋升；R1优先复用，MMD的新矩阵和预算尚待新任务定稿。以下旧阶段记录和生成快照保留原证据时间。
 
-Codex 和网页版 ChatGPT 后续通过 [MrLi258/CIRM-FND](https://github.com/MrLi258/CIRM-FND) 交接任务、代码、研究证据和评审。默认分支为 `main`，每轮用**远端已核验的提交 SHA 及该提交内的文件路径**定位资料。
+Antigravity Gemini（山海 / SCI-Skills）与 Codex 后续通过 [MrLi258/CIRM-FND](https://github.com/MrLi258/CIRM-FND) 交接工程书、代码、研究证据和评审。默认分支为 `main`，每轮用**远端已核验的提交 SHA 及该提交内的文件路径**定位资料。
 
 ## 新会话从哪里开始
 
 Issue #3 已完成固定8项训练、8项最佳权重诊断与8项目标评价，2026-11-18恢复联网后已审计并整理终态。先读[最终回传](rounds/20261117_issue-3_dual_conditional/response.md)和[交付记录](rounds/20261117_issue-3_dual_conditional/delivery.md)，按远端核验的SHA定位证据；不要重启本轮计算。[夜间离线交接](rounds/20261117_issue-3_dual_conditional/OFFLINE_HANDOFF.md)仅保留为历史快照。
 
-先读根目录 [AGENTS.md](../../AGENTS.md) 和本目录的 [协作规范 v0.3](COLLABORATION.md)，再读 [当前状态](CURRENT_STATE.md)、[已确认决策](DECISIONS.md) 与 [待解决问题](OPEN_QUESTIONS.md)。接手具体工作时读对应 Issue 的当前修订、最新评论和指定证据版本；不要把历史任务或候选建议自动变成执行清单。
+先读根目录 [AGENTS.md](../../AGENTS.md) 和本目录的 [协作规范 v0.4](COLLABORATION.md)，再读 [当前状态](CURRENT_STATE.md)、[已确认决策](DECISIONS.md) 与 [待解决问题](OPEN_QUESTIONS.md)。接手具体工作时读对应 Issue 的当前修订、最新评论和指定证据版本；不要把历史任务或候选建议自动变成执行清单。
 
 **一个 Issue 可以承载一次完整、有限预算的研究尝试**：方案、实现、验证、已授权的诊断与训练、分析、归档，以及符合预先条件时的默认模型晋升。无需按 implementation/training 拆单，也不在已授权阶段之间重复请求许可。
 
@@ -57,9 +61,9 @@ Issue #3 已完成固定8项训练、8项最佳权重诊断与8项目标评价�
 
 工作期间使用任务分支与 PR 交付，见 [备份与发布规则](../../GIT_BACKUP.md)。新工作用独立 worktree，维护文档不干扰既有训练终端、队列、依赖或 checkpoint。
 
-## 网页端读取和评审回传
+## 双模型评审与远端读回
 
-用户可用 Issue/PR 编号唤起下一次会话，无须复制整份报告。网页版读取指定提交下的规则、`HANDOFF_CURRENT.md` 和最新决策，再按当轮问题读取原始证据。访问私有仓库需要真实权限；链接本身不授予访问权，也不会自动唤醒本地 Codex 或训练队列。
+用户可用 Issue/PR 编号唤起下一次会话，无须复制整份报告。评审代理（Antigravity Gemini 山海或外部评审）读取指定提交下的规则、`HANDOFF_CURRENT.md` 和最新决策，再按当轮问题读取原始证据。访问私有仓库需要真实权限；链接本身不授予访问权，也不会自动唤醒本地 Codex 或训练队列。
 
 评审和执行结果通过 Issue/PR 回传；长内容可保存为 `rounds/<日期与主题>/review.md` 等文件，并记录所评审/执行的 SHA、证据路径、实际访问范围和限制。写入后回读远端，核验存在才标记“已回传”。只有只读权限时，明确无法写回，由获授权且有能力的执行者补入；不把聊天回复当作已发布记录。
 
