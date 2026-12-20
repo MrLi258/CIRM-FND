@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-20T14:27:58.699421+08:00",
+  "seconds": 30.978940500004683,
+  "run": "issue-10_s2c_en3_gossipcop_G1_s2021_r01",
+  "split": "source_train",
+  "allocation": {
+    "0": 16,
+    "1": 16
+  },
+  "settings": {
+    "grad_checkpointing": true,
+    "encoder_token_budget": 2048
+  },
+  "steps": [
+    {
+      "tokens": 35103,
+      "seconds": 4.471285299980082,
+      "loss": 0.8652172088623047,
+      "bal": 1.0481038093566895,
+      "allocated_gib": 4.667342662811279,
+      "reserved_gib": 4.923828125
+    },
+    {
+      "tokens": 34825,
+      "seconds": 4.250748999998905,
+      "loss": 0.7443188428878784,
+      "bal": 1.0369664430618286,
+      "allocated_gib": 6.821512222290039,
+      "reserved_gib": 7.302734375
+    }
+  ]
+}
