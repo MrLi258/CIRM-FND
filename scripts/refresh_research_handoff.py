@@ -98,7 +98,6 @@ seed {progress['seed']} 完成 {progress['completed']}/{progress['total']}，剩
 
 本次刷新只生成本地文件，不确认远程发布。评审保存于 `{github['review_dir']}`；网页版只有 GitHub 只读权限时不能自动回写，须核验 GitHub 上的评审记录后才算回传。
 """
-    pieces = [current]
     attempt_path = ROOT / 'reports/issue-3/attempt_status.json'
     if attempt_path.is_file():
         attempt = load(attempt_path)
@@ -113,7 +112,6 @@ seed {progress['seed']} 完成 {progress['completed']}/{progress['total']}，剩
 上述旧队列进度来自只读资产根 `{asset_root}`，不是本任务训练进度。
 """
         current += addition
-        pieces = [current]
     issue6_path = ROOT / 'reports/issue-6/postprocess/training_acceptance.json'
     if issue6_path.is_file():
         acceptance = json.loads(issue6_path.read_text(encoding="utf-8"))
@@ -132,7 +130,34 @@ seed {progress['seed']} 完成 {progress['completed']}/{progress['total']}，剩
                             f"其中 {result['probe_converged']} 个达到预声明收敛条件。"
                             "八格目标指标、逐折机制判断和归档恢复见[最终报告](../../reports/issue-6/final/report.md)"
                             "与[关闭账本](../../reports/issue-6/postprocess/phase_ledger.json)。\n")
-        pieces = [current]
+    issue10_path = ROOT / "reports/issue-10/stage2c/confirmation.json"
+    confirmation_bytes = issue10_path.read_bytes() if issue10_path.is_file() else None
+    if confirmation_bytes is not None:
+        confirmation = json.loads(confirmation_bytes.decode("utf-8-sig"))
+        equal = confirmation["single_model"]["domain_equal"]
+        weighted = confirmation["single_model"]["sample_weighted"]
+        ensemble = confirmation["ensemble_aggregate"]["domain_equal"]
+        en3 = confirmation["en3"]["domain_equal"]
+
+        def mean_sd(metric):
+            return f"{metric['mean']:.2%} ± {metric['sd']:.2%}"
+
+        current += f"""
+## Issue #10 CIRM-FND v2（冻结底座 LoRA-MoE 与 3-Seed + En-3 确认）
+
+G1 共 {len(confirmation['runs'])} 项，含复用的 Stage 2B 九项。Weibo21 每个种子九折，单模型报告种子 2021、2022、2023 的均值 ± 样本标准差。
+
+| 数据与汇总口径 | Accuracy | Macro-F1 |
+|---|---:|---:|
+| Weibo21 域等权 | {mean_sd(equal['accuracy'])} | {mean_sd(equal['macro_f1'])} |
+| Weibo21 按各折样本数加权 | {mean_sd(weighted['accuracy'])} | {mean_sd(weighted['macro_f1'])} |
+| En-3 三折域等权（仅 seed 2021） | {en3['accuracy']:.2%} | {en3['macro_f1']:.2%} |
+
+Weibo21 域等权 ECE 经源域温度 `T_src` 校准由 {equal['ece']['mean']:.2%} 降至 {equal['ece_T_src']['mean']:.2%}。三种子概率集成的域等权 Macro-F1 为 {ensemble['macro_f1']:.2%}，单列供参考。
+
+G1 的选择参考了 Weibo21 目标域结果，本轮只检验跨种子稳定性。单模型域等权 Macro-F1 未达到预设的 86% 门槛，未晋升，`champion.yaml` 保持不变。见[结果汇总](../../reports/issue-10/stage2c/stage2c_summary.md)和[执行回传](rounds/2026-12-20_issue10_stage2c_eval.md)。
+"""
+    pieces = [current]
     for name in ("BACKGROUND.md", "DECISIONS.md", "OPEN_QUESTIONS.md"):
         pieces.append((DOCS / name).read_text(encoding="utf-8"))
     handoff = "# CIRM-FND GitHub 研究交接\n\n从 GitHub 上已核验的指定提交读取本页与相关证据。区分已保存的事实、研究判断和待验证建议；模型评审回复不构成启动训练的指令。\n\n" + "\n\n---\n\n".join(pieces)
@@ -142,6 +167,13 @@ seed {progress['seed']} 完成 {progress['completed']}/{progress['total']}，剩
                 "results_snapshot_utc": metrics["created_at_utc"],
                 "asset_root": str(asset_root),
                 "artifacts": [{"path": p.relative_to(asset_root).as_posix(), "bytes": p.stat().st_size, "sha256": digest(p)} for p in files]}
+    if confirmation_bytes is not None:
+        evidence["artifacts"].append({
+            "path": issue10_path.relative_to(ROOT).as_posix(),
+            "root": "worktree",
+            "bytes": len(confirmation_bytes),
+            "sha256": hashlib.sha256(confirmation_bytes).hexdigest(),
+        })
     write("CURRENT_STATE.md", current)
     write("HANDOFF_CURRENT.md", handoff)
     write("evidence.json", json.dumps(evidence, ensure_ascii=False, indent=2))

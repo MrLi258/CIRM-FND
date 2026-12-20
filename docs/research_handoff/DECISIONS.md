@@ -1,5 +1,11 @@
 # 已确认的研究和运行决定
 
+## 2026-12-20　Issue #10 归档合并入 main 与收单
+
+用户于 2026-12-20 选择“路线A吧”（Codex 转录，Issue #10 修订 6、续训修订 2 收尾），批准按 #11 → #13 → #14 顺序用普通合并提交将归档纳入 `main`，保留执行 SHA 和固定 `arch/*` 标签，在本机刷新交接快照，远端核验后回执并关闭 [Issue #10](https://github.com/MrLi258/CIRM-FND/issues/10)。
+
+G1 在参考 Weibo21 目标域结果后入选，九折三种子单模型域等权 Macro-F1 为 85.552% ± 0.718%，未达到预设的 86% 门槛。三种子概率集成单列。Stage 2C 登记为 `default_promotion: not_promoted`，沿用 `champion.yaml` 的 `proposed_v1`（`legacy_default_unranked`，`metadata_only`），运行入口不变。下方“待用户决定”为当时记录。
+
 ## 2026-12-20　Issue #10 Stage 2C（修订 6，续训修订 2）
 
 用户于 2026-12-20 选择选项 A，授权 PolitiFact 尾程追加 2,700 秒并直通评估和归档。G1 完成 Weibo21 九折三种子与 En-3 三折单种子。Weibo21 域等权单模型 Macro-F1 为 85.552% ± 0.718 个百分点，只有 2021 达到 86%。概率集成 86.038% 单列。保留 Stage 2B 的 G2 源选记录，G1 多种子证据限于探索后的稳定性。默认晋升待用户决定，未改 champion 或运行入口。[执行回传](rounds/2026-12-20_issue10_stage2c_eval.md)。

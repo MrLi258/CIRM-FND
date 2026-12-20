@@ -692,7 +692,8 @@ variants:
     scientific_evidence_level: multi_seed_confirmed
     evidence_scope: Weibo21 exploratory three-seed stability. En-3 fixed G1 at seed 2021 only.
     conclusion: Single-model mean below 86 percent. No clear advantage over PlainMoE or G2. Ensemble reported separately.
-    default_promotion: pending_user_decision
+    default_promotion: not_promoted
+    promotion_reason: Route A approved archive consolidation only. G1 followed target-informed selection on Weibo21 and missed the prespecified 86% single-model domain-equal Macro-F1 gate (85.552% ± 0.718%). champion.yaml unchanged.
     evidence_paths:
     - reports/issue-10/stage2c/run_plan.json
     - reports/issue-10/stage2c/before_r2/stage2c_continuation_lock.json
