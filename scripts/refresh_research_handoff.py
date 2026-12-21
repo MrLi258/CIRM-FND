@@ -157,6 +157,22 @@ Weibo21 域等权 ECE 经源域温度 `T_src` 校准由 {equal['ece']['mean']:.2
 
 G1 的选择参考了 Weibo21 目标域结果，本轮只检验跨种子稳定性。单模型域等权 Macro-F1 未达到预设的 86% 门槛，未晋升，`champion.yaml` 保持不变。见[结果汇总](../../reports/issue-10/stage2c/stage2c_summary.md)和[执行回传](rounds/2026-12-20_issue10_stage2c_eval.md)。
 """
+    stage_a = ROOT / "reports/issue-15/stage_a/stage_a_summary.json"
+    stage_bytes = stage_a.read_bytes() if stage_a.is_file() else None
+    if stage_bytes is not None:
+        summary = json.loads(stage_bytes)
+        scores = summary["aggregate"]
+        current += f"""
+## Issue #15 Stage A
+
+Weibo21 九折域等权，seed {summary['seed']}，B{summary['batch_size']}。36 项新运行，复用 G1 九折。单种子探索，未晋升。见[归档](../../reports/issue-15/stage_a/stage_a_summary.md)。
+
+| 方法 | Macro-F1 | Accuracy | AUROC |
+|---|---:|---:|---:|
+"""
+        for name in ("A0", "A1", "A2", "A3", "G1"):
+            row = scores[name]
+            current += f"| {name} | {row['macro_f1']:.3%} | {row['accuracy']:.3%} | {row['auroc']:.3%} |\n"
     pieces = [current]
     for name in ("BACKGROUND.md", "DECISIONS.md", "OPEN_QUESTIONS.md"):
         pieces.append((DOCS / name).read_text(encoding="utf-8"))
@@ -173,6 +189,11 @@ G1 的选择参考了 Weibo21 目标域结果，本轮只检验跨种子稳定�
             "root": "worktree",
             "bytes": len(confirmation_bytes),
             "sha256": hashlib.sha256(confirmation_bytes).hexdigest(),
+        })
+    if stage_bytes is not None:
+        evidence["artifacts"].append({
+            "path": stage_a.relative_to(ROOT).as_posix(), "root": "worktree",
+            "bytes": len(stage_bytes), "sha256": hashlib.sha256(stage_bytes).hexdigest(),
         })
     write("CURRENT_STATE.md", current)
     write("HANDOFF_CURRENT.md", handoff)
