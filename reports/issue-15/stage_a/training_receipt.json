@@ -1,0 +1,171 @@
+{
+  "attempt_id": "issue-15",
+  "task_revision": 1,
+  "stage": "stage_a",
+  "status": "completed",
+  "execution_code_ref": "cd4b88fd6da631dbc6baf3c02101fc87e53a63f0",
+  "archive_tag_commit": "cc95d9cd9e9611cf09d1179fd16dbcaec1a7dcaa",
+  "sealed_plan_commit": "6f038b124aa8d411cf2d5983e4eebd57b9c708ec",
+  "plan_sha256": "7b27c26f770f5c3717dc7c8f3e5a1585467e4c9b7a80d06a05b36f4b0c85ffea",
+  "ledger_sha256": {
+    "TRAINING_COMPLETE": "2af32721839abf96f3fa69f68da918f43e52d3007b21ffd0b06a61b930c0ecc1",
+    "gpu_ledger.json": "68136aea26af78183e059ac811f21ca388c954962b84455739fb3618d1b46ac7",
+    "postprocessing_ledger.json": "e1f55c52319d7e8554944e4eabd4047277661758ffa12ac92c12b03db95f8880",
+    "exit_codes.jsonl": "985be1627289416daa576af0a67da6ab648f0fa35c2e443ec2d357495873f7e6"
+  },
+  "training_including_preflight_seconds": 51434.36939403578,
+  "postprocessing_seconds": 335.954000000027,
+  "total_seconds": 51770.323394035804,
+  "total_cap_seconds": 79200,
+  "retries": 0,
+  "resumes": 0,
+  "command": "python -m issue15.eval_stage_a --after-user-resume",
+  "reload_verification": "36 exact source_val prediction row comparisons gated target scoring in issue15/eval_stage_a.py:target",
+  "assets": "retained_local under outputs/issue-15/stage_a/<run_id> only. Last files hashed, not evaluated.",
+  "checkpoints": {
+    "issue-15_stage_a_weibo21_disasters_A0_s2021_r01": {
+      "best_sha256": "ad5564e3ec8b4e7762e5add84583cddfd62f60ce74a91eb791cf7b6ceb7018c5",
+      "last_sha256": "ce68c4bf0359ee990b792eaf5326c379a57c656957c6ec4da0bb2794ecaac4f5"
+    },
+    "issue-15_stage_a_weibo21_disasters_A1_s2021_r01": {
+      "best_sha256": "f0bb74c94097b3d786f2b13e1f284e09fed4055c5ee5ceb6d61a83d9249b6513",
+      "last_sha256": "4903634ec849ca35f67003082ded55c2f3668ed309b667ce311e01af0366275e"
+    },
+    "issue-15_stage_a_weibo21_disasters_A2_s2021_r01": {
+      "best_sha256": "523852cd3821272711e0340885195b73c25f646873e7c48a5743236f835049f9",
+      "last_sha256": "92da4dc4350e415e6602c61c9e89aee42eb8547d4cfe5359f9e0d5cdcf0b74b2"
+    },
+    "issue-15_stage_a_weibo21_disasters_A3_s2021_r01": {
+      "best_sha256": "b122eb9a0a3eeab6d320fb9f1930be1d5055ca2004ee5f608d3ae4599cabdca0",
+      "last_sha256": "a136f0c2619de352180f67c827b6911919d11d7046fadc2bbab1e9081d5afb7c"
+    },
+    "issue-15_stage_a_weibo21_finance_A0_s2021_r01": {
+      "best_sha256": "0effd67c3bd115a475852dc0d6499e602b016e87a4743ca041bfaeb2b8cfc699",
+      "last_sha256": "49a21588d35fa40d3fb27c857444788bfacfa97e42da11b442d09ecd47b2abfd"
+    },
+    "issue-15_stage_a_weibo21_finance_A1_s2021_r01": {
+      "best_sha256": "618c929da6e07159df59a57406dc8cc4a34446d1792d8e6baca9bebfbb7800c9",
+      "last_sha256": "ebad32bb00aadd49cfd41eb25203032ce59d33fe86b786770a7c6cc5ac80e116"
+    },
+    "issue-15_stage_a_weibo21_finance_A2_s2021_r01": {
+      "best_sha256": "f710a859f0bd49d4f4224cc3d4afac28c49e0442fc5c18d5fe7068af96e6257f",
+      "last_sha256": "2c6d4054aab2d4f7d7d89d30d3a72be645f69b7b14dea847f3f6b7d8e26c7123"
+    },
+    "issue-15_stage_a_weibo21_finance_A3_s2021_r01": {
+      "best_sha256": "35f714ddf98a262e28a1a2d36f20e9b9fcdc9a33d8caff8cf3553073a926babf",
+      "last_sha256": "bbf8a28119661563975351f1c107baccc9f656042b1983a6fa0e75cb4628333e"
+    },
+    "issue-15_stage_a_weibo21_entertainment_A0_s2021_r01": {
+      "best_sha256": "5e674fcc97b921230ec9ab31b9d0025c2c28b4ddf4c365a3a4cf76bd87008f36",
+      "last_sha256": "7388d62f243ca66a3aaa10409ef48584e3ca75e2b9ea317e787429de485685e5"
+    },
+    "issue-15_stage_a_weibo21_entertainment_A1_s2021_r01": {
+      "best_sha256": "487e7fafac9a37cc325fe7379e4bd4774f50aa0b95ddb5b284f10aa6ba635e11",
+      "last_sha256": "db5f8ac7db283590f7bc9037c17f2e8f437fd613ac3a39c12030c445352fb268"
+    },
+    "issue-15_stage_a_weibo21_entertainment_A2_s2021_r01": {
+      "best_sha256": "786a78b6333044d6951b21d89a433b9cfa6dc4f77234121d1021d85704ddffbe",
+      "last_sha256": "009b07f9240415d881454574e776766d54ed020f71020fef9ceb02f97a698582"
+    },
+    "issue-15_stage_a_weibo21_entertainment_A3_s2021_r01": {
+      "best_sha256": "097e0d5f55d0750924a4de88586f98918ba0d4e794158acee191f434bf4027a1",
+      "last_sha256": "dc5c93d43b6be884a363f66edaaa3366683cfbafd3bd94a8cacc86df60d85ccb"
+    },
+    "issue-15_stage_a_weibo21_education_A0_s2021_r01": {
+      "best_sha256": "bd410845c9d266bf7a289e254800f3014b84d57bdfc0a4647effd10b8070ae49",
+      "last_sha256": "8509d5f243f5bd1c736cf383d21243ffc0d01b6b89bd4cd6ead884bf50b1939b"
+    },
+    "issue-15_stage_a_weibo21_education_A1_s2021_r01": {
+      "best_sha256": "d968039871a9325471b7f33f8dc83e05434bf735d6f8b7a80082b5b063f55e6b",
+      "last_sha256": "37cd6413942335990132e3d92a536194703c9d67b531480192b798bc3a85ab2e"
+    },
+    "issue-15_stage_a_weibo21_education_A2_s2021_r01": {
+      "best_sha256": "bb260dea37cc53918127a3d5f9163537f44a2e78826d47b8d11bb67497433e58",
+      "last_sha256": "213c7e9de1dbf3badccecfa85254fc9de8b35593c8983f9c8ac99aa2c4bb43d3"
+    },
+    "issue-15_stage_a_weibo21_education_A3_s2021_r01": {
+      "best_sha256": "51c92d72d7b818cce4b2b04ffe254ec889c6637e61f23e8bbbac9b754ba81828",
+      "last_sha256": "b7881b360eed173e7559fc965888730b25b18f895a6f013face3708ecf572aab"
+    },
+    "issue-15_stage_a_weibo21_health_A0_s2021_r01": {
+      "best_sha256": "a5ea3b198031c3ca3816ea1703a0215d49a27b9b67bd2f786c4558012004a29e",
+      "last_sha256": "2a12995de809c7ae489a8af948a09dbb5b9518e0f56cee7fac6f588df4b9a3bd"
+    },
+    "issue-15_stage_a_weibo21_health_A1_s2021_r01": {
+      "best_sha256": "8dc8b30e8b0a2a48a38877bdf74e219a29f0f62e23629d34b6bc59d8b2a57802",
+      "last_sha256": "a80a371500b4e20eb5797bae8fe80ca4d48996c3c77d00f38818c4830edd1f66"
+    },
+    "issue-15_stage_a_weibo21_health_A2_s2021_r01": {
+      "best_sha256": "d66e35065e02911bc0775b50df7dbd78c984550921772c1767295b24d0f92b96",
+      "last_sha256": "3b63522487b5945267f21e1faab2a5f869e5956392b79b2698a39585d9d068bf"
+    },
+    "issue-15_stage_a_weibo21_health_A3_s2021_r01": {
+      "best_sha256": "0579c37cd001cff6c688c8dc989233ed01f6d568a02a502f5142d45d52215f6a",
+      "last_sha256": "e255322ee4cc6a9e86060fceba19df637bb16a1456d9358bf939d8d8c922753f"
+    },
+    "issue-15_stage_a_weibo21_military_A0_s2021_r01": {
+      "best_sha256": "22b9aa8320ad1c7cce153bc8c32e719b58ab3fe60d24217b09b5e7c76ac30584",
+      "last_sha256": "bde651003ed0705a58a0ae3017d6a815421536251502c2aa56370e82cdb48a6f"
+    },
+    "issue-15_stage_a_weibo21_military_A1_s2021_r01": {
+      "best_sha256": "9376bbcb7078f476ade56d8d0527eb5268bbe7600fc1b2714db68daefbb48dac",
+      "last_sha256": "2f63170edeb48a898b3ddcedab8c973d70ffe4eb301977d32bc1370539b95ff4"
+    },
+    "issue-15_stage_a_weibo21_military_A2_s2021_r01": {
+      "best_sha256": "e75bae134f3c1b9f6c70dafa89c736a785302be7c30bd7e26820e28f8b8cc9dc",
+      "last_sha256": "3cae1d680808c16b397c794ff20d969920bfd30ccc6a64b35387bf15d3c62eff"
+    },
+    "issue-15_stage_a_weibo21_military_A3_s2021_r01": {
+      "best_sha256": "bbb09b63a190a95cc5317d8ec1e8ff4cadb79ce2f4701faf037430890414b73b",
+      "last_sha256": "7592829b381ff11b60940e1367a1caf2acdea3fe15614792a771221c1b91787e"
+    },
+    "issue-15_stage_a_weibo21_politics_A0_s2021_r01": {
+      "best_sha256": "6a7620137d3743c2796598e96cff7d3c82a4729e1a215aa0bd0520d8c474d7d5",
+      "last_sha256": "a1bb9c47182fa67d80598ceef1867403d4abd7eee3482210557572ba12e73e83"
+    },
+    "issue-15_stage_a_weibo21_politics_A1_s2021_r01": {
+      "best_sha256": "dad8cf3d767ffbce528f315774ae4bc648938aae4c07f1c317fd014aca023ddd",
+      "last_sha256": "ac4fc86b3248b47095f6dc9289776b29e4fe63c5c0189520f6f553320b79ea9c"
+    },
+    "issue-15_stage_a_weibo21_politics_A2_s2021_r01": {
+      "best_sha256": "0787a4cbe04ef0d92d8a112642f56a951c1096f55226d4a558960da942884345",
+      "last_sha256": "08ce172c781852e7733cf7438afbbf1caf202c5b50e071e8663d02f8bf955f97"
+    },
+    "issue-15_stage_a_weibo21_politics_A3_s2021_r01": {
+      "best_sha256": "1bf5ad4306bd1ad9ef812e934cc42a670ff8eb4c16e269bf48c7f6eca3ee5be2",
+      "last_sha256": "f7d2d11cd13aabc12b19a1fa13355c57104d575550e70d49181703ca5957cc03"
+    },
+    "issue-15_stage_a_weibo21_science_A0_s2021_r01": {
+      "best_sha256": "982390b21495102f2121f48c3086fb814390a8ba84abc54baa9ea49ec9930139",
+      "last_sha256": "d27272933ba4ad8e0abe2ae4b435d7d8568e5eed7481761e1e8e425860b8a812"
+    },
+    "issue-15_stage_a_weibo21_science_A1_s2021_r01": {
+      "best_sha256": "01fb6d224380c5aa7e5c40e144f4b715c94f0598b12da56b1ac1a41d6983109c",
+      "last_sha256": "57a22ff5535b3eb687ea5fa8639a3e9f4b2521222c97a4ecb1b62d17d0930352"
+    },
+    "issue-15_stage_a_weibo21_science_A2_s2021_r01": {
+      "best_sha256": "6b0a1f9aeff0021fc48ec2bca6e8aa1beb91fa040e6b2a3855e1a51bf19bdc73",
+      "last_sha256": "ef3f8837d44ea46c351fc9d7a346ce7e7da899790009a5c90f8c1affcff2ed86"
+    },
+    "issue-15_stage_a_weibo21_science_A3_s2021_r01": {
+      "best_sha256": "67541489c4414133d9da18ebcfcb8adead42767ac086b3d39d6f03baae250283",
+      "last_sha256": "8f7fb22e76d17a84e296adc6c3967fef37135c9e0083cdcb1c69b6b79c8602a2"
+    },
+    "issue-15_stage_a_weibo21_society_A0_s2021_r01": {
+      "best_sha256": "52bc63be1a86001d5261beebd0e42fe9c78e9b188c75098c9302dee43cae41db",
+      "last_sha256": "d2fd5e33c36cc01c7f436a88d3d29f8c7acb7bf8a207ed868a4bdfda778d6474"
+    },
+    "issue-15_stage_a_weibo21_society_A1_s2021_r01": {
+      "best_sha256": "da05f58e30766fa74d8816451def0d9f1c0fc7629ae2d28214378ffd0e5a65e3",
+      "last_sha256": "96f45b940091efe925e25baf0958a477b8428eab946cc0bb7e42e51270e23d7c"
+    },
+    "issue-15_stage_a_weibo21_society_A2_s2021_r01": {
+      "best_sha256": "28a4c8cce39e865081d6e14167ff523e421950697030c9bdc4279271ada9a57a",
+      "last_sha256": "29e74f7d1b080ffa2eecbed44674ac0b5d4a4e5c5f4350e0ed65f2640e1b3054"
+    },
+    "issue-15_stage_a_weibo21_society_A3_s2021_r01": {
+      "best_sha256": "956b1cefac5113c292d117edf3ce529b41dc3a50918cd1f98e99245e24253cc0",
+      "last_sha256": "95ab930d2b7f1cbec74193644313aaa2804ca0cce74f439749010b9f57bee045"
+    }
+  }
+}

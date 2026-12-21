@@ -1,8 +1,8 @@
 schema_version: 1
-registry_status: historical_issue6_and_issue10_stage0_stage1_stage15_stage2a_stage2b_stage2c_registration
+registry_status: historical_issue6_and_issue10_stage0_stage1_stage15_stage2a_stage2b_stage2c_and_issue15_stage_a_registration
 runtime_integration: false
 runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3, Issue 6, and Issue 10 Stage 0/1/1.5/2A/2B/2C use isolated loaders."
-updated_at: "2026-12-20"
+updated_at: "2026-12-22"
 policy_ref: docs/research_handoff/COLLABORATION.md
 variants:
   - variant_id: proposed_v1
@@ -736,3 +736,159 @@ variants:
     - reports/issue-10/stage2c/issue-10_s2c_en3_gossipcop_G1_s2021_r01/run_manifest.json
     - reports/issue-10/stage2c/issue-10_s2c_en3_covid_G1_s2021_r01/run_manifest.json
     - reports/issue-10/stage2c/issue-10_s2c_en3_politifact_G1_s2021_r01/run_manifest.json
+  - variant_id: cirm_v2_ablation_a0_plain_lora_r32
+    parent_variant: cirm_v2_b32_anchored_r16_v1
+    attempt_id: issue-15
+    stage: stage_a
+    task_revision: 1
+    implementation_revision: 1
+    cell: A0
+    issue: https://github.com/MrLi258/CIRM-FND/issues/15
+    implementation_status: implemented_and_validated
+    execution_status: completed_9_folds_seed2021
+    method: Single-view plain FFN LoRA r32, no router
+    execution_code_ref: cd4b88fd6da631dbc6baf3c02101fc87e53a63f0
+    sealed_plan_commit: 6f038b124aa8d411cf2d5983e4eebd57b9c708ec
+    archive_tag: arch/cirm_v2_ablation_a0_plain_lora_r32-r1
+    archive_tag_commit: cc95d9cd9e9611cf09d1179fd16dbcaec1a7dcaa
+    implementation_path: issue15/model.py
+    config_ref: reports/issue-15/stage_a/run_plan.json
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-15/stage_a/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-15/stage_a/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: not_in_scope
+    conclusion: See paired contrasts and limitations in the Stage A report. No cross-seed inference.
+    evidence_paths:
+    - reports/issue-15/stage_a/source_lock.json
+    - reports/issue-15/stage_a/target_once.lock
+    - reports/issue-15/stage_a/training_receipt.json
+    - reports/issue-15/stage_a/attribution.json
+    - reports/issue-15/stage_a/stage_a_summary.json
+    - reports/issue-15/stage_a/stage_a_summary.md
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_disasters_A0_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_finance_A0_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_entertainment_A0_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_education_A0_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_health_A0_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_military_A0_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_politics_A0_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_science_A0_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_society_A0_s2021_r01/run_manifest.json
+  - variant_id: cirm_v2_ablation_a1_moe_only_r16
+    parent_variant: cirm_v2_b32_anchored_r16_v1
+    attempt_id: issue-15
+    stage: stage_a
+    task_revision: 1
+    implementation_revision: 1
+    cell: A1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/15
+    implementation_status: implemented_and_validated
+    execution_status: completed_9_folds_seed2021
+    method: Single-view four-expert top-2 r16 MoE with routing regularizers
+    execution_code_ref: cd4b88fd6da631dbc6baf3c02101fc87e53a63f0
+    sealed_plan_commit: 6f038b124aa8d411cf2d5983e4eebd57b9c708ec
+    archive_tag: arch/cirm_v2_ablation_a1_moe_only_r16-r1
+    archive_tag_commit: cc95d9cd9e9611cf09d1179fd16dbcaec1a7dcaa
+    implementation_path: issue15/model.py
+    config_ref: reports/issue-15/stage_a/run_plan.json
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-15/stage_a/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-15/stage_a/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: not_in_scope
+    conclusion: See paired contrasts and limitations in the Stage A report. No cross-seed inference.
+    evidence_paths:
+    - reports/issue-15/stage_a/source_lock.json
+    - reports/issue-15/stage_a/target_once.lock
+    - reports/issue-15/stage_a/training_receipt.json
+    - reports/issue-15/stage_a/attribution.json
+    - reports/issue-15/stage_a/stage_a_summary.json
+    - reports/issue-15/stage_a/stage_a_summary.md
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_disasters_A1_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_finance_A1_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_entertainment_A1_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_education_A1_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_health_A1_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_military_A1_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_politics_A1_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_science_A1_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_society_A1_s2021_r01/run_manifest.json
+  - variant_id: cirm_v2_ablation_a2_rdrop_no_cf
+    parent_variant: cirm_v2_b32_anchored_r16_v1
+    attempt_id: issue-15
+    stage: stage_a
+    task_revision: 1
+    implementation_revision: 1
+    cell: A2
+    issue: https://github.com/MrLi258/CIRM-FND/issues/15
+    implementation_status: implemented_and_validated
+    execution_status: completed_9_folds_seed2021
+    method: Two views and ortho_w, zero counterfactual masks
+    execution_code_ref: cd4b88fd6da631dbc6baf3c02101fc87e53a63f0
+    sealed_plan_commit: 6f038b124aa8d411cf2d5983e4eebd57b9c708ec
+    archive_tag: arch/cirm_v2_ablation_a2_rdrop_no_cf-r1
+    archive_tag_commit: cc95d9cd9e9611cf09d1179fd16dbcaec1a7dcaa
+    implementation_path: issue15/model.py
+    config_ref: reports/issue-15/stage_a/run_plan.json
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-15/stage_a/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-15/stage_a/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: not_in_scope
+    conclusion: See paired contrasts and limitations in the Stage A report. No cross-seed inference.
+    evidence_paths:
+    - reports/issue-15/stage_a/source_lock.json
+    - reports/issue-15/stage_a/target_once.lock
+    - reports/issue-15/stage_a/training_receipt.json
+    - reports/issue-15/stage_a/attribution.json
+    - reports/issue-15/stage_a/stage_a_summary.json
+    - reports/issue-15/stage_a/stage_a_summary.md
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_disasters_A2_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_finance_A2_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_entertainment_A2_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_education_A2_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_health_A2_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_military_A2_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_politics_A2_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_science_A2_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_society_A2_s2021_r01/run_manifest.json
+  - variant_id: cirm_v2_ablation_a3_no_ortho_w
+    parent_variant: cirm_v2_b32_anchored_r16_v1
+    attempt_id: issue-15
+    stage: stage_a
+    task_revision: 1
+    implementation_revision: 1
+    cell: A3
+    issue: https://github.com/MrLi258/CIRM-FND/issues/15
+    implementation_status: implemented_and_validated
+    execution_status: completed_9_folds_seed2021
+    method: Two views with counterfactual masks, no ortho_w
+    execution_code_ref: cd4b88fd6da631dbc6baf3c02101fc87e53a63f0
+    sealed_plan_commit: 6f038b124aa8d411cf2d5983e4eebd57b9c708ec
+    archive_tag: arch/cirm_v2_ablation_a3_no_ortho_w-r1
+    archive_tag_commit: cc95d9cd9e9611cf09d1179fd16dbcaec1a7dcaa
+    implementation_path: issue15/model.py
+    config_ref: reports/issue-15/stage_a/run_plan.json
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-15/stage_a/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-15/stage_a/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: not_in_scope
+    conclusion: See paired contrasts and limitations in the Stage A report. No cross-seed inference.
+    evidence_paths:
+    - reports/issue-15/stage_a/source_lock.json
+    - reports/issue-15/stage_a/target_once.lock
+    - reports/issue-15/stage_a/training_receipt.json
+    - reports/issue-15/stage_a/attribution.json
+    - reports/issue-15/stage_a/stage_a_summary.json
+    - reports/issue-15/stage_a/stage_a_summary.md
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_disasters_A3_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_finance_A3_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_entertainment_A3_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_education_A3_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_health_A3_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_military_A3_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_politics_A3_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_science_A3_s2021_r01/run_manifest.json
+    - reports/issue-15/stage_a/issue-15_stage_a_weibo21_society_A3_s2021_r01/run_manifest.json

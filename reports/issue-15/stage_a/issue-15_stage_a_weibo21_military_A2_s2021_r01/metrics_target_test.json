@@ -1,0 +1,69 @@
+{
+  "n": 319,
+  "domain_macro_f1": 0.8343559582472315,
+  "macro_f1": 0.8343559582472315,
+  "accuracy": 0.8463949843260188,
+  "auroc": 0.9041773231031544,
+  "bce": 0.7219213857033886,
+  "ece": 0.14435174343435114,
+  "real_fpr": 0.2,
+  "fake_recall": 0.8725490196078431,
+  "pred_fake_rate": 0.6300940438871473,
+  "logit_mean": 1.3506584356197369,
+  "logit_std": 5.01484208605114,
+  "logit_median": 5.151039123535156,
+  "confusion_matrix": [
+    [
+      92,
+      23
+    ],
+    [
+      26,
+      178
+    ]
+  ],
+  "per_domain": {
+    "military": {
+      "n": 319,
+      "macro_f1": 0.8343559582472315,
+      "accuracy": 0.8463949843260188,
+      "auroc": 0.9041773231031544,
+      "pred_fake_rate": 0.6300940438871473,
+      "true_fake_rate": 0.6394984326018809
+    }
+  },
+  "run_id": "issue-15_stage_a_weibo21_military_A2_s2021_r01",
+  "source_lock_sha256": "294c9376728f95afaafdfa3d5c7ba6957bb832cb7d8cc06c04001a02cd935685",
+  "best_sha256": "e75bae134f3c1b9f6c70dafa89c736a785302be7c30bd7e26820e28f8b8cc9dc",
+  "target_split": {
+    "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\military",
+    "manifest_sha256": "10a5f2f62cad080bd2e5d75f96fe677dc704bee3d083e5f3a715028bf6913b05",
+    "ids_sha256": "de980dfa6fbc17d64f3ad7e26f0b500fecfcbdcf748b009e79077f905c92aca8",
+    "jsonl_sha256": "330f00c2f89c325dae5b32879627fe64dc7d6251cdca28e38f41c040be82f100",
+    "mapping_sha256": "081efdc09b4ef67062c6259b0c4fd36d79a9e44fe00137fb395ebe3e81462f4d",
+    "n": 319
+  },
+  "calibration": {
+    "T_src": 1.9632385352852755,
+    "raw": {
+      "accuracy": 0.8463949843260188,
+      "macro_f1": 0.8343559582472315,
+      "f1_real": 0.7896995708154506,
+      "f1_fake": 0.8790123456790123,
+      "auroc": 0.9041773231031544,
+      "ece": 0.1443517434343512,
+      "bce": 0.7219213857033886
+    },
+    "calibrated": {
+      "accuracy": 0.8463949843260188,
+      "macro_f1": 0.8343559582472315,
+      "f1_real": 0.7896995708154506,
+      "f1_fake": 0.8790123456790123,
+      "auroc": 0.9041773231031544,
+      "ece": 0.08487775850034379,
+      "bce": 0.4386509858575156
+    },
+    "prediction_changes": 0
+  },
+  "predictions_sha256": "0aaf496d7203207156f8727e772c47a8d023899b215fbfcac36076029bbe7eea"
+}

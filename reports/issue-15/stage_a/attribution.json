@@ -1,0 +1,241 @@
+{
+  "equal_domain": {
+    "A0": {
+      "macro_f1": 0.8539357503591464,
+      "accuracy": 0.8685364107796202
+    },
+    "A1": {
+      "macro_f1": 0.8511365417197726,
+      "accuracy": 0.8651452944715531
+    },
+    "A2": {
+      "macro_f1": 0.8533340390235078,
+      "accuracy": 0.8674704119885486
+    },
+    "A3": {
+      "macro_f1": 0.852111495169203,
+      "accuracy": 0.8667159605886794
+    },
+    "G1": {
+      "macro_f1": 0.8619759492560888,
+      "accuracy": 0.8752562500697264
+    }
+  },
+  "contrasts": {
+    "A1-A0": {
+      "macro_f1": {
+        "delta_pp": -0.27992086393736504,
+        "fold_delta_pp": {
+          "disasters": 0.23603663554849774,
+          "finance": 0.5019274255593786,
+          "entertainment": 0.9667325872112165,
+          "education": -1.3083556722852885,
+          "health": -0.4053274542645924,
+          "military": -1.3330030664651549,
+          "politics": 0.02632002297570102,
+          "science": -0.2816759041228911,
+          "society": -0.9219423495931522
+        },
+        "bootstrap_ci95_pp": [
+          -1.082574851437086,
+          0.5255875606211161
+        ],
+        "bootstrap_p_two_sided": 0.4961,
+        "exact_p_two_sided": 0.3203125
+      },
+      "accuracy": {
+        "delta_pp": -0.3391116308067161,
+        "fold_delta_pp": {
+          "disasters": 0.4005340453938633,
+          "finance": 0.31496062992125706,
+          "entertainment": 0.649350649350644,
+          "education": -1.2684989429175508,
+          "health": -0.41884816753926524,
+          "military": -1.253918495297801,
+          "politics": -0.12562814070351536,
+          "science": -0.4444444444444473,
+          "society": -0.9055118110236293
+        },
+        "bootstrap_ci95_pp": [
+          -1.0611391549878715,
+          0.38768789736040565
+        ],
+        "bootstrap_p_two_sided": 0.3642,
+        "exact_p_two_sided": 0.19140625
+      }
+    },
+    "A3-A1": {
+      "macro_f1": {
+        "delta_pp": 0.09749534494303393,
+        "fold_delta_pp": {
+          "disasters": -0.7928583843103132,
+          "finance": -0.8802486709403867,
+          "entertainment": -0.8909805618597,
+          "education": 2.421941268700145,
+          "health": -2.3519674571487625,
+          "military": -1.3366098299461893,
+          "politics": 1.7390559596845545,
+          "science": 2.3977889748050596,
+          "society": 0.5713368055028978
+        },
+        "bootstrap_ci95_pp": [
+          -0.6539623345852407,
+          0.8695780517052498
+        ],
+        "bootstrap_p_two_sided": 0.7999,
+        "exact_p_two_sided": 0.859375
+      },
+      "accuracy": {
+        "delta_pp": 0.15706661171263317,
+        "fold_delta_pp": {
+          "disasters": -0.6675567423231055,
+          "finance": -0.3937007874015741,
+          "entertainment": -0.5772005772005762,
+          "education": 2.3255813953488302,
+          "health": -2.198952879581151,
+          "military": -1.5673981191222541,
+          "politics": 1.7587939698492483,
+          "science": 2.2222222222222254,
+          "society": 0.5118110236220552
+        },
+        "bootstrap_ci95_pp": [
+          -0.5410083519485183,
+          0.8703741409026449
+        ],
+        "bootstrap_p_two_sided": 0.6579,
+        "exact_p_two_sided": 0.78125
+      }
+    },
+    "G1-A2": {
+      "macro_f1": {
+        "delta_pp": 0.8641910232580862,
+        "fold_delta_pp": {
+          "disasters": 1.2766876811136196,
+          "finance": 0.6819493714406266,
+          "entertainment": 0.4023529351978028,
+          "education": -0.9520441200582708,
+          "health": 0.6545598299778965,
+          "military": 4.449209453226432,
+          "politics": -0.7122636780920399,
+          "science": 2.6136166590475685,
+          "society": -0.6363489225308605
+        },
+        "bootstrap_ci95_pp": [
+          0.11483639940271838,
+          1.6301508697172882
+        ],
+        "bootstrap_p_two_sided": 0.0234,
+        "exact_p_two_sided": 0.18359375
+      },
+      "accuracy": {
+        "delta_pp": 0.7785838081177882,
+        "fold_delta_pp": {
+          "disasters": 0.9345794392523366,
+          "finance": 0.5511811023622082,
+          "entertainment": 0.43290043290042934,
+          "education": -0.8456659619450302,
+          "health": 0.6282722513089034,
+          "military": 4.3887147335423204,
+          "politics": -0.7537688442211032,
+          "science": 2.2222222222222254,
+          "society": -0.5511811023621971
+        },
+        "bootstrap_ci95_pp": [
+          0.08287945208804495,
+          1.4794461296057586
+        ],
+        "bootstrap_p_two_sided": 0.027,
+        "exact_p_two_sided": 0.21484375
+      }
+    },
+    "G1-A3": {
+      "macro_f1": {
+        "delta_pp": 0.9864454086885731,
+        "fold_delta_pp": {
+          "disasters": -0.31498926150175244,
+          "finance": 1.8829541452636822,
+          "entertainment": 0.4332186841137342,
+          "education": -0.919324447542591,
+          "health": 2.334871244143333,
+          "military": 3.0970131940201706,
+          "politics": 0.28166967804356124,
+          "science": 2.6136166590475685,
+          "society": -0.5310212173905482
+        },
+        "bootstrap_ci95_pp": [
+          0.27686138313045144,
+          1.7103719461753966
+        ],
+        "bootstrap_p_two_sided": 0.0056,
+        "exact_p_two_sided": 0.1015625
+      },
+      "accuracy": {
+        "delta_pp": 0.8540289481047063,
+        "fold_delta_pp": {
+          "disasters": -0.5340453938584733,
+          "finance": 1.4173228346456734,
+          "entertainment": 0.3607503607503615,
+          "education": -0.8456659619450302,
+          "health": 2.198952879581151,
+          "military": 3.1347962382445083,
+          "politics": 0.12562814070351536,
+          "science": 2.2222222222222254,
+          "society": -0.3937007874015741
+        },
+        "bootstrap_ci95_pp": [
+          0.1917533872647105,
+          1.5269267045594548
+        ],
+        "bootstrap_p_two_sided": 0.0116,
+        "exact_p_two_sided": 0.1171875
+      }
+    },
+    "G1-A0": {
+      "macro_f1": {
+        "delta_pp": 0.804019889694242,
+        "fold_delta_pp": {
+          "disasters": -0.8718110102635679,
+          "finance": 1.5046328998826741,
+          "entertainment": 0.5089707094652507,
+          "education": 0.19426114887226564,
+          "health": -0.4224236672700221,
+          "military": 0.4274002976088265,
+          "politics": 2.0470456607038168,
+          "science": 4.729729729729737,
+          "society": -0.8816267614808027
+        },
+        "bootstrap_ci95_pp": [
+          0.02411754236929977,
+          1.608669231183749
+        ],
+        "bootstrap_p_two_sided": 0.0443,
+        "exact_p_two_sided": 0.21484375
+      },
+      "accuracy": {
+        "delta_pp": 0.6719839290106234,
+        "fold_delta_pp": {
+          "disasters": -0.8010680907877155,
+          "finance": 1.3385826771653564,
+          "entertainment": 0.43290043290042934,
+          "education": 0.21141649048624922,
+          "health": -0.41884816753926524,
+          "military": 0.31347962382445305,
+          "politics": 1.7587939698492483,
+          "science": 4.0000000000000036,
+          "society": -0.7874015748031482
+        },
+        "bootstrap_ci95_pp": [
+          -0.052780987669088904,
+          1.414974890944954
+        ],
+        "bootstrap_p_two_sided": 0.0659,
+        "exact_p_two_sided": 0.234375
+      }
+    }
+  },
+  "seed": 2021,
+  "draws": 20000,
+  "patterns": 512,
+  "source_lock_sha256": "294c9376728f95afaafdfa3d5c7ba6957bb832cb7d8cc06c04001a02cd935685",
+  "scope": "exploratory, paired within fold, unadjusted"
+}
