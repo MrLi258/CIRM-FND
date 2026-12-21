@@ -1,5 +1,10 @@
 # 已确认的研究和运行决定
 
+## 2026-12-22　Issue #15 Stage A 与 FineFake 六主题准备
+
+用户批准以普通合并保留 Stage A 与 FineFake 历史，保持 champion.yaml 不变。PR #16 合并于 500220c9f4ad20be54b379cf43d636c75f8a1249，PR #17 合并于 c6f93a57745360306500e57bb6f3ec7945b68316。Stage A 训练执行 cd4b88fd6da631dbc6baf3c02101fc87e53a63f0，四个版本标签指向 cc95d9cd9e9611cf09d1179fd16dbcaec1a7dcaa。
+Weibo21 单种子九折 G1 比 A0 域等权 Macro-F1 高 0.804 个百分点，折级双侧 p=0.214844。专家包单独增益未确立。下一轮从合并后 main 启动 v3 双语单种子比较，中文结果仍属探索。
+
 ## 2026-12-20　Issue #10 归档合并入 main 与收单
 
 用户于 2026-12-20 选择“路线A吧”（Codex 转录，Issue #10 修订 6、续训修订 2 收尾），批准按 #11 → #13 → #14 顺序用普通合并提交将归档纳入 `main`，保留执行 SHA 和固定 `arch/*` 标签，在本机刷新交接快照，远端核验后回执并关闭 [Issue #10](https://github.com/MrLi258/CIRM-FND/issues/10)。
