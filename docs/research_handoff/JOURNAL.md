@@ -109,3 +109,7 @@
 ## 2026-11-19　Issue #6 后处理终端归档恢复与收尾
 
 09:25:45 +08:00，前 18 个阶段正常关闭后，CPU 归档 worker 因缺少 `CIRM_ISSUE6_PLAN_SHA256` 停止。原状态、账本和堆栈已封存。依据锁定计划校验出的哈希，只重启 CPU 归档步骤，10:14:23 +08:00 写入 `POSTPROCESS_COMPLETE`。八份目标指标已按保存预测复核，480 个槽位均可评价，其中 478 个达到预声明收敛标准。详见[恢复身份](../../reports/issue-6/postprocess/archive_recovery/recovery_lock.json)、[逐折判定](../../reports/issue-6/final/report.md)和[交付位置](rounds/20261118_issue-6_conditional-mmd/delivery.md)。
+
+## 2026-12-22　Issue #15 Stage A 评测归档
+
+用户在训练结束后唤起继续评测。2026-12-21 23:59:45（UTC+8）完成 36 组单次目标评测，另复用 G1 九折。见[执行回传](rounds/2026-12-21_issue15_stage_a_eval.md)。只提交草稿，等待评审，无晋升决定。隔离工作树旧进度为 175/226，早于已发布的 183/226。按本次根目录隔离要求，未使用主工作树的历史进度刷新，保留 CURRENT_STATE、HANDOFF_CURRENT 和 evidence 原时间。

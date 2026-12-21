@@ -1,0 +1,212 @@
+{
+  "attempt_id": "issue-15",
+  "task_revision": 1,
+  "execution_mode": "launch_and_handoff",
+  "agent_state": "handed_back_to_user",
+  "awaiting_user_resume": true,
+  "launch_status": "verified_started",
+  "observed_at": "2026-12-21T09:28:09.930750+08:00",
+  "queue_state_at_observation": {
+    "status": "running",
+    "stage": "stage_a_train",
+    "task_revision": 1,
+    "plan_sha256": "7b27c26f770f5c3717dc7c8f3e5a1585467e4c9b7a80d06a05b36f4b0c85ffea",
+    "owner": {
+      "pid": 39412,
+      "created_unix": 1797816478.9578516,
+      "cmdline": [
+        "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+        "-B",
+        "-m",
+        "issue15.console"
+      ],
+      "parent_pid": 34600
+    },
+    "active_run": "issue-15_stage_a_weibo21_disasters_A0_s2021_r01",
+    "retry_id": 0,
+    "claim": "claim-issue-15_stage_a_weibo21_disasters_A0_s2021_r01-r0-c33c68fe",
+    "completed": [],
+    "total_jobs": 36,
+    "updated_at": "2026-12-21T09:28:01.318844+08:00"
+  },
+  "worker": {
+    "pid": 28900,
+    "created_unix": 1797816481.327406,
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-u",
+      "-m",
+      "issue15.runner",
+      "worker",
+      "--run-id",
+      "issue-15_stage_a_weibo21_disasters_A0_s2021_r01",
+      "--claim",
+      "claim-issue-15_stage_a_weibo21_disasters_A0_s2021_r01-r0-c33c68fe",
+      "--retry-id",
+      "0",
+      "--deadline",
+      "1797892073.71316"
+    ],
+    "parent_pid": 39372,
+    "run_id": "issue-15_stage_a_weibo21_disasters_A0_s2021_r01",
+    "claim": "claim-issue-15_stage_a_weibo21_disasters_A0_s2021_r01-r0-c33c68fe",
+    "retry_id": 0,
+    "code": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-0478c4a5-0596365314c42715\\issue15\\runner.py",
+    "output": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-0478c4a5-0596365314c42715\\outputs\\issue-15\\stage_a\\issue-15_stage_a_weibo21_disasters_A0_s2021_r01",
+    "started_at": "2026-12-21T09:28:02.812098+08:00"
+  },
+  "console": {
+    "observed_at": "2026-12-21T09:27:59.083705+08:00",
+    "title": "CIRM-FND Issue 15 - Step 1 Weibo21 36-Run Ablation",
+    "hwnd": 1836540,
+    "visible": true,
+    "session_id": 1,
+    "desktop_session": 1,
+    "current_process_in_job": true,
+    "ancestors": [
+      {
+        "pid": 39412,
+        "ppid": 34600,
+        "name": "python.exe",
+        "in_job": true,
+        "created_unix": 1797816478.9578516
+      },
+      {
+        "pid": 34600,
+        "ppid": 18240,
+        "name": "python.exe",
+        "in_job": false,
+        "created_unix": 1797816478.9510417
+      },
+      {
+        "pid": 18240,
+        "ppid": 20376,
+        "name": "powershell.exe",
+        "in_job": false,
+        "created_unix": 1797816478.75017
+      },
+      {
+        "pid": 20376,
+        "ppid": 11640,
+        "name": "conhost.exe",
+        "in_job": false,
+        "created_unix": 1797816478.7407055
+      },
+      {
+        "pid": 11640,
+        "ppid": 10872,
+        "name": "explorer.exe",
+        "in_job": false,
+        "created_unix": 1797400779.474856
+      }
+    ],
+    "worktree": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-0478c4a5-0596365314c42715",
+    "python": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+    "quick_edit_disabled": true,
+    "mode_before": 503,
+    "mode_after": 439
+  },
+  "verified_chain": [
+    {
+      "name": "python.exe",
+      "pid": 28900,
+      "created_unix": 1797816481.327406
+    },
+    {
+      "name": "python.exe",
+      "pid": 39372,
+      "created_unix": 1797816481.3207228
+    },
+    {
+      "name": "python.exe",
+      "pid": 39412,
+      "created_unix": 1797816478.9578516
+    },
+    {
+      "name": "python.exe",
+      "pid": 34600,
+      "created_unix": 1797816478.9510417
+    },
+    {
+      "name": "powershell.exe",
+      "pid": 18240,
+      "created_unix": 1797816478.75017
+    },
+    {
+      "name": "conhost.exe",
+      "pid": 20376,
+      "created_unix": 1797816478.7407055
+    },
+    {
+      "name": "explorer.exe",
+      "pid": 11640,
+      "created_unix": 1797400779.474856
+    }
+  ],
+  "execution_code_ref": "cd4b88fd6da631dbc6baf3c02101fc87e53a63f0",
+  "remote_verified_seal": "6f038b124aa8d411cf2d5983e4eebd57b9c708ec",
+  "plan_sha256": "7b27c26f770f5c3717dc7c8f3e5a1585467e4c9b7a80d06a05b36f4b0c85ffea",
+  "gpu_ledger_at_observation": {
+    "budget_seconds": 75600.0,
+    "preflight_seconds": 7.595343800028786,
+    "phases": [],
+    "active": {
+      "stage": "train",
+      "run_id": "issue-15_stage_a_weibo21_disasters_A0_s2021_r01",
+      "claim": "claim-issue-15_stage_a_weibo21_disasters_A0_s2021_r01-r0-c33c68fe",
+      "started_at": "2026-12-21T09:28:01.308503+08:00",
+      "start": 1797816481.3085039,
+      "deadline": 1797892073.71316
+    }
+  },
+  "step_10": {
+    "at": "2026-12-21T09:28:09.611230+08:00",
+    "run_id": "issue-15_stage_a_weibo21_disasters_A0_s2021_r01",
+    "retry_id": 0,
+    "epoch": 1,
+    "step": 10,
+    "optimizer_step": 10,
+    "epoch_mean_step_s": 0.28357543000020086,
+    "step_in_epoch": 10,
+    "steps_per_epoch": 200,
+    "lr_adapter": 8.680555555555556e-06,
+    "lr_base_top": 5.208333333333334e-07,
+    "samples": 32,
+    "tokens": 4507,
+    "loss": 0.6972275376319885,
+    "task_loss": 0.6972202658653259,
+    "raw_bce": 0.6970800161361694,
+    "l2sp": 0.0,
+    "bal": 0.0,
+    "orth": 0.0,
+    "cons_pred": 0.0,
+    "cons_route": 0.0,
+    "ortho_w": 0.0,
+    "drift": 0.0,
+    "logit_std": 0.3169766366481781,
+    "masked_tok_frac": 0.0,
+    "masked_doc_frac": 0.0,
+    "grad_norm": 1.5885968208312988,
+    "view2_n": 0,
+    "checkpoint_long_view1": true,
+    "checkpoint_long_view2": false
+  },
+  "training_cap_s": 75600,
+  "postprocessing_cap_s": 3600,
+  "preflight": "preflight.json",
+  "validation": "validation.md",
+  "finefake": "waiting_for_external_asset",
+  "target_claimed": false,
+  "queue_log": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-0478c4a5-0596365314c42715\\outputs\\issue-15\\stage_a\\queue.log",
+  "status_path": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-0478c4a5-0596365314c42715\\outputs\\issue-15\\stage_a\\queue_state.json",
+  "checkpoint_dir": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-0478c4a5-0596365314c42715\\outputs\\issue-15\\stage_a\\issue-15_stage_a_weibo21_disasters_A0_s2021_r01",
+  "worker_log": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-0478c4a5-0596365314c42715\\reports\\issue-15\\stage_a\\issue-15_stage_a_weibo21_disasters_A0_s2021_r01\\worker.log",
+  "stop_markers": [
+    "TRAINING_COMPLETE",
+    "FAILED",
+    "BUDGET_STOPPED"
+  ],
+  "scope": "Startup only. No survival test across sleep, reboot, logout, window close or worktree removal.",
+  "resume": "After terminal stops, verify processes, plan, ledger and best checkpoints before manual one-shot evaluation."
+}
