@@ -1,0 +1,1063 @@
+{
+  "protocol": "finefake_lodo_v1",
+  "split_seed": 2021,
+  "base_commit": "00790d479a57c30cb7bc9d3e390e6ea0979e349b",
+  "scope": "Delegated CPU-only FineFake v1 data preparation and source tokenizer audit",
+  "engineering_spec_sha256": "6c45ceb15dbd07815178cbf6826a51bbfd6cc32e586d9ff6f4ed5a4a821b8a14",
+  "generated_at": "2026-12-21T11:35:06.262076+08:00",
+  "source_sha256": {
+    "scripts/prepare_finefake.py": "7a46751a721272c49162f6dceb0ca11e0201621063ddcaded8eeaaac9a6448a7",
+    "issue10/data.py": "8f2039987da799295bf7ac49215358040db31846d171d497464ea20721faa89d",
+    "issue10/stage15_cf.py": "3cda7bb2017692b8201c0e7b327dd3379424344d11e8f4b63d4737c1c363a6ab",
+    "issue10/status_io.py": "217e374331a245e9fb69d2b0c9b1ca24431d5f0a0621f0ece1622abf6546e0d4"
+  },
+  "python": "3.11.15",
+  "unicode": "14.0.0",
+  "packages": {
+    "pandas": "2.2.3",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2"
+  },
+  "release": {
+    "archive": "FineFake.zip",
+    "archive_sha256": "2aa25164cdcc39a765ae93ce15ebc22d0cef34ac257e06a92d8268be996652c4",
+    "archive_bytes": 5055912031,
+    "entries": 40659,
+    "member": "FineFake.pkl",
+    "bytes": 186750768,
+    "sha256": "d78cb3e83c9b52b8ab56674eef0ad77db9b6199018cb438d14004e5c2e654fd9"
+  },
+  "external_sha256": {
+    "FineFake.pkl": "d78cb3e83c9b52b8ab56674eef0ad77db9b6199018cb438d14004e5c2e654fd9",
+    "FineFake.pkl.manifest.json": "c94d779599e95faf058de0da3343870def2034d940e113fa32c9b5bd0a37334b"
+  },
+  "processed_sha256": {
+    "data_audit.json": "dd12bfdc9864cd81a9a5b1988395d80f454fe1fda8dfd3b569b9bccb84ec9940",
+    "dedup_report.jsonl": "75a6b01c4844f3562891ede3d337cf3dc6a47526b74ed52673b4a9ad0feacb34",
+    "dg_records.jsonl": "d8e7c86eb4fe654c779e2640534d4c48f2d759bfcc0fe102a1e96120b5b8ddd2",
+    "domain_label_counts.csv": "a998925fbe0aee172bb68386521e46938fe2258b9ed727481abe47ff90fbad5a",
+    "label_mapping.json": "bab562fd724ae89bd3aca7274e0db866ac53824fd3d5f8e7112da93e9c4191a8",
+    "quarantine.jsonl": "cd03ccf6d10639bfb54c29aa62192966a81909690d5de30e165717af60c21318",
+    "reference_records.jsonl": "e1a8caf1ebd659a47bbe84bc1156a7056b0c0ad6d95c02cf167ea28c910e3657"
+  },
+  "data": {
+    "raw": 16909,
+    "reference": 16796,
+    "dg": 15283,
+    "quarantine": 349,
+    "reasons": {
+      "Uncategorized": 113,
+      "conflicting_label": 48,
+      "cross_domain_duplicate": 188
+    },
+    "merged_groups": 1043,
+    "redundant_rows": 1277,
+    "counts": {
+      "business": [
+        454,
+        502
+      ],
+      "conflict": [
+        837,
+        791
+      ],
+      "entertainment": [
+        1492,
+        1713
+      ],
+      "health": [
+        384,
+        302
+      ],
+      "politics": [
+        2658,
+        2572
+      ],
+      "society": [
+        1381,
+        2197
+      ]
+    },
+    "counts_view": "dg_records [real, fake]",
+    "fine_grained_raw": [
+      7502,
+      1477,
+      1612,
+      3444,
+      2574,
+      300
+    ],
+    "fine_grained_dg": [
+      7206,
+      1426,
+      1261,
+      3407,
+      1720,
+      263
+    ],
+    "reference_hash": "e1a8caf1ebd659a47bbe84bc1156a7056b0c0ad6d95c02cf167ea28c910e3657",
+    "dg_hash": "d8e7c86eb4fe654c779e2640534d4c48f2d759bfcc0fe102a1e96120b5b8ddd2",
+    "label_mapping_hash": "bab562fd724ae89bd3aca7274e0db866ac53824fd3d5f8e7112da93e9c4191a8"
+  },
+  "encoder": {
+    "repo": "FacebookAI/roberta-base",
+    "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+    "path": "pretrained\\en",
+    "assets": {
+      "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+      "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+      "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+      "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+      "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+    }
+  },
+  "encoder_lock_sha256": "c016acbce8ff93c938993809f472fb6caa53d6cef46c1feff8831461f52debb8",
+  "tokenizer": "RobertaTokenizerFast",
+  "body_capacity": 510,
+  "allow_target": false,
+  "folds": {
+    "business": {
+      "splits": {
+        "source_train": {
+          "n": 11463,
+          "fine_grained": [
+            5402,
+            1135,
+            952,
+            2412,
+            1365,
+            197
+          ]
+        },
+        "source_val": {
+          "n": 2864,
+          "fine_grained": [
+            1350,
+            264,
+            240,
+            599,
+            351,
+            60
+          ]
+        },
+        "target_test": {
+          "n": 956,
+          "fine_grained": [
+            454,
+            27,
+            69,
+            396,
+            4,
+            6
+          ]
+        }
+      },
+      "overlap": {
+        "sample_id": {
+          "source_train/source_val": 0,
+          "source_train/target_test": 0,
+          "source_val/target_test": 0
+        },
+        "group_id": {
+          "source_train/source_val": 0,
+          "source_train/target_test": 0,
+          "source_val/target_test": 0
+        }
+      },
+      "tokenization": {
+        "source_train": {
+          "n": 11463,
+          "body_tokens": 3460668,
+          "longest_total_tokens": 29041,
+          "over_window_docs": 1738,
+          "total_chunks": 16336,
+          "max_chunks": 57,
+          "truncated": 0,
+          "mean_body_tokens": 301.9,
+          "p95_body_tokens": 1652,
+          "max_body_tokens": 29039
+        },
+        "source_val": {
+          "n": 2864,
+          "body_tokens": 921774,
+          "longest_total_tokens": 29921,
+          "over_window_docs": 452,
+          "total_chunks": 4197,
+          "max_chunks": 59,
+          "truncated": 0,
+          "mean_body_tokens": 321.85,
+          "p95_body_tokens": 1670,
+          "max_body_tokens": 29919
+        }
+      },
+      "lexicon": {
+        "mode": "en_subword",
+        "source_split": "source_train",
+        "source_manifest_sha256": "e7d8e9e0f51618173f6cb4611e7cb1ce4e2744192b14a26db07d7aad7b3d0c17",
+        "top_k_requested": 200,
+        "selected_count": 200,
+        "min_df": 12,
+        "min_log_odds": 1.2,
+        "lexicon_sha256": "68f028eed4783f47a1b435c3a41e8a124c27c112201cf47cbb69114be9c50ea2",
+        "top10_preview": [
+          {
+            "id": 40211,
+            "term": "Battle",
+            "score": 3.0557,
+            "df": 664
+          },
+          {
+            "id": 9937,
+            "term": "Ġvaccine",
+            "score": 2.499,
+            "df": 274
+          },
+          {
+            "id": 43814,
+            "term": "VID",
+            "score": 2.1691,
+            "df": 611
+          },
+          {
+            "id": 15478,
+            "term": "ĠBiden",
+            "score": 2.165,
+            "df": 835
+          },
+          {
+            "id": 16968,
+            "term": "Ġvaccines",
+            "score": 2.066,
+            "df": 171
+          },
+          {
+            "id": 1557,
+            "term": "ĠDemocratic",
+            "score": 2.0291,
+            "df": 506
+          },
+          {
+            "id": 1939,
+            "term": "Ġpresidential",
+            "score": 2.0263,
+            "df": 644
+          },
+          {
+            "id": 14642,
+            "term": "ĠComment",
+            "score": 1.9948,
+            "df": 380
+          },
+          {
+            "id": 559,
+            "term": "Ġpolitical",
+            "score": 1.9635,
+            "df": 667
+          },
+          {
+            "id": 5762,
+            "term": "WASHINGTON",
+            "score": 1.9537,
+            "df": 216
+          }
+        ]
+      },
+      "sha256": {
+        "manifest.json": "e7d8e9e0f51618173f6cb4611e7cb1ce4e2744192b14a26db07d7aad7b3d0c17",
+        "source_domain_mapping.json": "9b6769ae8573ea7c685c061a4d949b48b30225c51e6fb7f80b7d116b9d2025e5",
+        "source_train.ids": "a10ea5ab6c051d1146d0b5118b3cf2205574a7d5c1fea36f67f6be32ed4a4c28",
+        "source_train.jsonl": "eed7790acb2b63ccf25460626a68ef486760805e3dcc134dea4a62ef947008e8",
+        "source_val.ids": "d2f2e951581b754187661236824e128ef694d516eff055526ab9b6a7fc1feda2",
+        "source_val.jsonl": "0218238ab222984f4ab161d499a54387db0cfec2da05d9fb050557374d224aca",
+        "target_test.ids": "92ccfead998d9a06ea08a8656c5f7900b3556d0aecb6c1cf6f3b47d61a69fddb",
+        "target_test.jsonl": "5df3d4c1a16eb39362a801665d6db9f5feb20539465af710d76897612d0b5949"
+      }
+    },
+    "conflict": {
+      "splits": {
+        "source_train": {
+          "n": 10925,
+          "fine_grained": [
+            5095,
+            1082,
+            859,
+            2350,
+            1362,
+            177
+          ]
+        },
+        "source_val": {
+          "n": 2730,
+          "fine_grained": [
+            1274,
+            243,
+            229,
+            585,
+            348,
+            51
+          ]
+        },
+        "target_test": {
+          "n": 1628,
+          "fine_grained": [
+            837,
+            101,
+            173,
+            472,
+            10,
+            35
+          ]
+        }
+      },
+      "overlap": {
+        "sample_id": {
+          "source_train/source_val": 0,
+          "source_train/target_test": 0,
+          "source_val/target_test": 0
+        },
+        "group_id": {
+          "source_train/source_val": 0,
+          "source_train/target_test": 0,
+          "source_val/target_test": 0
+        }
+      },
+      "tokenization": {
+        "source_train": {
+          "n": 10925,
+          "body_tokens": 3418448,
+          "longest_total_tokens": 29921,
+          "over_window_docs": 1721,
+          "total_chunks": 15807,
+          "max_chunks": 59,
+          "truncated": 0,
+          "mean_body_tokens": 312.9,
+          "p95_body_tokens": 1669,
+          "max_body_tokens": 29919
+        },
+        "source_val": {
+          "n": 2730,
+          "body_tokens": 826354,
+          "longest_total_tokens": 13809,
+          "over_window_docs": 433,
+          "total_chunks": 3881,
+          "max_chunks": 28,
+          "truncated": 0,
+          "mean_body_tokens": 302.69,
+          "p95_body_tokens": 1679,
+          "max_body_tokens": 13807
+        }
+      },
+      "lexicon": {
+        "mode": "en_subword",
+        "source_split": "source_train",
+        "source_manifest_sha256": "b8d888f9d85ff54c772ec6640bf319c59266507e8eb797cddbb077b209bbd0ff",
+        "top_k_requested": 200,
+        "selected_count": 200,
+        "min_df": 12,
+        "min_log_odds": 1.2,
+        "lexicon_sha256": "b67092984e340b28c42a3657bc7b64a489c92efe1e08622b6bec0ece3271baa8",
+        "top10_preview": [
+          {
+            "id": 40211,
+            "term": "Battle",
+            "score": 2.6296,
+            "df": 669
+          },
+          {
+            "id": 9937,
+            "term": "Ġvaccine",
+            "score": 2.4765,
+            "df": 268
+          },
+          {
+            "id": 1284,
+            "term": "ĠObama",
+            "score": 2.3405,
+            "df": 467
+          },
+          {
+            "id": 1939,
+            "term": "Ġpresidential",
+            "score": 2.3402,
+            "df": 642
+          },
+          {
+            "id": 19249,
+            "term": "ĠArrow",
+            "score": 2.2665,
+            "df": 288
+          },
+          {
+            "id": 4282,
+            "term": "ĠBarack",
+            "score": 2.2125,
+            "df": 246
+          },
+          {
+            "id": 43814,
+            "term": "VID",
+            "score": 2.2015,
+            "df": 582
+          },
+          {
+            "id": 2315,
+            "term": "ĠGet",
+            "score": 2.1655,
+            "df": 281
+          },
+          {
+            "id": 1984,
+            "term": "Ġcandidate",
+            "score": 2.1213,
+            "df": 299
+          },
+          {
+            "id": 11957,
+            "term": "Share",
+            "score": 2.0528,
+            "df": 579
+          }
+        ]
+      },
+      "sha256": {
+        "manifest.json": "b8d888f9d85ff54c772ec6640bf319c59266507e8eb797cddbb077b209bbd0ff",
+        "source_domain_mapping.json": "69db98e7771e3a90b93837a9ebe95644b1eb45578fc65ad661495f90ed307f8a",
+        "source_train.ids": "fa1b8fc53935363c5bd95af7f4622d026c48dc60d7979d8e18978e00e9f295b1",
+        "source_train.jsonl": "eda377393804ede4115b0a4b77e01590da68fc6d856cb0149206236dd73c6c6c",
+        "source_val.ids": "4b2547afce0a8a9d43b80c780411026afebcd51cfd782846c51de4c8848db3bf",
+        "source_val.jsonl": "357a2ada9fa56d1ddef115e58f7dccfdf2c7e649c0dcbe96a11a9299a32dd368",
+        "target_test.ids": "fd46eff0d76c3af0b9f6b513198fed501abe109969c8e28e6c89a126f21d064a",
+        "target_test.jsonl": "f5d016b05bdfb9c8e792aa9ad6a8a6fa2f1d68d2b5ed3f52f157534eaaf0ce03"
+      }
+    },
+    "entertainment": {
+      "splits": {
+        "source_train": {
+          "n": 9664,
+          "fine_grained": [
+            4571,
+            830,
+            772,
+            2273,
+            1030,
+            188
+          ]
+        },
+        "source_val": {
+          "n": 2414,
+          "fine_grained": [
+            1143,
+            195,
+            206,
+            549,
+            270,
+            51
+          ]
+        },
+        "target_test": {
+          "n": 3205,
+          "fine_grained": [
+            1492,
+            401,
+            283,
+            585,
+            420,
+            24
+          ]
+        }
+      },
+      "overlap": {
+        "sample_id": {
+          "source_train/source_val": 0,
+          "source_train/target_test": 0,
+          "source_val/target_test": 0
+        },
+        "group_id": {
+          "source_train/source_val": 0,
+          "source_train/target_test": 0,
+          "source_val/target_test": 0
+        }
+      },
+      "tokenization": {
+        "source_train": {
+          "n": 9664,
+          "body_tokens": 3138916,
+          "longest_total_tokens": 25654,
+          "over_window_docs": 1563,
+          "total_chunks": 14098,
+          "max_chunks": 51,
+          "truncated": 0,
+          "mean_body_tokens": 324.81,
+          "p95_body_tokens": 1693,
+          "max_body_tokens": 25652
+        },
+        "source_val": {
+          "n": 2414,
+          "body_tokens": 866029,
+          "longest_total_tokens": 29921,
+          "over_window_docs": 393,
+          "total_chunks": 3691,
+          "max_chunks": 59,
+          "truncated": 0,
+          "mean_body_tokens": 358.75,
+          "p95_body_tokens": 1753,
+          "max_body_tokens": 29919
+        }
+      },
+      "lexicon": {
+        "mode": "en_subword",
+        "source_split": "source_train",
+        "source_manifest_sha256": "d09b0105f7ef36c4bf56fc43e42dccffc323e18c27b0172b551ea2b2437d9755",
+        "top_k_requested": 200,
+        "selected_count": 200,
+        "min_df": 12,
+        "min_log_odds": 1.2,
+        "lexicon_sha256": "2b6a9e6ee079f68a050597bab56917421c1faf3d34ff8161793a6dc1b976c861",
+        "top10_preview": [
+          {
+            "id": 40211,
+            "term": "Battle",
+            "score": 2.5516,
+            "df": 337
+          },
+          {
+            "id": 9937,
+            "term": "Ġvaccine",
+            "score": 2.3097,
+            "df": 255
+          },
+          {
+            "id": 43814,
+            "term": "VID",
+            "score": 2.0302,
+            "df": 572
+          },
+          {
+            "id": 2199,
+            "term": "Ġdisease",
+            "score": 1.9259,
+            "df": 219
+          },
+          {
+            "id": 5762,
+            "term": "WASHINGTON",
+            "score": 1.9145,
+            "df": 232
+          },
+          {
+            "id": 16968,
+            "term": "Ġvaccines",
+            "score": 1.9043,
+            "df": 158
+          },
+          {
+            "id": 1284,
+            "term": "ĠObama",
+            "score": 1.8042,
+            "df": 475
+          },
+          {
+            "id": 1939,
+            "term": "Ġpresidential",
+            "score": 1.7814,
+            "df": 635
+          },
+          {
+            "id": 10582,
+            "term": "Ġphotograph",
+            "score": 1.7382,
+            "df": 518
+          },
+          {
+            "id": 807,
+            "term": "ĠDonald",
+            "score": 1.6841,
+            "df": 1138
+          }
+        ]
+      },
+      "sha256": {
+        "manifest.json": "d09b0105f7ef36c4bf56fc43e42dccffc323e18c27b0172b551ea2b2437d9755",
+        "source_domain_mapping.json": "6940e816b1f7aaf159d80d740abaf509a6f97974fe23f5724d54f914cb962543",
+        "source_train.ids": "d04c93f4be832c6ed37880fe6148babd50a3174f2e34ca2de36d0f91a2192547",
+        "source_train.jsonl": "d11c44af084b1c2e0b23daec1843b8714ff3cde9385863dfde7695098158ca78",
+        "source_val.ids": "2b62cfb6b57c589fb3519b6dc221af875bf33b833f8ba8028e82285f38049de8",
+        "source_val.jsonl": "29e46d1621cbaa506990191c48e5ed56d7382d48be34f773ff6f40bda0e66325",
+        "target_test.ids": "1c1c976c73eee8509ef4af90a0751b8f37748880a58727c98dd627372af6cbd9",
+        "target_test.jsonl": "e0fc0adaa9ea9dfa06098c80cf49769385d1be719448a60c06ce70ec19241a19"
+      }
+    },
+    "health": {
+      "splits": {
+        "source_train": {
+          "n": 11679,
+          "fine_grained": [
+            5458,
+            1147,
+            947,
+            2552,
+            1366,
+            209
+          ]
+        },
+        "source_val": {
+          "n": 2918,
+          "fine_grained": [
+            1364,
+            250,
+            257,
+            645,
+            352,
+            50
+          ]
+        },
+        "target_test": {
+          "n": 686,
+          "fine_grained": [
+            384,
+            29,
+            57,
+            210,
+            2,
+            4
+          ]
+        }
+      },
+      "overlap": {
+        "sample_id": {
+          "source_train/source_val": 0,
+          "source_train/target_test": 0,
+          "source_val/target_test": 0
+        },
+        "group_id": {
+          "source_train/source_val": 0,
+          "source_train/target_test": 0,
+          "source_val/target_test": 0
+        }
+      },
+      "tokenization": {
+        "source_train": {
+          "n": 11679,
+          "body_tokens": 3555344,
+          "longest_total_tokens": 29921,
+          "over_window_docs": 1781,
+          "total_chunks": 16709,
+          "max_chunks": 59,
+          "truncated": 0,
+          "mean_body_tokens": 304.42,
+          "p95_body_tokens": 1653,
+          "max_body_tokens": 29919
+        },
+        "source_val": {
+          "n": 2918,
+          "body_tokens": 940120,
+          "longest_total_tokens": 25654,
+          "over_window_docs": 481,
+          "total_chunks": 4263,
+          "max_chunks": 51,
+          "truncated": 0,
+          "mean_body_tokens": 322.18,
+          "p95_body_tokens": 1684,
+          "max_body_tokens": 25652
+        }
+      },
+      "lexicon": {
+        "mode": "en_subword",
+        "source_split": "source_train",
+        "source_manifest_sha256": "85618875016d6e6de2b75db4cd1ca31881f0c52001d4bec76eb1ddc0cf7aebaf",
+        "top_k_requested": 200,
+        "selected_count": 200,
+        "min_df": 12,
+        "min_log_odds": 1.2,
+        "lexicon_sha256": "65a59098aae285e620a8133f63f5f998229184da9da198c9b2c10310839323fd",
+        "top10_preview": [
+          {
+            "id": 40211,
+            "term": "Battle",
+            "score": 2.8304,
+            "df": 646
+          },
+          {
+            "id": 14642,
+            "term": "ĠComment",
+            "score": 2.0447,
+            "df": 415
+          },
+          {
+            "id": 11957,
+            "term": "Share",
+            "score": 1.9571,
+            "df": 642
+          },
+          {
+            "id": 41187,
+            "term": "Advertisement",
+            "score": 1.9506,
+            "df": 640
+          },
+          {
+            "id": 5762,
+            "term": "WASHINGTON",
+            "score": 1.9353,
+            "df": 220
+          },
+          {
+            "id": 4287,
+            "term": "ĠAdd",
+            "score": 1.9276,
+            "df": 647
+          },
+          {
+            "id": 11873,
+            "term": "ĠSave",
+            "score": 1.9155,
+            "df": 650
+          },
+          {
+            "id": 15478,
+            "term": "ĠBiden",
+            "score": 1.8805,
+            "df": 854
+          },
+          {
+            "id": 5305,
+            "term": "Ġsaved",
+            "score": 1.868,
+            "df": 693
+          },
+          {
+            "id": 5141,
+            "term": "ĠHillary",
+            "score": 1.8564,
+            "df": 236
+          }
+        ]
+      },
+      "sha256": {
+        "manifest.json": "85618875016d6e6de2b75db4cd1ca31881f0c52001d4bec76eb1ddc0cf7aebaf",
+        "source_domain_mapping.json": "6c3f7d1c289b8242270a616fc2c4d15b7f487107bc861df2a13462e2426d2c06",
+        "source_train.ids": "ed41383aae1d38474ef205a08cf5828b26117615d828444d4a3e63317cb3c793",
+        "source_train.jsonl": "ec1de8ce0d716feea641975c8042e88f6a262a4a69273c2c847c4e53f790e9ab",
+        "source_val.ids": "60b38d200cd14e8c88bb73044eeffb27a17c600d48fe7843e7eae610e63f99bf",
+        "source_val.jsonl": "7abd19d9dbce03cdb34b6142b49aa89f50eeabdb278a54e8ec590b38ffc41f92",
+        "target_test.ids": "badf8e8a0e9f12497fa26800b54a8fc547fbc72921a51d849382fef6e6a6ca23",
+        "target_test.jsonl": "d01ac8286e5acd0f87562965d43678289c843ae69ddc67f79c6326232444a884"
+      }
+    },
+    "politics": {
+      "splits": {
+        "source_train": {
+          "n": 8044,
+          "fine_grained": [
+            3639,
+            746,
+            590,
+            1783,
+            1186,
+            100
+          ]
+        },
+        "source_val": {
+          "n": 2009,
+          "fine_grained": [
+            909,
+            168,
+            170,
+            423,
+            316,
+            23
+          ]
+        },
+        "target_test": {
+          "n": 5230,
+          "fine_grained": [
+            2658,
+            512,
+            501,
+            1201,
+            218,
+            140
+          ]
+        }
+      },
+      "overlap": {
+        "sample_id": {
+          "source_train/source_val": 0,
+          "source_train/target_test": 0,
+          "source_val/target_test": 0
+        },
+        "group_id": {
+          "source_train/source_val": 0,
+          "source_train/target_test": 0,
+          "source_val/target_test": 0
+        }
+      },
+      "tokenization": {
+        "source_train": {
+          "n": 8044,
+          "body_tokens": 2082578,
+          "longest_total_tokens": 24723,
+          "over_window_docs": 1103,
+          "total_chunks": 10921,
+          "max_chunks": 49,
+          "truncated": 0,
+          "mean_body_tokens": 258.9,
+          "p95_body_tokens": 1516,
+          "max_body_tokens": 24721
+        },
+        "source_val": {
+          "n": 2009,
+          "body_tokens": 586400,
+          "longest_total_tokens": 24628,
+          "over_window_docs": 285,
+          "total_chunks": 2854,
+          "max_chunks": 49,
+          "truncated": 0,
+          "mean_body_tokens": 291.89,
+          "p95_body_tokens": 1605,
+          "max_body_tokens": 24626
+        }
+      },
+      "lexicon": {
+        "mode": "en_subword",
+        "source_split": "source_train",
+        "source_manifest_sha256": "a467c39734acb966a6c4bbbea919d65ea1eb38815879ae6cb081fd14613c5cda",
+        "top_k_requested": 200,
+        "selected_count": 200,
+        "min_df": 12,
+        "min_log_odds": 1.2,
+        "lexicon_sha256": "b5dba80ddb9378a4fb153f33bfd90a6d9b919d20f3e8d77a12b67d816e96181e",
+        "top10_preview": [
+          {
+            "id": 40211,
+            "term": "Battle",
+            "score": 3.1698,
+            "df": 491
+          },
+          {
+            "id": 43814,
+            "term": "VID",
+            "score": 2.6522,
+            "df": 367
+          },
+          {
+            "id": 9937,
+            "term": "Ġvaccine",
+            "score": 2.4154,
+            "df": 175
+          },
+          {
+            "id": 16256,
+            "term": "CNN",
+            "score": 1.9453,
+            "df": 317
+          },
+          {
+            "id": 16968,
+            "term": "Ġvaccines",
+            "score": 1.9386,
+            "df": 107
+          },
+          {
+            "id": 10582,
+            "term": "Ġphotograph",
+            "score": 1.8745,
+            "df": 517
+          },
+          {
+            "id": 2199,
+            "term": "Ġdisease",
+            "score": 1.8357,
+            "df": 147
+          },
+          {
+            "id": 19473,
+            "term": "irus",
+            "score": 1.7766,
+            "df": 267
+          },
+          {
+            "id": 126,
+            "term": "ĠâĢĵ",
+            "score": 1.7204,
+            "df": 317
+          },
+          {
+            "id": 11957,
+            "term": "Share",
+            "score": 1.6916,
+            "df": 329
+          }
+        ]
+      },
+      "sha256": {
+        "manifest.json": "a467c39734acb966a6c4bbbea919d65ea1eb38815879ae6cb081fd14613c5cda",
+        "source_domain_mapping.json": "e271b8bb97eb109d7b1b088349c28e99221602688b8ee5567ed0ec5060ca4fd8",
+        "source_train.ids": "6672c7ac9ecd8c4a6572c66e092a517273d58f711a0baa7ba4389c04b8cdfa40",
+        "source_train.jsonl": "8557ed59ca7d4adfc811b28dbabc536cd6ac1a0c9d05df3d13c1ae9b60acf923",
+        "source_val.ids": "4ac01642a88f849b3f290b8e8a6045526f2f684dbcb0a6cec957fd0c460cd2d6",
+        "source_val.jsonl": "ef3ecec48e0d93eded430cef0d7ad45fbda9b74b09ed2e0875b06ee4ba4f03c0",
+        "target_test.ids": "e95be546a60ae9be4b393faabb0ad2b11e36ccbc69a899a377b0e51d5dac5270",
+        "target_test.jsonl": "0c0fe2ec07365d068aa8b84387dc841f2ba8bbf0d55a372ce53494ae534314b8"
+      }
+    },
+    "society": {
+      "splits": {
+        "source_train": {
+          "n": 9365,
+          "fine_grained": [
+            4660,
+            872,
+            854,
+            2295,
+            520,
+            164
+          ]
+        },
+        "source_val": {
+          "n": 2340,
+          "fine_grained": [
+            1165,
+            198,
+            229,
+            569,
+            134,
+            45
+          ]
+        },
+        "target_test": {
+          "n": 3578,
+          "fine_grained": [
+            1381,
+            356,
+            178,
+            543,
+            1066,
+            54
+          ]
+        }
+      },
+      "overlap": {
+        "sample_id": {
+          "source_train/source_val": 0,
+          "source_train/target_test": 0,
+          "source_val/target_test": 0
+        },
+        "group_id": {
+          "source_train/source_val": 0,
+          "source_train/target_test": 0,
+          "source_val/target_test": 0
+        }
+      },
+      "tokenization": {
+        "source_train": {
+          "n": 9365,
+          "body_tokens": 3259484,
+          "longest_total_tokens": 29921,
+          "over_window_docs": 1638,
+          "total_chunks": 14076,
+          "max_chunks": 59,
+          "truncated": 0,
+          "mean_body_tokens": 348.05,
+          "p95_body_tokens": 1758,
+          "max_body_tokens": 29919
+        },
+        "source_val": {
+          "n": 2340,
+          "body_tokens": 837400,
+          "longest_total_tokens": 24628,
+          "over_window_docs": 432,
+          "total_chunks": 3547,
+          "max_chunks": 49,
+          "truncated": 0,
+          "mean_body_tokens": 357.86,
+          "p95_body_tokens": 1781,
+          "max_body_tokens": 24626
+        }
+      },
+      "lexicon": {
+        "mode": "en_subword",
+        "source_split": "source_train",
+        "source_manifest_sha256": "464c5446932f51cf050d61fae614690982e36c0108de282f00c73d360d11100f",
+        "top_k_requested": 200,
+        "selected_count": 200,
+        "min_df": 12,
+        "min_log_odds": 1.2,
+        "lexicon_sha256": "df166e20028ff2f198c3e55236d17d6a0354ceaf531630ce82323aa05ea2eb43",
+        "top10_preview": [
+          {
+            "id": 40211,
+            "term": "Battle",
+            "score": 3.1169,
+            "df": 464
+          },
+          {
+            "id": 9937,
+            "term": "Ġvaccine",
+            "score": 2.3342,
+            "df": 267
+          },
+          {
+            "id": 1284,
+            "term": "ĠObama",
+            "score": 2.2453,
+            "df": 414
+          },
+          {
+            "id": 14642,
+            "term": "ĠComment",
+            "score": 2.1421,
+            "df": 353
+          },
+          {
+            "id": 1939,
+            "term": "Ġpresidential",
+            "score": 2.1076,
+            "df": 596
+          },
+          {
+            "id": 43814,
+            "term": "VID",
+            "score": 2.0751,
+            "df": 570
+          },
+          {
+            "id": 1476,
+            "term": "Ġviolence",
+            "score": 2.0357,
+            "df": 316
+          },
+          {
+            "id": 1983,
+            "term": "Ġvoters",
+            "score": 2.0267,
+            "df": 243
+          },
+          {
+            "id": 11957,
+            "term": "Share",
+            "score": 2.0257,
+            "df": 532
+          },
+          {
+            "id": 41187,
+            "term": "Advertisement",
+            "score": 2.0237,
+            "df": 532
+          }
+        ]
+      },
+      "sha256": {
+        "manifest.json": "464c5446932f51cf050d61fae614690982e36c0108de282f00c73d360d11100f",
+        "source_domain_mapping.json": "607baf883f0f69f2c6441d61af78ac28eb0ebe749fc4c9435e75910dd3d5aa94",
+        "source_train.ids": "5ab5852abf9de838a5fcb7a43cc2cc59531d63bd6caf4a2db943ee1145bac065",
+        "source_train.jsonl": "ef0959c0da43d6dcdb9024e9fa68fb6a9dac88366f67471d9e0d506339b02bf3",
+        "source_val.ids": "bc919ba023bba9833e039ea2b53ff058427f9d1e52463f0a6e396168193368e8",
+        "source_val.jsonl": "018dd657f569ff7cfc371488730bef2222301a824d3482c33bdbbaeefdefe73b",
+        "target_test.ids": "d9440eb387edb5dc1bedac2cb19f13811ce2a643cbf88241815cfd5d65b1b882",
+        "target_test.jsonl": "54bb37cbd617d80afdad180664669a50a03b7ddb7ea7daf695aaf2d78d82d06a"
+      }
+    }
+  }
+}
