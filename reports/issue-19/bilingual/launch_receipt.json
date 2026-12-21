@@ -1,0 +1,173 @@
+{
+  "issue": 19,
+  "task_revision": 1,
+  "attempt_id": "issue-19",
+  "execution_mode": "launch_and_handoff",
+  "agent_state": "handed_back_to_user",
+  "awaiting_user_resume": true,
+  "status": "verified_started",
+  "observed_at": "2026-12-22T00:40:36.895651+08:00",
+  "queue_state_at_observation": {
+    "status": "running",
+    "stage": "bilingual_train",
+    "task_revision": 1,
+    "plan_sha256": "90230f65ed0396eb8e6fd074ccb5b52fddcc805c61111bc54c76cd4eed5fd213",
+    "owner": {
+      "pid": 19380,
+      "created_unix": 1797871204.9733052,
+      "cmdline": [
+        "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+        "-B",
+        "-m",
+        "cirm_v3.console"
+      ],
+      "parent_pid": 34912
+    },
+    "active_run": "issue-19_weibo21_disasters_V3_hetero_s2021_r01",
+    "retry_id": 0,
+    "claim": "claim-issue-19_weibo21_disasters_V3_hetero_s2021_r01-r0-7d79666e",
+    "completed": [],
+    "total_jobs": 51,
+    "updated_at": "2026-12-22T00:40:08.190997+08:00"
+  },
+  "worker": {
+    "pid": 30168,
+    "created_unix": 1797871208.2002692,
+    "cmdline": [
+      "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+      "-B",
+      "-u",
+      "-m",
+      "cirm_v3.runner",
+      "worker",
+      "--run-id",
+      "issue-19_weibo21_disasters_V3_hetero_s2021_r01",
+      "--claim",
+      "claim-issue-19_weibo21_disasters_V3_hetero_s2021_r01-r0-7d79666e",
+      "--retry-id",
+      "0",
+      "--deadline",
+      "1798000780.212578"
+    ],
+    "parent_pid": 14184,
+    "run_id": "issue-19_weibo21_disasters_V3_hetero_s2021_r01",
+    "claim": "claim-issue-19_weibo21_disasters_V3_hetero_s2021_r01-r0-7d79666e",
+    "retry_id": 0,
+    "code": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-9de585d1-360476de9c4b7d50\\cirm_v3\\runner.py",
+    "output": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-9de585d1-360476de9c4b7d50\\outputs\\issue-19\\bilingual\\issue-19_weibo21_disasters_V3_hetero_s2021_r01",
+    "started_at": "2026-12-22T00:40:09.632872+08:00"
+  },
+  "verified_worker_parents": [
+    14184,
+    19380,
+    34912,
+    36228,
+    29728,
+    11640
+  ],
+  "console": {
+    "observed_at": "2026-12-22T00:40:05.100602+08:00",
+    "title": "CIRM-FND Issue 19 - Step 2 Bilingual 51-Run",
+    "hwnd": 9046568,
+    "visible": true,
+    "session_id": 1,
+    "desktop_session": 1,
+    "current_process_in_job": true,
+    "ancestors": [
+      {
+        "pid": 19380,
+        "ppid": 34912,
+        "name": "python.exe",
+        "in_job": true,
+        "created_unix": 1797871204.9733052
+      },
+      {
+        "pid": 34912,
+        "ppid": 36228,
+        "name": "python.exe",
+        "in_job": false,
+        "created_unix": 1797871204.9667056
+      },
+      {
+        "pid": 36228,
+        "ppid": 29728,
+        "name": "powershell.exe",
+        "in_job": false,
+        "created_unix": 1797871204.7756355
+      },
+      {
+        "pid": 29728,
+        "ppid": 11640,
+        "name": "conhost.exe",
+        "in_job": false,
+        "created_unix": 1797871204.7638986
+      },
+      {
+        "pid": 11640,
+        "ppid": 10872,
+        "name": "explorer.exe",
+        "in_job": false,
+        "created_unix": 1797400779.474856
+      }
+    ],
+    "worktree": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-9de585d1-360476de9c4b7d50",
+    "python": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+    "quick_edit_disabled": true,
+    "mode_before": 503,
+    "mode_after": 439
+  },
+  "optimizer_evidence": {
+    "at": "2026-12-22T00:40:16.524408+08:00",
+    "run_id": "issue-19_weibo21_disasters_V3_hetero_s2021_r01",
+    "retry_id": 0,
+    "epoch": 1,
+    "step": 10,
+    "optimizer_step": 10,
+    "epoch_mean_step_s": 0.31006948999711315,
+    "step_in_epoch": 10,
+    "steps_per_epoch": 200,
+    "lr_adapter": 8.680555555555556e-06,
+    "lr_base_top": 5.208333333333334e-07,
+    "samples": 32,
+    "tokens": 4507,
+    "loss": 0.7437320947647095,
+    "task_loss": 0.7437013387680054,
+    "raw_bce": 0.7439857125282288,
+    "l2sp": 0.0,
+    "bal": 0.0,
+    "orth": 0.0,
+    "cons_pred": 0.0,
+    "cons_route": 0.0,
+    "ortho_w": 0.0,
+    "drift": 0.0,
+    "logit_std": 0.39653176069259644,
+    "gate_floor": 0.0,
+    "decor": 0.0010824836790561676,
+    "masked_tok_frac": 0.0,
+    "masked_doc_frac": 0.0,
+    "grad_norm": 3.3376247882843018,
+    "view2_n": 0,
+    "checkpoint_long_view1": true,
+    "checkpoint_long_view2": false
+  },
+  "target_once_locks": 0,
+  "execution_code_ref": "e2b212e058d337c4334ac9e84ae44c0380dac93b",
+  "base_commit": "f7fc769baf9485a6635b1821e8bf2b8b1bfc2500",
+  "sealed_commit": "25039c7e8771faaf324f496fb9107e8c343d4137",
+  "offline": "Validated source and local encoder locks, 45 historical controls, 12 tests and 7 disposable two-step probes. See validation.json and preflight.json.",
+  "preflight_sha256": "88cc63a404f4657dad69ce24dc6f4b40df8cf722f6307662d30156f0109ba275",
+  "preflight_seconds": 27.968409800028894,
+  "training_cap_seconds": 129600,
+  "postprocessing_cap_seconds": 7200,
+  "storage_cap_gib": 22,
+  "free_floor_gib": 25,
+  "max_retries_per_run": 1,
+  "terminal_role": "training owner via Explorer and conhost, outside caller process tree. Python reports Job membership. No close, sleep or reboot survival test.",
+  "log": "outputs\\issue-19\\bilingual\\queue.log",
+  "terminal_markers": [
+    "TRAINING_COMPLETE",
+    "FAILED",
+    "BUDGET_STOPPED"
+  ],
+  "resume": "After the terminal stops, verify process, ledger, manifests and remaining budget before recovery or locked evaluation. No automatic promotion."
+}
