@@ -1,0 +1,126 @@
+{
+  "n": 796,
+  "domain_macro_f1": 0.842397395885768,
+  "macro_f1": 0.842397395885768,
+  "accuracy": 0.8517587939698492,
+  "auroc": 0.911219827325155,
+  "bce": 0.38730127124386066,
+  "ece": 0.06894305457360149,
+  "real_fpr": 0.19063545150501673,
+  "fake_recall": 0.8772635814889336,
+  "pred_fake_rate": 0.6193467336683417,
+  "logit_mean": 0.6313052847820207,
+  "logit_std": 2.7921552244846377,
+  "logit_median": 2.238048540903013,
+  "confusion_matrix": [
+    [
+      242,
+      57
+    ],
+    [
+      61,
+      436
+    ]
+  ],
+  "per_domain": {
+    "politics": {
+      "n": 796,
+      "macro_f1": 0.842397395885768,
+      "accuracy": 0.8517587939698492,
+      "auroc": 0.911219827325155,
+      "pred_fake_rate": 0.6193467336683417,
+      "true_fake_rate": 0.6243718592964824
+    }
+  },
+  "routing": {
+    "num_moe_modules": 0,
+    "effE": null
+  },
+  "subgroups": null,
+  "run_id": "issue-19_weibo21_politics_V3_hetero_s2021_r01",
+  "source_lock_sha256": "f609a58ee5c9425c2c8cb68d91ec59ec311b5eba86be782e7fe70d0723c18b61",
+  "best_sha256": "cb27fc00c89acad4537250c19eff0764824b383d9a20010e5e5b581fe54e3252",
+  "target_split": {
+    "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\politics",
+    "manifest_sha256": "267af955ce7f1ec9d963f795959d4a048f490c1c1d92911168c4c350c60b9743",
+    "ids_sha256": "b32c3c83b7f22e5909619cb58edae22122849101ba3eb76f695a0fa94e45d3ee",
+    "jsonl_sha256": "d71d7a3fd141329688519dbff689821bee4c3ed689879a1e6afcdb5f5e64aceb",
+    "mapping_sha256": "9a84dbad5d95c2c431d3e062cc5460c9e283495831bd9e2470a7191f74d43b4e",
+    "n": 796
+  },
+  "calibration": {
+    "raw": {
+      "n": 796,
+      "domain_macro_f1": 0.842397395885768,
+      "macro_f1": 0.842397395885768,
+      "accuracy": 0.8517587939698492,
+      "auroc": 0.911219827325155,
+      "bce": 0.5359389947021944,
+      "ece": 0.11314231277497808,
+      "real_fpr": 0.19063545150501673,
+      "fake_recall": 0.8772635814889336,
+      "pred_fake_rate": 0.6193467336683417,
+      "logit_mean": 1.0643559727565053,
+      "logit_std": 4.707464299256792,
+      "logit_median": 3.773262143135071,
+      "confusion_matrix": [
+        [
+          242,
+          57
+        ],
+        [
+          61,
+          436
+        ]
+      ],
+      "per_domain": {
+        "politics": {
+          "n": 796,
+          "macro_f1": 0.842397395885768,
+          "accuracy": 0.8517587939698492,
+          "auroc": 0.911219827325155,
+          "pred_fake_rate": 0.6193467336683417,
+          "true_fake_rate": 0.6243718592964824
+        }
+      }
+    },
+    "tau_zero": {
+      "n": 796,
+      "domain_macro_f1": 0.842397395885768,
+      "macro_f1": 0.842397395885768,
+      "accuracy": 0.8517587939698492,
+      "auroc": 0.911219827325155,
+      "bce": 0.38730127124386066,
+      "ece": 0.06894305457360149,
+      "real_fpr": 0.19063545150501673,
+      "fake_recall": 0.8772635814889336,
+      "pred_fake_rate": 0.6193467336683417,
+      "logit_mean": 0.6313052847820207,
+      "logit_std": 2.7921552244846377,
+      "logit_median": 2.238048540903013,
+      "confusion_matrix": [
+        [
+          242,
+          57
+        ],
+        [
+          61,
+          436
+        ]
+      ],
+      "per_domain": {
+        "politics": {
+          "n": 796,
+          "macro_f1": 0.842397395885768,
+          "accuracy": 0.8517587939698492,
+          "auroc": 0.911219827325155,
+          "pred_fake_rate": 0.6193467336683417,
+          "true_fake_rate": 0.6243718592964824
+        }
+      }
+    },
+    "T_src": 1.6859608154935843,
+    "tau_src": 0.0
+  },
+  "predictions_sha256": "c7a1ae660d8b080bd39c916da0c8e3bae21095402794ec7a36f4859ff77a2563"
+}

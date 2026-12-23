@@ -1,0 +1,98 @@
+{
+  "n": 1551,
+  "domain_macro_f1": 0.9355308995202629,
+  "macro_f1": 0.9450647443042721,
+  "accuracy": 0.9451966473243069,
+  "auroc": 0.9809382502000534,
+  "bce": 0.22395575775883528,
+  "ece": 0.04356988879674271,
+  "real_fpr": 0.053987730061349694,
+  "fake_recall": 0.9442934782608695,
+  "pred_fake_rate": 0.4764667956157318,
+  "logit_mean": -0.2386420033968202,
+  "logit_std": 5.095251338298574,
+  "logit_median": -3.769202709197998,
+  "confusion_matrix": [
+    [
+      771,
+      44
+    ],
+    [
+      41,
+      695
+    ]
+  ],
+  "per_domain": {
+    "disasters": {
+      "n": 150,
+      "macro_f1": 0.9440993788819876,
+      "accuracy": 0.96,
+      "auroc": 0.9773391812865497,
+      "pred_fake_rate": 0.7733333333333333,
+      "true_fake_rate": 0.76
+    },
+    "education": {
+      "n": 94,
+      "macro_f1": 0.9254559873116575,
+      "accuracy": 0.925531914893617,
+      "auroc": 0.958786231884058,
+      "pred_fake_rate": 0.4787234042553192,
+      "true_fake_rate": 0.48936170212765956
+    },
+    "entertainment": {
+      "n": 277,
+      "macro_f1": 0.9430878889889842,
+      "accuracy": 0.9530685920577617,
+      "auroc": 0.9925761421319798,
+      "pred_fake_rate": 0.2924187725631769,
+      "true_fake_rate": 0.2888086642599278
+    },
+    "finance": {
+      "n": 254,
+      "macro_f1": 0.921259842519685,
+      "accuracy": 0.9409448818897638,
+      "auroc": 0.9529092505387502,
+      "pred_fake_rate": 0.23622047244094488,
+      "true_fake_rate": 0.2637795275590551
+    },
+    "military": {
+      "n": 64,
+      "macro_f1": 0.9124487004103967,
+      "accuracy": 0.921875,
+      "auroc": 0.9554612937433722,
+      "pred_fake_rate": 0.6875,
+      "true_fake_rate": 0.640625
+    },
+    "politics": {
+      "n": 159,
+      "macro_f1": 0.9730508474576272,
+      "accuracy": 0.9748427672955975,
+      "auroc": 0.9868686868686868,
+      "pred_fake_rate": 0.6352201257861635,
+      "true_fake_rate": 0.6226415094339622
+    },
+    "science": {
+      "n": 45,
+      "macro_f1": 0.9282296650717703,
+      "accuracy": 0.9333333333333333,
+      "auroc": 0.9453781512605042,
+      "pred_fake_rate": 0.35555555555555557,
+      "true_fake_rate": 0.37777777777777777
+    },
+    "society": {
+      "n": 508,
+      "macro_f1": 0.9366148855199949,
+      "accuracy": 0.937007874015748,
+      "auroc": 0.9838609172482552,
+      "pred_fake_rate": 0.5433070866141733,
+      "true_fake_rate": 0.5354330708661418
+    }
+  },
+  "routing": {
+    "num_moe_modules": 0,
+    "effE": null
+  },
+  "run_id": "issue-19_weibo21_health_V3_debiased_s2021_r01",
+  "plan_sha256": "90230f65ed0396eb8e6fd074ccb5b52fddcc805c61111bc54c76cd4eed5fd213",
+  "best_sha256": "d0d8c77806c69d31cb560d9d48d0b07ed0a313e71c65425d756aee2eb9fc6a60"
+}

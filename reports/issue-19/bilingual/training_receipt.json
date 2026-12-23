@@ -1,0 +1,2685 @@
+{
+  "attempt_id": "issue-19",
+  "task_revision": 1,
+  "authorization": "Issue #19 r1 user 2026-12-22, reports/issue-19/task_contract.md",
+  "resume": "User requested bilingual evaluation after training on 2026-12-23, transcribed by Codex.",
+  "execution_code_ref": "e2b212e058d337c4334ac9e84ae44c0380dac93b",
+  "sealed_plan_commit": "25039c7e8771faaf324f496fb9107e8c343d4137",
+  "plan_sha256": "90230f65ed0396eb8e6fd074ccb5b52fddcc805c61111bc54c76cd4eed5fd213",
+  "source_lock_sha256": "f609a58ee5c9425c2c8cb68d91ec59ec311b5eba86be782e7fe70d0723c18b61",
+  "target_once_sha256": "6958e645fa9d74ffa25211180b53d84f3fbefd0946a579765bf0c3dc9827962f",
+  "receipt_sha256": {
+    "outputs/issue-19/bilingual/TRAINING_COMPLETE": "0d56a4baddf1311e41d2a86e10f1516f3ce67d9178f1ef5fe7dd2a12602454e8",
+    "outputs/issue-19/bilingual/gpu_ledger.json": "0427b730d723e77cf485148a00ec3a343a5410a6e7a5f09ebc04d7932ecab330",
+    "outputs/issue-19/bilingual/postprocessing_ledger.json": "4078bef1b173f90d8830395738c7a3533938c1439931220a3e5bb720d86548b1",
+    "outputs/issue-19/recovery_20261222_0925/recovery_receipt.json": "c103d29060e3158512db4e498e8d6dd6ce3e9a072afd4b249d9352c1e3c00ff1"
+  },
+  "TRAINING_COMPLETE": {
+    "status": "TRAINING_COMPLETE",
+    "stage": "bilingual_train",
+    "plan_sha256": "90230f65ed0396eb8e6fd074ccb5b52fddcc805c61111bc54c76cd4eed5fd213",
+    "started_at": "2026-12-22T11:11:02.904453+08:00",
+    "ended_at": "2026-12-23T01:42:41.459330+08:00",
+    "completed": [
+      "issue-19_weibo21_disasters_V3_hetero_s2021_r01",
+      "issue-19_weibo21_disasters_V3_debiased_s2021_r01",
+      "issue-19_weibo21_disasters_V3_full_s2021_r01",
+      "issue-19_weibo21_finance_V3_hetero_s2021_r01",
+      "issue-19_weibo21_finance_V3_debiased_s2021_r01",
+      "issue-19_weibo21_finance_V3_full_s2021_r01",
+      "issue-19_weibo21_entertainment_V3_hetero_s2021_r01",
+      "issue-19_weibo21_entertainment_V3_debiased_s2021_r01",
+      "issue-19_weibo21_entertainment_V3_full_s2021_r01",
+      "issue-19_weibo21_education_V3_hetero_s2021_r01",
+      "issue-19_weibo21_education_V3_debiased_s2021_r01",
+      "issue-19_weibo21_education_V3_full_s2021_r01",
+      "issue-19_weibo21_health_V3_hetero_s2021_r01",
+      "issue-19_weibo21_health_V3_debiased_s2021_r01",
+      "issue-19_weibo21_health_V3_full_s2021_r01",
+      "issue-19_weibo21_military_V3_hetero_s2021_r01",
+      "issue-19_weibo21_military_V3_debiased_s2021_r01",
+      "issue-19_weibo21_military_V3_full_s2021_r01",
+      "issue-19_weibo21_politics_V3_hetero_s2021_r01",
+      "issue-19_weibo21_politics_V3_debiased_s2021_r01",
+      "issue-19_weibo21_politics_V3_full_s2021_r01",
+      "issue-19_weibo21_science_V3_hetero_s2021_r01",
+      "issue-19_weibo21_science_V3_debiased_s2021_r01",
+      "issue-19_weibo21_science_V3_full_s2021_r01",
+      "issue-19_weibo21_society_V3_hetero_s2021_r01",
+      "issue-19_weibo21_society_V3_debiased_s2021_r01",
+      "issue-19_weibo21_society_V3_full_s2021_r01",
+      "issue-19_finefake_business_FT_ERM_s2021_r01",
+      "issue-19_finefake_business_A0_s2021_r01",
+      "issue-19_finefake_business_G1_s2021_r01",
+      "issue-19_finefake_business_V3_full_s2021_r01",
+      "issue-19_finefake_conflict_FT_ERM_s2021_r01",
+      "issue-19_finefake_conflict_A0_s2021_r01",
+      "issue-19_finefake_conflict_G1_s2021_r01",
+      "issue-19_finefake_conflict_V3_full_s2021_r01",
+      "issue-19_finefake_entertainment_FT_ERM_s2021_r01",
+      "issue-19_finefake_entertainment_A0_s2021_r01",
+      "issue-19_finefake_entertainment_G1_s2021_r01",
+      "issue-19_finefake_entertainment_V3_full_s2021_r01",
+      "issue-19_finefake_health_FT_ERM_s2021_r01",
+      "issue-19_finefake_health_A0_s2021_r01",
+      "issue-19_finefake_health_G1_s2021_r01",
+      "issue-19_finefake_health_V3_full_s2021_r01",
+      "issue-19_finefake_politics_FT_ERM_s2021_r01",
+      "issue-19_finefake_politics_A0_s2021_r01",
+      "issue-19_finefake_politics_G1_s2021_r01",
+      "issue-19_finefake_politics_V3_full_s2021_r01",
+      "issue-19_finefake_society_FT_ERM_s2021_r01",
+      "issue-19_finefake_society_A0_s2021_r01",
+      "issue-19_finefake_society_G1_s2021_r01",
+      "issue-19_finefake_society_V3_full_s2021_r01"
+    ],
+    "total_jobs": 51,
+    "gpu_spent_seconds": 90181.11721637199
+  },
+  "gpu_ledger": {
+    "budget_seconds": 129600.0,
+    "preflight_seconds": 27.968409800028894,
+    "phases": [
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_disasters_V3_hetero_s2021_r01",
+        "claim": "claim-issue-19_weibo21_disasters_V3_hetero_s2021_r01-r0-7d79666e",
+        "started_at": "2026-12-22T00:40:08.180987+08:00",
+        "start": 1797871208.1809878,
+        "deadline": 1798000780.212578,
+        "ended_at": "2026-12-22T00:53:56.309665+08:00",
+        "status": "completed",
+        "seconds": 828.1286773681641
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_disasters_V3_debiased_s2021_r01",
+        "claim": "claim-issue-19_weibo21_disasters_V3_debiased_s2021_r01-r0-2a2ff543",
+        "started_at": "2026-12-22T00:53:56.312666+08:00",
+        "start": 1797872036.3126662,
+        "deadline": 1798000780.215579,
+        "ended_at": "2026-12-22T01:11:57.680386+08:00",
+        "status": "completed",
+        "seconds": 1081.3677203655243
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_disasters_V3_full_s2021_r01",
+        "claim": "claim-issue-19_weibo21_disasters_V3_full_s2021_r01-r0-96d818be",
+        "started_at": "2026-12-22T01:11:57.682385+08:00",
+        "start": 1797873117.6823857,
+        "deadline": 1798000780.2175782,
+        "ended_at": "2026-12-22T01:41:16.772611+08:00",
+        "status": "completed",
+        "seconds": 1759.0902259349823
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_finance_V3_hetero_s2021_r01",
+        "claim": "claim-issue-19_weibo21_finance_V3_hetero_s2021_r01-r0-68501c21",
+        "started_at": "2026-12-22T01:41:16.774613+08:00",
+        "start": 1797874876.774613,
+        "deadline": 1798000780.2195795,
+        "ended_at": "2026-12-22T01:59:38.457797+08:00",
+        "status": "completed",
+        "seconds": 1101.6831851005554
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_finance_V3_debiased_s2021_r01",
+        "claim": "claim-issue-19_weibo21_finance_V3_debiased_s2021_r01-r0-5f75c16a",
+        "started_at": "2026-12-22T01:59:38.459297+08:00",
+        "start": 1797875978.459298,
+        "deadline": 1798000780.2210793,
+        "ended_at": "2026-12-22T02:14:41.050947+08:00",
+        "status": "completed",
+        "seconds": 902.5916497707367
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_finance_V3_full_s2021_r01",
+        "claim": "claim-issue-19_weibo21_finance_V3_full_s2021_r01-r0-49b3ab6f",
+        "started_at": "2026-12-22T02:14:41.052448+08:00",
+        "start": 1797876881.052448,
+        "deadline": 1798000780.2225797,
+        "ended_at": "2026-12-22T02:32:58.108908+08:00",
+        "status": "completed",
+        "seconds": 1097.0564608573914
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_entertainment_V3_hetero_s2021_r01",
+        "claim": "claim-issue-19_weibo21_entertainment_V3_hetero_s2021_r01-r0-207f8726",
+        "started_at": "2026-12-22T02:32:58.110409+08:00",
+        "start": 1797877978.11041,
+        "deadline": 1798000780.2240808,
+        "ended_at": "2026-12-22T02:55:04.606048+08:00",
+        "status": "completed",
+        "seconds": 1326.4956386089325
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_entertainment_V3_debiased_s2021_r01",
+        "claim": "claim-issue-19_weibo21_entertainment_V3_debiased_s2021_r01-r0-36187d39",
+        "started_at": "2026-12-22T02:55:04.608051+08:00",
+        "start": 1797879304.6080513,
+        "deadline": 1798000780.2260835,
+        "ended_at": "2026-12-22T03:12:36.465741+08:00",
+        "status": "completed",
+        "seconds": 1051.857689857483
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_entertainment_V3_full_s2021_r01",
+        "claim": "claim-issue-19_weibo21_entertainment_V3_full_s2021_r01-r0-5b837700",
+        "started_at": "2026-12-22T03:12:36.467241+08:00",
+        "start": 1797880356.4672418,
+        "deadline": 1798000780.2275841,
+        "ended_at": "2026-12-22T03:33:39.699786+08:00",
+        "status": "completed",
+        "seconds": 1263.2325446605682
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_education_V3_hetero_s2021_r01",
+        "claim": "claim-issue-19_weibo21_education_V3_hetero_s2021_r01-r0-26fd5a92",
+        "started_at": "2026-12-22T03:33:39.701315+08:00",
+        "start": 1797881619.7013152,
+        "deadline": 1798000780.2291129,
+        "ended_at": "2026-12-22T03:53:24.813208+08:00",
+        "status": "completed",
+        "seconds": 1185.111892938614
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_education_V3_debiased_s2021_r01",
+        "claim": "claim-issue-19_weibo21_education_V3_debiased_s2021_r01-r0-dcce622c",
+        "started_at": "2026-12-22T03:53:24.814708+08:00",
+        "start": 1797882804.8147082,
+        "deadline": 1798000780.230613,
+        "ended_at": "2026-12-22T04:10:25.271112+08:00",
+        "status": "completed",
+        "seconds": 1020.456404209137
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_education_V3_full_s2021_r01",
+        "claim": "claim-issue-19_weibo21_education_V3_full_s2021_r01-r0-59dd9d00",
+        "started_at": "2026-12-22T04:10:25.273113+08:00",
+        "start": 1797883825.2731133,
+        "deadline": 1798000780.2326138,
+        "ended_at": "2026-12-22T04:24:17.670090+08:00",
+        "status": "completed",
+        "seconds": 832.3969767093658
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_health_V3_hetero_s2021_r01",
+        "claim": "claim-issue-19_weibo21_health_V3_hetero_s2021_r01-r0-a89bcb81",
+        "started_at": "2026-12-22T04:24:17.672100+08:00",
+        "start": 1797884657.6721005,
+        "deadline": 1798000780.2346244,
+        "ended_at": "2026-12-22T04:40:22.647027+08:00",
+        "status": "completed",
+        "seconds": 964.9749271869659
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_health_V3_debiased_s2021_r01",
+        "claim": "claim-issue-19_weibo21_health_V3_debiased_s2021_r01-r0-0181ad37",
+        "started_at": "2026-12-22T04:40:22.648528+08:00",
+        "start": 1797885622.648528,
+        "deadline": 1798000780.2361248,
+        "ended_at": "2026-12-22T04:52:52.944341+08:00",
+        "status": "completed",
+        "seconds": 750.2958133220673
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_health_V3_full_s2021_r01",
+        "claim": "claim-issue-19_weibo21_health_V3_full_s2021_r01-r0-902cd7bf",
+        "started_at": "2026-12-22T04:52:52.946339+08:00",
+        "start": 1797886372.9463391,
+        "deadline": 1798000780.2381225,
+        "ended_at": "2026-12-22T05:18:58.642099+08:00",
+        "status": "completed",
+        "seconds": 1565.695760011673
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_military_V3_hetero_s2021_r01",
+        "claim": "claim-issue-19_weibo21_military_V3_hetero_s2021_r01-r0-1e1b8d98",
+        "started_at": "2026-12-22T05:18:58.643598+08:00",
+        "start": 1797887938.6435988,
+        "deadline": 1798000780.239622,
+        "ended_at": "2026-12-22T05:41:08.614786+08:00",
+        "status": "completed",
+        "seconds": 1329.9711875915527
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_military_V3_debiased_s2021_r01",
+        "claim": "claim-issue-19_weibo21_military_V3_debiased_s2021_r01-r0-7a57ce41",
+        "started_at": "2026-12-22T05:41:08.616788+08:00",
+        "start": 1797889268.6167881,
+        "deadline": 1798000780.2416239,
+        "ended_at": "2026-12-22T06:06:58.284309+08:00",
+        "status": "completed",
+        "seconds": 1549.6675219535828
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_military_V3_full_s2021_r01",
+        "claim": "claim-issue-19_weibo21_military_V3_full_s2021_r01-r0-28ffa7c7",
+        "started_at": "2026-12-22T06:06:58.286314+08:00",
+        "start": 1797890818.286314,
+        "deadline": 1798000780.2436278,
+        "ended_at": "2026-12-22T06:21:58.255338+08:00",
+        "status": "completed",
+        "seconds": 899.9690239429474
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_politics_V3_hetero_s2021_r01",
+        "claim": "claim-issue-19_weibo21_politics_V3_hetero_s2021_r01-r0-42f42db3",
+        "started_at": "2026-12-22T06:21:58.257337+08:00",
+        "start": 1797891718.2573376,
+        "deadline": 1798000780.2456274,
+        "ended_at": "2026-12-22T06:36:15.039455+08:00",
+        "status": "completed",
+        "seconds": 856.7821176052094
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_politics_V3_debiased_s2021_r01",
+        "claim": "claim-issue-19_weibo21_politics_V3_debiased_s2021_r01-r0-e001f9b2",
+        "started_at": "2026-12-22T06:36:15.041456+08:00",
+        "start": 1797892575.0414567,
+        "deadline": 1798000780.247629,
+        "ended_at": "2026-12-22T06:50:43.498747+08:00",
+        "status": "completed",
+        "seconds": 868.4572901725769
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_politics_V3_full_s2021_r01",
+        "claim": "claim-issue-19_weibo21_politics_V3_full_s2021_r01-r0-aaab902c",
+        "started_at": "2026-12-22T06:50:43.500246+08:00",
+        "start": 1797893443.500246,
+        "deadline": 1798000780.249128,
+        "ended_at": "2026-12-22T07:11:33.041566+08:00",
+        "status": "completed",
+        "seconds": 1249.5413200855255
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_science_V3_hetero_s2021_r01",
+        "claim": "claim-issue-19_weibo21_science_V3_hetero_s2021_r01-r0-05fb6883",
+        "started_at": "2026-12-22T07:11:33.043567+08:00",
+        "start": 1797894693.0435672,
+        "deadline": 1798000780.2511292,
+        "ended_at": "2026-12-22T07:27:47.636379+08:00",
+        "status": "completed",
+        "seconds": 974.5928120613098
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_science_V3_debiased_s2021_r01",
+        "claim": "claim-issue-19_weibo21_science_V3_debiased_s2021_r01-r0-cd045223",
+        "started_at": "2026-12-22T07:27:47.638380+08:00",
+        "start": 1797895667.63838,
+        "deadline": 1798000780.25313,
+        "ended_at": "2026-12-22T07:48:19.237997+08:00",
+        "status": "completed",
+        "seconds": 1231.5996177196503
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_science_V3_full_s2021_r01",
+        "claim": "claim-issue-19_weibo21_science_V3_full_s2021_r01-r0-bbdfe566",
+        "started_at": "2026-12-22T07:48:19.249449+08:00",
+        "start": 1797896899.2494495,
+        "deadline": 1798000780.2645817,
+        "ended_at": "2026-12-22T07:58:28.142769+08:00",
+        "status": "completed",
+        "seconds": 608.8933203220367
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_society_V3_hetero_s2021_r01",
+        "claim": "claim-issue-19_weibo21_society_V3_hetero_s2021_r01-r0-b664d1fe",
+        "started_at": "2026-12-22T07:58:28.144771+08:00",
+        "start": 1797897508.144771,
+        "deadline": 1798000780.266583,
+        "ended_at": "2026-12-22T08:13:37.220799+08:00",
+        "status": "completed",
+        "seconds": 909.0760281085968
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_society_V3_debiased_s2021_r01",
+        "claim": "claim-issue-19_weibo21_society_V3_debiased_s2021_r01-r0-9811829a",
+        "started_at": "2026-12-22T08:13:37.222800+08:00",
+        "start": 1797898417.2228005,
+        "deadline": 1798000780.2685843,
+        "ended_at": "2026-12-22T08:24:50.681852+08:00",
+        "status": "completed",
+        "seconds": 673.4590513706207
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_weibo21_society_V3_full_s2021_r01",
+        "claim": "claim-issue-19_weibo21_society_V3_full_s2021_r01-r0-c8940014",
+        "started_at": "2026-12-22T08:24:50.683852+08:00",
+        "start": 1797899090.6838524,
+        "deadline": 1798000780.2705848,
+        "ended_at": "2026-12-22T08:40:19.131632+08:00",
+        "status": "completed",
+        "seconds": 928.4477796554565
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_business_FT_ERM_s2021_r01",
+        "claim": "claim-issue-19_finefake_business_FT_ERM_s2021_r01-r0-e08a2ffb",
+        "started_at": "2026-12-22T08:40:19.133133+08:00",
+        "start": 1797900019.1331334,
+        "deadline": 1798000780.2720861,
+        "ended_at": "2026-12-22T09:00:18.403247+08:00",
+        "status": "completed",
+        "seconds": 1199.2701144218445
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_business_A0_s2021_r01",
+        "claim": "claim-issue-19_finefake_business_A0_s2021_r01-r0-de91e4ff",
+        "started_at": "2026-12-22T09:00:18.405246+08:00",
+        "start": 1797901218.4052463,
+        "deadline": 1798000780.2740846,
+        "ended_at": "2026-12-22T11:11:02.898954+08:00",
+        "status": "interrupted",
+        "seconds": 7844.4937081336975
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_business_A0_s2021_r01",
+        "claim": "claim-issue-19_finefake_business_A0_s2021_r01-r1-77ab41a9",
+        "started_at": "2026-12-22T11:11:02.919459+08:00",
+        "start": 1797909062.9194598,
+        "deadline": 1798000780.29459,
+        "ended_at": "2026-12-22T11:19:11.590427+08:00",
+        "status": "completed",
+        "seconds": 488.6709671020508
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_business_G1_s2021_r01",
+        "claim": "claim-issue-19_finefake_business_G1_s2021_r01-r0-91e8e7cc",
+        "started_at": "2026-12-22T11:19:11.592427+08:00",
+        "start": 1797909551.592427,
+        "deadline": 1798000780.29659,
+        "ended_at": "2026-12-22T12:07:40.427955+08:00",
+        "status": "completed",
+        "seconds": 2908.835527896881
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_business_V3_full_s2021_r01",
+        "claim": "claim-issue-19_finefake_business_V3_full_s2021_r01-r0-e56c7f12",
+        "started_at": "2026-12-22T12:07:40.430955+08:00",
+        "start": 1797912460.4309554,
+        "deadline": 1798000780.2995906,
+        "ended_at": "2026-12-22T12:47:52.391166+08:00",
+        "status": "completed",
+        "seconds": 2411.960210800171
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_conflict_FT_ERM_s2021_r01",
+        "claim": "claim-issue-19_finefake_conflict_FT_ERM_s2021_r01-r0-b7b947ac",
+        "started_at": "2026-12-22T12:47:52.393167+08:00",
+        "start": 1797914872.393168,
+        "deadline": 1798000780.3015924,
+        "ended_at": "2026-12-22T13:12:39.203234+08:00",
+        "status": "completed",
+        "seconds": 1486.8100669384003
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_conflict_A0_s2021_r01",
+        "claim": "claim-issue-19_finefake_conflict_A0_s2021_r01-r0-51898c42",
+        "started_at": "2026-12-22T13:12:39.205234+08:00",
+        "start": 1797916359.2052343,
+        "deadline": 1798000780.3035917,
+        "ended_at": "2026-12-22T13:46:23.655994+08:00",
+        "status": "completed",
+        "seconds": 2024.450760602951
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_conflict_G1_s2021_r01",
+        "claim": "claim-issue-19_finefake_conflict_G1_s2021_r01-r0-b839cf8b",
+        "started_at": "2026-12-22T13:46:23.657993+08:00",
+        "start": 1797918383.6579933,
+        "deadline": 1798000780.3055902,
+        "ended_at": "2026-12-22T14:47:42.495541+08:00",
+        "status": "completed",
+        "seconds": 3678.837548017502
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_conflict_V3_full_s2021_r01",
+        "claim": "claim-issue-19_finefake_conflict_V3_full_s2021_r01-r0-d280233f",
+        "started_at": "2026-12-22T14:47:42.497541+08:00",
+        "start": 1797922062.4975412,
+        "deadline": 1798000780.30759,
+        "ended_at": "2026-12-22T15:30:40.478430+08:00",
+        "status": "completed",
+        "seconds": 2577.9808893203735
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_entertainment_FT_ERM_s2021_r01",
+        "claim": "claim-issue-19_finefake_entertainment_FT_ERM_s2021_r01-r0-3421d3b0",
+        "started_at": "2026-12-22T15:30:40.480430+08:00",
+        "start": 1797924640.4804301,
+        "deadline": 1798000780.3095896,
+        "ended_at": "2026-12-22T15:53:01.003823+08:00",
+        "status": "completed",
+        "seconds": 1340.5233931541443
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_entertainment_A0_s2021_r01",
+        "claim": "claim-issue-19_finefake_entertainment_A0_s2021_r01-r0-40664d7c",
+        "started_at": "2026-12-22T15:53:01.005824+08:00",
+        "start": 1797925981.0058246,
+        "deadline": 1798000780.311591,
+        "ended_at": "2026-12-22T16:29:27.118636+08:00",
+        "status": "completed",
+        "seconds": 2186.1128120422363
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_entertainment_G1_s2021_r01",
+        "claim": "claim-issue-19_finefake_entertainment_G1_s2021_r01-r0-39311bdc",
+        "started_at": "2026-12-22T16:29:27.119639+08:00",
+        "start": 1797928167.1196394,
+        "deadline": 1798000780.3125937,
+        "ended_at": "2026-12-22T17:24:02.888945+08:00",
+        "status": "completed",
+        "seconds": 3275.7693059444427
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_entertainment_V3_full_s2021_r01",
+        "claim": "claim-issue-19_finefake_entertainment_V3_full_s2021_r01-r0-b3ab6de5",
+        "started_at": "2026-12-22T17:24:02.890948+08:00",
+        "start": 1797931442.8909483,
+        "deadline": 1798000780.3145967,
+        "ended_at": "2026-12-22T18:03:25.389184+08:00",
+        "status": "completed",
+        "seconds": 2362.4982357025146
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_health_FT_ERM_s2021_r01",
+        "claim": "claim-issue-19_finefake_health_FT_ERM_s2021_r01-r0-f473d0a7",
+        "started_at": "2026-12-22T18:03:25.391184+08:00",
+        "start": 1797933805.3911846,
+        "deadline": 1798000780.3165972,
+        "ended_at": "2026-12-22T18:26:15.995949+08:00",
+        "status": "completed",
+        "seconds": 1370.604765176773
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_health_A0_s2021_r01",
+        "claim": "claim-issue-19_finefake_health_A0_s2021_r01-r0-42945871",
+        "started_at": "2026-12-22T18:26:15.997951+08:00",
+        "start": 1797935175.9979517,
+        "deadline": 1798000780.3185992,
+        "ended_at": "2026-12-22T18:57:49.336870+08:00",
+        "status": "completed",
+        "seconds": 1893.3389189243317
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_health_G1_s2021_r01",
+        "claim": "claim-issue-19_finefake_health_G1_s2021_r01-r0-9af064df",
+        "started_at": "2026-12-22T18:57:49.338872+08:00",
+        "start": 1797937069.338872,
+        "deadline": 1798000780.3206005,
+        "ended_at": "2026-12-22T20:01:21.599390+08:00",
+        "status": "completed",
+        "seconds": 3812.260518312454
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_health_V3_full_s2021_r01",
+        "claim": "claim-issue-19_finefake_health_V3_full_s2021_r01-r0-148b91b1",
+        "started_at": "2026-12-22T20:01:21.601388+08:00",
+        "start": 1797940881.6013887,
+        "deadline": 1798000780.322599,
+        "ended_at": "2026-12-22T20:53:30.564904+08:00",
+        "status": "completed",
+        "seconds": 3128.9635157585144
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_politics_FT_ERM_s2021_r01",
+        "claim": "claim-issue-19_finefake_politics_FT_ERM_s2021_r01-r0-1452b774",
+        "started_at": "2026-12-22T20:53:30.566905+08:00",
+        "start": 1797944010.566905,
+        "deadline": 1798000780.3245995,
+        "ended_at": "2026-12-22T21:15:02.078757+08:00",
+        "status": "completed",
+        "seconds": 1291.51185297966
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_politics_A0_s2021_r01",
+        "claim": "claim-issue-19_finefake_politics_A0_s2021_r01-r0-20a40632",
+        "started_at": "2026-12-22T21:15:02.080759+08:00",
+        "start": 1797945302.080759,
+        "deadline": 1798000780.3266006,
+        "ended_at": "2026-12-22T21:35:16.009535+08:00",
+        "status": "completed",
+        "seconds": 1213.9287765026093
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_politics_G1_s2021_r01",
+        "claim": "claim-issue-19_finefake_politics_G1_s2021_r01-r0-e733c9c9",
+        "started_at": "2026-12-22T21:35:16.011537+08:00",
+        "start": 1797946516.0115368,
+        "deadline": 1798000780.3286018,
+        "ended_at": "2026-12-22T22:32:33.435358+08:00",
+        "status": "completed",
+        "seconds": 3437.42382144928
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_politics_V3_full_s2021_r01",
+        "claim": "claim-issue-19_finefake_politics_V3_full_s2021_r01-r0-a3951567",
+        "started_at": "2026-12-22T22:32:33.437364+08:00",
+        "start": 1797949953.4373646,
+        "deadline": 1798000780.3306081,
+        "ended_at": "2026-12-22T22:59:26.628300+08:00",
+        "status": "completed",
+        "seconds": 1613.1909363269806
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_society_FT_ERM_s2021_r01",
+        "claim": "claim-issue-19_finefake_society_FT_ERM_s2021_r01-r0-bf6c60e9",
+        "started_at": "2026-12-22T22:59:26.630799+08:00",
+        "start": 1797951566.630799,
+        "deadline": 1798000780.3331063,
+        "ended_at": "2026-12-22T23:20:17.902941+08:00",
+        "status": "completed",
+        "seconds": 1251.2721421718597
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_society_A0_s2021_r01",
+        "claim": "claim-issue-19_finefake_society_A0_s2021_r01-r0-e3f27e28",
+        "started_at": "2026-12-22T23:20:17.905442+08:00",
+        "start": 1797952817.9054425,
+        "deadline": 1798000780.3356075,
+        "ended_at": "2026-12-22T23:49:59.135272+08:00",
+        "status": "completed",
+        "seconds": 1781.2298302650452
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_society_G1_s2021_r01",
+        "claim": "claim-issue-19_finefake_society_G1_s2021_r01-r0-b6816048",
+        "started_at": "2026-12-22T23:49:59.137272+08:00",
+        "start": 1797954599.1372721,
+        "deadline": 1798000780.337607,
+        "ended_at": "2026-12-23T01:05:30.774995+08:00",
+        "status": "completed",
+        "seconds": 4531.637723684311
+      },
+      {
+        "stage": "train",
+        "run_id": "issue-19_finefake_society_V3_full_s2021_r01",
+        "claim": "claim-issue-19_finefake_society_V3_full_s2021_r01-r0-d61f454d",
+        "started_at": "2026-12-23T01:05:30.777000+08:00",
+        "start": 1797959130.7770004,
+        "deadline": 1798000780.3396115,
+        "ended_at": "2026-12-23T01:42:41.456827+08:00",
+        "status": "completed",
+        "seconds": 2230.679827451706
+      }
+    ],
+    "active": null,
+    "charged_seconds": 90181.11721637199
+  },
+  "postprocessing_ledger": {
+    "started_at": "2026-12-23T10:08:06.111612+08:00",
+    "cap": 7200,
+    "status": "completed",
+    "ended_at": "2026-12-23T10:22:54.256455+08:00",
+    "seconds": 888.1410000000033
+  },
+  "recovery_receipt": {
+    "authorization": "User requested recovery after suspected shutdown, 2026-12-22",
+    "revision": 1,
+    "verified_best_hashes": 28,
+    "events": [
+      41,
+      6008
+    ],
+    "attempt": {
+      "retry_id": 1,
+      "claim": "claim-issue-19_finefake_business_A0_s2021_r01-r1-77ab41a9",
+      "worker": {
+        "pid": 3712,
+        "created_unix": 1797909062.9284687,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "cirm_v3.runner",
+          "worker",
+          "--run-id",
+          "issue-19_finefake_business_A0_s2021_r01",
+          "--claim",
+          "claim-issue-19_finefake_business_A0_s2021_r01-r1-77ab41a9",
+          "--retry-id",
+          "1",
+          "--deadline",
+          "1798000780.29459"
+        ],
+        "parent_pid": 12488,
+        "run_id": "issue-19_finefake_business_A0_s2021_r01",
+        "claim": "claim-issue-19_finefake_business_A0_s2021_r01-r1-77ab41a9",
+        "retry_id": 1,
+        "code": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-9de585d1-360476de9c4b7d50\\cirm_v3\\runner.py",
+        "output": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-9de585d1-360476de9c4b7d50\\outputs\\issue-19\\bilingual\\issue-19_finefake_business_A0_s2021_r01",
+        "started_at": "2026-12-22T11:11:04.469837+08:00"
+      },
+      "started_at": "2026-12-22T11:11:22.451320+08:00",
+      "status": "running",
+      "resumed_from_epoch": 6,
+      "resumed_from_step": 2154,
+      "resume_sha256": "c5c1cb547ff667b1c977c5804a5046bc6a91fcd3539b84ce7ebfc2d30b4f8ed6"
+    },
+    "live": {
+      "at": "2026-12-22T11:11:37.405926+08:00",
+      "run_id": "issue-19_finefake_business_A0_s2021_r01",
+      "retry_id": 1,
+      "epoch": 7,
+      "step": 2180,
+      "optimizer_step": 2180,
+      "epoch_mean_step_s": 0.5688724923077013,
+      "step_in_epoch": 26,
+      "steps_per_epoch": 359,
+      "lr_adapter": 0.0001734405765488731,
+      "lr_base_top": 1.0406434592932386e-05,
+      "samples": 32,
+      "tokens": 5537,
+      "loss": 0.20685379207134247,
+      "task_loss": 0.20597025752067566,
+      "raw_bce": 0.18803183734416962,
+      "l2sp": 0.0,
+      "bal": 0.0,
+      "orth": 0.0,
+      "cons_pred": 0.0,
+      "cons_route": 0.0,
+      "ortho_w": 0.0,
+      "drift": 0.0,
+      "logit_std": 3.872175693511963,
+      "masked_tok_frac": 0.0,
+      "masked_doc_frac": 0.0,
+      "grad_norm": 3.4039878845214844,
+      "view2_n": 0,
+      "checkpoint_long_view1": true,
+      "checkpoint_long_view2": false
+    },
+    "queue": {
+      "status": "running",
+      "stage": "bilingual_train",
+      "task_revision": 1,
+      "plan_sha256": "90230f65ed0396eb8e6fd074ccb5b52fddcc805c61111bc54c76cd4eed5fd213",
+      "owner": {
+        "pid": 21412,
+        "created_unix": 1797909058.3595552,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-m",
+          "cirm_v3.console"
+        ],
+        "parent_pid": 12812
+      },
+      "active_run": "issue-19_finefake_business_A0_s2021_r01",
+      "retry_id": 1,
+      "claim": "claim-issue-19_finefake_business_A0_s2021_r01-r1-77ab41a9",
+      "completed": [
+        "issue-19_weibo21_disasters_V3_hetero_s2021_r01",
+        "issue-19_weibo21_disasters_V3_debiased_s2021_r01",
+        "issue-19_weibo21_disasters_V3_full_s2021_r01",
+        "issue-19_weibo21_finance_V3_hetero_s2021_r01",
+        "issue-19_weibo21_finance_V3_debiased_s2021_r01",
+        "issue-19_weibo21_finance_V3_full_s2021_r01",
+        "issue-19_weibo21_entertainment_V3_hetero_s2021_r01",
+        "issue-19_weibo21_entertainment_V3_debiased_s2021_r01",
+        "issue-19_weibo21_entertainment_V3_full_s2021_r01",
+        "issue-19_weibo21_education_V3_hetero_s2021_r01",
+        "issue-19_weibo21_education_V3_debiased_s2021_r01",
+        "issue-19_weibo21_education_V3_full_s2021_r01",
+        "issue-19_weibo21_health_V3_hetero_s2021_r01",
+        "issue-19_weibo21_health_V3_debiased_s2021_r01",
+        "issue-19_weibo21_health_V3_full_s2021_r01",
+        "issue-19_weibo21_military_V3_hetero_s2021_r01",
+        "issue-19_weibo21_military_V3_debiased_s2021_r01",
+        "issue-19_weibo21_military_V3_full_s2021_r01",
+        "issue-19_weibo21_politics_V3_hetero_s2021_r01",
+        "issue-19_weibo21_politics_V3_debiased_s2021_r01",
+        "issue-19_weibo21_politics_V3_full_s2021_r01",
+        "issue-19_weibo21_science_V3_hetero_s2021_r01",
+        "issue-19_weibo21_science_V3_debiased_s2021_r01",
+        "issue-19_weibo21_science_V3_full_s2021_r01",
+        "issue-19_weibo21_society_V3_hetero_s2021_r01",
+        "issue-19_weibo21_society_V3_debiased_s2021_r01",
+        "issue-19_weibo21_society_V3_full_s2021_r01",
+        "issue-19_finefake_business_FT_ERM_s2021_r01"
+      ],
+      "total_jobs": 51,
+      "updated_at": "2026-12-22T11:11:02.920459+08:00"
+    },
+    "console": {
+      "observed_at": "2026-12-22T11:10:58.505172+08:00",
+      "title": "CIRM-FND Issue 19 - Step 2 Bilingual 51-Run",
+      "hwnd": 197036,
+      "visible": true,
+      "session_id": 1,
+      "desktop_session": 1,
+      "current_process_in_job": true,
+      "ancestors": [
+        {
+          "pid": 21412,
+          "ppid": 12812,
+          "name": "python.exe",
+          "in_job": true,
+          "created_unix": 1797909058.3595552
+        },
+        {
+          "pid": 12812,
+          "ppid": 12660,
+          "name": "python.exe",
+          "in_job": false,
+          "created_unix": 1797909058.3530974
+        },
+        {
+          "pid": 12660,
+          "ppid": 17216,
+          "name": "powershell.exe",
+          "in_job": false,
+          "created_unix": 1797909058.1618507
+        },
+        {
+          "pid": 17216,
+          "ppid": 12532,
+          "name": "conhost.exe",
+          "in_job": false,
+          "created_unix": 1797909058.1507187
+        },
+        {
+          "pid": 12532,
+          "ppid": 4464,
+          "name": "explorer.exe",
+          "in_job": false,
+          "created_unix": 1797908492.980929
+        }
+      ],
+      "worktree": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-9de585d1-360476de9c4b7d50",
+      "python": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\.venv\\Scripts\\python.exe",
+      "quick_edit_disabled": true,
+      "mode_before": 503,
+      "mode_after": 439
+    }
+  },
+  "recovery_audit": {
+    "run_id": "issue-19_finefake_business_A0_s2021_r01",
+    "interrupted_claim": "claim-issue-19_finefake_business_A0_s2021_r01-r0-de91e4ff",
+    "retry_claim": "claim-issue-19_finefake_business_A0_s2021_r01-r1-77ab41a9",
+    "retry_of": "claim-issue-19_finefake_business_A0_s2021_r01-r0-de91e4ff",
+    "verified_resume_sha256": "c5c1cb547ff667b1c977c5804a5046bc6a91fcd3539b84ce7ebfc2d30b4f8ed6",
+    "last_recorded_step_before_shutdown": 2260,
+    "last_step_time": "2026-12-22T09:21:48.146999+08:00",
+    "gap_to_retry_seconds": 6554.77246,
+    "interpretation": "2026-12-22 unexpected shutdown (Kernel-Power 41, EventLog 6008). The frozen manifest still says running for attempt 0. The ledger marks it interrupted and charges wall time including the ~1.8 h gap to retry, not measured GPU busy time or exact outage duration. Retry 1 resumed epoch 6 / step 2154 and completed. No time subtracted or duplicate run counted."
+  },
+  "checkpoint_status": "retained_local",
+  "checkpoint_path": "outputs/issue-19/bilingual/<run_id>/best.pt",
+  "checkpoints": {
+    "issue-19_weibo21_disasters_V3_hetero_s2021_r01": {
+      "best_sha256": "483bda9931b03b67761576ce8f162abc2120011c67c79d76a4219afa0d8aba0a",
+      "bytes": 41568075,
+      "selected_epochs": [
+        8
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 1600,
+      "last_sha256": "17e5fd0a617d0c15ae700d525eccbc647da8a4101c5ed8ea6cb8f3abde828f11",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "34774db1bea0cf42734afc278125c4bc39eaa43652993a0134556160cf1d1450",
+      "target_predictions_sha256": "294910dcce12ce7715223fe9f6073b4449885cf218dcc0ace6556192f3d29bce",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 1600,
+        "best_epoch": 8,
+        "val_f1_gain_vs_epoch1": 0.14313782253891383,
+        "lr_at_best": 0.0001693142570109428,
+        "lr_at_stop": 4.508078510224886e-05,
+        "last_epoch": 14,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_disasters_V3_debiased_s2021_r01": {
+      "best_sha256": "3d222c9399bd09a606b3670d5a170b0f73429169f8f447054463f5c56ea1145a",
+      "bytes": 31421031,
+      "selected_epochs": [
+        15,
+        11,
+        17
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 3000,
+      "last_sha256": "20e6702b84ebe1ad056a966333b55c9a1f31b9635618bd0b976d2cde358a1525",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "b88aa5693f73e6a522b7d1ba311c6e552f2a0e131838668d0fa33173a6678522",
+      "target_predictions_sha256": "f6bec0273e7a680f8b1953b873588afb7532a678b5c7b899c69e75ec5b68f83a",
+      "convergence": {
+        "C1": false,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 3000,
+        "best_epoch": 15,
+        "val_f1_gain_vs_epoch1": 0.12128767252460793,
+        "lr_at_best": 3.121848896175739e-05,
+        "lr_at_stop": 1.4630491466543678e-05,
+        "last_epoch": 17,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_disasters_V3_full_s2021_r01": {
+      "best_sha256": "fd35b4bc8bedbde978ef79635ec27d38717cc9c7a905cdb4168bb76609cea396",
+      "bytes": 41568075,
+      "selected_epochs": [
+        20
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 4000,
+      "last_sha256": "2dbe0cd7362766d06e2ff1864f7572592b836aa4bcb3fe784bdf03c0ec69bd77",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "41557abdfd41f08ee2fcdd3a6641e44ea8d4f42480c5930225d3a0211d90ac55",
+      "target_predictions_sha256": "668c93bb714260aed7649f44c730cba433f50624cf95e44f4da61dda0d3492a8",
+      "convergence": {
+        "C1": false,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 4000,
+        "best_epoch": 20,
+        "val_f1_gain_vs_epoch1": 0.08292697682178474,
+        "lr_at_best": 1.25e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 24,
+        "stop_reason": "max_epochs"
+      }
+    },
+    "issue-19_weibo21_finance_V3_hetero_s2021_r01": {
+      "best_sha256": "6415740fe437f8fc66d2d85fd467ea58194a21019df0617255d856b65ec0369d",
+      "bytes": 41568075,
+      "selected_epochs": [
+        16,
+        15,
+        17,
+        21,
+        9
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 2992,
+      "last_sha256": "35014809f5d62edde9c8450a41f3c3e60867909a6dec6b06342656b418404f40",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "897d58a1fc1e43424474488233db40dc3b8c9398bc1e90996e1cd1b03b8a16c9",
+      "target_predictions_sha256": "c3fa5e3fab3596604a2ee7ec8caa66ebf5f23a0152baf5cab2cfd22067dabd92",
+      "convergence": {
+        "C1": false,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 2992,
+        "best_epoch": 16,
+        "val_f1_gain_vs_epoch1": 0.06608807587122556,
+        "lr_at_best": 2.0949400993535725e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 21,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_finance_V3_debiased_s2021_r01": {
+      "best_sha256": "0c51ff40446022b6695a1084738ed21748200ba1215c0c61d5022a7c07732ea7",
+      "bytes": 31421031,
+      "selected_epochs": [
+        10
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 1870,
+      "last_sha256": "024e97ff8f74782fe5ead61cbf2ce19dfb9a49c923e92ac89c2403dcf12194f1",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "5c8d9f467f04f8e9cc14016787cc32355f419254d2593b7250e7f1f1197d14f6",
+      "target_predictions_sha256": "b6840135d3b09349f291e0c928e69ec62fddb773abd065b60e471af6cca95da1",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 1870,
+        "best_epoch": 10,
+        "val_f1_gain_vs_epoch1": 0.07074631722206393,
+        "lr_at_best": 0.00012498697226546256,
+        "lr_at_stop": 2.0949400993535725e-05,
+        "last_epoch": 16,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_finance_V3_full_s2021_r01": {
+      "best_sha256": "3afd3dceacb87430ca71f6888e3e235cadc081f2b40633cdb9dbfda4935b38d2",
+      "bytes": 41568075,
+      "selected_epochs": [
+        11,
+        8,
+        17
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 2057,
+      "last_sha256": "bf5b849e25ed3526dcd10e17b4f78d033edd5d30b2f191c2df40315d5815d702",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "233fb680941c9949c592ed50b2bb0e3f96b6cf3c3efc4a329b0e588f790300c2",
+      "target_predictions_sha256": "392094a49a744413480dd064c023d0ff567740c8c4c73768da806bf151a70c76",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 2057,
+        "best_epoch": 11,
+        "val_f1_gain_vs_epoch1": 0.06102184075992745,
+        "lr_at_best": 0.00010273227765956066,
+        "lr_at_stop": 1.4631479532585326e-05,
+        "last_epoch": 17,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_entertainment_V3_hetero_s2021_r01": {
+      "best_sha256": "e730d016d561e1bb27f910d73e3b48e00fbed85a53c1f3b81df2a6b42e10e849",
+      "bytes": 41568075,
+      "selected_epochs": [
+        18
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 3312,
+      "last_sha256": "07c5cbbda0948cfe7dafd43629d4df0e15a56a47a391643a442b161f7e0dbe18",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "f8b4fc45f2c9639a65f6d49517ea233b5d24e1a991249425edb59c45bb6ea49e",
+      "target_predictions_sha256": "485f168a3087f410e7103c5f9ad8bc592d7a4d904d3ea4363f88f8ef60b6f9d7",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 3312,
+        "best_epoch": 18,
+        "val_f1_gain_vs_epoch1": 0.0878784471602152,
+        "lr_at_best": 1.25e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 24,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_entertainment_V3_debiased_s2021_r01": {
+      "best_sha256": "abccc91f68c2a5ff4e0cb7aaaa859de73c1aa86ee2dae6a431464fe0b090ff94",
+      "bytes": 31421031,
+      "selected_epochs": [
+        12,
+        15,
+        18,
+        13,
+        17
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 2208,
+      "last_sha256": "8cb341cddbbc9d4782419fe9724f36072997529de5f0ef89a76228356dfb1402",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "535bf56981fa634169f8dbe7c26abc3064e8dac9a91b011b31bfbf0948d05893",
+      "target_predictions_sha256": "88c1178e6c2341cc64468c32d4c2227f5469124ff0a23dde175fb5821691af60",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 2208,
+        "best_epoch": 12,
+        "val_f1_gain_vs_epoch1": 0.07164159173942786,
+        "lr_at_best": 8.147439923091861e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 18,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_entertainment_V3_full_s2021_r01": {
+      "best_sha256": "69d7176572a68511ec597e1f0cdec1e33d95efff541345bf09acc0307b5d431f",
+      "bytes": 41568075,
+      "selected_epochs": [
+        13
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 2392,
+      "last_sha256": "98015d75d5ce42c3124d139e9b7df437ad159b9c2f92296a8958ee1df88e366d",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "d99796b84a35369850f1cc4142cde6b62d3ecc2c9fb2862297bec2b05349daf5",
+      "target_predictions_sha256": "37f19c8ff9d2aa8b68e550a5fd43568bf7df7aa3d5a517757d5d754b7590b7a8",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 2392,
+        "best_epoch": 13,
+        "val_f1_gain_vs_epoch1": 0.08042295476787764,
+        "lr_at_best": 6.203620325264899e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 19,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_education_V3_hetero_s2021_r01": {
+      "best_sha256": "da043aabb3675b87d0009e88a193d50e18390042947fe482257f677652f36a67",
+      "bytes": 41568075,
+      "selected_epochs": [
+        14
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 2884,
+      "last_sha256": "908a25c6e53a6341f8a1f5ef516d5d194d2fa613afffd70b63937bf7304ee3af",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "553bf9faf6c1261cf8b9e7c2481e942397a2efac6d1571cc0cbdbc6bee802d09",
+      "target_predictions_sha256": "bcc7fca9a2bd37db3d045107b50086239c4e756f8aa280ebeb06dbbbe7cc603a",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 2884,
+        "best_epoch": 14,
+        "val_f1_gain_vs_epoch1": 0.08191700179233508,
+        "lr_at_best": 4.5087329365584005e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 20,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_education_V3_debiased_s2021_r01": {
+      "best_sha256": "613a5fada9b205b01f53b2bbf26b0b6de4ad1e383d8a784668c1ea365fa8ed55",
+      "bytes": 31421031,
+      "selected_epochs": [
+        10,
+        15,
+        16,
+        9,
+        11
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 2060,
+      "last_sha256": "55cd18e514ba262d52c8df00992984784351dafc486e00055f95b84214cfaf2e",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "d803cd0bca799f94073d3655ad37a6d80a423da9ec37bf8a94eb8c87db38ade1",
+      "target_predictions_sha256": "15262a622f1109541fadfb2a8a5c700cb33688fa95a4e374d4a2e6d176eca4ed",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 4,
+        "best_step": 2060,
+        "best_epoch": 10,
+        "val_f1_gain_vs_epoch1": 0.06472966496769172,
+        "lr_at_best": 0.0001249641126592867,
+        "lr_at_stop": 2.094728099943116e-05,
+        "last_epoch": 16,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_education_V3_full_s2021_r01": {
+      "best_sha256": "4ddb7e283e83fcb52a4c394d2b708d14c3dad2ee00f62e92f511b9703419ea09",
+      "bytes": 41568075,
+      "selected_epochs": [
+        5,
+        6,
+        9,
+        11,
+        3
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 1030,
+      "last_sha256": "f357fa31ce9f37ed04788a453248d75a74b19eedea4c946b95e63a382518f280",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "73eecb7023656afb7fc6fee1ed09fa80c66b8fb582b4eed7ad081f36bd07f4b0",
+      "target_predictions_sha256": "9045c5aa4e8512f12f174de052af1c8e04b89a1565bccada3f63dbb9ac2a69aa",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 1030,
+        "best_epoch": 5,
+        "val_f1_gain_vs_epoch1": 0.06904491893074438,
+        "lr_at_best": 0.00022395106555690396,
+        "lr_at_stop": 0.00010271283409251969,
+        "last_epoch": 11,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_health_V3_hetero_s2021_r01": {
+      "best_sha256": "c5b3c865d03fcd6e2d48fd2ed9d60dce0f8a4de21999d115db449069e68bb6e1",
+      "bytes": 41568075,
+      "selected_epochs": [
+        12
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 2328,
+      "last_sha256": "db1599ba5bf4504cbb94a51ef0ef8bf182db5c682a68de9aee16cd11b5686750",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "c61f0ef52b8f8e7897435e4da6c6a970d778a910274da24312a533274c8705b5",
+      "target_predictions_sha256": "f73c445f7630a15797b8993b1086ee3b5ae17f7658f96cdf406dcd431c08ca0c",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 2328,
+        "best_epoch": 12,
+        "val_f1_gain_vs_epoch1": 0.082323220114626,
+        "lr_at_best": 8.149724174798952e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 18,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_health_V3_debiased_s2021_r01": {
+      "best_sha256": "d0d8c77806c69d31cb560d9d48d0b07ed0a313e71c65425d756aee2eb9fc6a60",
+      "bytes": 31421031,
+      "selected_epochs": [
+        7,
+        11,
+        12,
+        6,
+        9
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 1358,
+      "last_sha256": "11458ba90afd1d1e6a5dde0bbdfa83d0e32408576bdcd9da6e8165f81fd55b41",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "01ca8609f77606b254b1b7a3d71d8ea09235b2832bf52115935c0648776a0b91",
+      "target_predictions_sha256": "1e6488a7a6773c14e46836472fe285eb04ed68e9b9143628560bb944e76ed979",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 4,
+        "best_step": 1358,
+        "best_epoch": 7,
+        "val_f1_gain_vs_epoch1": 0.10618735032958937,
+        "lr_at_best": 0.0001898858465814973,
+        "lr_at_stop": 6.205324015090292e-05,
+        "last_epoch": 13,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_health_V3_full_s2021_r01": {
+      "best_sha256": "549f2101cd00ab9996470c1fa4029b9a8481237ce078e87d48313fb6f5e82e2c",
+      "bytes": 41568075,
+      "selected_epochs": [
+        23,
+        22,
+        18
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 4462,
+      "last_sha256": "0c349ef8092a472c1fde7800af8ea86e1ca009b73909551193ef0a38657f0854",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "a2897f6e66f3c7401e6c7d47344ccf014aba00fa8dc9e1e56028652e0895e10c",
+      "target_predictions_sha256": "0c4478b38ac21f1c12b7369ec44137c0e0000bb38f1d93b5b71241597e5a3568",
+      "convergence": {
+        "C1": false,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 4462,
+        "best_epoch": 23,
+        "val_f1_gain_vs_epoch1": 0.06427952895752675,
+        "lr_at_best": 1.25e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 24,
+        "stop_reason": "max_epochs"
+      }
+    },
+    "issue-19_weibo21_military_V3_hetero_s2021_r01": {
+      "best_sha256": "22df1b2473bb44557d0494c229a381fbe17ec494e8f00fe14c1c3bdfe1f3c68a",
+      "bytes": 41568075,
+      "selected_epochs": [
+        16
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 3360,
+      "last_sha256": "1ced50c6575f11a81704e304bd1cc9161d473f9fe1dadba551a98749411f005c",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "9f2ab3cf2d574debdaf3c5752f9778b2c493e50c8cc6148c066b479e3d4c70d4",
+      "target_predictions_sha256": "1076cb41ed1d0f26a70d5df285f460d3e422844f663fef0b567b0c3ec36b6dae",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 3360,
+        "best_epoch": 16,
+        "val_f1_gain_vs_epoch1": 0.06367619878627762,
+        "lr_at_best": 2.0948399599234253e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 22,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_military_V3_debiased_s2021_r01": {
+      "best_sha256": "b38d5c53076d8bd5e0feac046bcde42bc5671afe4bc5f6992c188b1cec19e705",
+      "bytes": 31421031,
+      "selected_epochs": [
+        21,
+        19,
+        18,
+        20,
+        15
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 4410,
+      "last_sha256": "d9cd6981f58abc55878111e08c2ccd63f391d9f3dbf9b08cc534401f7f125fcf",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "28e6d8158d3b75827841eba778d4a09015e808c292dc6ecce8043b3924d85cc2",
+      "target_predictions_sha256": "f83be89a855619768408d357f7dd298ba5e7a8f32f91676c5e3b1f648792c30c",
+      "convergence": {
+        "C1": false,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 4410,
+        "best_epoch": 21,
+        "val_f1_gain_vs_epoch1": 0.07185739255874157,
+        "lr_at_best": 1.25e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 24,
+        "stop_reason": "max_epochs"
+      }
+    },
+    "issue-19_weibo21_military_V3_full_s2021_r01": {
+      "best_sha256": "24ecd390b0df5c5899daba77c1fcef12e93fd1252c2361ac12c640fe0f7b23e7",
+      "bytes": 41568075,
+      "selected_epochs": [
+        12,
+        6,
+        9
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 2520,
+      "last_sha256": "949a5155f02b3fb80a72f37d48c923550b3deb97a2697110320b2b8e8826ccd3",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "322e0a8d335981eedca111867da1eb95310360d7919475fdaa08e874b001a094",
+      "target_predictions_sha256": "2ff329a69b9f3f7c712c73c681de10e34a62e2ab444b26ce7d29c3d76fc84121",
+      "convergence": {
+        "C1": false,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 4,
+        "best_step": 2520,
+        "best_epoch": 12,
+        "val_f1_gain_vs_epoch1": 0.0664167482469532,
+        "lr_at_best": 8.149396600569e-05,
+        "lr_at_stop": 8.149396600569e-05,
+        "last_epoch": 12,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_politics_V3_hetero_s2021_r01": {
+      "best_sha256": "cb27fc00c89acad4537250c19eff0764824b383d9a20010e5e5b581fe54e3252",
+      "bytes": 41568075,
+      "selected_epochs": [
+        9,
+        6,
+        15
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 1782,
+      "last_sha256": "0831a87143a79fbfcfac1496810188c177281092a450451dce780863d38373c9",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "4f647f050a1dfb7c3621fc1cf462ca97d8e4b2fb40fd0ac327930c81d7e41d8a",
+      "target_predictions_sha256": "c7a1ae660d8b080bd39c916da0c8e3bae21095402794ec7a36f4859ff77a2563",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 4,
+        "best_step": 1782,
+        "best_epoch": 9,
+        "val_f1_gain_vs_epoch1": 0.13485416571086484,
+        "lr_at_best": 0.00014747371104694196,
+        "lr_at_stop": 3.122826757064182e-05,
+        "last_epoch": 15,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_politics_V3_debiased_s2021_r01": {
+      "best_sha256": "4e958f1bb2cac7e8e2517de8a92124d84a76792db0f5d6b68fc3f8f4f79ad14a",
+      "bytes": 31421031,
+      "selected_epochs": [
+        8
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 1584,
+      "last_sha256": "5f18bbfc6147326ea55e2cdec789de982d6ebfc8cb5224ed3f1b73ae299da095",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "60ce186f439e0e5a5e3a0edbe2e0ff8b5c4d03374f066ee7336ada5d89d1104b",
+      "target_predictions_sha256": "d0dbc3c862a19168c7067fffbeb37fefa3c8585343524ca2517db5d4a1a3be4d",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 1584,
+        "best_epoch": 8,
+        "val_f1_gain_vs_epoch1": 0.08424393537260999,
+        "lr_at_best": 0.00016937153885530397,
+        "lr_at_stop": 4.509743233355601e-05,
+        "last_epoch": 14,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_politics_V3_full_s2021_r01": {
+      "best_sha256": "96dc853ce44fa959cb35bb7bb9eef3882ab23681e1b73ad98323e37a4735bc95",
+      "bytes": 41568075,
+      "selected_epochs": [
+        17
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 3366,
+      "last_sha256": "6bf9c9b160598a4442fa7eedd4ff257bf30a0ccb99d34fad5c3cd42e71f3e369",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "8b61bb97457bffe508e470e7b79f0c63275fb6ebb402a927338298e3d4041531",
+      "target_predictions_sha256": "b65ad079cd0c3c2d28a6a3784036982b4efff38648e3746ac9f98fed33431efe",
+      "convergence": {
+        "C1": false,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 4,
+        "best_step": 3366,
+        "best_epoch": 17,
+        "val_f1_gain_vs_epoch1": 0.07628344727378211,
+        "lr_at_best": 1.4631632073070671e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 18,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_science_V3_hetero_s2021_r01": {
+      "best_sha256": "4b9dab8b19558b7fea47107bc8820728d3d60301f573fe65ffbcdad5e7c8143c",
+      "bytes": 41568075,
+      "selected_epochs": [
+        16,
+        10,
+        14,
+        15,
+        11
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 3408,
+      "last_sha256": "a2164269369daa3ac1f0b3bf32e338d87f77ada75edc453b8abf02795b8f5e05",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "50932dbe8a64d385cc3a83531c03da36c0214162b47fa13b1e59780562a036b3",
+      "target_predictions_sha256": "cda238889e760064d676d7d556bda94af240c8f68c127d0d925cc85634931dbf",
+      "convergence": {
+        "C1": false,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 3408,
+        "best_epoch": 16,
+        "val_f1_gain_vs_epoch1": 0.06639969373644927,
+        "lr_at_best": 2.094684451668279e-05,
+        "lr_at_stop": 2.094684451668279e-05,
+        "last_epoch": 16,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_science_V3_debiased_s2021_r01": {
+      "best_sha256": "fcf23a4d1713a31a796dc0333e964c4258d2d71c9c8ce2767de5979b87879a14",
+      "bytes": 31421031,
+      "selected_epochs": [
+        13
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 2769,
+      "last_sha256": "f65159889bc534c68c35293156f87bd0c1603aba8c88a00f995cfe68f50792ac",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "ba1d0ca33de751131e9217595f0c7587866e17c06c0a209887e17a8f19e0f6e3",
+      "target_predictions_sha256": "441dc380d0197b1ae5e228b4ed281b1f7b68ee025b3564475a54556d612d0787",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 2769,
+        "best_epoch": 13,
+        "val_f1_gain_vs_epoch1": 0.07597803680870119,
+        "lr_at_best": 6.204226808318885e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 19,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_science_V3_full_s2021_r01": {
+      "best_sha256": "a1357ea4bcad2fc73c5b1b008149a74657aba52e8290b62aecd210afd640563b",
+      "bytes": 41568075,
+      "selected_epochs": [
+        2,
+        8,
+        7,
+        6,
+        5
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 426,
+      "last_sha256": "28d491aa258fd272a80c61f83c8fa0e43bd8575d0df223c6bced42a5e99d6c4b",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "e05f0f26fffed687d8c1dd97773a3f39935fab9af21b5faf210b20eba35dd292",
+      "target_predictions_sha256": "d33b8df33f16f72fc3723c5600b7a2b92b35a9db2d4fc59e700aa33c67c8a4ad",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 426,
+        "best_epoch": 2,
+        "val_f1_gain_vs_epoch1": 0.06889324679305109,
+        "lr_at_best": 0.00024933353136432496,
+        "lr_at_stop": 0.00016933119735462399,
+        "last_epoch": 8,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_society_V3_hetero_s2021_r01": {
+      "best_sha256": "2687c58b1903470e85fedad5f0d54f336a8fa6a05c80a4f67504fd9edf9ab362",
+      "bytes": 41568075,
+      "selected_epochs": [
+        14
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 2170,
+      "last_sha256": "09b3917d6c7558e1cf400a476ef5eb689b949ed2416e3f86a7d5d15aaaa3ed93",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "f10e2997469a7ab9d1ffeccb09c99a50587fe17fb0d618e6867b9a8fa3166016",
+      "target_predictions_sha256": "de9f48de05ee1f4e7dcf57ffa1f3035832af78df9e125ca238b4d8cd87976537",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 2170,
+        "best_epoch": 14,
+        "val_f1_gain_vs_epoch1": 0.07931486388778719,
+        "lr_at_best": 4.510011854295011e-05,
+        "lr_at_stop": 1.25e-05,
+        "last_epoch": 20,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_society_V3_debiased_s2021_r01": {
+      "best_sha256": "544042b0ffb85790882e82c7570d7f7dd06d372a4111621d35a173bc7fc51dcc",
+      "bytes": 31421031,
+      "selected_epochs": [
+        8,
+        11,
+        9,
+        13,
+        4
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 1240,
+      "last_sha256": "19228fbfdc050bf1588a87f4049af19c88c5330a2da45f6c46eb341a1079746a",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "c9dfa637b4e6f902997956b708b0357fe4d0efa07d32e8869a7c44aaaad12f35",
+      "target_predictions_sha256": "1ca32b7da99d34a4f8eae575886e9ec86a74ab9feb70cca099555bc7925f5dcb",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 4,
+        "best_step": 1240,
+        "best_epoch": 8,
+        "val_f1_gain_vs_epoch1": 0.05948815045983591,
+        "lr_at_best": 0.00016938077981694714,
+        "lr_at_stop": 4.510011854295011e-05,
+        "last_epoch": 14,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_weibo21_society_V3_full_s2021_r01": {
+      "best_sha256": "aef666c1607dd3ee1b405c87fb43c715bea771f69db8f285f539962382fa301a",
+      "bytes": 41568075,
+      "selected_epochs": [
+        11,
+        7,
+        9,
+        13,
+        8
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 1705,
+      "last_sha256": "26a3976384f0ba4f08357f7d1bc7b74dab3ac659363dd19b3f5a98c0165dbcd6",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "bb2783b9c019b36c42d4adba170ae7e231558a62f0706245674413132f8b9b6b",
+      "target_predictions_sha256": "9792a396cda572d98d8a6b9e0c16421f8bb796c0117773f2a0557620cb943075",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 4,
+        "best_step": 1705,
+        "best_epoch": 11,
+        "val_f1_gain_vs_epoch1": 0.08110036002400212,
+        "lr_at_best": 0.00010274440356843621,
+        "lr_at_stop": 1.4631816127559082e-05,
+        "last_epoch": 17,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_business_FT_ERM_s2021_r01": {
+      "best_sha256": "6cd735ae2e9fe348f93c1da4a8d5c5bf181c2a4b04647837f21c14a5c0678362",
+      "bytes": 258378333,
+      "selected_epochs": [
+        2,
+        3,
+        7
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 718,
+      "last_sha256": "1431cfbe172cdfa469367a26fdd56cd107bbe32742785914ac9d198cc897e002",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "355e350f24f23b7366e552715497bc936f8dcf1a2cea573faf4af1b30cdde0c4",
+      "target_predictions_sha256": "8da1ca44a1580ac2cf97432d2c02334e0a392eaf5279c4ec82b51f9b3ddfd585",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 718,
+        "best_epoch": 2,
+        "val_f1_gain_vs_epoch1": 0.02193232979192794,
+        "lr_at_best": 0.0002472896978770773,
+        "lr_at_stop": 0.00014745976154112442,
+        "last_epoch": 7,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_business_A0_s2021_r01": {
+      "best_sha256": "99e9ea729f60d99a3723656f3ac072ad55281cb12e5ef3a1a5800010328830fd",
+      "bytes": 31420711,
+      "selected_epochs": [
+        3
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 1077,
+      "last_sha256": "fb2ee8f5c6616279db036ca09621b2e21e72c999b517f729f1d498c6407564d9",
+      "last_retained": false,
+      "retry_ids": [
+        0,
+        1
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "813c68aaf466cf1f5d5de40f67cace6cd795ff42e520deda74bb864f60dc92ed",
+      "target_predictions_sha256": "e6153accee4597f250180b9a7795b7371080c88773c58f59f23e68f3c73c1d70",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 1077,
+        "best_epoch": 3,
+        "val_f1_gain_vs_epoch1": 0.020464910764363187,
+        "lr_at_best": 0.0002377603293584196,
+        "lr_at_stop": 0.00011856441020099834,
+        "last_epoch": 8,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_business_G1_s2021_r01": {
+      "best_sha256": "925303cadb94e6c3d8de041efd53db4d9444a1f83f2b3abcf80be71534d0afec",
+      "bytes": 39788327,
+      "selected_epochs": [
+        2,
+        4,
+        3
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 718,
+      "last_sha256": "65084eaa30b9a0ca6a94ae613cedcb4a2a4a9a751ef7526f5d3ceb902279c40f",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "2317131c289ecbeb94593e202b3cc7acb1d61c9ae5fd76a0aa805ceef5e6caf8",
+      "target_predictions_sha256": "01e33782cd85ce41ba74e4f3e370d1aa790d85b441de091621090606e06c0abf",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 718,
+        "best_epoch": 2,
+        "val_f1_gain_vs_epoch1": 0.031156044974644748,
+        "lr_at_best": 0.0002472896978770773,
+        "lr_at_stop": 0.00014745976154112442,
+        "last_epoch": 7,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_business_V3_full_s2021_r01": {
+      "best_sha256": "c2d67a9c7e005bab61c0128f65eebcfe05428f16a945976eed2374809d17ec38",
+      "bytes": 41567755,
+      "selected_epochs": [
+        3
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 1077,
+      "last_sha256": "59cd9fb50016341e7ab459b4e4f0ebc17a6ad91ba60f78b5f03603b74d3026cb",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "57e77685af2aa0bf6a7ea5dab653e53f9f0ac8b2685747a205f221b12aa3cb5d",
+      "target_predictions_sha256": "3aabbdf21f9761486f0e80f9dde8ca5811b722b751ac90757491987a3449f52b",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 1077,
+        "best_epoch": 3,
+        "val_f1_gain_vs_epoch1": 0.03799772605943952,
+        "lr_at_best": 0.0002377603293584196,
+        "lr_at_stop": 0.00011856441020099834,
+        "last_epoch": 8,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_conflict_FT_ERM_s2021_r01": {
+      "best_sha256": "db820073a025d222c177f09e71c6c747dc83c19d3d3274abae4e1165060f3041",
+      "bytes": 258378333,
+      "selected_epochs": [
+        4,
+        5,
+        6,
+        2,
+        7
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 1368,
+      "last_sha256": "57e8d4c05282446939204e64eca2cd333fc666fce841fe78c8dfbf1978c9dd9f",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "52df895ad541d421cde859fc03a4428134b6de700f43167243c8d9514d72bf82",
+      "target_predictions_sha256": "af2af04fe73be2abf5450ebc2af687a8f1818a15f313e88725801dc9d1257f5d",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 1368,
+        "best_epoch": 4,
+        "val_f1_gain_vs_epoch1": 0.027482934453198382,
+        "lr_at_best": 0.00022192671609282726,
+        "lr_at_stop": 9.04229105618784e-05,
+        "last_epoch": 9,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_conflict_A0_s2021_r01": {
+      "best_sha256": "2ee2214aac139dd90c8d2a03d35ff8695976d3b61e59d3fd38e2cccf23018123",
+      "bytes": 31420711,
+      "selected_epochs": [
+        5,
+        2,
+        3
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 1710,
+      "last_sha256": "5f1443724e5e9a07b8bc727f384faac0af0ac0e736041850a0cd2d5aed07549c",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "84ccf90ca430eefa8feeadd91921c9807184e94f3c03971860ae3d03c15d1d87",
+      "target_predictions_sha256": "4fa75f206f9bcc665caa4d6099e0f6fa38f600981e9207ed4ac42f10145b5010",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 1710,
+        "best_epoch": 5,
+        "val_f1_gain_vs_epoch1": 0.04046266771836504,
+        "lr_at_best": 0.0002007201362597366,
+        "lr_at_stop": 6.469609989817047e-05,
+        "last_epoch": 10,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_conflict_G1_s2021_r01": {
+      "best_sha256": "06ea9c27c813470f2bbf07476dace86eb5a3d9d59580fdcfe2142fc408453db5",
+      "bytes": 39788327,
+      "selected_epochs": [
+        4,
+        9,
+        2
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 1368,
+      "last_sha256": "a4288c871d21067f047421d5f6ddac07784cd299c2f4c89ba6ec36bebff72123",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "151c0da3f109880630e8cb0588a29518c2c6c3e3beab25a35de15eae1b9f6503",
+      "target_predictions_sha256": "5f6816706c20b1d64d4f79a57a8797fa9a9bfe25b8c3bdf6a84f08a1ab12f31d",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 1368,
+        "best_epoch": 4,
+        "val_f1_gain_vs_epoch1": 0.027278019011248378,
+        "lr_at_best": 0.00022192671609282726,
+        "lr_at_stop": 9.04229105618784e-05,
+        "last_epoch": 9,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_conflict_V3_full_s2021_r01": {
+      "best_sha256": "be37a231a1c1778e9649f5d16b0055dde68bd57f4ba3846bc51e7d758d4898e6",
+      "bytes": 41567755,
+      "selected_epochs": [
+        4
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 1368,
+      "last_sha256": "9177dcf8f353929d09ee741f1b554d6f4f20ddfc4bf29d353e25d25848153fac",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "d0c6d80a31a29fe6fbabb483b0717c3e050e0030abb6a6aa808876142e78b8a0",
+      "target_predictions_sha256": "c495ddda499c5529ea0077c58ae591397a2a30156001ea298e5fb915c58ea2e0",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 1368,
+        "best_epoch": 4,
+        "val_f1_gain_vs_epoch1": 0.027178473333199116,
+        "lr_at_best": 0.00022192671609282726,
+        "lr_at_stop": 9.04229105618784e-05,
+        "last_epoch": 9,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_entertainment_FT_ERM_s2021_r01": {
+      "best_sha256": "e6ea41a4f862531fea1efcb38cc825e929c94ba6497d18b8961a14f37934f7a3",
+      "bytes": 258378333,
+      "selected_epochs": [
+        4,
+        7,
+        2,
+        3,
+        6
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 1208,
+      "last_sha256": "a5bfd703a9ac6255c2c3bc0a2fe94b279c04eb8a791d4a1eef14fe93e1aca784",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "03dd0433ebdc810b0ad40b0f7ed80e1eea6e807fad0cbed7ae5751b793d07eac",
+      "target_predictions_sha256": "b87d9e9eb12088a49a6fd641be86b68206a56b4d960a8ee97afa3cd24dbff413",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 1208,
+        "best_epoch": 4,
+        "val_f1_gain_vs_epoch1": 0.026465843520560473,
+        "lr_at_best": 0.0002219224965766641,
+        "lr_at_stop": 9.041984244751716e-05,
+        "last_epoch": 9,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_entertainment_A0_s2021_r01": {
+      "best_sha256": "cc250dfa9c8c9ffebe9ad55e7f7bca32af31e6576fe214551d89e23ce3c43b77",
+      "bytes": 31420711,
+      "selected_epochs": [
+        7,
+        2,
+        6
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 2114,
+      "last_sha256": "66b8dfba4b2621a41c393f4f0c6dd28652c12dcd1f0e595e9ba66379d5ba4128",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "79c50107931eb3204e5bf5a90f080ea8f8bc042954d64a619f7a650436505ca8",
+      "target_predictions_sha256": "e7dc57db110c62b88752e9390ba1fdda0c2b31d8753cc7b92b99affa3ec8e984",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 2114,
+        "best_epoch": 7,
+        "val_f1_gain_vs_epoch1": 0.022293343838374557,
+        "lr_at_best": 0.00014745904208290903,
+        "lr_at_stop": 2.6356970682272882e-05,
+        "last_epoch": 12,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_entertainment_G1_s2021_r01": {
+      "best_sha256": "2e3dce57a71001b6b8cdc264fc520d374c738fb7e5e6293a515234ca1f2235de",
+      "bytes": 39788327,
+      "selected_epochs": [
+        4
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 1208,
+      "last_sha256": "3f101e48665addb734008b6ca20488a2c004baa2a827d5ccf2b9d02e9979f860",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "5134580238dd5d13b0e090ad1559fdaa0c7cd2fe9517f740d37788668c14e3c6",
+      "target_predictions_sha256": "ef6609c37ebd3738e24d632852609bb6bca1ead7eb985137a87e80dcf8bd3f15",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 4,
+        "best_step": 1208,
+        "best_epoch": 4,
+        "val_f1_gain_vs_epoch1": 0.02737372291090867,
+        "lr_at_best": 0.0002219224965766641,
+        "lr_at_stop": 9.041984244751716e-05,
+        "last_epoch": 9,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_entertainment_V3_full_s2021_r01": {
+      "best_sha256": "83e54fec71148ef198b5f88dd81b595d737a1d1af93cf07c28d463295b4b6d9f",
+      "bytes": 41567755,
+      "selected_epochs": [
+        4,
+        7,
+        6,
+        3,
+        8
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 1208,
+      "last_sha256": "b1fc9d9b1da30e1df47a76a44c2e1ec764924f7e02acb5fad52491c8d31c19cf",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "ce905210b83ed1b90d20bea29c39d9adfc5b9847c0209f7f45a10a134de5418f",
+      "target_predictions_sha256": "a6f948436f60f81211dbd620bcf533f283c6252874d5873bf2ad9117029af4fe",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 1208,
+        "best_epoch": 4,
+        "val_f1_gain_vs_epoch1": 0.015466551482454127,
+        "lr_at_best": 0.0002219224965766641,
+        "lr_at_stop": 9.041984244751716e-05,
+        "last_epoch": 9,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_health_FT_ERM_s2021_r01": {
+      "best_sha256": "aca30cb853f973b968f08a7dd0f2808b0d5b492d858547a73cf4a235e475b507",
+      "bytes": 258378333,
+      "selected_epochs": [
+        4,
+        3,
+        7
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 1460,
+      "last_sha256": "c4b5cfbae6912d14f7afdfb8cb309c136c8dca0265310db078b059f983ce0652",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "3be1e529e387169d1d07c692af774936bf73b62f964748ab24bdbadee196a7fc",
+      "target_predictions_sha256": "df86e9014ea0c6834a20d8c2658a33baa7823e13cca0a4ae3a8908878513e259",
+      "convergence": {
+        "C1": false,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 1460,
+        "best_epoch": 4,
+        "val_f1_gain_vs_epoch1": 0.017949050410555834,
+        "lr_at_best": 0.0002218938964439583,
+        "lr_at_stop": 0.00011853737516892332,
+        "last_epoch": 8,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_health_A0_s2021_r01": {
+      "best_sha256": "5279ff036df41a704574b21b7fd93e44908d99e97fa6786190aae191e95de14c",
+      "bytes": 31420711,
+      "selected_epochs": [
+        4,
+        3,
+        9,
+        6,
+        8
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 1460,
+      "last_sha256": "b7f2482a681012a8f4a34b336473813b4f93f83aa3cad61614a4faeb091591dd",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "78b439941f361fe5b08b75335f2856f2397e86bcc876f5b6360978594e039ef3",
+      "target_predictions_sha256": "06970c6bfca454a05dda3f556d28f6efd5905300263f7300d82eebbc2bd834fd",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 4,
+        "best_step": 1460,
+        "best_epoch": 4,
+        "val_f1_gain_vs_epoch1": 0.028988876392980423,
+        "lr_at_best": 0.0002218938964439583,
+        "lr_at_stop": 9.039905265921026e-05,
+        "last_epoch": 9,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_health_G1_s2021_r01": {
+      "best_sha256": "ed59ee3a04adaab46bff5ddd402acc21c5f90eb9bda87a20ebbec9fa66d9cd84",
+      "bytes": 39788327,
+      "selected_epochs": [
+        4,
+        6,
+        3
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 1460,
+      "last_sha256": "f20b93bb202aeb7aec86d11e979edcabecb1a6ee1886fbdeaea939711d252899",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "beb9bafdbe8630a0c6e53300049d7053e40749e3b69629df5e0f6c9690ddd7a5",
+      "target_predictions_sha256": "f88687f957ea197ff296c545fc3cb0cad9c6337f3e570e2b7e796fe0368fa9d7",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 4,
+        "best_step": 1460,
+        "best_epoch": 4,
+        "val_f1_gain_vs_epoch1": 0.0497300752751384,
+        "lr_at_best": 0.0002218938964439583,
+        "lr_at_stop": 9.039905265921026e-05,
+        "last_epoch": 9,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_health_V3_full_s2021_r01": {
+      "best_sha256": "fd2e0eb48afc86e3a6f31e433d4ee1b5124a5fcf4c40ab7cdd3353db6faf65b8",
+      "bytes": 41567755,
+      "selected_epochs": [
+        5,
+        4,
+        3
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 1825,
+      "last_sha256": "1e15ac3dcc2ce124c4f4fd9a25a984bde5e00153fe41c37189aa2c7018109fa6",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "7f75cf97780a5ac596b043c07d03e678be8bb00b8ef6ab154c21a21f50f1a073",
+      "target_predictions_sha256": "5ceda0ec0f2e72449507ce0f2be2b07cbc72225a4fdbcfb9649d772aeaa1cbfb",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 1825,
+        "best_epoch": 5,
+        "val_f1_gain_vs_epoch1": 0.0271017964855067,
+        "lr_at_best": 0.00020068303983727644,
+        "lr_at_stop": 6.467926705171387e-05,
+        "last_epoch": 10,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_politics_FT_ERM_s2021_r01": {
+      "best_sha256": "a2597a84a2bbe538f851c03d5c66c57acea3404344f7b93d55bf2bc5d4c5ab3d",
+      "bytes": 258378333,
+      "selected_epochs": [
+        7,
+        12,
+        9,
+        5,
+        10
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 1764,
+      "last_sha256": "e9abd3e0cea269af95f69d4e6e36525d5bfc035b0afa50acc7cb0c71e90758ae",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "a1cdbeedb353a6ca70edcd70d32b4e84ff2c3d8a001778e88b4eefbe24b65d9b",
+      "target_predictions_sha256": "cacb7d17840d53c64aebf89c1993290e2247badb790050f22d54018b2df2ee68",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 1764,
+        "best_epoch": 7,
+        "val_f1_gain_vs_epoch1": 0.023243174616250473,
+        "lr_at_best": 0.0001474668318874759,
+        "lr_at_stop": 2.6358023929668316e-05,
+        "last_epoch": 12,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_politics_A0_s2021_r01": {
+      "best_sha256": "0692a0286137fde00947f8823cb67486cf035f7d4a6dab076ef6158ca7755ff7",
+      "bytes": 31420711,
+      "selected_epochs": [
+        4,
+        2,
+        7
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 1008,
+      "last_sha256": "fab3af5738a44b9215151eef188a018f4393a3e9c8e1da04bcd23901cdae3745",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "a70e768b4f827ef0a778a09a40316bb8aad97f57b4be38df8cb6ece3ba18344c",
+      "target_predictions_sha256": "ad06fc85c1b9daac283c84229308b5b1cf6a47fc4b8e20b6fc769ed408011a0a",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 1008,
+        "best_epoch": 4,
+        "val_f1_gain_vs_epoch1": 0.03420104983107142,
+        "lr_at_best": 0.00022192975007381623,
+        "lr_at_stop": 9.042511678685215e-05,
+        "last_epoch": 9,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_politics_G1_s2021_r01": {
+      "best_sha256": "88f3939386522c6fdafeaf8c290ff9af22b74269b8a56466a17d62411c4e8c94",
+      "bytes": 39788327,
+      "selected_epochs": [
+        7,
+        6,
+        4,
+        2,
+        10
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 1764,
+      "last_sha256": "7bd448d6a555fbbcc3d0743f2f3ddc3c01cf99653f692b30b65dfce3eb65ebdc",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "3e4533f34a87856115ed6bc83ff1e552ae5f66fa6f67c44bc801898a6862d3c9",
+      "target_predictions_sha256": "2ac9496f557c6db419f72f4a3ddc81f71370abd37fd3cdd26b6ee09bad085a1c",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 1764,
+        "best_epoch": 7,
+        "val_f1_gain_vs_epoch1": 0.01895342125388011,
+        "lr_at_best": 0.0001474668318874759,
+        "lr_at_stop": 2.6358023929668316e-05,
+        "last_epoch": 12,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_politics_V3_full_s2021_r01": {
+      "best_sha256": "662cce389782d18dfb6dce2ba996a4286c692d1de9a7f6ea105df1e8fb278a19",
+      "bytes": 41567755,
+      "selected_epochs": [
+        3,
+        5,
+        8,
+        2,
+        4
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 756,
+      "last_sha256": "8ae95d396e45c9045313c8a13b0f39fd88b716b06e2d09c3da566574ee3650ca",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "380f0acb2c499d5a765231fb5d3eb1983267210b5362c763e065b8d8bb6d70b2",
+      "target_predictions_sha256": "d349dfdefbd69fb4e4e43932034a9bfecad2f85fcf01fa087aca3bb920e7e280",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 2,
+        "best_step": 756,
+        "best_epoch": 3,
+        "val_f1_gain_vs_epoch1": 0.03555825681454572,
+        "lr_at_best": 0.00023776528812241506,
+        "lr_at_stop": 0.00011857049279622426,
+        "last_epoch": 8,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_society_FT_ERM_s2021_r01": {
+      "best_sha256": "797700a21e97f941bbde209f9be1a379b0e15e48be92824d67594e72de76f1c4",
+      "bytes": 258378333,
+      "selected_epochs": [
+        3
+      ],
+      "best_kind": "single_epoch",
+      "best_step": 879,
+      "last_sha256": "53cdda76fb1f1fa64b42253e2e1c286a3ca21000971256d752455c10ccf28e44",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "fb03e0995813dc6f1cf45abee0961efd08b67e68a83320edabdf772d3109a8a9",
+      "target_predictions_sha256": "12b2483e2e8d73c2eb2878a94d627d556de227c12f71a1aa9fd061aa51f0fc88",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 879,
+        "best_epoch": 3,
+        "val_f1_gain_vs_epoch1": 0.022855093841255725,
+        "lr_at_best": 0.00023776365810807126,
+        "lr_at_stop": 0.00011856849323070099,
+        "last_epoch": 8,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_society_A0_s2021_r01": {
+      "best_sha256": "23aaad5c04998a06fcac1027083fa2607348bf4d4f3b35aabe6124383d15edec",
+      "bytes": 31420711,
+      "selected_epochs": [
+        4,
+        3,
+        9,
+        7,
+        8
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 1172,
+      "last_sha256": "4a259ad6f9651148668860aa734118ef9d7e9fe9cd1f833b13aebeee25a200d7",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "54118f4a9490f30f050a7a9ac6d979b917aafa9848067019271c76d91d00db68",
+      "target_predictions_sha256": "6165d952383e231b5d14955119b755a84172c317959be184f6713d3ba89eadba",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 1172,
+        "best_epoch": 4,
+        "val_f1_gain_vs_epoch1": 0.020710321143135202,
+        "lr_at_best": 0.00022192758590753074,
+        "lr_at_stop": 9.042354305428447e-05,
+        "last_epoch": 9,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_society_G1_s2021_r01": {
+      "best_sha256": "ccd33587eb654cf488222fc9ca7e6a713237eea825643a0970f322f9da3e5934",
+      "bytes": 39788327,
+      "selected_epochs": [
+        7,
+        4,
+        1
+      ],
+      "best_kind": "top3_soup",
+      "best_step": 2051,
+      "last_sha256": "26581b2a4aea35101b60c78ec15fecb715aa589c490b5676004337774df24bd6",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "7344dba40ab76500cabf11375f789b4adaf29b1360cf38793b30b980bdd70641",
+      "target_predictions_sha256": "0e98604835893fe68a7d2316e05e3450e01758a1e0af415694c644caa26073a6",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 4,
+        "best_step": 2051,
+        "best_epoch": 7,
+        "val_f1_gain_vs_epoch1": 0.010655556860306059,
+        "lr_at_best": 0.00014746450762378354,
+        "lr_at_stop": 2.635770966464256e-05,
+        "last_epoch": 12,
+        "stop_reason": "early_stopped"
+      }
+    },
+    "issue-19_finefake_society_V3_full_s2021_r01": {
+      "best_sha256": "662bbaa876f155e7d36224f3fce1742f821c981a3ba8757aac91f6f94e21ac1f",
+      "bytes": 41567755,
+      "selected_epochs": [
+        3,
+        7,
+        4,
+        1,
+        5
+      ],
+      "best_kind": "top5_soup",
+      "best_step": 879,
+      "last_sha256": "800b78a1475ea47370a7c0357da0c9c648c8bc89c23a30cef10c7632d79c4f7d",
+      "last_retained": false,
+      "retry_ids": [
+        0
+      ],
+      "source_reload_max_abs_logit_diff": 0,
+      "fresh_source_rows_matched_before_target": true,
+      "metrics_sha256": "9238a8bf9dbd75a459f76286e346cafe4a05ec575dcc07b4e887f4cec52a9b83",
+      "target_predictions_sha256": "383a1632be301a4d6495699a24454fc7bf5ee4ff42cdc2b6300cd2461aaf0cb1",
+      "convergence": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C4_role": "expected range only, never a stop or selection rule",
+        "min_val_bce_epoch": 3,
+        "best_step": 879,
+        "best_epoch": 3,
+        "val_f1_gain_vs_epoch1": 0.003510727828462179,
+        "lr_at_best": 0.00023776365810807126,
+        "lr_at_stop": 0.00011856849323070099,
+        "last_epoch": 8,
+        "stop_reason": "early_stopped"
+      }
+    }
+  },
+  "reload_evidence": "Each target file follows an exact source_val row and split equality check in sealed eval_bilingual.target. The zero logit differences in manifests are separate training checks.",
+  "convergence_exceptions": {
+    "C1": [
+      "issue-19_weibo21_disasters_V3_debiased_s2021_r01",
+      "issue-19_weibo21_disasters_V3_full_s2021_r01",
+      "issue-19_weibo21_finance_V3_hetero_s2021_r01",
+      "issue-19_weibo21_health_V3_full_s2021_r01",
+      "issue-19_weibo21_military_V3_debiased_s2021_r01",
+      "issue-19_weibo21_military_V3_full_s2021_r01",
+      "issue-19_weibo21_politics_V3_full_s2021_r01",
+      "issue-19_weibo21_science_V3_hetero_s2021_r01",
+      "issue-19_finefake_health_FT_ERM_s2021_r01"
+    ],
+    "C2": [],
+    "C3": [],
+    "C4": [
+      "issue-19_weibo21_disasters_V3_debiased_s2021_r01",
+      "issue-19_weibo21_disasters_V3_full_s2021_r01",
+      "issue-19_weibo21_finance_V3_hetero_s2021_r01",
+      "issue-19_weibo21_entertainment_V3_hetero_s2021_r01",
+      "issue-19_weibo21_education_V3_hetero_s2021_r01",
+      "issue-19_weibo21_health_V3_full_s2021_r01",
+      "issue-19_weibo21_military_V3_hetero_s2021_r01",
+      "issue-19_weibo21_military_V3_debiased_s2021_r01",
+      "issue-19_weibo21_politics_V3_full_s2021_r01",
+      "issue-19_weibo21_science_V3_hetero_s2021_r01",
+      "issue-19_weibo21_science_V3_full_s2021_r01",
+      "issue-19_finefake_business_FT_ERM_s2021_r01",
+      "issue-19_finefake_business_G1_s2021_r01",
+      "issue-19_finefake_politics_V3_full_s2021_r01",
+      "issue-19_finefake_society_FT_ERM_s2021_r01",
+      "issue-19_finefake_society_V3_full_s2021_r01"
+    ]
+  }
+}

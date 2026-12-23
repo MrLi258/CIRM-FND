@@ -1,0 +1,74 @@
+{
+  "n": 2864,
+  "domain_macro_f1": 0.7803164179330275,
+  "macro_f1": 0.7777904691184117,
+  "accuracy": 0.7803770949720671,
+  "auroc": 0.8615729732374382,
+  "bce": 0.46246436476159775,
+  "ece": 0.04182833266863083,
+  "real_fpr": 0.2866666666666667,
+  "fake_recall": 0.8401585204755614,
+  "pred_fake_rate": 0.5792597765363129,
+  "logit_mean": 0.44184245810682715,
+  "logit_std": 2.3292205473141063,
+  "logit_median": 0.4021686911582947,
+  "confusion_matrix": [
+    [
+      963,
+      387
+    ],
+    [
+      242,
+      1272
+    ]
+  ],
+  "per_domain": {
+    "conflict": {
+      "n": 325,
+      "macro_f1": 0.7179061626653694,
+      "accuracy": 0.72,
+      "auroc": 0.8045554460698855,
+      "pred_fake_rate": 0.6,
+      "true_fake_rate": 0.48615384615384616
+    },
+    "entertainment": {
+      "n": 641,
+      "macro_f1": 0.8206326998080852,
+      "accuracy": 0.8237129485179407,
+      "auroc": 0.9145322558553622,
+      "pred_fake_rate": 0.5959438377535101,
+      "true_fake_rate": 0.5351014040561622
+    },
+    "health": {
+      "n": 137,
+      "macro_f1": 0.8245838668373879,
+      "accuracy": 0.8248175182481752,
+      "auroc": 0.8813852813852814,
+      "pred_fake_rate": 0.5255474452554745,
+      "true_fake_rate": 0.43795620437956206
+    },
+    "politics": {
+      "n": 1046,
+      "macro_f1": 0.7569960451171283,
+      "accuracy": 0.7571701720841301,
+      "auroc": 0.8390553231327346,
+      "pred_fake_rate": 0.5353728489483748,
+      "true_fake_rate": 0.491395793499044
+    },
+    "society": {
+      "n": 715,
+      "macro_f1": 0.7814633152371665,
+      "accuracy": 0.7944055944055944,
+      "auroc": 0.8612129015219041,
+      "pred_fake_rate": 0.6293706293706294,
+      "true_fake_rate": 0.6139860139860139
+    }
+  },
+  "routing": {
+    "num_moe_modules": 0,
+    "effE": null
+  },
+  "run_id": "issue-19_finefake_business_A0_s2021_r01",
+  "plan_sha256": "90230f65ed0396eb8e6fd074ccb5b52fddcc805c61111bc54c76cd4eed5fd213",
+  "best_sha256": "99e9ea729f60d99a3723656f3ac072ad55281cb12e5ef3a1a5800010328830fd"
+}

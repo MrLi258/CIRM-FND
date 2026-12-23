@@ -1,0 +1,126 @@
+{
+  "n": 319,
+  "domain_macro_f1": 0.8830443409247757,
+  "macro_f1": 0.8830443409247757,
+  "accuracy": 0.8934169278996865,
+  "auroc": 0.9327365728900255,
+  "bce": 0.31261115640767867,
+  "ece": 0.039449704802275345,
+  "real_fpr": 0.17391304347826086,
+  "fake_recall": 0.9313725490196079,
+  "pred_fake_rate": 0.658307210031348,
+  "logit_mean": 0.8949584764614307,
+  "logit_std": 2.7213622193268066,
+  "logit_median": 2.8247012458467746,
+  "confusion_matrix": [
+    [
+      95,
+      20
+    ],
+    [
+      14,
+      190
+    ]
+  ],
+  "per_domain": {
+    "military": {
+      "n": 319,
+      "macro_f1": 0.8830443409247757,
+      "accuracy": 0.8934169278996865,
+      "auroc": 0.9327365728900255,
+      "pred_fake_rate": 0.658307210031348,
+      "true_fake_rate": 0.6394984326018809
+    }
+  },
+  "routing": {
+    "num_moe_modules": 0,
+    "effE": null
+  },
+  "subgroups": null,
+  "run_id": "issue-19_weibo21_military_V3_hetero_s2021_r01",
+  "source_lock_sha256": "f609a58ee5c9425c2c8cb68d91ec59ec311b5eba86be782e7fe70d0723c18b61",
+  "best_sha256": "22df1b2473bb44557d0494c229a381fbe17ec494e8f00fe14c1c3bdfe1f3c68a",
+  "target_split": {
+    "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\military",
+    "manifest_sha256": "10a5f2f62cad080bd2e5d75f96fe677dc704bee3d083e5f3a715028bf6913b05",
+    "ids_sha256": "de980dfa6fbc17d64f3ad7e26f0b500fecfcbdcf748b009e79077f905c92aca8",
+    "jsonl_sha256": "330f00c2f89c325dae5b32879627fe64dc7d6251cdca28e38f41c040be82f100",
+    "mapping_sha256": "081efdc09b4ef67062c6259b0c4fd36d79a9e44fe00137fb395ebe3e81462f4d",
+    "n": 319
+  },
+  "calibration": {
+    "raw": {
+      "n": 319,
+      "domain_macro_f1": 0.8830443409247757,
+      "macro_f1": 0.8830443409247757,
+      "accuracy": 0.8934169278996865,
+      "auroc": 0.9327365728900255,
+      "bce": 0.427237714882534,
+      "ece": 0.08844291502933782,
+      "real_fpr": 0.17391304347826086,
+      "fake_recall": 0.9313725490196079,
+      "pred_fake_rate": 0.658307210031348,
+      "logit_mean": 1.5313238873377115,
+      "logit_std": 4.656402595381309,
+      "logit_median": 4.833221435546875,
+      "confusion_matrix": [
+        [
+          95,
+          20
+        ],
+        [
+          14,
+          190
+        ]
+      ],
+      "per_domain": {
+        "military": {
+          "n": 319,
+          "macro_f1": 0.8830443409247757,
+          "accuracy": 0.8934169278996865,
+          "auroc": 0.9327365728900255,
+          "pred_fake_rate": 0.658307210031348,
+          "true_fake_rate": 0.6394984326018809
+        }
+      }
+    },
+    "tau_zero": {
+      "n": 319,
+      "domain_macro_f1": 0.8830443409247757,
+      "macro_f1": 0.8830443409247757,
+      "accuracy": 0.8934169278996865,
+      "auroc": 0.9327365728900255,
+      "bce": 0.31261115640767867,
+      "ece": 0.039449704802275345,
+      "real_fpr": 0.17391304347826086,
+      "fake_recall": 0.9313725490196079,
+      "pred_fake_rate": 0.658307210031348,
+      "logit_mean": 0.8949584764614307,
+      "logit_std": 2.7213622193268066,
+      "logit_median": 2.8247012458467746,
+      "confusion_matrix": [
+        [
+          95,
+          20
+        ],
+        [
+          14,
+          190
+        ]
+      ],
+      "per_domain": {
+        "military": {
+          "n": 319,
+          "macro_f1": 0.8830443409247757,
+          "accuracy": 0.8934169278996865,
+          "auroc": 0.9327365728900255,
+          "pred_fake_rate": 0.658307210031348,
+          "true_fake_rate": 0.6394984326018809
+        }
+      }
+    },
+    "T_src": 1.7110557948927432,
+    "tau_src": 0.0
+  },
+  "predictions_sha256": "1076cb41ed1d0f26a70d5df285f460d3e422844f663fef0b567b0c3ec36b6dae"
+}

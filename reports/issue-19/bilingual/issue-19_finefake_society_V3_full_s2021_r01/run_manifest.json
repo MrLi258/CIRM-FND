@@ -1,0 +1,592 @@
+{
+  "run_id": "issue-19_finefake_society_V3_full_s2021_r01",
+  "identity": {
+    "attempt_id": "issue-19",
+    "stage": "bilingual",
+    "task_revision": 1,
+    "execution_code_ref": "e2b212e058d337c4334ac9e84ae44c0380dac93b",
+    "plan_sha256": "90230f65ed0396eb8e6fd074ccb5b52fddcc805c61111bc54c76cd4eed5fd213",
+    "run_id": "issue-19_finefake_society_V3_full_s2021_r01",
+    "variant_id": "cirm_v3_full_forensic_cal_v1",
+    "encoder_lock": {
+      "repo": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "path": "pretrained\\en",
+      "assets": {
+        "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+        "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81"
+      }
+    },
+    "source_train_manifest_sha256": "464c5446932f51cf050d61fae614690982e36c0108de282f00c73d360d11100f",
+    "source_val_manifest_sha256": "464c5446932f51cf050d61fae614690982e36c0108de282f00c73d360d11100f",
+    "source_hashes": {
+      "issue10/__init__.py": "f1eae49a264ebc93af849211555c644c6abf6de50ce6123a34c5b71d1072d7df",
+      "issue10/arg_cn_data.py": "36a283546dbda765406aa3a0b5c06f25652421288a76584ebd83ff5ae7bfa64a",
+      "issue10/console.py": "c6b20862edd67b73d4fb65da6e6ac81cd39b5e29949d521022b9483c5ba6e3c6",
+      "issue10/data.py": "8f2039987da799295bf7ac49215358040db31846d171d497464ea20721faa89d",
+      "issue10/eval_stage0.py": "a1518697f9a6a9a289256894c8f96c5e34f4f9e22121ae11f737f65b7db0b10c",
+      "issue10/eval_stage1.py": "20ebd38b4334a62a0305339df1297645355624dc4e57ad5e13d15946abe1d761",
+      "issue10/eval_stage15.py": "427abc84eb318d72b62de53b78359326d9ef15b0aa1f6a8c8e24c87c99c7b598",
+      "issue10/eval_stage2a.py": "edee73a0b2df89298155c60033cb22d0b60d50bdd2f0b9cc4e3af5d666186dc1",
+      "issue10/eval_stage2b.py": "acf2efe27069e599968ae2fcb9ba40e823393cc2fa5e913f4fc244392d2092eb",
+      "issue10/eval_stage2c.py": "d73dcd682de9532d7fb20b38eb2caf03ba62ffa5a817a95fd189825785d17956",
+      "issue10/intake.py": "68276f1960ef20bb3c22195060318489ec31501059ade8359af7a0df89fcf325",
+      "issue10/model.py": "799d0f684b1697f93fe9e93da958d93e96a7dbecccd7534009a0bd2c1327f6a8",
+      "issue10/preflight.py": "62585b238b264fabd5627ac589035ecf3cc64eebc2016be0591e549159c7a357",
+      "issue10/resources.py": "843df58e9478c860187b5b2f1b300dde29a2e67b9bf97c24c30746a48b50df03",
+      "issue10/runner.py": "290f147bf965373cb44820e62b560607475b4e92c0257a83787f1820f0bfeeeb",
+      "issue10/stage15_cf.py": "3cda7bb2017692b8201c0e7b327dd3379424344d11e8f4b63d4737c1c363a6ab",
+      "issue10/stage15_console.py": "24cc7f3458d39be37d137afadc827e8d0828e37a6d5347141dbbe77925223aa9",
+      "issue10/stage15_model.py": "0a8dffd4fc4a0be56c9e561e7bd763004a104fce6975da44f40656b74a491973",
+      "issue10/stage15_preflight.py": "193c2ad6ee060c9b87801898ff78718828ff5309faf4af6dcec9418a2be62348",
+      "issue10/stage15_runner.py": "7c09209097f0b4190547c7d665bb3646d855712db44123e4b7e5997f6e741812",
+      "issue10/stage1_cf.py": "790187f6919435b5cc766ba38ea7699f420d484f1e8a86350cdb522ed09b0863",
+      "issue10/stage1_console.py": "d46dc3bee570b0f04d5b195281e9e167f02bbe6889b92c452f7360230a386f23",
+      "issue10/stage1_model.py": "93b970ba8b90fb7fe7d51f88ad023324364b3e6a3af710c459e058b8764e0c1b",
+      "issue10/stage1_preflight.py": "42de39a98762498eeb6cd10dc31caf8542ec4dc1fdcec31dabaa5447d9464014",
+      "issue10/stage1_runner.py": "2faf1008dd75a581048809caea5913ff2f695a4b088f5d0a4171460a9531d743",
+      "issue10/stage2a_console.py": "97abe06dca2b5c000ba49b1abaea3be4fa31e61218f713162a96a0448234122e",
+      "issue10/stage2a_model.py": "6cbbf532da507bbbf11a342b5f61f76e94b0f523925277d582af346462a4169d",
+      "issue10/stage2a_preflight.py": "9f50fcc2456b84ba4b1f815bf4aff77a8dfc498d2296c26d8fcb15d91c07b8fb",
+      "issue10/stage2a_runner.py": "e34b8bbbc237f508a0d7cdd7acfb029cba901f74b9650d1eb8f3e01b69e14a1e",
+      "issue10/stage2b_console.py": "cbfc430623800a2bcfee606a8a149a9b31346f812f1dd11895381092cf5b4187",
+      "issue10/stage2b_model.py": "3082c9c770b2d3ecc2df1adf29de6a2951e669adba7b59db5c7046fdddb02b59",
+      "issue10/stage2b_preflight.py": "0ff139d763e2cb1c62cd4421f9ddd0ffade29f8609f949518ed2410aca931978",
+      "issue10/stage2b_runner.py": "6485323c68ee6c735060049a1ef47d89b83ee2d65d7bd6491b30a323ad716353",
+      "issue10/stage2b_schedule.py": "35ac20e6ff872241c265b14c09c4ea81b5a7c016d440e33997b6f8c07153c0f8",
+      "issue10/stage2c_calibration.py": "a63aef046bb2849a90c9b0f070335510ea369976b187212f1c4c8796b23f30a7",
+      "issue10/stage2c_console.py": "2462316566e8763f7cc67bf4fd60fbc97ac45bd325ddff6e231873a1d7dab34d",
+      "issue10/stage2c_preflight.py": "4306798d0d4a95a67988173a743da240435cfa18bd7c4536ac196a7b7362dd88",
+      "issue10/stage2c_runner.py": "ba637a66a6a31e8c3ec30b83823df8e94709f3578a4c85e8163a50c36d84af58",
+      "issue10/status_io.py": "217e374331a245e9fb69d2b0c9b1ca24431d5f0a0621f0ece1622abf6546e0d4",
+      "issue15/__init__.py": "3a2c202a92b00a10143f72182e286ae607a205d76931d6285d4248a0d08f2c92",
+      "issue15/console.py": "a53da1d2326da05477e6812cc65d2b96dad8fef7964d025ce869ed54f57a9a56",
+      "issue15/eval_stage_a.py": "eda2daaef6143abf519a4f3c7298f35b961d640acc9d199b563deb70d0b8141e",
+      "issue15/finefake_intake.py": "f223a31082595c35ae659f40c4d2a28c5c020c738442d3c1372a3dfcf66243c9",
+      "issue15/model.py": "9b090eb29d29bbb53668a5cfce88f73477fdc45d09059c10a0ad057ee89c6d9c",
+      "issue15/plan.py": "21478a429c75ff8c119e43f0d2c4b56b5625ef9d4d666e3a7a7ae8a85b76e801",
+      "issue15/preflight.py": "e2cd0da8d48cc772a6a5482f561a66b7c8338b4684d4d75a369a3e5e2bf750e4",
+      "issue15/runner.py": "848402476a4b2012a34f47a4a5a681f4c5ddbc301470723ec24fd0e390d8b923",
+      "cirm_v3/__init__.py": "738085c562d8cf62a716fce90624243751206b2d3eda62bf190721ac6b2856e4",
+      "cirm_v3/calibration.py": "4c6588be2514a33621f949bc24a768ac348d27afaa74dc179b78436bea7d6137",
+      "cirm_v3/console.py": "999fca80e5beeb4d506ebd1ab9f62e6ade0289035caf489989d7b88972dc8ebd",
+      "cirm_v3/eval_bilingual.py": "dabc60bd1166fa548d0b6f59ef6318dcc4c81357db04fa6b27b562a2b12f4711",
+      "cirm_v3/model.py": "4e786280caa498f9f91701f2ed99719c39c75d427c6904284f501e515dbe0045",
+      "cirm_v3/plan.py": "b2e6fdcbe7ba34c2c291634ea521171e171076f1db289b4bf40f6b75bbe2ae0b",
+      "cirm_v3/preflight.py": "eaa79e78b4f3f17ed925dca702c0080a1a8d68c6d2e5f1c3478d4c01d263e899",
+      "cirm_v3/runner.py": "61f019603400ecf576c1a053583d2732c1bc6c99ad2840507d00ab8df1907129",
+      "tests/test_cirm_v3.py": "59cfa4f292e04b33c01579ca808cfbaa726bb09c2ba3fb7c336a1ddf380cfb0c",
+      "scripts/launch_cirm_v3_console.ps1": "350a7031a7764243531632bb6e2c51e638632e6109601a2a930ca405b84a1742",
+      "requirements-lock.txt": "845ba0ec2d48e91a5f0e337dc2bcc98b139567c2e1a5950ae164dbc3141e25cf",
+      "reports/issue-19/task_contract.md": "d4ba1929e4ad36e451adf76b013cef17ecb78dc849c6f2350b87bc996f3e1462",
+      "reports/data_audits/finefake_lodo_v1_audit.json": "907786d16a587bb04cadcc0b9d04fbcd0bb0ce465819e093241d8d1c39c65d7c"
+    }
+  },
+  "cfg": {
+    "cell": "V3_full",
+    "variant_id": "cirm_v3_full_forensic_cal_v1",
+    "parent_variant": "cirm_v2_b32_anchored_r16_v1",
+    "seed": 2021,
+    "split_seed": 2021,
+    "dataset": "finefake",
+    "protocol": "finefake_lodo_v1",
+    "target_domain": "society",
+    "num_domains": 5,
+    "moe_start_layer": 4,
+    "num_experts": 0,
+    "top_k": 0,
+    "r_attn": 16,
+    "alpha_attn": 32.0,
+    "r_expert": 16,
+    "alpha_expert": 32.0,
+    "lora_dropout": 0.1,
+    "router_noise_std": 0.0,
+    "drop_expert_prob": 0.0,
+    "mix_layers": 8,
+    "dropout": 0.1,
+    "unfreeze_top_layers": 0,
+    "base_top_lr": 1.5e-05,
+    "llrd_decay": 0.85,
+    "adapter_lr": 0.00025,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.08,
+    "cosine_epochs": 14,
+    "min_lr_ratio": 0.05,
+    "grad_clip": 1.0,
+    "use_bf16": true,
+    "sampler_gamma": 0.0,
+    "sampler": "DampedDomainSampler one global pool, cyclic natural shuffle",
+    "domain_loss_mode": "sample_mean",
+    "l2sp_weight": 0.0,
+    "anchor_drop_prob": 0.0,
+    "adapter_drop": 0.0,
+    "tr_weight": 0.0,
+    "bal_weight": 0.0,
+    "orth_weight": 0.0,
+    "label_smoothing": 0.01,
+    "logit_l2": 5e-05,
+    "view2_sub_frac": 0.25,
+    "rdrop_pred_weight": 0.15,
+    "rdrop_route_weight": 0.05,
+    "temperature": 1.5,
+    "cf_lexicon_top_k": 200,
+    "cf_lexicon_min_df": 12,
+    "cf_lexicon_max_df_frac": 0.45,
+    "cf_lexicon_min_log_odds": 1.2,
+    "cf_p_mask": 0.5,
+    "cf_max_frac": 0.25,
+    "ortho_w_weight": 0.0,
+    "momentum": 0.95,
+    "batch_size": 32,
+    "encoder_token_budget": 4096,
+    "grad_checkpointing": false,
+    "long_checkpoint_tokens": 4096,
+    "max_epochs": 16,
+    "patience": 5,
+    "min_delta": 0.0005,
+    "soup": [
+      3,
+      5
+    ],
+    "threshold": 0.5,
+    "optimizer": "fused AdamW",
+    "ffn_mode": "single_lora_r32",
+    "enable_view2": true,
+    "r_ffn": 32,
+    "alpha_ffn": 64.0,
+    "hetero": true,
+    "gate_floor_weight": 0.02,
+    "forensic_orth_weight": 0.02,
+    "ps_ortho_weight": 0.25,
+    "midpoint_weight": 0.05,
+    "use_loso_tau": true,
+    "cf_mode": "en_subword"
+  },
+  "param_counts": {
+    "total": 134428824,
+    "trainable": 10373784,
+    "frozen": 124055040,
+    "moe_adapter_params": 0,
+    "trainable_pct": 7.716934278916254,
+    "ffn_lora_total": 1966080,
+    "ffn_lora_active_per_token": 1966080,
+    "router_params": 0,
+    "active_trainable_including_router": 10373784
+  },
+  "sampler_allocation": {
+    "0": 32
+  },
+  "source_train_coverage": {
+    "n": 9365,
+    "body_tokens": 3259484,
+    "longest_total_tokens": 29921,
+    "over_window_docs": 1638,
+    "total_chunks": 14076,
+    "max_chunks": 59,
+    "truncated": 0
+  },
+  "source_val_coverage": {
+    "n": 2340,
+    "body_tokens": 837400,
+    "longest_total_tokens": 24628,
+    "over_window_docs": 432,
+    "total_chunks": 3547,
+    "max_chunks": 49,
+    "truncated": 0
+  },
+  "source_domain_lexicon_mode": "en_subword",
+  "source_domain_lexicon_sha256": "df166e20028ff2f198c3e55236d17d6a0354ceaf531630ce82323aa05ea2eb43",
+  "source_domain_lexicon_top15": [
+    "Battle",
+    "Ġvaccine",
+    "ĠObama",
+    "ĠComment",
+    "Ġpresidential",
+    "VID",
+    "Ġviolence",
+    "Ġvoters",
+    "Share",
+    "Advertisement",
+    "Ġoffice",
+    "ĠAdd",
+    "ĠSave",
+    "WASHINGTON",
+    "Ġsaved"
+  ],
+  "selection_rule": "source_val_domain_macro_f1_then_neg_bce_then_earlier",
+  "attempts": [
+    {
+      "retry_id": 0,
+      "claim": "claim-issue-19_finefake_society_V3_full_s2021_r01-r0-d61f454d",
+      "worker": {
+        "pid": 12764,
+        "created_unix": 1797959130.7882476,
+        "cmdline": [
+          "C:\\Users\\ljt\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+          "-B",
+          "-u",
+          "-m",
+          "cirm_v3.runner",
+          "worker",
+          "--run-id",
+          "issue-19_finefake_society_V3_full_s2021_r01",
+          "--claim",
+          "claim-issue-19_finefake_society_V3_full_s2021_r01-r0-d61f454d",
+          "--retry-id",
+          "0",
+          "--deadline",
+          "1798000780.3396115"
+        ],
+        "parent_pid": 21076,
+        "run_id": "issue-19_finefake_society_V3_full_s2021_r01",
+        "claim": "claim-issue-19_finefake_society_V3_full_s2021_r01-r0-d61f454d",
+        "retry_id": 0,
+        "code": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-9de585d1-360476de9c4b7d50\\cirm_v3\\runner.py",
+        "output": "C:\\Users\\ljt\\.t3\\worktrees\\experiments\\t3-9de585d1-360476de9c4b7d50\\outputs\\issue-19\\bilingual\\issue-19_finefake_society_V3_full_s2021_r01",
+        "started_at": "2026-12-23T01:05:32.408758+08:00"
+      },
+      "started_at": "2026-12-23T01:05:41.459241+08:00",
+      "status": "completed",
+      "resumed_from_epoch": 0,
+      "resumed_from_step": 0,
+      "ended_at": "2026-12-23T01:42:40.509285+08:00",
+      "final_step": 2344
+    }
+  ],
+  "status": "completed",
+  "source_predictions_sha256": "60aa2c7df173e7e23a00e2c1c3f5f84cfeb367e7badbccc25eb5c6f7dcd54953",
+  "ended_at": "2026-12-23T01:42:40.509285+08:00",
+  "stop_reason": "early_stopped",
+  "convergence": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": false,
+    "C4_role": "expected range only, never a stop or selection rule",
+    "min_val_bce_epoch": 3,
+    "best_step": 879,
+    "best_epoch": 3,
+    "val_f1_gain_vs_epoch1": 0.003510727828462179,
+    "lr_at_best": 0.00023776365810807126,
+    "lr_at_stop": 0.00011856849323070099,
+    "last_epoch": 8,
+    "stop_reason": "early_stopped"
+  },
+  "best_sha256": "662bbaa876f155e7d36224f3fce1742f821c981a3ba8757aac91f6f94e21ac1f",
+  "last_sha256": "800b78a1475ea47370a7c0357da0c9c648c8bc89c23a30cef10c7632d79c4f7d",
+  "routing_source_val": {
+    "num_moe_modules": 0,
+    "effE": null
+  },
+  "best_epoch": 3,
+  "best_step": 879,
+  "best_kind": "top5_soup",
+  "soup_candidates": [
+    {
+      "k": 1,
+      "epochs": [
+        3
+      ],
+      "metrics": {
+        "n": 2340,
+        "domain_macro_f1": 0.7721221263535721,
+        "macro_f1": 0.7696577410548012,
+        "accuracy": 0.7696581196581197,
+        "auroc": 0.854606885215962,
+        "bce": 0.4768218040280342,
+        "ece": 0.03171053158207146,
+        "real_fpr": 0.22832618025751072,
+        "fake_recall": 0.7676595744680851,
+        "pred_fake_rate": 0.49914529914529915,
+        "logit_mean": -0.047559860731578536,
+        "logit_std": 2.3999408326496634,
+        "logit_median": -0.007389286532998085,
+        "confusion_matrix": [
+          [
+            899,
+            266
+          ],
+          [
+            273,
+            902
+          ]
+        ],
+        "per_domain": {
+          "business": {
+            "n": 191,
+            "macro_f1": 0.8323458415624314,
+            "accuracy": 0.8324607329842932,
+            "auroc": 0.9058241758241758,
+            "pred_fake_rate": 0.5026178010471204,
+            "true_fake_rate": 0.5235602094240838
+          },
+          "conflict": {
+            "n": 325,
+            "macro_f1": 0.6646026831785345,
+            "accuracy": 0.6646153846153846,
+            "auroc": 0.7362995527931478,
+            "pred_fake_rate": 0.5076923076923077,
+            "true_fake_rate": 0.48615384615384616
+          },
+          "entertainment": {
+            "n": 641,
+            "macro_f1": 0.8085536623580102,
+            "accuracy": 0.8096723868954758,
+            "auroc": 0.9034378852212025,
+            "pred_fake_rate": 0.5413416536661466,
+            "true_fake_rate": 0.5351014040561622
+          },
+          "health": {
+            "n": 137,
+            "macro_f1": 0.7924242424242425,
+            "accuracy": 0.7956204379562044,
+            "auroc": 0.877056277056277,
+            "pred_fake_rate": 0.43795620437956206,
+            "true_fake_rate": 0.43795620437956206
+          },
+          "politics": {
+            "n": 1046,
+            "macro_f1": 0.7626842022446418,
+            "accuracy": 0.762906309751434,
+            "auroc": 0.8372451069307512,
+            "pred_fake_rate": 0.4780114722753346,
+            "true_fake_rate": 0.491395793499044
+          }
+        }
+      }
+    },
+    {
+      "k": 3,
+      "epochs": [
+        3,
+        7,
+        4
+      ],
+      "metrics": {
+        "n": 2340,
+        "domain_macro_f1": 0.7622565003886466,
+        "macro_f1": 0.761775266780701,
+        "accuracy": 0.7628205128205128,
+        "auroc": 0.8519433841658296,
+        "bce": 0.5283609021410333,
+        "ece": 0.09302343460473216,
+        "real_fpr": 0.16738197424892703,
+        "fake_recall": 0.6936170212765957,
+        "pred_fake_rate": 0.43162393162393164,
+        "logit_mean": -0.36170275564401005,
+        "logit_std": 2.848317391357322,
+        "logit_median": -0.6195257902145386,
+        "confusion_matrix": [
+          [
+            970,
+            195
+          ],
+          [
+            360,
+            815
+          ]
+        ],
+        "per_domain": {
+          "business": {
+            "n": 191,
+            "macro_f1": 0.8166735225558754,
+            "accuracy": 0.8167539267015707,
+            "auroc": 0.9020879120879122,
+            "pred_fake_rate": 0.45549738219895286,
+            "true_fake_rate": 0.5235602094240838
+          },
+          "conflict": {
+            "n": 325,
+            "macro_f1": 0.674842066146414,
+            "accuracy": 0.676923076923077,
+            "auroc": 0.7297809444402333,
+            "pred_fake_rate": 0.4338461538461538,
+            "true_fake_rate": 0.48615384615384616
+          },
+          "entertainment": {
+            "n": 641,
+            "macro_f1": 0.8095050180259183,
+            "accuracy": 0.8096723868954758,
+            "auroc": 0.8987222885319036,
+            "pred_fake_rate": 0.49453978159126366,
+            "true_fake_rate": 0.5351014040561622
+          },
+          "health": {
+            "n": 137,
+            "macro_f1": 0.7638587711982208,
+            "accuracy": 0.7737226277372263,
+            "auroc": 0.8816017316017316,
+            "pred_fake_rate": 0.35766423357664234,
+            "true_fake_rate": 0.43795620437956206
+          },
+          "politics": {
+            "n": 1046,
+            "macro_f1": 0.7464031240168045,
+            "accuracy": 0.7495219885277247,
+            "auroc": 0.8397282115795325,
+            "pred_fake_rate": 0.3977055449330784,
+            "true_fake_rate": 0.491395793499044
+          }
+        }
+      }
+    },
+    {
+      "k": 5,
+      "epochs": [
+        3,
+        7,
+        4,
+        1,
+        5
+      ],
+      "metrics": {
+        "n": 2340,
+        "domain_macro_f1": 0.7726413299107546,
+        "macro_f1": 0.7656578947368421,
+        "accuracy": 0.7658119658119659,
+        "auroc": 0.8542240891242807,
+        "bce": 0.4960741019041141,
+        "ece": 0.06113511783557177,
+        "real_fpr": 0.20515021459227467,
+        "fake_recall": 0.7370212765957447,
+        "pred_fake_rate": 0.4722222222222222,
+        "logit_mean": -0.26124631945266685,
+        "logit_std": 2.6116030601578673,
+        "logit_median": -0.1660260260105133,
+        "confusion_matrix": [
+          [
+            926,
+            239
+          ],
+          [
+            309,
+            866
+          ]
+        ],
+        "per_domain": {
+          "business": {
+            "n": 191,
+            "macro_f1": 0.8638407545514367,
+            "accuracy": 0.8638743455497382,
+            "auroc": 0.9094505494505495,
+            "pred_fake_rate": 0.49214659685863876,
+            "true_fake_rate": 0.5235602094240838
+          },
+          "conflict": {
+            "n": 325,
+            "macro_f1": 0.6549893842887473,
+            "accuracy": 0.6553846153846153,
+            "auroc": 0.723262336087319,
+            "pred_fake_rate": 0.48,
+            "true_fake_rate": 0.48615384615384616
+          },
+          "entertainment": {
+            "n": 641,
+            "macro_f1": 0.8116921269095182,
+            "accuracy": 0.8127925117004681,
+            "auroc": 0.9012268378108673,
+            "pred_fake_rate": 0.5413416536661466,
+            "true_fake_rate": 0.5351014040561622
+          },
+          "health": {
+            "n": 137,
+            "macro_f1": 0.7837116881702869,
+            "accuracy": 0.7883211678832117,
+            "auroc": 0.8831168831168831,
+            "pred_fake_rate": 0.41605839416058393,
+            "true_fake_rate": 0.43795620437956206
+          },
+          "politics": {
+            "n": 1046,
+            "macro_f1": 0.7489726956337841,
+            "accuracy": 0.7504780114722753,
+            "auroc": 0.843750914250607,
+            "pred_fake_rate": 0.4311663479923518,
+            "true_fake_rate": 0.491395793499044
+          }
+        }
+      }
+    }
+  ],
+  "source_val": {
+    "n": 2340,
+    "domain_macro_f1": 0.7726413299107546,
+    "macro_f1": 0.7656578947368421,
+    "accuracy": 0.7658119658119659,
+    "auroc": 0.8542240891242807,
+    "bce": 0.4960741019041141,
+    "ece": 0.06113511783557177,
+    "real_fpr": 0.20515021459227467,
+    "fake_recall": 0.7370212765957447,
+    "pred_fake_rate": 0.4722222222222222,
+    "logit_mean": -0.26124631945266685,
+    "logit_std": 2.6116030601578673,
+    "logit_median": -0.1660260260105133,
+    "confusion_matrix": [
+      [
+        926,
+        239
+      ],
+      [
+        309,
+        866
+      ]
+    ],
+    "per_domain": {
+      "business": {
+        "n": 191,
+        "macro_f1": 0.8638407545514367,
+        "accuracy": 0.8638743455497382,
+        "auroc": 0.9094505494505495,
+        "pred_fake_rate": 0.49214659685863876,
+        "true_fake_rate": 0.5235602094240838
+      },
+      "conflict": {
+        "n": 325,
+        "macro_f1": 0.6549893842887473,
+        "accuracy": 0.6553846153846153,
+        "auroc": 0.723262336087319,
+        "pred_fake_rate": 0.48,
+        "true_fake_rate": 0.48615384615384616
+      },
+      "entertainment": {
+        "n": 641,
+        "macro_f1": 0.8116921269095182,
+        "accuracy": 0.8127925117004681,
+        "auroc": 0.9012268378108673,
+        "pred_fake_rate": 0.5413416536661466,
+        "true_fake_rate": 0.5351014040561622
+      },
+      "health": {
+        "n": 137,
+        "macro_f1": 0.7837116881702869,
+        "accuracy": 0.7883211678832117,
+        "auroc": 0.8831168831168831,
+        "pred_fake_rate": 0.41605839416058393,
+        "true_fake_rate": 0.43795620437956206
+      },
+      "politics": {
+        "n": 1046,
+        "macro_f1": 0.7489726956337841,
+        "accuracy": 0.7504780114722753,
+        "auroc": 0.843750914250607,
+        "pred_fake_rate": 0.4311663479923518,
+        "true_fake_rate": 0.491395793499044
+      }
+    }
+  },
+  "optimizer_steps": 2344,
+  "exposures": 75008,
+  "steps_per_epoch": 293,
+  "warmup_steps": 329,
+  "cosine_steps": 4102,
+  "reload_max_abs_logit_diff": 0.0,
+  "peak_allocated_bytes": 4863421440,
+  "emb_delta": 0.0,
+  "lower9_max_delta": 0.0,
+  "base_encoder_max_delta": 0.0
+}

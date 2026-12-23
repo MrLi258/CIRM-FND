@@ -1,8 +1,8 @@
 schema_version: 1
-registry_status: historical_issue6_and_issue10_stage0_stage1_stage15_stage2a_stage2b_stage2c_and_issue15_stage_a_registration
+registry_status: historical_issue6_and_issue10_stage0_stage1_stage15_stage2a_stage2b_stage2c_and_issue15_stage_a_and_issue19_bilingual_registration
 runtime_integration: false
 runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3, Issue 6, and Issue 10 Stage 0/1/1.5/2A/2B/2C use isolated loaders."
-updated_at: "2026-12-22"
+updated_at: "2026-12-23"
 policy_ref: docs/research_handoff/COLLABORATION.md
 variants:
   - variant_id: proposed_v1
@@ -892,3 +892,325 @@ variants:
     - reports/issue-15/stage_a/issue-15_stage_a_weibo21_politics_A3_s2021_r01/run_manifest.json
     - reports/issue-15/stage_a/issue-15_stage_a_weibo21_science_A3_s2021_r01/run_manifest.json
     - reports/issue-15/stage_a/issue-15_stage_a_weibo21_society_A3_s2021_r01/run_manifest.json
+
+  # Issue 19 revision 1. Four new variants and two existing FineFake controls.
+  - variant_id: cirm_v3_hetero_forensic_only_v1
+    parent_variant: cirm_v2_ablation_a0_plain_lora_r32
+    attempt_id: issue-19
+    stage: bilingual
+    task_revision: 1
+    implementation_revision: 1
+    cell: V3_hetero
+    issue: https://github.com/MrLi258/CIRM-FND/issues/19
+    pr: https://github.com/MrLi258/CIRM-FND/pull/20
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: Single-path LoRA with semantic, lexical and discourse aggregation, single view
+    execution_code_ref: e2b212e058d337c4334ac9e84ae44c0380dac93b
+    sealed_plan_commit: 25039c7e8771faaf324f496fb9107e8c343d4137
+    archive_tag: arch/cirm_v3_hetero_forensic_only_v1-r1
+    archive_tag_commit: 25039c7e8771faaf324f496fb9107e8c343d4137
+    implementation_path: cirm_v3/model.py
+    config_ref: reports/issue-19/bilingual/run_plan.json
+    seed: 2021
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-19/bilingual/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-19/bilingual/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: pending_user_decision
+    equal_domain_macro_f1:
+      weibo21: 0.8441450692277663
+    run_ids:
+    - issue-19_weibo21_disasters_V3_hetero_s2021_r01
+    - issue-19_weibo21_finance_V3_hetero_s2021_r01
+    - issue-19_weibo21_entertainment_V3_hetero_s2021_r01
+    - issue-19_weibo21_education_V3_hetero_s2021_r01
+    - issue-19_weibo21_health_V3_hetero_s2021_r01
+    - issue-19_weibo21_military_V3_hetero_s2021_r01
+    - issue-19_weibo21_politics_V3_hetero_s2021_r01
+    - issue-19_weibo21_science_V3_hetero_s2021_r01
+    - issue-19_weibo21_society_V3_hetero_s2021_r01
+    notes: Issue 19 only. See paired comparisons, recovery and limitations in bilingual_summary.md.
+    evidence_paths:
+    - reports/issue-19/bilingual/source_lock.json
+    - reports/issue-19/bilingual/target_once.lock
+    - reports/issue-19/bilingual/training_receipt.json
+    - reports/issue-19/bilingual/bilingual_summary.json
+    - reports/issue-19/bilingual/bilingual_summary.md
+    - reports/issue-19/bilingual/issue-19_weibo21_disasters_V3_hetero_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_finance_V3_hetero_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_entertainment_V3_hetero_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_education_V3_hetero_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_health_V3_hetero_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_military_V3_hetero_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_politics_V3_hetero_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_science_V3_hetero_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_society_V3_hetero_s2021_r01/run_manifest.json
+  - variant_id: cirm_v3_ps_ortho_loso_only_v1
+    parent_variant: cirm_v2_ablation_a0_plain_lora_r32
+    attempt_id: issue-19
+    stage: bilingual
+    task_revision: 1
+    implementation_revision: 1
+    cell: V3_debiased
+    issue: https://github.com/MrLi258/CIRM-FND/issues/19
+    pr: https://github.com/MrLi258/CIRM-FND/pull/20
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: Single-path LoRA with CF masking, detached principal subspace, midpoint and LOSO
+    execution_code_ref: e2b212e058d337c4334ac9e84ae44c0380dac93b
+    sealed_plan_commit: 25039c7e8771faaf324f496fb9107e8c343d4137
+    archive_tag: arch/cirm_v3_ps_ortho_loso_only_v1-r1
+    archive_tag_commit: 25039c7e8771faaf324f496fb9107e8c343d4137
+    implementation_path: cirm_v3/model.py
+    config_ref: reports/issue-19/bilingual/run_plan.json
+    seed: 2021
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-19/bilingual/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-19/bilingual/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: pending_user_decision
+    equal_domain_macro_f1:
+      weibo21: 0.8595786888363679
+    run_ids:
+    - issue-19_weibo21_disasters_V3_debiased_s2021_r01
+    - issue-19_weibo21_finance_V3_debiased_s2021_r01
+    - issue-19_weibo21_entertainment_V3_debiased_s2021_r01
+    - issue-19_weibo21_education_V3_debiased_s2021_r01
+    - issue-19_weibo21_health_V3_debiased_s2021_r01
+    - issue-19_weibo21_military_V3_debiased_s2021_r01
+    - issue-19_weibo21_politics_V3_debiased_s2021_r01
+    - issue-19_weibo21_science_V3_debiased_s2021_r01
+    - issue-19_weibo21_society_V3_debiased_s2021_r01
+    notes: Issue 19 only. See paired comparisons, recovery and limitations in bilingual_summary.md.
+    evidence_paths:
+    - reports/issue-19/bilingual/source_lock.json
+    - reports/issue-19/bilingual/target_once.lock
+    - reports/issue-19/bilingual/training_receipt.json
+    - reports/issue-19/bilingual/bilingual_summary.json
+    - reports/issue-19/bilingual/bilingual_summary.md
+    - reports/issue-19/bilingual/issue-19_weibo21_disasters_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_finance_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_entertainment_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_education_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_health_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_military_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_politics_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_science_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_society_V3_debiased_s2021_r01/run_manifest.json
+  - variant_id: cirm_v3_full_forensic_cal_v1
+    parent_variant: cirm_v2_b32_anchored_r16_v1
+    attempt_id: issue-19
+    stage: bilingual
+    task_revision: 1
+    implementation_revision: 1
+    cell: V3_full
+    issue: https://github.com/MrLi258/CIRM-FND/issues/19
+    pr: https://github.com/MrLi258/CIRM-FND/pull/20
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: Three-branch aggregation with CF masking, route consistency, detached boundary losses and LOSO
+    execution_code_ref: e2b212e058d337c4334ac9e84ae44c0380dac93b
+    sealed_plan_commit: 25039c7e8771faaf324f496fb9107e8c343d4137
+    archive_tag: arch/cirm_v3_full_forensic_cal_v1-r1
+    archive_tag_commit: 25039c7e8771faaf324f496fb9107e8c343d4137
+    implementation_path: cirm_v3/model.py
+    config_ref: reports/issue-19/bilingual/run_plan.json
+    seed: 2021
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-19/bilingual/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-19/bilingual/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: pending_user_decision
+    equal_domain_macro_f1:
+      finefake: 0.7551749795310349
+      weibo21: 0.851996115517025
+    run_ids:
+    - issue-19_weibo21_disasters_V3_full_s2021_r01
+    - issue-19_weibo21_finance_V3_full_s2021_r01
+    - issue-19_weibo21_entertainment_V3_full_s2021_r01
+    - issue-19_weibo21_education_V3_full_s2021_r01
+    - issue-19_weibo21_health_V3_full_s2021_r01
+    - issue-19_weibo21_military_V3_full_s2021_r01
+    - issue-19_weibo21_politics_V3_full_s2021_r01
+    - issue-19_weibo21_science_V3_full_s2021_r01
+    - issue-19_weibo21_society_V3_full_s2021_r01
+    - issue-19_finefake_business_V3_full_s2021_r01
+    - issue-19_finefake_conflict_V3_full_s2021_r01
+    - issue-19_finefake_entertainment_V3_full_s2021_r01
+    - issue-19_finefake_health_V3_full_s2021_r01
+    - issue-19_finefake_politics_V3_full_s2021_r01
+    - issue-19_finefake_society_V3_full_s2021_r01
+    notes: Issue 19 only. See paired comparisons, recovery and limitations in bilingual_summary.md.
+    evidence_paths:
+    - reports/issue-19/bilingual/source_lock.json
+    - reports/issue-19/bilingual/target_once.lock
+    - reports/issue-19/bilingual/training_receipt.json
+    - reports/issue-19/bilingual/bilingual_summary.json
+    - reports/issue-19/bilingual/bilingual_summary.md
+    - reports/issue-19/bilingual/issue-19_weibo21_disasters_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_finance_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_entertainment_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_education_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_health_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_military_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_politics_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_science_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_weibo21_society_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_business_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_conflict_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_entertainment_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_health_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_politics_V3_full_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_society_V3_full_s2021_r01/run_manifest.json
+  - variant_id: baseline_ft_erm_fulltext_v1
+    parent_variant: null
+    attempt_id: issue-19
+    stage: bilingual
+    task_revision: 1
+    implementation_revision: 1
+    cell: FT_ERM
+    issue: https://github.com/MrLi258/CIRM-FND/issues/19
+    pr: https://github.com/MrLi258/CIRM-FND/pull/20
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: FineFake full encoder fine-tuning with plain BCE and BF16 snapshots
+    execution_code_ref: e2b212e058d337c4334ac9e84ae44c0380dac93b
+    sealed_plan_commit: 25039c7e8771faaf324f496fb9107e8c343d4137
+    archive_tag: arch/baseline_ft_erm_fulltext_v1-r1
+    archive_tag_commit: 25039c7e8771faaf324f496fb9107e8c343d4137
+    implementation_path: cirm_v3/model.py
+    config_ref: reports/issue-19/bilingual/run_plan.json
+    seed: 2021
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-19/bilingual/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-19/bilingual/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: pending_user_decision
+    equal_domain_macro_f1:
+      finefake: 0.7565868115512524
+    run_ids:
+    - issue-19_finefake_business_FT_ERM_s2021_r01
+    - issue-19_finefake_conflict_FT_ERM_s2021_r01
+    - issue-19_finefake_entertainment_FT_ERM_s2021_r01
+    - issue-19_finefake_health_FT_ERM_s2021_r01
+    - issue-19_finefake_politics_FT_ERM_s2021_r01
+    - issue-19_finefake_society_FT_ERM_s2021_r01
+    notes: Issue 19 only. See paired comparisons, recovery and limitations in bilingual_summary.md.
+    evidence_paths:
+    - reports/issue-19/bilingual/source_lock.json
+    - reports/issue-19/bilingual/target_once.lock
+    - reports/issue-19/bilingual/training_receipt.json
+    - reports/issue-19/bilingual/bilingual_summary.json
+    - reports/issue-19/bilingual/bilingual_summary.md
+    - reports/issue-19/bilingual/issue-19_finefake_business_FT_ERM_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_conflict_FT_ERM_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_entertainment_FT_ERM_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_health_FT_ERM_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_politics_FT_ERM_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_society_FT_ERM_s2021_r01/run_manifest.json
+  - variant_id: cirm_v2_ablation_a0_plain_lora_r32
+    parent_variant: cirm_v2_b32_anchored_r16_v1
+    attempt_id: issue-19
+    stage: bilingual
+    task_revision: 1
+    implementation_revision: 1
+    cell: A0
+    issue: https://github.com/MrLi258/CIRM-FND/issues/19
+    pr: https://github.com/MrLi258/CIRM-FND/pull/20
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: FineFake single-path LoRA control, single view
+    execution_code_ref: e2b212e058d337c4334ac9e84ae44c0380dac93b
+    sealed_plan_commit: 25039c7e8771faaf324f496fb9107e8c343d4137
+    archive_tag: null
+    archive_tag_commit: null
+    implementation_path: cirm_v3/model.py
+    config_ref: reports/issue-19/bilingual/run_plan.json
+    seed: 2021
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-19/bilingual/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-19/bilingual/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: pending_user_decision
+    equal_domain_macro_f1:
+      finefake: 0.7659896808132506
+    run_ids:
+    - issue-19_finefake_business_A0_s2021_r01
+    - issue-19_finefake_conflict_A0_s2021_r01
+    - issue-19_finefake_entertainment_A0_s2021_r01
+    - issue-19_finefake_health_A0_s2021_r01
+    - issue-19_finefake_politics_A0_s2021_r01
+    - issue-19_finefake_society_A0_s2021_r01
+    notes: Additional FineFake six-fold evidence for an existing variant. Historical Weibo21 runs and tags remain separate. Business retry 1 completed after the interrupted
+      attempt 0. See training_receipt.json.
+    evidence_paths:
+    - reports/issue-19/bilingual/source_lock.json
+    - reports/issue-19/bilingual/target_once.lock
+    - reports/issue-19/bilingual/training_receipt.json
+    - reports/issue-19/bilingual/bilingual_summary.json
+    - reports/issue-19/bilingual/bilingual_summary.md
+    - reports/issue-19/bilingual/issue-19_finefake_business_A0_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_conflict_A0_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_entertainment_A0_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_health_A0_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_politics_A0_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_society_A0_s2021_r01/run_manifest.json
+  - variant_id: cirm_v2_b32_anchored_r16_v1
+    parent_variant: cirm_v2_final_loramoe_v1
+    attempt_id: issue-19
+    stage: bilingual
+    task_revision: 1
+    implementation_revision: 1
+    cell: G1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/19
+    pr: https://github.com/MrLi258/CIRM-FND/pull/20
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: FineFake Top-2 four-expert LoRA-MoE control with CF masking and ortho_w
+    execution_code_ref: e2b212e058d337c4334ac9e84ae44c0380dac93b
+    sealed_plan_commit: 25039c7e8771faaf324f496fb9107e8c343d4137
+    archive_tag: null
+    archive_tag_commit: null
+    implementation_path: cirm_v3/model.py
+    config_ref: reports/issue-19/bilingual/run_plan.json
+    seed: 2021
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-19/bilingual/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-19/bilingual/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: pending_user_decision
+    equal_domain_macro_f1:
+      finefake: 0.7649915298787163
+    run_ids:
+    - issue-19_finefake_business_G1_s2021_r01
+    - issue-19_finefake_conflict_G1_s2021_r01
+    - issue-19_finefake_entertainment_G1_s2021_r01
+    - issue-19_finefake_health_G1_s2021_r01
+    - issue-19_finefake_politics_G1_s2021_r01
+    - issue-19_finefake_society_G1_s2021_r01
+    notes: Additional FineFake six-fold evidence for an existing variant. Historical Weibo21 runs and tags remain separate.
+    evidence_paths:
+    - reports/issue-19/bilingual/source_lock.json
+    - reports/issue-19/bilingual/target_once.lock
+    - reports/issue-19/bilingual/training_receipt.json
+    - reports/issue-19/bilingual/bilingual_summary.json
+    - reports/issue-19/bilingual/bilingual_summary.md
+    - reports/issue-19/bilingual/issue-19_finefake_business_G1_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_conflict_G1_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_entertainment_G1_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_health_G1_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_politics_G1_s2021_r01/run_manifest.json
+    - reports/issue-19/bilingual/issue-19_finefake_society_G1_s2021_r01/run_manifest.json
