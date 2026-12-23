@@ -1,0 +1,74 @@
+{
+  "n": 2864,
+  "domain_macro_f1": 0.7767137736152654,
+  "macro_f1": 0.7718918988015141,
+  "accuracy": 0.7737430167597765,
+  "auroc": 0.8556357943147903,
+  "bce": 0.4720946453515162,
+  "ece": 0.03308303103035278,
+  "real_fpr": 0.2748148148148148,
+  "fake_recall": 0.8170409511228534,
+  "pred_fake_rate": 0.5614525139664804,
+  "logit_mean": 0.22771762338383694,
+  "logit_std": 2.3882953734451657,
+  "logit_median": 0.3481825739145279,
+  "confusion_matrix": [
+    [
+      979,
+      371
+    ],
+    [
+      277,
+      1237
+    ]
+  ],
+  "per_domain": {
+    "conflict": {
+      "n": 325,
+      "macro_f1": 0.7312900926585888,
+      "accuracy": 0.7323076923076923,
+      "auroc": 0.8065640870158418,
+      "pred_fake_rate": 0.5753846153846154,
+      "true_fake_rate": 0.48615384615384616
+    },
+    "entertainment": {
+      "n": 641,
+      "macro_f1": 0.804919870248443,
+      "accuracy": 0.8081123244929798,
+      "auroc": 0.9021856105817206,
+      "pred_fake_rate": 0.592823712948518,
+      "true_fake_rate": 0.5351014040561622
+    },
+    "health": {
+      "n": 137,
+      "macro_f1": 0.8240582191780822,
+      "accuracy": 0.8248175182481752,
+      "auroc": 0.8902597402597402,
+      "pred_fake_rate": 0.49635036496350365,
+      "true_fake_rate": 0.43795620437956206
+    },
+    "politics": {
+      "n": 1046,
+      "macro_f1": 0.7514303994150443,
+      "accuracy": 0.751434034416826,
+      "auroc": 0.8296312278751353,
+      "pred_fake_rate": 0.5047801147227533,
+      "true_fake_rate": 0.491395793499044
+    },
+    "society": {
+      "n": 715,
+      "macro_f1": 0.7718702865761689,
+      "accuracy": 0.7846153846153846,
+      "auroc": 0.8610478359908884,
+      "pred_fake_rate": 0.6223776223776224,
+      "true_fake_rate": 0.6139860139860139
+    }
+  },
+  "routing": {
+    "num_moe_modules": 0,
+    "effE": null
+  },
+  "run_id": "issue-19_finefake_business_V3_full_s2021_r01",
+  "plan_sha256": "90230f65ed0396eb8e6fd074ccb5b52fddcc805c61111bc54c76cd4eed5fd213",
+  "best_sha256": "c2d67a9c7e005bab61c0128f65eebcfe05428f16a945976eed2374809d17ec38"
+}

@@ -1,0 +1,126 @@
+{
+  "n": 2540,
+  "domain_macro_f1": 0.8778798842561581,
+  "macro_f1": 0.8778798842561581,
+  "accuracy": 0.8783464566929133,
+  "auroc": 0.9283521352441757,
+  "bce": 0.34056765737103745,
+  "ece": 0.040975492232404744,
+  "real_fpr": 0.12267343485617598,
+  "fake_recall": 0.8792341678939617,
+  "pred_fake_rate": 0.5271653543307087,
+  "logit_mean": 0.07435552340467826,
+  "logit_std": 2.7629574072926792,
+  "logit_median": 1.0022352546985545,
+  "confusion_matrix": [
+    [
+      1037,
+      145
+    ],
+    [
+      164,
+      1194
+    ]
+  ],
+  "per_domain": {
+    "society": {
+      "n": 2540,
+      "macro_f1": 0.8778798842561581,
+      "accuracy": 0.8783464566929133,
+      "auroc": 0.9283521352441757,
+      "pred_fake_rate": 0.5271653543307087,
+      "true_fake_rate": 0.5346456692913386
+    }
+  },
+  "routing": {
+    "num_moe_modules": 0,
+    "effE": null
+  },
+  "subgroups": null,
+  "run_id": "issue-19_weibo21_society_V3_full_s2021_r01",
+  "source_lock_sha256": "f609a58ee5c9425c2c8cb68d91ec59ec311b5eba86be782e7fe70d0723c18b61",
+  "best_sha256": "aef666c1607dd3ee1b405c87fb43c715bea771f69db8f285f539962382fa301a",
+  "target_split": {
+    "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\weibo21\\weibo21_lodo_v1\\society",
+    "manifest_sha256": "f33bbea77d0fe865d702b25b56e643a4537047cde7a8224434efaba643cef96c",
+    "ids_sha256": "b3d49601985eed88e7b04cabdbbdbc46ec4a5d530e0023acc0fd534b849abc11",
+    "jsonl_sha256": "aba5a8a89b969124b5d13da68d37b7ce5136ccd8e20b275064d89a78332d0e07",
+    "mapping_sha256": "a16192c56392a0cc605bcf1e353d28743dbdea486a69f210f0a6914a3dd23d1b",
+    "n": 2540
+  },
+  "calibration": {
+    "raw": {
+      "n": 2540,
+      "domain_macro_f1": 0.8778798842561581,
+      "macro_f1": 0.8778798842561581,
+      "accuracy": 0.8783464566929133,
+      "auroc": 0.9283521352441757,
+      "bce": 0.4771861268472785,
+      "ece": 0.09593737310096444,
+      "real_fpr": 0.12267343485617598,
+      "fake_recall": 0.8792341678939617,
+      "pred_fake_rate": 0.5271653543307087,
+      "logit_mean": 0.13276183643326986,
+      "logit_std": 4.933262286147837,
+      "logit_median": 1.7894917130470276,
+      "confusion_matrix": [
+        [
+          1037,
+          145
+        ],
+        [
+          164,
+          1194
+        ]
+      ],
+      "per_domain": {
+        "society": {
+          "n": 2540,
+          "macro_f1": 0.8778798842561581,
+          "accuracy": 0.8783464566929133,
+          "auroc": 0.9283521352441757,
+          "pred_fake_rate": 0.5271653543307087,
+          "true_fake_rate": 0.5346456692913386
+        }
+      }
+    },
+    "tau_zero": {
+      "n": 2540,
+      "domain_macro_f1": 0.8778798842561581,
+      "macro_f1": 0.8778798842561581,
+      "accuracy": 0.8783464566929133,
+      "auroc": 0.9283521352441757,
+      "bce": 0.34056765737103745,
+      "ece": 0.040975492232404744,
+      "real_fpr": 0.12267343485617598,
+      "fake_recall": 0.8792341678939617,
+      "pred_fake_rate": 0.5271653543307087,
+      "logit_mean": 0.07435552340467826,
+      "logit_std": 2.7629574072926792,
+      "logit_median": 1.0022352546985545,
+      "confusion_matrix": [
+        [
+          1037,
+          145
+        ],
+        [
+          164,
+          1194
+        ]
+      ],
+      "per_domain": {
+        "society": {
+          "n": 2540,
+          "macro_f1": 0.8778798842561581,
+          "accuracy": 0.8783464566929133,
+          "auroc": 0.9283521352441757,
+          "pred_fake_rate": 0.5271653543307087,
+          "true_fake_rate": 0.5346456692913386
+        }
+      }
+    },
+    "T_src": 1.7855006642978837,
+    "tau_src": 0.0
+  },
+  "predictions_sha256": "9792a396cda572d98d8a6b9e0c16421f8bb796c0117773f2a0557620cb943075"
+}

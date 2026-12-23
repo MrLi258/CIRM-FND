@@ -1,0 +1,381 @@
+{
+  "n": 3578,
+  "domain_macro_f1": 0.7495485717073219,
+  "macro_f1": 0.7495485717073219,
+  "accuracy": 0.7565679150363331,
+  "auroc": 0.8493798896988421,
+  "bce": 0.48284331742649844,
+  "ece": 0.08860069813748181,
+  "real_fpr": 0.23678493845039827,
+  "fake_recall": 0.7523896222121074,
+  "pred_fake_rate": 0.553381777529346,
+  "logit_mean": 0.19958064275267115,
+  "logit_std": 2.0603305369062346,
+  "logit_median": 0.23097697919630372,
+  "confusion_matrix": [
+    [
+      1054,
+      327
+    ],
+    [
+      544,
+      1653
+    ]
+  ],
+  "per_domain": {
+    "society": {
+      "n": 3578,
+      "macro_f1": 0.7495485717073219,
+      "accuracy": 0.7565679150363331,
+      "auroc": 0.8493798896988421,
+      "pred_fake_rate": 0.553381777529346,
+      "true_fake_rate": 0.6140301844605925
+    }
+  },
+  "routing": {
+    "num_moe_modules": 16,
+    "num_experts": 4,
+    "mean_effective_experts": 3.6638283729553223,
+    "min_effective_experts": 3.0998852252960205,
+    "max_single_expert_share": 0.5532428622245789,
+    "per_module_effective_experts": [
+      3.909,
+      3.47,
+      3.849,
+      3.1,
+      3.781,
+      3.684,
+      3.535,
+      3.352,
+      3.993,
+      3.495,
+      3.867,
+      3.667,
+      3.873,
+      3.505,
+      3.694,
+      3.846
+    ],
+    "per_module_mean_gates": [
+      [
+        0.1763,
+        0.3265,
+        0.243,
+        0.2541
+      ],
+      [
+        0.1455,
+        0.4903,
+        0.1488,
+        0.2154
+      ],
+      [
+        0.3075,
+        0.185,
+        0.1782,
+        0.3293
+      ],
+      [
+        0.143,
+        0.5532,
+        0.0699,
+        0.2339
+      ],
+      [
+        0.2648,
+        0.3171,
+        0.1187,
+        0.2994
+      ],
+      [
+        0.2171,
+        0.1426,
+        0.4246,
+        0.2156
+      ],
+      [
+        0.1964,
+        0.23,
+        0.4596,
+        0.114
+      ],
+      [
+        0.4123,
+        0.3747,
+        0.0983,
+        0.1147
+      ],
+      [
+        0.2446,
+        0.2668,
+        0.2293,
+        0.2594
+      ],
+      [
+        0.3846,
+        0.3592,
+        0.0919,
+        0.1643
+      ],
+      [
+        0.2415,
+        0.3383,
+        0.1583,
+        0.2619
+      ],
+      [
+        0.1465,
+        0.3257,
+        0.1504,
+        0.3774
+      ],
+      [
+        0.2533,
+        0.2533,
+        0.3348,
+        0.1586
+      ],
+      [
+        0.1945,
+        0.4805,
+        0.1958,
+        0.1292
+      ],
+      [
+        0.3456,
+        0.2283,
+        0.3202,
+        0.1059
+      ],
+      [
+        0.2835,
+        0.1668,
+        0.2031,
+        0.3467
+      ]
+    ],
+    "effE": 3.6638283729553223
+  },
+  "subgroups": {
+    "fine_grained_label": {
+      "0": {
+        "n": 1381,
+        "accuracy": 0.7632150615496017,
+        "recall": {
+          "0": 0.7632150615496017,
+          "1": null
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "1": {
+        "n": 356,
+        "accuracy": 0.8651685393258427,
+        "recall": {
+          "0": null,
+          "1": 0.8651685393258427
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "2": {
+        "n": 178,
+        "accuracy": 0.6797752808988764,
+        "recall": {
+          "0": null,
+          "1": 0.6797752808988764
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "3": {
+        "n": 543,
+        "accuracy": 0.7918968692449355,
+        "recall": {
+          "0": null,
+          "1": 0.7918968692449355
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "4": {
+        "n": 1066,
+        "accuracy": 0.7195121951219512,
+        "recall": {
+          "0": null,
+          "1": 0.7195121951219512
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "5": {
+        "n": 54,
+        "accuracy": 0.5,
+        "recall": {
+          "0": null,
+          "1": 0.5
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      }
+    },
+    "platform": {
+      "apnews": {
+        "n": 81,
+        "accuracy": 0.9506172839506173,
+        "recall": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "cdc_gov": {
+        "n": 16,
+        "accuracy": 1.0,
+        "recall": {
+          "0": 1.0,
+          "1": null
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "cnn": {
+        "n": 378,
+        "accuracy": 0.8994708994708994,
+        "recall": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "reddit": {
+        "n": 864,
+        "accuracy": 0.9120370370370371,
+        "recall": {
+          "0": 0.8319327731092437,
+          "1": 0.9424920127795527
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "snope": {
+        "n": 1803,
+        "accuracy": 0.6650027731558513,
+        "recall": {
+          "0": 0.5420743639921722,
+          "1": 0.7136222910216719
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "twitter": {
+        "n": 253,
+        "accuracy": 0.6521739130434783,
+        "recall": {
+          "0": 0.3116883116883117,
+          "1": 0.8011363636363636
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "washingtonpost": {
+        "n": 183,
+        "accuracy": 0.6666666666666666,
+        "recall": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      }
+    }
+  },
+  "run_id": "issue-19_finefake_society_G1_s2021_r01",
+  "source_lock_sha256": "f609a58ee5c9425c2c8cb68d91ec59ec311b5eba86be782e7fe70d0723c18b61",
+  "best_sha256": "ccd33587eb654cf488222fc9ca7e6a713237eea825643a0970f322f9da3e5934",
+  "target_split": {
+    "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\finefake\\finefake_lodo_v1\\society",
+    "manifest_sha256": "464c5446932f51cf050d61fae614690982e36c0108de282f00c73d360d11100f",
+    "ids_sha256": "d9440eb387edb5dc1bedac2cb19f13811ce2a643cbf88241815cfd5d65b1b882",
+    "jsonl_sha256": "54bb37cbd617d80afdad180664669a50a03b7ddb7ea7daf695aaf2d78d82d06a",
+    "mapping_sha256": "607baf883f0f69f2c6441d61af78ac28eb0ebe749fc4c9435e75910dd3d5aa94",
+    "n": 3578
+  },
+  "calibration": {
+    "raw": {
+      "n": 3578,
+      "domain_macro_f1": 0.7495485717073219,
+      "macro_f1": 0.7495485717073219,
+      "accuracy": 0.7565679150363331,
+      "auroc": 0.8493798896988421,
+      "bce": 0.4888320932938469,
+      "ece": 0.08626442877629599,
+      "real_fpr": 0.23678493845039827,
+      "fake_recall": 0.7523896222121074,
+      "pred_fake_rate": 0.553381777529346,
+      "logit_mean": 0.24841230716650015,
+      "logit_std": 2.5644343817087027,
+      "logit_median": 0.2874904274940491,
+      "confusion_matrix": [
+        [
+          1054,
+          327
+        ],
+        [
+          544,
+          1653
+        ]
+      ],
+      "per_domain": {
+        "society": {
+          "n": 3578,
+          "macro_f1": 0.7495485717073219,
+          "accuracy": 0.7565679150363331,
+          "auroc": 0.8493798896988421,
+          "pred_fake_rate": 0.553381777529346,
+          "true_fake_rate": 0.6140301844605925
+        }
+      }
+    },
+    "tau_zero": {
+      "n": 3578,
+      "domain_macro_f1": 0.7495485717073219,
+      "macro_f1": 0.7495485717073219,
+      "accuracy": 0.7565679150363331,
+      "auroc": 0.8493798896988421,
+      "bce": 0.48284331742649844,
+      "ece": 0.08860069813748181,
+      "real_fpr": 0.23678493845039827,
+      "fake_recall": 0.7523896222121074,
+      "pred_fake_rate": 0.553381777529346,
+      "logit_mean": 0.19958064275267115,
+      "logit_std": 2.0603305369062346,
+      "logit_median": 0.23097697919630372,
+      "confusion_matrix": [
+        [
+          1054,
+          327
+        ],
+        [
+          544,
+          1653
+        ]
+      ],
+      "per_domain": {
+        "society": {
+          "n": 3578,
+          "macro_f1": 0.7495485717073219,
+          "accuracy": 0.7565679150363331,
+          "auroc": 0.8493798896988421,
+          "pred_fake_rate": 0.553381777529346,
+          "true_fake_rate": 0.6140301844605925
+        }
+      }
+    },
+    "T_src": 1.2446713455790563,
+    "tau_src": 0.0
+  },
+  "predictions_sha256": "0e98604835893fe68a7d2316e05e3450e01758a1e0af415694c644caa26073a6"
+}

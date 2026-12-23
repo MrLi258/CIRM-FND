@@ -1,0 +1,74 @@
+{
+  "n": 2340,
+  "domain_macro_f1": 0.7726413299107546,
+  "macro_f1": 0.7656578947368421,
+  "accuracy": 0.7658119658119659,
+  "auroc": 0.8542240891242807,
+  "bce": 0.4960741019041141,
+  "ece": 0.06113511783557177,
+  "real_fpr": 0.20515021459227467,
+  "fake_recall": 0.7370212765957447,
+  "pred_fake_rate": 0.4722222222222222,
+  "logit_mean": -0.26124631945266685,
+  "logit_std": 2.6116030601578673,
+  "logit_median": -0.1660260260105133,
+  "confusion_matrix": [
+    [
+      926,
+      239
+    ],
+    [
+      309,
+      866
+    ]
+  ],
+  "per_domain": {
+    "business": {
+      "n": 191,
+      "macro_f1": 0.8638407545514367,
+      "accuracy": 0.8638743455497382,
+      "auroc": 0.9094505494505495,
+      "pred_fake_rate": 0.49214659685863876,
+      "true_fake_rate": 0.5235602094240838
+    },
+    "conflict": {
+      "n": 325,
+      "macro_f1": 0.6549893842887473,
+      "accuracy": 0.6553846153846153,
+      "auroc": 0.723262336087319,
+      "pred_fake_rate": 0.48,
+      "true_fake_rate": 0.48615384615384616
+    },
+    "entertainment": {
+      "n": 641,
+      "macro_f1": 0.8116921269095182,
+      "accuracy": 0.8127925117004681,
+      "auroc": 0.9012268378108673,
+      "pred_fake_rate": 0.5413416536661466,
+      "true_fake_rate": 0.5351014040561622
+    },
+    "health": {
+      "n": 137,
+      "macro_f1": 0.7837116881702869,
+      "accuracy": 0.7883211678832117,
+      "auroc": 0.8831168831168831,
+      "pred_fake_rate": 0.41605839416058393,
+      "true_fake_rate": 0.43795620437956206
+    },
+    "politics": {
+      "n": 1046,
+      "macro_f1": 0.7489726956337841,
+      "accuracy": 0.7504780114722753,
+      "auroc": 0.843750914250607,
+      "pred_fake_rate": 0.4311663479923518,
+      "true_fake_rate": 0.491395793499044
+    }
+  },
+  "routing": {
+    "num_moe_modules": 0,
+    "effE": null
+  },
+  "run_id": "issue-19_finefake_society_V3_full_s2021_r01",
+  "plan_sha256": "90230f65ed0396eb8e6fd074ccb5b52fddcc805c61111bc54c76cd4eed5fd213",
+  "best_sha256": "662bbaa876f155e7d36224f3fce1742f821c981a3ba8757aac91f6f94e21ac1f"
+}

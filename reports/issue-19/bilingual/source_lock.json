@@ -1,0 +1,1465 @@
+{
+  "plan_sha256": "90230f65ed0396eb8e6fd074ccb5b52fddcc805c61111bc54c76cd4eed5fd213",
+  "runs": {
+    "issue-19_weibo21_disasters_V3_hetero_s2021_r01": {
+      "T_src": 1.7805817334400362,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "483bda9931b03b67761576ce8f162abc2120011c67c79d76a4219afa0d8aba0a",
+      "epochs": [
+        8
+      ],
+      "source_predictions_sha256": "c734cc1e17f6e965f91c1f7d448813cd5262e7912b79c76f59e8dec3f4436544",
+      "manifest_sha256": "08616b73c4ba8af59695a40fdb14d987140abc63a2e79cd81a321d2fa62996a3"
+    },
+    "issue-19_weibo21_disasters_V3_debiased_s2021_r01": {
+      "T_src": 1.921217294580636,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.9149769676160853,
+      "zero_f1": 0.91547970214317,
+      "held_out": {
+        "education": {
+          "tau": -0.39999999999999997,
+          "f1": 0.9467542766511838
+        },
+        "entertainment": {
+          "tau": -0.39999999999999997,
+          "f1": 0.8993093420574336
+        },
+        "finance": {
+          "tau": -0.39999999999999997,
+          "f1": 0.8986605870618409
+        },
+        "health": {
+          "tau": 0.0,
+          "f1": 0.9109068459322267
+        },
+        "military": {
+          "tau": -0.39999999999999997,
+          "f1": 0.9485943775100402
+        },
+        "politics": {
+          "tau": -0.31999999999999995,
+          "f1": 0.8959083469721767
+        },
+        "science": {
+          "tau": -0.39999999999999997,
+          "f1": 0.8769819573537452
+        },
+        "society": {
+          "tau": -0.09999999999999998,
+          "f1": 0.9427000073900343
+        }
+      },
+      "best_sha256": "3d222c9399bd09a606b3670d5a170b0f73429169f8f447054463f5c56ea1145a",
+      "epochs": [
+        15,
+        11,
+        17
+      ],
+      "source_predictions_sha256": "e9edef4fb3dd51113a7a92c4f41b420fb2c618f129025045db524d34013415d4",
+      "manifest_sha256": "fe99a20ce9f7b58c130f70d1478cb87bdaafdbb3e0d38405e873f1b124975734"
+    },
+    "issue-19_weibo21_disasters_V3_full_s2021_r01": {
+      "T_src": 1.8641233525929408,
+      "tau_src": -0.12,
+      "use_loso_tau": true,
+      "loso_f1": 0.9098112594229667,
+      "zero_f1": 0.908937383361048,
+      "held_out": {
+        "education": {
+          "tau": -0.12,
+          "f1": 0.9467542766511838
+        },
+        "entertainment": {
+          "tau": -0.26999999999999996,
+          "f1": 0.9107718077567324
+        },
+        "finance": {
+          "tau": -0.12,
+          "f1": 0.9120295543754329
+        },
+        "health": {
+          "tau": -0.12,
+          "f1": 0.9162280701754386
+        },
+        "military": {
+          "tau": -0.12,
+          "f1": 0.9333333333333333
+        },
+        "politics": {
+          "tau": -0.10999999999999999,
+          "f1": 0.8766787769931013
+        },
+        "science": {
+          "tau": -0.12,
+          "f1": 0.8500000000000001
+        },
+        "society": {
+          "tau": -0.12,
+          "f1": 0.9326942560985114
+        }
+      },
+      "best_sha256": "fd35b4bc8bedbde978ef79635ec27d38717cc9c7a905cdb4168bb76609cea396",
+      "epochs": [
+        20
+      ],
+      "source_predictions_sha256": "adbc142408bf350966d0e60c999b6a0ff6a7722d297a61da42888b17449c333f",
+      "manifest_sha256": "96756c0820a91f6b65108f79dd886a4c7b583a172709729bacd29a944dcad25d"
+    },
+    "issue-19_weibo21_finance_V3_hetero_s2021_r01": {
+      "T_src": 1.693311641971068,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "6415740fe437f8fc66d2d85fd467ea58194a21019df0617255d856b65ec0369d",
+      "epochs": [
+        16,
+        15,
+        17,
+        21,
+        9
+      ],
+      "source_predictions_sha256": "ec2430e42e24f330536557c84aac519197822f7fff880abfce39dec250feb7a5",
+      "manifest_sha256": "b40dcc2c1796b8be2997d2bbdf80999b818c9a09e759d11dea8cda178e44c75d"
+    },
+    "issue-19_weibo21_finance_V3_debiased_s2021_r01": {
+      "T_src": 1.83549308083429,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.9276120278866387,
+      "zero_f1": 0.9276120278866387,
+      "held_out": {
+        "disasters": {
+          "tau": -0.010000000000000009,
+          "f1": 0.9547402087985034
+        },
+        "education": {
+          "tau": -0.010000000000000009,
+          "f1": 0.9255234861346915
+        },
+        "entertainment": {
+          "tau": -0.010000000000000009,
+          "f1": 0.9514847543985352
+        },
+        "health": {
+          "tau": 0.0,
+          "f1": 0.937171052631579
+        },
+        "military": {
+          "tau": -0.010000000000000009,
+          "f1": 0.9485943775100402
+        },
+        "politics": {
+          "tau": -0.010000000000000009,
+          "f1": 0.8953947368421052
+        },
+        "science": {
+          "tau": -0.010000000000000009,
+          "f1": 0.8852626211116777
+        },
+        "society": {
+          "tau": -0.010000000000000009,
+          "f1": 0.9227249856659763
+        }
+      },
+      "best_sha256": "0c51ff40446022b6695a1084738ed21748200ba1215c0c61d5022a7c07732ea7",
+      "epochs": [
+        10
+      ],
+      "source_predictions_sha256": "010f059360490d86c2037f5a18b93a69c6d935d389608c7923c9b11cd3b58eb6",
+      "manifest_sha256": "8948f992b8ec976d07bc389a0ba4af5fe2186a99ead12bbb2d4db3a728e1ccd9"
+    },
+    "issue-19_weibo21_finance_V3_full_s2021_r01": {
+      "T_src": 1.7035529514099477,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.9246118847597886,
+      "zero_f1": 0.9243673042627975,
+      "held_out": {
+        "disasters": {
+          "tau": -0.10999999999999999,
+          "f1": 0.9169690632880251
+        },
+        "education": {
+          "tau": -0.10999999999999999,
+          "f1": 0.9467542766511838
+        },
+        "entertainment": {
+          "tau": -0.039999999999999925,
+          "f1": 0.9296954314720812
+        },
+        "health": {
+          "tau": -0.10999999999999999,
+          "f1": 0.9528744140143104
+        },
+        "military": {
+          "tau": -0.10999999999999999,
+          "f1": 0.9660657476139979
+        },
+        "politics": {
+          "tau": -0.10999999999999999,
+          "f1": 0.9005628517823641
+        },
+        "science": {
+          "tau": -0.10999999999999999,
+          "f1": 0.8611111111111112
+        },
+        "society": {
+          "tau": -0.10999999999999999,
+          "f1": 0.922862182145235
+        }
+      },
+      "best_sha256": "3afd3dceacb87430ca71f6888e3e235cadc081f2b40633cdb9dbfda4935b38d2",
+      "epochs": [
+        11,
+        8,
+        17
+      ],
+      "source_predictions_sha256": "0e98ecdb1fc3a30f80aaa6f14a236fd9f392399962ad24a5bead31ec5e95a43f",
+      "manifest_sha256": "bde0b33c992aebdc7cf20e25ed78f262153cf6b6660d0a95b4cfc4d21ad1b8f8"
+    },
+    "issue-19_weibo21_entertainment_V3_hetero_s2021_r01": {
+      "T_src": 1.753160281533063,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "e730d016d561e1bb27f910d73e3b48e00fbed85a53c1f3b81df2a6b42e10e849",
+      "epochs": [
+        18
+      ],
+      "source_predictions_sha256": "b1517d06d2dfc7807de0b757e7ccc76fb67d4d58d5cf42f63a6a644110ae0c51",
+      "manifest_sha256": "c6dd5c4d3902d550a3b61fba9de44f145aa4b73447a2779542fc9ad940d0c8a3"
+    },
+    "issue-19_weibo21_entertainment_V3_debiased_s2021_r01": {
+      "T_src": 1.7996240311475002,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.9307294755407607,
+      "zero_f1": 0.9307294755407607,
+      "held_out": {
+        "disasters": {
+          "tau": -0.039999999999999925,
+          "f1": 0.9547402087985034
+        },
+        "education": {
+          "tau": -0.039999999999999925,
+          "f1": 0.9255234861346915
+        },
+        "finance": {
+          "tau": -0.039999999999999925,
+          "f1": 0.9181173436492586
+        },
+        "health": {
+          "tau": -0.039999999999999925,
+          "f1": 0.9214315096668038
+        },
+        "military": {
+          "tau": -0.039999999999999925,
+          "f1": 0.9307359307359306
+        },
+        "politics": {
+          "tau": -0.039999999999999925,
+          "f1": 0.9138211382113821
+        },
+        "science": {
+          "tau": -0.039999999999999925,
+          "f1": 0.9527310924369747
+        },
+        "society": {
+          "tau": 0.0,
+          "f1": 0.9287350946925415
+        }
+      },
+      "best_sha256": "abccc91f68c2a5ff4e0cb7aaaa859de73c1aa86ee2dae6a431464fe0b090ff94",
+      "epochs": [
+        12,
+        15,
+        18,
+        13,
+        17
+      ],
+      "source_predictions_sha256": "db117c24e1eca4156dc99449b7a5943a99612b9dce8eb2d9d3a6e779f7824708",
+      "manifest_sha256": "638fd154d1db66e15d2b0ce6c46256b2f237692e6c50df6559c21ecdc1166827"
+    },
+    "issue-19_weibo21_entertainment_V3_full_s2021_r01": {
+      "T_src": 1.6792046174465292,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.939986925209924,
+      "zero_f1": 0.9402313147917813,
+      "held_out": {
+        "disasters": {
+          "tau": 0.13,
+          "f1": 0.9461851231762737
+        },
+        "education": {
+          "tau": 0.13,
+          "f1": 0.9467542766511838
+        },
+        "finance": {
+          "tau": 0.13,
+          "f1": 0.9172975172975173
+        },
+        "health": {
+          "tau": 0.13,
+          "f1": 0.9371572713314323
+        },
+        "military": {
+          "tau": 0.13,
+          "f1": 0.9828647925033467
+        },
+        "politics": {
+          "tau": 0.0,
+          "f1": 0.9202074272331884
+        },
+        "science": {
+          "tau": 0.13,
+          "f1": 0.9527310924369747
+        },
+        "society": {
+          "tau": 0.13,
+          "f1": 0.9166979010494752
+        }
+      },
+      "best_sha256": "69d7176572a68511ec597e1f0cdec1e33d95efff541345bf09acc0307b5d431f",
+      "epochs": [
+        13
+      ],
+      "source_predictions_sha256": "830a8ba63d168fbb700195898684ad15f9e0dcb9538bbd02323821947cf92b0e",
+      "manifest_sha256": "d5c89b06565ae6e23e00c24b817133f623ac7da64814f9cb6ed22e169aece1fb"
+    },
+    "issue-19_weibo21_education_V3_hetero_s2021_r01": {
+      "T_src": 1.8296275733427532,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "da043aabb3675b87d0009e88a193d50e18390042947fe482257f677652f36a67",
+      "epochs": [
+        14
+      ],
+      "source_predictions_sha256": "eeab08871e1d4e5d818fe8f73b1c636c55f01adffd8bc2401dd8be0367b80d5f",
+      "manifest_sha256": "cc883e431476bc6e679cce696d49b1f750259c3a17aba651903fb1b635f9c600"
+    },
+    "issue-19_weibo21_education_V3_debiased_s2021_r01": {
+      "T_src": 1.8884833155801062,
+      "tau_src": 0.2300000000000001,
+      "use_loso_tau": true,
+      "loso_f1": 0.9235168693049659,
+      "zero_f1": 0.9227614153709081,
+      "held_out": {
+        "disasters": {
+          "tau": 0.2300000000000001,
+          "f1": 0.9529456051195182
+        },
+        "entertainment": {
+          "tau": 0.2300000000000001,
+          "f1": 0.9380194348548778
+        },
+        "finance": {
+          "tau": 0.2300000000000001,
+          "f1": 0.9243372058385463
+        },
+        "health": {
+          "tau": 0.2300000000000001,
+          "f1": 0.9214315096668038
+        },
+        "military": {
+          "tau": 0.2300000000000001,
+          "f1": 0.929125138427464
+        },
+        "politics": {
+          "tau": 0.58,
+          "f1": 0.9196969696969697
+        },
+        "science": {
+          "tau": 0.2300000000000001,
+          "f1": 0.9074074074074074
+        },
+        "society": {
+          "tau": 0.22000000000000008,
+          "f1": 0.8951716834281398
+        }
+      },
+      "best_sha256": "613a5fada9b205b01f53b2bbf26b0b6de4ad1e383d8a784668c1ea365fa8ed55",
+      "epochs": [
+        10,
+        15,
+        16,
+        9,
+        11
+      ],
+      "source_predictions_sha256": "74136638623ce660cd66f02e5aaa081b07a2beec26e137feaa4e9bd9b5e96030",
+      "manifest_sha256": "e0c2860c3746c9460d7d0e2995bfd8dd78b3ea677f73128d7afbff6d5d4818a4"
+    },
+    "issue-19_weibo21_education_V3_full_s2021_r01": {
+      "T_src": 1.781247846933686,
+      "tau_src": 0.4600000000000001,
+      "use_loso_tau": true,
+      "loso_f1": 0.9145057468301409,
+      "zero_f1": 0.9095343663265207,
+      "held_out": {
+        "disasters": {
+          "tau": 0.4600000000000001,
+          "f1": 0.9366362923179048
+        },
+        "entertainment": {
+          "tau": 0.19000000000000006,
+          "f1": 0.9338428469070934
+        },
+        "finance": {
+          "tau": 0.19000000000000006,
+          "f1": 0.9257179622155933
+        },
+        "health": {
+          "tau": 0.4600000000000001,
+          "f1": 0.9423831070889894
+        },
+        "military": {
+          "tau": 0.19000000000000006,
+          "f1": 0.947469220246238
+        },
+        "politics": {
+          "tau": 0.4600000000000001,
+          "f1": 0.9063131313131313
+        },
+        "science": {
+          "tau": 0.4600000000000001,
+          "f1": 0.8363636363636364
+        },
+        "society": {
+          "tau": 0.14,
+          "f1": 0.8873197781885398
+        }
+      },
+      "best_sha256": "4ddb7e283e83fcb52a4c394d2b708d14c3dad2ee00f62e92f511b9703419ea09",
+      "epochs": [
+        5,
+        6,
+        9,
+        11,
+        3
+      ],
+      "source_predictions_sha256": "7a02b07861354d68bad90475c171fad78bdc2258de04ee3f1a48e3375aacc870",
+      "manifest_sha256": "25270c256030980963bb41f0805d4bbf2840c7fa3e2c43814b1dce77a9ce0611"
+    },
+    "issue-19_weibo21_health_V3_hetero_s2021_r01": {
+      "T_src": 1.7405429738053622,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "c5b3c865d03fcd6e2d48fd2ed9d60dce0f8a4de21999d115db449069e68bb6e1",
+      "epochs": [
+        12
+      ],
+      "source_predictions_sha256": "ac2c94d48915b0bdf65996703dbff6f5a49731b2802066fd143626645f1cb20f",
+      "manifest_sha256": "1b8df37681674ccc8dbb40f5d37f43e855aa41bba2e3802ad0996b701ff18d40"
+    },
+    "issue-19_weibo21_health_V3_debiased_s2021_r01": {
+      "T_src": 1.616204567742171,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.936021342770958,
+      "zero_f1": 0.9355308995202629,
+      "held_out": {
+        "disasters": {
+          "tau": -0.31999999999999995,
+          "f1": 0.9440993788819876
+        },
+        "education": {
+          "tau": -0.31999999999999995,
+          "f1": 0.9254559873116575
+        },
+        "entertainment": {
+          "tau": -0.22999999999999998,
+          "f1": 0.9430878889889842
+        },
+        "finance": {
+          "tau": -0.31999999999999995,
+          "f1": 0.921259842519685
+        },
+        "military": {
+          "tau": -0.31999999999999995,
+          "f1": 0.9124487004103967
+        },
+        "politics": {
+          "tau": 0.17000000000000004,
+          "f1": 0.9730508474576272
+        },
+        "science": {
+          "tau": -0.31999999999999995,
+          "f1": 0.9282296650717703
+        },
+        "society": {
+          "tau": -0.31999999999999995,
+          "f1": 0.940538431525556
+        }
+      },
+      "best_sha256": "d0d8c77806c69d31cb560d9d48d0b07ed0a313e71c65425d756aee2eb9fc6a60",
+      "epochs": [
+        7,
+        11,
+        12,
+        6,
+        9
+      ],
+      "source_predictions_sha256": "b24955e0ef45430449d87d931feb85e7e70c8a20e4830926b7252cd5dffea1ee",
+      "manifest_sha256": "3bcf987e38dc5cccb5dabb68f0f2bdf7d574ec67d709a22c1890bc03c957af2e"
+    },
+    "issue-19_weibo21_health_V3_full_s2021_r01": {
+      "T_src": 1.7392418158730265,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.9306586568806254,
+      "zero_f1": 0.9306586568806254,
+      "held_out": {
+        "disasters": {
+          "tau": 0.0,
+          "f1": 0.9282468309016981
+        },
+        "education": {
+          "tau": 0.0,
+          "f1": 0.9255234861346915
+        },
+        "entertainment": {
+          "tau": 0.0,
+          "f1": 0.9321078431372549
+        },
+        "finance": {
+          "tau": 0.0,
+          "f1": 0.9220715469104743
+        },
+        "military": {
+          "tau": 0.0,
+          "f1": 0.9143239625167336
+        },
+        "politics": {
+          "tau": 0.0,
+          "f1": 0.9468049514887922
+        },
+        "science": {
+          "tau": 0.0,
+          "f1": 0.9515086206896552
+        },
+        "society": {
+          "tau": 0.0,
+          "f1": 0.9246820132657043
+        }
+      },
+      "best_sha256": "549f2101cd00ab9996470c1fa4029b9a8481237ce078e87d48313fb6f5e82e2c",
+      "epochs": [
+        23,
+        22,
+        18
+      ],
+      "source_predictions_sha256": "60b19f47c32f8c4a325ca59c167f35762449f19039c55343c94d2d61169cdc29",
+      "manifest_sha256": "1d3320ca0899d478ef03dd60efa23bd1b88714d6c80df9621af102462e1b94c3"
+    },
+    "issue-19_weibo21_military_V3_hetero_s2021_r01": {
+      "T_src": 1.7110557948927432,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "22df1b2473bb44557d0494c229a381fbe17ec494e8f00fe14c1c3bdfe1f3c68a",
+      "epochs": [
+        16
+      ],
+      "source_predictions_sha256": "5141b291196d152909f1906987d74af165c8527385664c5ed3a288850a0f4fcd",
+      "manifest_sha256": "f8ed4bfe98bd7f75122a3bff34b65160d82b9e3dc920cca9409fbec9a8b21b15"
+    },
+    "issue-19_weibo21_military_V3_debiased_s2021_r01": {
+      "T_src": 1.9128533669355638,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.9330875806713256,
+      "zero_f1": 0.9336813143870499,
+      "held_out": {
+        "disasters": {
+          "tau": 0.0,
+          "f1": 0.9451754385964912
+        },
+        "education": {
+          "tau": 0.0,
+          "f1": 0.9468024900962082
+        },
+        "entertainment": {
+          "tau": 0.0,
+          "f1": 0.9296954314720812
+        },
+        "finance": {
+          "tau": -0.09999999999999998,
+          "f1": 0.9290446164897438
+        },
+        "health": {
+          "tau": 0.0,
+          "f1": 0.9056945358788677
+        },
+        "politics": {
+          "tau": 0.0,
+          "f1": 0.8914305223625811
+        },
+        "science": {
+          "tau": 0.0,
+          "f1": 1.0
+        },
+        "society": {
+          "tau": 0.0,
+          "f1": 0.9168576104746318
+        }
+      },
+      "best_sha256": "b38d5c53076d8bd5e0feac046bcde42bc5671afe4bc5f6992c188b1cec19e705",
+      "epochs": [
+        21,
+        19,
+        18,
+        20,
+        15
+      ],
+      "source_predictions_sha256": "2c529044f84c5309cb6d764ab31ff2bf79db344060ba818bf78329b3dc4dfdf1",
+      "manifest_sha256": "ec381746c2b04fc3bc281137344f8e72bc8c267df567f88a512cd51a1d845ca6"
+    },
+    "issue-19_weibo21_military_V3_full_s2021_r01": {
+      "T_src": 1.7703621567742174,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.9245946568519843,
+      "zero_f1": 0.9260161864685681,
+      "held_out": {
+        "disasters": {
+          "tau": -0.31999999999999995,
+          "f1": 0.9254658385093167
+        },
+        "education": {
+          "tau": -0.41,
+          "f1": 0.957427536231884
+        },
+        "entertainment": {
+          "tau": -0.31999999999999995,
+          "f1": 0.9348061443836003
+        },
+        "finance": {
+          "tau": -0.22999999999999998,
+          "f1": 0.9220715469104743
+        },
+        "health": {
+          "tau": 0.0,
+          "f1": 0.8847377660741715
+        },
+        "politics": {
+          "tau": -0.31999999999999995,
+          "f1": 0.8978367958877704
+        },
+        "science": {
+          "tau": -0.31999999999999995,
+          "f1": 0.9515086206896552
+        },
+        "society": {
+          "tau": -0.31999999999999995,
+          "f1": 0.9229030061290009
+        }
+      },
+      "best_sha256": "24ecd390b0df5c5899daba77c1fcef12e93fd1252c2361ac12c640fe0f7b23e7",
+      "epochs": [
+        12,
+        6,
+        9
+      ],
+      "source_predictions_sha256": "94ec17b4463029215f675d6e86f160db8c72c1fd741feab8fddf242bd43e5b25",
+      "manifest_sha256": "0aee5485b08f40bc4a964976c9908de65fa3ad15f80276a431ddfea4cb90a880"
+    },
+    "issue-19_weibo21_politics_V3_hetero_s2021_r01": {
+      "T_src": 1.6859608154935843,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "cb27fc00c89acad4537250c19eff0764824b383d9a20010e5e5b581fe54e3252",
+      "epochs": [
+        9,
+        6,
+        15
+      ],
+      "source_predictions_sha256": "87c18324b5a4022950aac7722f47e6b1e269913b31e46fa906009d51604659d6",
+      "manifest_sha256": "a1868dc194199c85a4d95dd66abb4fd919405bb2c61e4b03c051a705fbfac764"
+    },
+    "issue-19_weibo21_politics_V3_debiased_s2021_r01": {
+      "T_src": 1.9026013813879352,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.9206112055203193,
+      "zero_f1": 0.9206112055203193,
+      "held_out": {
+        "disasters": {
+          "tau": 0.07000000000000006,
+          "f1": 0.9440993788819876
+        },
+        "education": {
+          "tau": 0.07000000000000006,
+          "f1": 0.9360544217687075
+        },
+        "entertainment": {
+          "tau": 0.07000000000000006,
+          "f1": 0.9514847543985352
+        },
+        "finance": {
+          "tau": 0.07000000000000006,
+          "f1": 0.9196710942441493
+        },
+        "health": {
+          "tau": 0.07000000000000006,
+          "f1": 0.8795679469254598
+        },
+        "military": {
+          "tau": 0.07000000000000006,
+          "f1": 0.9485943775100402
+        },
+        "science": {
+          "tau": 0.07000000000000006,
+          "f1": 0.8803827751196172
+        },
+        "society": {
+          "tau": 0.0,
+          "f1": 0.9050348953140579
+        }
+      },
+      "best_sha256": "4e958f1bb2cac7e8e2517de8a92124d84a76792db0f5d6b68fc3f8f4f79ad14a",
+      "epochs": [
+        8
+      ],
+      "source_predictions_sha256": "01420a1013a442773d447b43b44f92fcb40bc592f66c5e8f436858baa14b96c5",
+      "manifest_sha256": "6cf343575d0eb8d112e40188ba4ce4549b77c409b576be1b3e3c67f4a94283bf"
+    },
+    "issue-19_weibo21_politics_V3_full_s2021_r01": {
+      "T_src": 1.798576177622718,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.9136740557738621,
+      "zero_f1": 0.9159594675605187,
+      "held_out": {
+        "disasters": {
+          "tau": 0.36,
+          "f1": 0.8923702463525472
+        },
+        "education": {
+          "tau": 0.0,
+          "f1": 0.9254559873116575
+        },
+        "entertainment": {
+          "tau": -0.09999999999999998,
+          "f1": 0.9438965490379372
+        },
+        "finance": {
+          "tau": -0.09999999999999998,
+          "f1": 0.9172975172975173
+        },
+        "health": {
+          "tau": -0.09999999999999998,
+          "f1": 0.9003487382266524
+        },
+        "military": {
+          "tau": -0.09999999999999998,
+          "f1": 0.9653679653679654
+        },
+        "science": {
+          "tau": -0.09999999999999998,
+          "f1": 0.8581932773109244
+        },
+        "society": {
+          "tau": -0.09999999999999998,
+          "f1": 0.9064621652856948
+        }
+      },
+      "best_sha256": "96dc853ce44fa959cb35bb7bb9eef3882ab23681e1b73ad98323e37a4735bc95",
+      "epochs": [
+        17
+      ],
+      "source_predictions_sha256": "a8480ea361e4d353845ab00ff079c900bbe9f95933873f51d5df07b4646f5422",
+      "manifest_sha256": "f6adcc79a67b4526bb0d990b9e343ccd55db3803d03271d16b767431cc4163b8"
+    },
+    "issue-19_weibo21_science_V3_hetero_s2021_r01": {
+      "T_src": 1.712462416555036,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "4b9dab8b19558b7fea47107bc8820728d3d60301f573fe65ffbcdad5e7c8143c",
+      "epochs": [
+        16,
+        10,
+        14,
+        15,
+        11
+      ],
+      "source_predictions_sha256": "55144b153e60e989cf1f74210d750e90d0320f5fcaec6c73b75af9689ecb368c",
+      "manifest_sha256": "ad8ba4d50bdd18a193c6b516dc4a743b90e859bf79e14ad3a6955d7dc211a554"
+    },
+    "issue-19_weibo21_science_V3_debiased_s2021_r01": {
+      "T_src": 1.7669802860472916,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.9303261703246335,
+      "zero_f1": 0.930903525621806,
+      "held_out": {
+        "disasters": {
+          "tau": -0.18,
+          "f1": 0.9269005847953216
+        },
+        "education": {
+          "tau": -0.18,
+          "f1": 0.9255234861346915
+        },
+        "entertainment": {
+          "tau": -0.18,
+          "f1": 0.9521911725479735
+        },
+        "finance": {
+          "tau": -0.14999999999999997,
+          "f1": 0.9283526756931012
+        },
+        "health": {
+          "tau": -0.18,
+          "f1": 0.9162280701754386
+        },
+        "military": {
+          "tau": -0.18,
+          "f1": 0.9653679653679654
+        },
+        "politics": {
+          "tau": -0.18999999999999995,
+          "f1": 0.8914305223625811
+        },
+        "society": {
+          "tau": -0.18,
+          "f1": 0.9366148855199949
+        }
+      },
+      "best_sha256": "fcf23a4d1713a31a796dc0333e964c4258d2d71c9c8ce2767de5979b87879a14",
+      "epochs": [
+        13
+      ],
+      "source_predictions_sha256": "f49bcb7ac7a2226a5a3a96df86ae4ea0050437d8285ec0b89ab0441b630d24ca",
+      "manifest_sha256": "875a65f347826f6f8d966634690657d25f1751e23765a55ae867c59accd04e5c"
+    },
+    "issue-19_weibo21_science_V3_full_s2021_r01": {
+      "T_src": 1.6315945112428862,
+      "tau_src": 0.26,
+      "use_loso_tau": true,
+      "loso_f1": 0.9314463828620808,
+      "zero_f1": 0.9257398488683828,
+      "held_out": {
+        "disasters": {
+          "tau": 0.26,
+          "f1": 0.9440993788819876
+        },
+        "education": {
+          "tau": 0.26,
+          "f1": 0.9254559873116575
+        },
+        "entertainment": {
+          "tau": 0.26,
+          "f1": 0.9343321796026742
+        },
+        "finance": {
+          "tau": 0.26,
+          "f1": 0.9350345288921242
+        },
+        "health": {
+          "tau": 0.26,
+          "f1": 0.9109557109557109
+        },
+        "military": {
+          "tau": 0.26,
+          "f1": 0.9828647925033467
+        },
+        "politics": {
+          "tau": 0.26,
+          "f1": 0.8842150353394731
+        },
+        "society": {
+          "tau": 0.26,
+          "f1": 0.9346134494096723
+        }
+      },
+      "best_sha256": "a1357ea4bcad2fc73c5b1b008149a74657aba52e8290b62aecd210afd640563b",
+      "epochs": [
+        2,
+        8,
+        7,
+        6,
+        5
+      ],
+      "source_predictions_sha256": "ea55713efeff6310a8a464225a6485c3e3c1dda5a379336bbe2480b697d1fe07",
+      "manifest_sha256": "a2fe5c593a4f46f4c7e09e31307bab46c0b8164599d5837ec9a92ebe71b71273"
+    },
+    "issue-19_weibo21_society_V3_hetero_s2021_r01": {
+      "T_src": 1.759460689062926,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "2687c58b1903470e85fedad5f0d54f336a8fa6a05c80a4f67504fd9edf9ab362",
+      "epochs": [
+        14
+      ],
+      "source_predictions_sha256": "9cee411ac7657509ab3bee7a46c08fc19ac6da507e181645ffced69d85d964a4",
+      "manifest_sha256": "979b56b2009328dbaa86b1060d2a5f81baadd5ac4fbffb92c9bd647cd465967a"
+    },
+    "issue-19_weibo21_society_V3_debiased_s2021_r01": {
+      "T_src": 1.7996117022001503,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.9124169248600451,
+      "zero_f1": 0.9168611075592801,
+      "held_out": {
+        "disasters": {
+          "tau": -0.09999999999999998,
+          "f1": 0.9153020892151327
+        },
+        "education": {
+          "tau": -0.09999999999999998,
+          "f1": 0.9361413043478262
+        },
+        "entertainment": {
+          "tau": -0.16999999999999998,
+          "f1": 0.925576470216364
+        },
+        "finance": {
+          "tau": -0.09999999999999998,
+          "f1": 0.937973137973138
+        },
+        "health": {
+          "tau": -0.09999999999999998,
+          "f1": 0.9109068459322267
+        },
+        "military": {
+          "tau": 0.0,
+          "f1": 0.9143239625167336
+        },
+        "politics": {
+          "tau": -0.09999999999999998,
+          "f1": 0.8787288135593221
+        },
+        "science": {
+          "tau": -0.52,
+          "f1": 0.8803827751196172
+        }
+      },
+      "best_sha256": "544042b0ffb85790882e82c7570d7f7dd06d372a4111621d35a173bc7fc51dcc",
+      "epochs": [
+        8,
+        11,
+        9,
+        13,
+        4
+      ],
+      "source_predictions_sha256": "f087deb3b2bb85c7111043831a82fd2007d128904821a764ed8ee0ec5230820a",
+      "manifest_sha256": "cefe570df26d87e64458d63a999861a0a2c39a98321635d5461bc3a01cdc8fa1"
+    },
+    "issue-19_weibo21_society_V3_full_s2021_r01": {
+      "T_src": 1.7855006642978837,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.9088729225633548,
+      "zero_f1": 0.9143753149078524,
+      "held_out": {
+        "disasters": {
+          "tau": -0.010000000000000009,
+          "f1": 0.9213790693611321
+        },
+        "education": {
+          "tau": -0.010000000000000009,
+          "f1": 0.9467542766511838
+        },
+        "entertainment": {
+          "tau": -0.010000000000000009,
+          "f1": 0.915560974827127
+        },
+        "finance": {
+          "tau": 0.0,
+          "f1": 0.9039818548387097
+        },
+        "health": {
+          "tau": -0.010000000000000009,
+          "f1": 0.9162280701754386
+        },
+        "military": {
+          "tau": -0.010000000000000009,
+          "f1": 0.9321314952279958
+        },
+        "politics": {
+          "tau": -0.010000000000000009,
+          "f1": 0.898584003061615
+        },
+        "science": {
+          "tau": -0.42999999999999994,
+          "f1": 0.8363636363636364
+        }
+      },
+      "best_sha256": "aef666c1607dd3ee1b405c87fb43c715bea771f69db8f285f539962382fa301a",
+      "epochs": [
+        11,
+        7,
+        9,
+        13,
+        8
+      ],
+      "source_predictions_sha256": "492f6b95792cdfcef9e690eb81cb5edf71815ddc2790b4ccccfa734e7a8081bd",
+      "manifest_sha256": "cdf05b13fa086a54576290c853b5e1f0d81471273271f7132b3b5e341af6585c"
+    },
+    "issue-19_finefake_business_FT_ERM_s2021_r01": {
+      "T_src": 1.709014103031648,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "6cd735ae2e9fe348f93c1da4a8d5c5bf181c2a4b04647837f21c14a5c0678362",
+      "epochs": [
+        2,
+        3,
+        7
+      ],
+      "source_predictions_sha256": "208ec946efae1dd1a86daa08c0f7b22ba7bd92726b56e6032c08cb61c58c953a",
+      "manifest_sha256": "6e8a31929c6155a3d5ae095fabcd95d50e5b3de0960e81b03f583ff50ab2380f"
+    },
+    "issue-19_finefake_business_A0_s2021_r01": {
+      "T_src": 1.1343985265775764,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "99e9ea729f60d99a3723656f3ac072ad55281cb12e5ef3a1a5800010328830fd",
+      "epochs": [
+        3
+      ],
+      "source_predictions_sha256": "8c4f8ba4124ad9d2addb56b71c19f570c30c73d3776b93b50ad2aa93a180696f",
+      "manifest_sha256": "89d12c2c17e7339eef4dae70e5b57fccaa2f4780e79e2ae418299c2f5fdaaa13"
+    },
+    "issue-19_finefake_business_G1_s2021_r01": {
+      "T_src": 1.0492265328941506,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "925303cadb94e6c3d8de041efd53db4d9444a1f83f2b3abcf80be71534d0afec",
+      "epochs": [
+        2,
+        4,
+        3
+      ],
+      "source_predictions_sha256": "cbffdac8d111286c0cb9d9b9da08de7a3ed5d840b5275f8b4cd264e57bc09e8b",
+      "manifest_sha256": "53127b6aed2271d40bef9e54a91dcdd940ab6c493199f60f9f70d3afd20e67ff"
+    },
+    "issue-19_finefake_business_V3_full_s2021_r01": {
+      "T_src": 1.2127902806812314,
+      "tau_src": 0.15000000000000002,
+      "use_loso_tau": true,
+      "loso_f1": 0.7832196702178582,
+      "zero_f1": 0.7767137736152654,
+      "held_out": {
+        "conflict": {
+          "tau": 0.10999999999999999,
+          "f1": 0.7414185042055013
+        },
+        "entertainment": {
+          "tau": 0.10000000000000009,
+          "f1": 0.8074411503988969
+        },
+        "health": {
+          "tau": 0.15000000000000002,
+          "f1": 0.8455302013422819
+        },
+        "politics": {
+          "tau": 0.15000000000000002,
+          "f1": 0.7550826281495465
+        },
+        "society": {
+          "tau": 0.15000000000000002,
+          "f1": 0.7666258669930641
+        }
+      },
+      "best_sha256": "c2d67a9c7e005bab61c0128f65eebcfe05428f16a945976eed2374809d17ec38",
+      "epochs": [
+        3
+      ],
+      "source_predictions_sha256": "bbcb3f9b2757736be93deb54a48ed840afcc859397340108c0c3cbcfbad7417b",
+      "manifest_sha256": "4c1531b4eeae5bec2912691e269d3d789d5c97e36f8a23a5fc5a7770decc61b0"
+    },
+    "issue-19_finefake_conflict_FT_ERM_s2021_r01": {
+      "T_src": 2.6683190520487825,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "db820073a025d222c177f09e71c6c747dc83c19d3d3274abae4e1165060f3041",
+      "epochs": [
+        4,
+        5,
+        6,
+        2,
+        7
+      ],
+      "source_predictions_sha256": "296dda42691f87441bdf28af60a87e764fa6edfe9d1f68f969843baee1a9c34f",
+      "manifest_sha256": "dd5b253767acd08f49bb429315369a2650d9a7abba1a0390d5bedfc029d311d1"
+    },
+    "issue-19_finefake_conflict_A0_s2021_r01": {
+      "T_src": 1.2838444892663439,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "2ee2214aac139dd90c8d2a03d35ff8695976d3b61e59d3fd38e2cccf23018123",
+      "epochs": [
+        5,
+        2,
+        3
+      ],
+      "source_predictions_sha256": "5c9c868885f18c092c193551319feef40deed38d5a685de678ed0ee7b477777a",
+      "manifest_sha256": "ee60e20ad67e2e207619a5b206b319acf39bed02bff615353baef86dc4a781ac"
+    },
+    "issue-19_finefake_conflict_G1_s2021_r01": {
+      "T_src": 1.506308695919986,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "06ea9c27c813470f2bbf07476dace86eb5a3d9d59580fdcfe2142fc408453db5",
+      "epochs": [
+        4,
+        9,
+        2
+      ],
+      "source_predictions_sha256": "5b7200be5b5d51a6a33914d8b19b2cd3568b1a233a0696d3562f4dde9c7f59a5",
+      "manifest_sha256": "8d49d89c7024399d3c5264aa5079e57e28c9fbdf044b3f985bc3f5e18c3d9399"
+    },
+    "issue-19_finefake_conflict_V3_full_s2021_r01": {
+      "T_src": 1.6071375683937006,
+      "tau_src": 0.07000000000000006,
+      "use_loso_tau": true,
+      "loso_f1": 0.7882669923183316,
+      "zero_f1": 0.7861502986442316,
+      "held_out": {
+        "business": {
+          "tau": 0.25,
+          "f1": 0.8479007057143642
+        },
+        "entertainment": {
+          "tau": 0.07000000000000006,
+          "f1": 0.8176905574516496
+        },
+        "health": {
+          "tau": 0.07000000000000006,
+          "f1": 0.7871873158712304
+        },
+        "politics": {
+          "tau": 0.07000000000000006,
+          "f1": 0.7380458824604699
+        },
+        "society": {
+          "tau": 0.07000000000000006,
+          "f1": 0.7505105000939444
+        }
+      },
+      "best_sha256": "be37a231a1c1778e9649f5d16b0055dde68bd57f4ba3846bc51e7d758d4898e6",
+      "epochs": [
+        4
+      ],
+      "source_predictions_sha256": "590ca12c66d654e66fc49f3ef4ead9a300889d20573769fc84eaead4398b7fe4",
+      "manifest_sha256": "781c3b2477a1db34d86fe3c997321538d20875d59c6d50ca3445fe6b6f4e5e0b"
+    },
+    "issue-19_finefake_entertainment_FT_ERM_s2021_r01": {
+      "T_src": 2.5462706679674216,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "e6ea41a4f862531fea1efcb38cc825e929c94ba6497d18b8961a14f37934f7a3",
+      "epochs": [
+        4,
+        7,
+        2,
+        3,
+        6
+      ],
+      "source_predictions_sha256": "e4e558198bf191efc577286732dc121c32354568d9806fa5f7de5e558094abb9",
+      "manifest_sha256": "45cf2e6f8ccc07a5a1081bb27123bde7e7c9b4978ed6172fe1a117cef4ed0ec7"
+    },
+    "issue-19_finefake_entertainment_A0_s2021_r01": {
+      "T_src": 1.758725507060132,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "cc250dfa9c8c9ffebe9ad55e7f7bca32af31e6576fe214551d89e23ce3c43b77",
+      "epochs": [
+        7,
+        2,
+        6
+      ],
+      "source_predictions_sha256": "d8a8ee6c9e8c1ece06b3b8d4be4f828f7b945f4ad9d0dbc32d2387e85fa5763c",
+      "manifest_sha256": "8e816a5b166ef7cb6eb938e763e6586aa646d986126fd4ac2e30c9713f5ef91d"
+    },
+    "issue-19_finefake_entertainment_G1_s2021_r01": {
+      "T_src": 1.0585132238218555,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "2e3dce57a71001b6b8cdc264fc520d374c738fb7e5e6293a515234ca1f2235de",
+      "epochs": [
+        4
+      ],
+      "source_predictions_sha256": "9dc6f4dc55dd616f66c39696b55d3746fd880b5de3f82f204bf60e7c354a2e14",
+      "manifest_sha256": "d3d3c63223d36566e024ebab92487bc579d20d84b5c6bb4bbd00d0f5735b51fe"
+    },
+    "issue-19_finefake_entertainment_V3_full_s2021_r01": {
+      "T_src": 2.0707042890576246,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.748579281547412,
+      "zero_f1": 0.7599332661760714,
+      "held_out": {
+        "business": {
+          "tau": -0.39999999999999997,
+          "f1": 0.8314210061782877
+        },
+        "conflict": {
+          "tau": 0.010000000000000009,
+          "f1": 0.6630714944693317
+        },
+        "health": {
+          "tau": -0.18,
+          "f1": 0.7942942942942943
+        },
+        "politics": {
+          "tau": -0.39999999999999997,
+          "f1": 0.7322656135732046
+        },
+        "society": {
+          "tau": -0.06999999999999995,
+          "f1": 0.7218439992219412
+        }
+      },
+      "best_sha256": "83e54fec71148ef198b5f88dd81b595d737a1d1af93cf07c28d463295b4b6d9f",
+      "epochs": [
+        4,
+        7,
+        6,
+        3,
+        8
+      ],
+      "source_predictions_sha256": "7b18058e637af3fb409a030a50690024cc33a7185ad17b6a3e3473f2fbf71a14",
+      "manifest_sha256": "b8fc188b2c5a1bffc6830667246366d778cc97046563cbfd6f435c4e65eaf9ca"
+    },
+    "issue-19_finefake_health_FT_ERM_s2021_r01": {
+      "T_src": 2.5374848860018124,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "aca30cb853f973b968f08a7dd0f2808b0d5b492d858547a73cf4a235e475b507",
+      "epochs": [
+        4,
+        3,
+        7
+      ],
+      "source_predictions_sha256": "50c8668a2894035ec478858d98b0d026aa525f07e3c5db13f364838801e305a3",
+      "manifest_sha256": "100a56001acc4eb687291bb1f4ac32fa796c4670255e60208364677e6fc2a26d"
+    },
+    "issue-19_finefake_health_A0_s2021_r01": {
+      "T_src": 1.6705758784536413,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "5279ff036df41a704574b21b7fd93e44908d99e97fa6786190aae191e95de14c",
+      "epochs": [
+        4,
+        3,
+        9,
+        6,
+        8
+      ],
+      "source_predictions_sha256": "99b3c6623494748614b548b7a0cc79664003c547582a96f9a29b10abd707c55e",
+      "manifest_sha256": "9aa42258bf6867d71b765a769f89f93d70503169010483250e5bbc084bb87c80"
+    },
+    "issue-19_finefake_health_G1_s2021_r01": {
+      "T_src": 1.1813490792911507,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "ed59ee3a04adaab46bff5ddd402acc21c5f90eb9bda87a20ebbec9fa66d9cd84",
+      "epochs": [
+        4,
+        6,
+        3
+      ],
+      "source_predictions_sha256": "557e48a1fb5d3087bfac974717389150c33082fad480361560cc184874a0a89f",
+      "manifest_sha256": "a398a0ffbd7587b8f7e623a8b2716875a927cb9ba58e976c608d2ba223f44150"
+    },
+    "issue-19_finefake_health_V3_full_s2021_r01": {
+      "T_src": 1.4396335842008792,
+      "tau_src": -0.29,
+      "use_loso_tau": true,
+      "loso_f1": 0.776281510592798,
+      "zero_f1": 0.773011389506651,
+      "held_out": {
+        "business": {
+          "tau": -0.12999999999999995,
+          "f1": 0.8320879120879121
+        },
+        "conflict": {
+          "tau": -0.29,
+          "f1": 0.6939823665363655
+        },
+        "entertainment": {
+          "tau": -0.29,
+          "f1": 0.8097215882019851
+        },
+        "politics": {
+          "tau": -0.29,
+          "f1": 0.7665861867134913
+        },
+        "society": {
+          "tau": -0.29,
+          "f1": 0.7790294994242363
+        }
+      },
+      "best_sha256": "fd2e0eb48afc86e3a6f31e433d4ee1b5124a5fcf4c40ab7cdd3353db6faf65b8",
+      "epochs": [
+        5,
+        4,
+        3
+      ],
+      "source_predictions_sha256": "8cc333dfe771b23c39484b0b608321cb207efd92393cdeb1c32d62581976bcc5",
+      "manifest_sha256": "0bbfdbd31a1dc72a8064b2d3fff094af27bbceae44058ed5831fd0bfd36f097d"
+    },
+    "issue-19_finefake_politics_FT_ERM_s2021_r01": {
+      "T_src": 6.195242697391678,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "a2597a84a2bbe538f851c03d5c66c57acea3404344f7b93d55bf2bc5d4c5ab3d",
+      "epochs": [
+        7,
+        12,
+        9,
+        5,
+        10
+      ],
+      "source_predictions_sha256": "4bafed29ac4f6d32473703bf6da951fcbf9a42e500e7901fbf81ff1d268bd2d4",
+      "manifest_sha256": "cc24481802cffd5f6c2f4068022f6238e8c94ecddf11b5814ceef709ec266570"
+    },
+    "issue-19_finefake_politics_A0_s2021_r01": {
+      "T_src": 1.3442046305907092,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "0692a0286137fde00947f8823cb67486cf035f7d4a6dab076ef6158ca7755ff7",
+      "epochs": [
+        4,
+        2,
+        7
+      ],
+      "source_predictions_sha256": "a8b665b1d6bd44def3c3355ceaf2f64842a2daeaae186896c149cd064ed0f2a2",
+      "manifest_sha256": "f294fddb614f50f30bebf8835a4497945f74723a54fa856ad265aa7e7426498c"
+    },
+    "issue-19_finefake_politics_G1_s2021_r01": {
+      "T_src": 1.5887323429813407,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "88f3939386522c6fdafeaf8c290ff9af22b74269b8a56466a17d62411c4e8c94",
+      "epochs": [
+        7,
+        6,
+        4,
+        2,
+        10
+      ],
+      "source_predictions_sha256": "a4b279d7974259f010572adec7d7132cea392ab92693bcda17c229757024584c",
+      "manifest_sha256": "71c29ec8dd96bed26b35e749c59b8df0c34a4765ce56a487108f64a1c339cf51"
+    },
+    "issue-19_finefake_politics_V3_full_s2021_r01": {
+      "T_src": 1.57407634112854,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.7877801963616585,
+      "zero_f1": 0.7920516719855668,
+      "held_out": {
+        "business": {
+          "tau": -0.06999999999999995,
+          "f1": 0.8638407545514367
+        },
+        "conflict": {
+          "tau": -0.20999999999999996,
+          "f1": 0.6646026831785345
+        },
+        "entertainment": {
+          "tau": -0.06999999999999995,
+          "f1": 0.8134937073420918
+        },
+        "health": {
+          "tau": -0.25999999999999995,
+          "f1": 0.8072510822510823
+        },
+        "society": {
+          "tau": -0.05999999999999994,
+          "f1": 0.7897127544851476
+        }
+      },
+      "best_sha256": "662cce389782d18dfb6dce2ba996a4286c692d1de9a7f6ea105df1e8fb278a19",
+      "epochs": [
+        3,
+        5,
+        8,
+        2,
+        4
+      ],
+      "source_predictions_sha256": "8cd38ed81920cec575aced53755a6f40c75330511e9422033d12e50ee22f702b",
+      "manifest_sha256": "4616cf122afdb0d1bfdcb439a4f873222d35b68156144e5fa9c2afb0f750c3b6"
+    },
+    "issue-19_finefake_society_FT_ERM_s2021_r01": {
+      "T_src": 1.3223768309919828,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "797700a21e97f941bbde209f9be1a379b0e15e48be92824d67594e72de76f1c4",
+      "epochs": [
+        3
+      ],
+      "source_predictions_sha256": "704034e6ef1f5f67026ade5aea81db6b013ace8362f5b842a2207c0498cb3923",
+      "manifest_sha256": "cfd26f18fcbe8d9ad017a85a14570522d7433b7b2c85688e412919dec1ee8223"
+    },
+    "issue-19_finefake_society_A0_s2021_r01": {
+      "T_src": 2.0384275607431115,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "23aaad5c04998a06fcac1027083fa2607348bf4d4f3b35aabe6124383d15edec",
+      "epochs": [
+        4,
+        3,
+        9,
+        7,
+        8
+      ],
+      "source_predictions_sha256": "e7618d9a30dfb6de6c62185e77cd9c0dac9e8e79f18d2e8fd7ee5dd0b5e98dec",
+      "manifest_sha256": "5604317b1b2ec9d7a04b2beb5e2b73293369931d4893af708ef2289693e868f2"
+    },
+    "issue-19_finefake_society_G1_s2021_r01": {
+      "T_src": 1.2446713455790563,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "ccd33587eb654cf488222fc9ca7e6a713237eea825643a0970f322f9da3e5934",
+      "epochs": [
+        7,
+        4,
+        1
+      ],
+      "source_predictions_sha256": "b2347aa0b0fec155a8ef79499523e7cfda689fbde6309a874eb9602e9df640a4",
+      "manifest_sha256": "81ce53337fd0e559e705d037ca3de048537d01e9e756f3f432f34c763300d381"
+    },
+    "issue-19_finefake_society_V3_full_s2021_r01": {
+      "T_src": 1.4447551483216068,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.7710630751478252,
+      "zero_f1": 0.7726413299107546,
+      "held_out": {
+        "business": {
+          "tau": -0.57,
+          "f1": 0.8413621262458472
+        },
+        "conflict": {
+          "tau": -0.5599999999999999,
+          "f1": 0.650068128328998
+        },
+        "entertainment": {
+          "tau": -0.57,
+          "f1": 0.7999260881398931
+        },
+        "health": {
+          "tau": -0.039999999999999925,
+          "f1": 0.7916123424598001
+        },
+        "politics": {
+          "tau": -0.57,
+          "f1": 0.7723466905645884
+        }
+      },
+      "best_sha256": "662bbaa876f155e7d36224f3fce1742f821c981a3ba8757aac91f6f94e21ac1f",
+      "epochs": [
+        3,
+        7,
+        4,
+        1,
+        5
+      ],
+      "source_predictions_sha256": "60aa2c7df173e7e23a00e2c1c3f5f84cfeb367e7badbccc25eb5c6f7dcd54953",
+      "manifest_sha256": "2145f01dc93cbab6c7b5494bafef47a53c00af007a9d672552128b930b418d6b"
+    }
+  },
+  "at": "2026-12-23T10:08:12.360208+08:00"
+}
