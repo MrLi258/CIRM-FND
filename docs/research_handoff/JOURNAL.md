@@ -1,5 +1,9 @@
 # 研究交接维护日志
 
+## 2026-12-23　Issue #19 双语评测与英文补表
+
+普通合并 #20 至 ded21aa06a0c259f54c23f1db068f3c5193b6b0e，保留执行 e2b212e058d337c4334ac9e84ae44c0380dac93b、封版 25039c7e8771faaf324f496fb9107e8c343d4137 与四个对应 arch 标签。51 项双语评测及中断恢复记录见 [归档](../../reports/issue-19/bilingual/bilingual_summary.md)。按用户选项 1 停止架构搜索，转入英文补表，不晋升。独立工作树读取本机旧资产并刷新摘要，旧队列状态与本轮分列。
+
 ## 2026-12-22　Issue #15 Stage A 与 FineFake 六主题准备
 
 Codex 按用户普通合并指令读回 PR #16 和 #17 的双亲提交。Stage A 已完成 36 项并复用 9 项 G1，见 [评测](../../reports/issue-15/stage_a/stage_a_summary.md)。[FineFake 审计](../../reports/data_audits/finefake_lodo_v1_audit.md)保留 15,283 篇唯一文本，六主题 finefake_lodo_v1，seed 2021。business 的 59 窗最长文本位于源验证集，仅可在丢弃权重的资源预检中使用。由只读资产根和任务树归档刷新交接，旧队列进度单列。

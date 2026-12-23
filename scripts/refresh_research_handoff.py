@@ -173,6 +173,21 @@ Weibo21 九折域等权，seed {summary['seed']}，B{summary['batch_size']}。36
         for name in ("A0", "A1", "A2", "A3", "G1"):
             row = scores[name]
             current += f"| {name} | {row['macro_f1']:.3%} | {row['accuracy']:.3%} | {row['auroc']:.3%} |\n"
+    bilingual = ROOT / "reports/issue-19/bilingual/bilingual_summary.json"
+    bilingual_bytes = bilingual.read_bytes() if bilingual.is_file() else None
+    if bilingual_bytes is not None:
+        summary = json.loads(bilingual_bytes)
+        current += f"""
+## Issue #19 双语评测
+
+seed {summary['seed']}，B32，域等权，单种子探索。Weibo21 九折与 FineFake 六折分别汇总。见[源选与目标评测归档](../../reports/issue-19/bilingual/bilingual_summary.md)。
+
+| 数据 | 方法 | Macro-F1 | Accuracy | AUROC |
+|---|---|---:|---:|---:|
+"""
+        for dataset in ("weibo21", "finefake"):
+            for name, row in summary[dataset]["aggregate"].items():
+                current += f"| {dataset} | {name} | {row['macro_f1']:.3%} | {row['accuracy']:.3%} | {row['auroc']:.3%} |\n"
     pieces = [current]
     for name in ("BACKGROUND.md", "DECISIONS.md", "OPEN_QUESTIONS.md"):
         pieces.append((DOCS / name).read_text(encoding="utf-8"))
@@ -194,6 +209,11 @@ Weibo21 九折域等权，seed {summary['seed']}，B{summary['batch_size']}。36
         evidence["artifacts"].append({
             "path": stage_a.relative_to(ROOT).as_posix(), "root": "worktree",
             "bytes": len(stage_bytes), "sha256": hashlib.sha256(stage_bytes).hexdigest(),
+        })
+    if bilingual_bytes is not None:
+        evidence["artifacts"].append({
+            "path": bilingual.relative_to(ROOT).as_posix(), "root": "worktree",
+            "bytes": len(bilingual_bytes), "sha256": hashlib.sha256(bilingual_bytes).hexdigest(),
         })
     write("CURRENT_STATE.md", current)
     write("HANDOFF_CURRENT.md", handoff)

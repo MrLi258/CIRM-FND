@@ -1,5 +1,11 @@
 # 已确认的研究和运行决定
 
+## 2026-12-23　Issue #19 双语评测与英文补表
+
+用户于 2026-12-23 回复“选项1”，普通合并 #20，停止架构搜索，保留现有 champion。下一轮只补 FineFake 六折经典基线、无路由 V3_debiased 及 FT_ERM/A0/G1 的 2022、2023 训练种子。已观察目标仅用于探索及跨种子稳定性分析。
+
+Weibo21 的 V3_hetero 比 A0 低 0.979 个 Macro-F1 百分点，反驳本次 H1 增益预期。轻量 V3_debiased 验证了无路由方案的可行性，但相对 A3 的 F1 提高 0.747 个百分点、AUROC 下降 1.180 个百分点，未满足联合判据。FineFake 六折迁移评测完成，A0 比 FT_ERM 高 0.940 个百分点，折级精确 p=0.4375，单种子不足以确认稳定优势。
+
 ## 2026-12-22　Issue #15 Stage A 与 FineFake 六主题准备
 
 用户批准以普通合并保留 Stage A 与 FineFake 历史，保持 champion.yaml 不变。PR #16 合并于 500220c9f4ad20be54b379cf43d636c75f8a1249，PR #17 合并于 c6f93a57745360306500e57bb6f3ec7945b68316。Stage A 训练执行 cd4b88fd6da631dbc6baf3c02101fc87e53a63f0，四个版本标签指向 cc95d9cd9e9611cf09d1179fd16dbcaec1a7dcaa。
