@@ -1,0 +1,261 @@
+{
+  "n": 956,
+  "domain_macro_f1": 0.7623336016515259,
+  "macro_f1": 0.7623336016515259,
+  "accuracy": 0.7625523012552301,
+  "auroc": 0.8594608350738017,
+  "bce": 0.4819562093275854,
+  "ece": 0.08471429235201061,
+  "real_fpr": 0.16519823788546256,
+  "fake_recall": 0.6972111553784861,
+  "pred_fake_rate": 0.4445606694560669,
+  "logit_mean": -0.29818106655936916,
+  "logit_std": 1.6774452723673818,
+  "logit_median": -0.23863656700748476,
+  "confusion_matrix": [
+    [
+      379,
+      75
+    ],
+    [
+      152,
+      350
+    ]
+  ],
+  "per_domain": {
+    "business": {
+      "n": 956,
+      "macro_f1": 0.7623336016515259,
+      "accuracy": 0.7625523012552301,
+      "auroc": 0.8594608350738017,
+      "pred_fake_rate": 0.4445606694560669,
+      "true_fake_rate": 0.5251046025104602
+    }
+  },
+  "routing": {
+    "num_moe_modules": 0,
+    "effE": null
+  },
+  "subgroups": {
+    "fine_grained_label": {
+      "0": {
+        "n": 454,
+        "accuracy": 0.8348017621145375,
+        "recall": {
+          "0": 0.8348017621145375,
+          "1": null
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "1": {
+        "n": 27,
+        "accuracy": 0.9629629629629629,
+        "recall": {
+          "0": null,
+          "1": 0.9629629629629629
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "2": {
+        "n": 69,
+        "accuracy": 0.7246376811594203,
+        "recall": {
+          "0": null,
+          "1": 0.7246376811594203
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "3": {
+        "n": 396,
+        "accuracy": 0.6767676767676768,
+        "recall": {
+          "0": null,
+          "1": 0.6767676767676768
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "4": {
+        "n": 4,
+        "accuracy": 0.75,
+        "recall": {
+          "0": null,
+          "1": 0.75
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "5": {
+        "n": 6,
+        "accuracy": 0.5,
+        "recall": {
+          "0": null,
+          "1": 0.5
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      }
+    },
+    "platform": {
+      "apnews": {
+        "n": 48,
+        "accuracy": 0.9791666666666666,
+        "recall": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "cdc_gov": {
+        "n": 13,
+        "accuracy": 1.0,
+        "recall": {
+          "0": 1.0,
+          "1": null
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "cnn": {
+        "n": 197,
+        "accuracy": 0.9137055837563451,
+        "recall": {
+          "0": 0.994475138121547,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "reddit": {
+        "n": 40,
+        "accuracy": 0.85,
+        "recall": {
+          "0": 0.7894736842105263,
+          "1": 0.9047619047619048
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "snope": {
+        "n": 549,
+        "accuracy": 0.6794171220400729,
+        "recall": {
+          "0": 0.5478260869565217,
+          "1": 0.7142857142857143
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "twitter": {
+        "n": 47,
+        "accuracy": 0.5319148936170213,
+        "recall": {
+          "0": 0.19047619047619047,
+          "1": 0.8076923076923077
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "washingtonpost": {
+        "n": 62,
+        "accuracy": 0.9193548387096774,
+        "recall": {
+          "0": 0.9827586206896551,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      }
+    }
+  },
+  "run_id": "issue-22_finefake_business_A0_s2023_r01",
+  "source_lock_sha256": "014b82b3b040c64d5d658490d49da13209222cf54826ad4ecdbe04b293863ea3",
+  "best_sha256": "268564cdc7bb430688a0bae7268971f1473221c9cfd716f2a4ef3faab35cfa02",
+  "target_split": {
+    "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\finefake\\finefake_lodo_v1\\business",
+    "manifest_sha256": "e7d8e9e0f51618173f6cb4611e7cb1ce4e2744192b14a26db07d7aad7b3d0c17",
+    "ids_sha256": "92ccfead998d9a06ea08a8656c5f7900b3556d0aecb6c1cf6f3b47d61a69fddb",
+    "jsonl_sha256": "5df3d4c1a16eb39362a801665d6db9f5feb20539465af710d76897612d0b5949",
+    "mapping_sha256": "9b6769ae8573ea7c685c061a4d949b48b30225c51e6fb7f80b7d116b9d2025e5",
+    "n": 956
+  },
+  "calibration": {
+    "raw": {
+      "n": 956,
+      "domain_macro_f1": 0.7623336016515259,
+      "macro_f1": 0.7623336016515259,
+      "accuracy": 0.7625523012552301,
+      "auroc": 0.8594608350738017,
+      "bce": 0.48841202000259376,
+      "ece": 0.07962411482261246,
+      "real_fpr": 0.16519823788546256,
+      "fake_recall": 0.6972111553784861,
+      "pred_fake_rate": 0.4445606694560669,
+      "logit_mean": -0.39012226126854266,
+      "logit_std": 2.1946689988108075,
+      "logit_median": -0.3122178018093109,
+      "confusion_matrix": [
+        [
+          379,
+          75
+        ],
+        [
+          152,
+          350
+        ]
+      ],
+      "per_domain": {
+        "business": {
+          "n": 956,
+          "macro_f1": 0.7623336016515259,
+          "accuracy": 0.7625523012552301,
+          "auroc": 0.8594608350738017,
+          "pred_fake_rate": 0.4445606694560669,
+          "true_fake_rate": 0.5251046025104602
+        }
+      }
+    },
+    "tau_zero": {
+      "n": 956,
+      "domain_macro_f1": 0.7623336016515259,
+      "macro_f1": 0.7623336016515259,
+      "accuracy": 0.7625523012552301,
+      "auroc": 0.8594608350738017,
+      "bce": 0.4819562093275854,
+      "ece": 0.08471429235201061,
+      "real_fpr": 0.16519823788546256,
+      "fake_recall": 0.6972111553784861,
+      "pred_fake_rate": 0.4445606694560669,
+      "logit_mean": -0.29818106655936916,
+      "logit_std": 1.6774452723673818,
+      "logit_median": -0.23863656700748476,
+      "confusion_matrix": [
+        [
+          379,
+          75
+        ],
+        [
+          152,
+          350
+        ]
+      ],
+      "per_domain": {
+        "business": {
+          "n": 956,
+          "macro_f1": 0.7623336016515259,
+          "accuracy": 0.7625523012552301,
+          "auroc": 0.8594608350738017,
+          "pred_fake_rate": 0.4445606694560669,
+          "true_fake_rate": 0.5251046025104602
+        }
+      }
+    },
+    "T_src": 1.3083401497286804,
+    "tau_src": 0.0
+  },
+  "predictions_sha256": "58086ec4c84a04dbbec272f850e2f27ad578be7df934b99ea2a6ac084e42b39b"
+}

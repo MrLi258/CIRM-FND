@@ -1,0 +1,1020 @@
+{
+  "plan_sha256": "5be0f1c331408da5133041935242bfa9b0024393b61d973b04a29548586117c2",
+  "runs": {
+    "issue-22_finefake_business_V3_debiased_s2021_r01": {
+      "T_src": 1.0459797556650419,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.7733078671353775,
+      "zero_f1": 0.775396221331526,
+      "held_out": {
+        "conflict": {
+          "tau": 0.040000000000000036,
+          "f1": 0.7167916950822156
+        },
+        "entertainment": {
+          "tau": 0.040000000000000036,
+          "f1": 0.8127735202677281
+        },
+        "health": {
+          "tau": 0.10999999999999999,
+          "f1": 0.8143128219029547
+        },
+        "politics": {
+          "tau": 0.040000000000000036,
+          "f1": 0.7481403356505323
+        },
+        "society": {
+          "tau": 0.040000000000000036,
+          "f1": 0.7745209627734558
+        }
+      },
+      "best_sha256": "949c791b3be02a788c9ffdd9f5d2f5969f766121b4387d390749c9bedaccf079",
+      "epochs": [
+        2
+      ],
+      "source_predictions_sha256": "bcc8e2d652560f3aa62c5fe75cc562bba8505645980ff0f31888c36988607d99",
+      "manifest_sha256": "cc992000be7d513f9800e98ebc32452834a138a74f2c16126ba539d1e40319cd"
+    },
+    "issue-22_finefake_conflict_V3_debiased_s2021_r01": {
+      "T_src": 1.7894009769524724,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.7899121555668277,
+      "zero_f1": 0.7906091206382648,
+      "held_out": {
+        "business": {
+          "tau": -0.20999999999999996,
+          "f1": 0.8365493443754313
+        },
+        "entertainment": {
+          "tau": -0.44999999999999996,
+          "f1": 0.8062657312166795
+        },
+        "health": {
+          "tau": -0.06999999999999995,
+          "f1": 0.7697478991596639
+        },
+        "politics": {
+          "tau": -0.51,
+          "f1": 0.7598272889023057
+        },
+        "society": {
+          "tau": -0.20999999999999996,
+          "f1": 0.7771705141800582
+        }
+      },
+      "best_sha256": "4e7fae527ebb017852be3d2f625fecf3cc45baf661cdf1898cda31330e404e36",
+      "epochs": [
+        5
+      ],
+      "source_predictions_sha256": "d11504f4cd479a84409974cbc95b45c7727b85c034e0c8d6f949e305bd8aafab",
+      "manifest_sha256": "3362dda46a17c4b8689fa74acebd55ed01def0068f8b6429f1b10f7da9b399c9"
+    },
+    "issue-22_finefake_entertainment_V3_debiased_s2021_r01": {
+      "T_src": 2.6853198128339613,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.7590291103596265,
+      "zero_f1": 0.7667717270478986,
+      "held_out": {
+        "business": {
+          "tau": -0.020000000000000018,
+          "f1": 0.8272251308900523
+        },
+        "conflict": {
+          "tau": -0.020000000000000018,
+          "f1": 0.6614583333333333
+        },
+        "health": {
+          "tau": -0.33999999999999997,
+          "f1": 0.8226919758412424
+        },
+        "politics": {
+          "tau": 0.030000000000000027,
+          "f1": 0.7483135998937962
+        },
+        "society": {
+          "tau": 0.020000000000000018,
+          "f1": 0.7354565118397085
+        }
+      },
+      "best_sha256": "838ab1e43bd881bae9d0c7a41567436b1b7c45c85ffda101683f7d2aad325414",
+      "epochs": [
+        8
+      ],
+      "source_predictions_sha256": "01af86fc9b88c2b33b417163d220cf61f3d0a0cac653efc9b7db19e5b6c0abf7",
+      "manifest_sha256": "35759711db61ce8c794f0b8fb64428fc9025a6e428b080a9c58a95a27731077d"
+    },
+    "issue-22_finefake_health_V3_debiased_s2021_r01": {
+      "T_src": 1.3849688984777355,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.7758648453656597,
+      "zero_f1": 0.7776279179282454,
+      "held_out": {
+        "business": {
+          "tau": -0.19999999999999996,
+          "f1": 0.8372502130232814
+        },
+        "conflict": {
+          "tau": -0.18999999999999995,
+          "f1": 0.6922348484848485
+        },
+        "entertainment": {
+          "tau": -0.19999999999999996,
+          "f1": 0.8037199470554535
+        },
+        "politics": {
+          "tau": -0.13999999999999996,
+          "f1": 0.7605311355311355
+        },
+        "society": {
+          "tau": -0.04999999999999993,
+          "f1": 0.7855880827335797
+        }
+      },
+      "best_sha256": "b7f83f89677a9eb971a078094b591bdf4f39824948f82bc08193f0baace1fd28",
+      "epochs": [
+        6
+      ],
+      "source_predictions_sha256": "0c798352365e466ab8696522c26f7ab14f829ae2998d1298a41d227381057e62",
+      "manifest_sha256": "c1487954b0e384552b14be5dfc5ee34e9888900ed4ab674cf8fb53f2f5fe11bd"
+    },
+    "issue-22_finefake_politics_V3_debiased_s2021_r01": {
+      "T_src": 1.6847104721013226,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.7848746573095644,
+      "zero_f1": 0.7903129867306137,
+      "held_out": {
+        "business": {
+          "tau": -0.39,
+          "f1": 0.8304106548279689
+        },
+        "conflict": {
+          "tau": -0.45999999999999996,
+          "f1": 0.6766664115711334
+        },
+        "entertainment": {
+          "tau": 0.020000000000000018,
+          "f1": 0.8040763685430785
+        },
+        "health": {
+          "tau": 0.020000000000000018,
+          "f1": 0.8213820078226858
+        },
+        "society": {
+          "tau": -0.37,
+          "f1": 0.791837843782955
+        }
+      },
+      "best_sha256": "afbfb4a17a67e0fe76f3155531b9103d536226e0dcd8b00b4e635067aa97884d",
+      "epochs": [
+        5
+      ],
+      "source_predictions_sha256": "e26ea5be544ab94b41a3ad1d774e88bc0da4f3f284de55833c16f2b48725d2ae",
+      "manifest_sha256": "9e729e6b662ef187b6f443bf0db92fc27e0204ed0c22d311e650ac15fb818926"
+    },
+    "issue-22_finefake_society_V3_debiased_s2021_r01": {
+      "T_src": 1.4575003883455582,
+      "tau_src": 0.0,
+      "use_loso_tau": true,
+      "loso_f1": 0.7917312472009975,
+      "zero_f1": 0.793516096026204,
+      "held_out": {
+        "business": {
+          "tau": -0.020000000000000018,
+          "f1": 0.8634213421342134
+        },
+        "conflict": {
+          "tau": 0.010000000000000009,
+          "f1": 0.6891248141378363
+        },
+        "entertainment": {
+          "tau": -0.020000000000000018,
+          "f1": 0.8133056926846103
+        },
+        "health": {
+          "tau": -0.020000000000000018,
+          "f1": 0.8149948684708044
+        },
+        "politics": {
+          "tau": -0.020000000000000018,
+          "f1": 0.7778095185775238
+        }
+      },
+      "best_sha256": "a53bb5d868b933abbe708ec6ca077666d4a5e79055d17edb6146d779b565d317",
+      "epochs": [
+        4
+      ],
+      "source_predictions_sha256": "fdf053b885dfe22d89aa6464ef74511ab51a2f07299633c7e17332bbb815bc82",
+      "manifest_sha256": "08f471458d8b43876c9d267b0e57e6a76b9c63bb9f06ec494df224840f4cb048"
+    },
+    "issue-22_finefake_business_EANN_Text_s2021_r01": {
+      "T_src": 3.5532170357389847,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "52cf3faa9e7142ff1b0a68822307fdde8399ef70a943c162924ec7e48c73f5b8",
+      "epochs": [
+        6
+      ],
+      "source_predictions_sha256": "8310e7b806f549f8d1af8826dd0ebf756557c6df2e4f8d8ce764ffd3e7baea70",
+      "manifest_sha256": "35b90b4f2b24677f5fbf3ff012b15bd425e12390af0e35ac2b48bd6d3100f2cd"
+    },
+    "issue-22_finefake_business_MDFEND_s2021_r01": {
+      "T_src": 2.8907043136952177,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "d018173fbe3a2772ee1c300c243048e2d338ebbbba07d0e8cc4b772dff19f5a2",
+      "epochs": [
+        4
+      ],
+      "source_predictions_sha256": "d03bdfd5f189e6beebe46c92da64136ba37c4cf2bc5ce708cd11f420f18b9c29",
+      "manifest_sha256": "d3403aa52de67f25f6892b4285ca344a41ba568a049585ebd9e9b0c1445c3d11"
+    },
+    "issue-22_finefake_business_PlainMoE_s2021_r01": {
+      "T_src": 3.9591282804962664,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "392267bd58be25e784289ba5fc9f9b31b8cde47b1f43ad828013b699e3ce4b2a",
+      "epochs": [
+        5
+      ],
+      "source_predictions_sha256": "ff3de1e839018d443aeca4a3b072f512f533556d0fdd9c775e96da3aec624336",
+      "manifest_sha256": "9815f995224e01f15c9427b0f2ac77d4dd76584d1c5ee80886fc829c5f6f4ad8"
+    },
+    "issue-22_finefake_business_VREx_s2021_r01": {
+      "T_src": 3.6593368022674313,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "1ec4c3d51845e908b359db91a5bb2d657fae9e7e3dd277a080b981e1299b7c65",
+      "epochs": [
+        6
+      ],
+      "source_predictions_sha256": "a132716537614772166bd39b518888c6e2871cfe4154f82b900b4ff714217470",
+      "manifest_sha256": "e3dfc5e19f0dab59b0a9b7ef9db306ad14c2f8fe07bf8ee5f3e00fd2e332109d"
+    },
+    "issue-22_finefake_business_GroupDRO_s2021_r01": {
+      "T_src": 2.470172517742617,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "3179a868292d4a09fd2417a70dcab39553d5aa51710b4e1ed15d3375316fd124",
+      "epochs": [
+        4
+      ],
+      "source_predictions_sha256": "b01674ed50c337f039b2b6b23c1da7ecfb885d3b040f272538a352813ef3873d",
+      "manifest_sha256": "08725f9e6c7c06418b23e19ce42e1e19b54c4b856008c2035717c3663194b071"
+    },
+    "issue-22_finefake_conflict_EANN_Text_s2021_r01": {
+      "T_src": 6.169795808047537,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "647bf60fec321caf168e88c825986f6943792d0f7062033d4bcf7b6ccaba493d",
+      "epochs": [
+        7
+      ],
+      "source_predictions_sha256": "2bf07ea879a24dc2692700eed0675877c617b76ed8c8d8d110636c2155972746",
+      "manifest_sha256": "14306e68a92b630d3f0994495c8bc456a9ea4c76657b34f978fe9acb5a1a774f"
+    },
+    "issue-22_finefake_conflict_MDFEND_s2021_r01": {
+      "T_src": 6.848537202094082,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "a4de073dfa2b3baf69413b7b36face804d18f78467c550e61416a9234d0e514d",
+      "epochs": [
+        11
+      ],
+      "source_predictions_sha256": "b441059c08a1f604825fa1fa6a59b5ac4c87366fa3deb305b1185f7356da9e07",
+      "manifest_sha256": "237d8c2ead9fde1ad916fbcbf9d81650754c8c4b2ed9922de5f2112623b7bf9d"
+    },
+    "issue-22_finefake_conflict_PlainMoE_s2021_r01": {
+      "T_src": 4.279115784945238,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "9dd03d4a8539162fb81bd4048eb1f45a77c7699821ea3530faff0f11ee65767c",
+      "epochs": [
+        5
+      ],
+      "source_predictions_sha256": "383caa12cb307fd4173e6b6975ad17e0246844ae8bfdb41ce79eb3529b53aae0",
+      "manifest_sha256": "fd20f76e31877c5710d84f6da7599e816d04e775c860af2815d43f4bc6316237"
+    },
+    "issue-22_finefake_conflict_VREx_s2021_r01": {
+      "T_src": 5.857811510254362,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "cbfb3a933a2440036aa817ddf2ed23685437d129b56ad28f2c2b81ffe78afc40",
+      "epochs": [
+        11
+      ],
+      "source_predictions_sha256": "7c6cb4ffc1cdc04840a2d7c7900bc1fef4b264727a7d89b40ac4eaf9e0e16d39",
+      "manifest_sha256": "80a40dca6902efd37fcba052391789ca6620d2d34da36e877c1fd089c3233c62"
+    },
+    "issue-22_finefake_conflict_GroupDRO_s2021_r01": {
+      "T_src": 5.281977310773786,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "83b0b8b1523c895497d19fe917c144305bcc6edf8cddbcbf2ed342407a40f7de",
+      "epochs": [
+        10
+      ],
+      "source_predictions_sha256": "c4718730f50362668d52262ff0fe6c205548c26000021ea791d0b4895f0dd2c8",
+      "manifest_sha256": "2ef19a3c23624f370a0896827ebd13bad86aa2b7907d318fcf692e97b0d058c1"
+    },
+    "issue-22_finefake_entertainment_EANN_Text_s2021_r01": {
+      "T_src": 7.021282520761215,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "d88848b487bdc73436ee271f36af2ab1aee102364660cc568fafef348a0ef2d8",
+      "epochs": [
+        8
+      ],
+      "source_predictions_sha256": "4045694020a193247a59e840e6be647d04d9257ece6886c1b266562c160acd8c",
+      "manifest_sha256": "5d11af46d8e9f520bc3fc81872da02788837550859b6eea9cbe054bfc54feea3"
+    },
+    "issue-22_finefake_entertainment_MDFEND_s2021_r01": {
+      "T_src": 7.62167369464375,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "1781ad0eeadd487a9dfceff7c7b358ac3f58fe08a39205487985d6fdb94815d1",
+      "epochs": [
+        13
+      ],
+      "source_predictions_sha256": "c23a570a7c4e22b7a5db6ecf9e6abe843df88b0d3e58df383382872f87936704",
+      "manifest_sha256": "9f3e92f65369c73ff1ea46c197dcc00334d2c8b3a993803dfcaa5bc673950f56"
+    },
+    "issue-22_finefake_entertainment_PlainMoE_s2021_r01": {
+      "T_src": 7.339916685915179,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "65054e76323ab1765155e1f332b0668db4bd0741133fcd582e66eed84716e245",
+      "epochs": [
+        7
+      ],
+      "source_predictions_sha256": "ca95f0fc17b2bc942333697ee2fbc90a0f0a65dabce71eb946aa56859ead17e9",
+      "manifest_sha256": "a2c4b94666e00e5d5fc0637a99d8adb46e6a0159c9bc200e7337e92e159e33dd"
+    },
+    "issue-22_finefake_entertainment_VREx_s2021_r01": {
+      "T_src": 2.124081334531493,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "f3d775d78ad40a6c057621337068e49654bb489c6c96326f8a8434215e93c800",
+      "epochs": [
+        4
+      ],
+      "source_predictions_sha256": "23f427926f0147028ebae6a516eefc0eba5c7c7edf7b5e483036089e61151b88",
+      "manifest_sha256": "c6cb6efd8862747b6d78a8aa5aacf3da8bddcdca6e4f83aa27e3ffa3c4e67e77"
+    },
+    "issue-22_finefake_entertainment_GroupDRO_s2021_r01": {
+      "T_src": 3.9204958784027872,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "51cc23f08680212c0645039db4dea01884c822d8c12557adc20833d473d98350",
+      "epochs": [
+        7
+      ],
+      "source_predictions_sha256": "a1de47094bf8d670ea235666520b489fe934b36ae9f8661e36829844ce6ad1bd",
+      "manifest_sha256": "a63b6ed156d95a5fbb7b1342b0411709dae7b25dbd3a70e7304168b563253895"
+    },
+    "issue-22_finefake_health_EANN_Text_s2021_r01": {
+      "T_src": 7.839012370522581,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "ca5eae522dff80742e44eb87d8d24a8578c2edd091d7f31f25878b644eeabf06",
+      "epochs": [
+        8
+      ],
+      "source_predictions_sha256": "21e27be34cf72cae1a10c505223a8c2e486f934ea91d490e826e3f7e2aa0a221",
+      "manifest_sha256": "723baa68464687ae757ace9aebc43386c86c8f68beef24bea3d02dba59f2959e"
+    },
+    "issue-22_finefake_health_MDFEND_s2021_r01": {
+      "T_src": 2.8991256740433506,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "c8d3c9734ce1cbbc26fe6f18ed6975129e833d7ad41402d0331583142ce4a3c6",
+      "epochs": [
+        3
+      ],
+      "source_predictions_sha256": "d4a38095fdacb46bac68ffd83148573773596e3d5f88ec34bbb0dc53505f3753",
+      "manifest_sha256": "df0a9ca440ca68a561150ed3d45313c8b767199c209c10b3e0b6077f0cecc021"
+    },
+    "issue-22_finefake_health_PlainMoE_s2021_r01": {
+      "T_src": 2.523497061615861,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "c7a64f7b9803e8ae6804cea0c0d20b890fa23c3e59a413a177a85e0274b83131",
+      "epochs": [
+        3
+      ],
+      "source_predictions_sha256": "dd4b79ae4960272e7de14d9bec2d44ecf54c6d46e36dea979dd4f8c869081b57",
+      "manifest_sha256": "9e53e2f434987b1260fe5423eb45706598283691e69dc9df7b26ca08aa43ae65"
+    },
+    "issue-22_finefake_health_VREx_s2021_r01": {
+      "T_src": 1.4898557934017471,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "35e9f686ffdb096b2ffa9152269ca7f4343fd709f58e6aeb83590283134d3aef",
+      "epochs": [
+        3
+      ],
+      "source_predictions_sha256": "a83d96933a024d6fe09901e21261fbf8c98561bc78e635d8ab6e25143896330a",
+      "manifest_sha256": "692dd0079d11c9e890aaf158c58ab0675246452f2dd2f6d231895cf5339f2032"
+    },
+    "issue-22_finefake_health_GroupDRO_s2021_r01": {
+      "T_src": 1.5985129625775,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "2cfb49c8ffb3fe4de3cba1f4b5d78f21df03ee352d354e0281bd66bf1326fbae",
+      "epochs": [
+        2
+      ],
+      "source_predictions_sha256": "8fd4914d48216a87cd3e70888988f16f6cec3f933199c8abc825f4f2198f0163",
+      "manifest_sha256": "58a42dada964aae15c20b8b8d18727af0b5c300bd108a2a9b636440e764505ad"
+    },
+    "issue-22_finefake_politics_EANN_Text_s2021_r01": {
+      "T_src": 3.7437838172940903,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "faa2001eec5d37b537b5c96d65e17de5611761488a38cdc4337e1b221a57cace",
+      "epochs": [
+        4
+      ],
+      "source_predictions_sha256": "1f1ece0211bffdb8095476c5fcc74a43f14439b7ae767f64005e2d214df16034",
+      "manifest_sha256": "e912e0f34296d41aaacbef3dda2f6ba9ac4af3262d3b4a0ba12d72b58e233249"
+    },
+    "issue-22_finefake_politics_MDFEND_s2021_r01": {
+      "T_src": 2.92441416648265,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "418e92fb2fcec943660dd1bbf5e3b4cffd5be15403c9a8667228d6e5c511ee16",
+      "epochs": [
+        4
+      ],
+      "source_predictions_sha256": "a391a3981114a7604dba83e93589b991aff735eadde95df09a098962d5c691b7",
+      "manifest_sha256": "379772bac4e502253815decb9858e61630b0e821f629c9b2ea1fd2bc9379e107"
+    },
+    "issue-22_finefake_politics_PlainMoE_s2021_r01": {
+      "T_src": 2.758284150244349,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "71673facd678fa93aae212a5a30af51ba9303ce573139cd8fb5fcd9242290546",
+      "epochs": [
+        3
+      ],
+      "source_predictions_sha256": "5960e48dd26ef8bbb3fe8e2bb96810341e6f49910cc9a3f6d2e1746d3c680306",
+      "manifest_sha256": "911a29a4ed63476ed6e7413b8a13b0f7be91500ab77f3cab8a429aed6711efbe"
+    },
+    "issue-22_finefake_politics_VREx_s2021_r01": {
+      "T_src": 1.793015762529205,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "7f8dcf4db53b0f33e1a0c8ce313c0a82c18f59cdde7d8edb705983ff76460160",
+      "epochs": [
+        3
+      ],
+      "source_predictions_sha256": "5cc168086a903a0a32175289a323024b871434cb0347bdc4fa62c4618752fb2e",
+      "manifest_sha256": "05138486961b0dd7ce8a44db2551c0ce317775dfeab6ff18718027892eba6c2d"
+    },
+    "issue-22_finefake_politics_GroupDRO_s2021_r01": {
+      "T_src": 2.3333095777775306,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "e26e4e6ee43261d16dcc702da2b79cd538c89930c0b23ad7d6e67e18b3330691",
+      "epochs": [
+        2
+      ],
+      "source_predictions_sha256": "2c5a4006f95093f16f12643204f79b58ab822012a610ef8ce50680e627202a1c",
+      "manifest_sha256": "8da94abbe6ba7cdb7091751a2afbe86a7234d8df04b546eff6b94fce7c00180d"
+    },
+    "issue-22_finefake_society_EANN_Text_s2021_r01": {
+      "T_src": 8.82462600057995,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "1e43d807e77738fffebcea12956efb8f05b54d14995bc7a003248a76676bca6f",
+      "epochs": [
+        10
+      ],
+      "source_predictions_sha256": "bfda5d8a2f99982d55b22a277ea176ec9a13ed2eb67f332f5ecf12fb3ff1d552",
+      "manifest_sha256": "4485b16eb48c7841e09506dc213023a0ca1e3be19004ce2a59c0a1ad940f9189"
+    },
+    "issue-22_finefake_society_MDFEND_s2021_r01": {
+      "T_src": 2.4973990266936474,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "f9633b47f882f1a950a8ea4ebc90bac912e08321c8e636adc2fc8f25ce878450",
+      "epochs": [
+        4
+      ],
+      "source_predictions_sha256": "09c3ccca4c561a1573ff9e3ec9f5c5a3b2190fc59d56933e8aec88d217673ec6",
+      "manifest_sha256": "9c3761cf51dd1a18b3046a13bbce8c08c9bbb9ca9bfb19fefed6b934248a52e1"
+    },
+    "issue-22_finefake_society_PlainMoE_s2021_r01": {
+      "T_src": 7.947659641451618,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "2b64c4d20630c50d1d2cbe3d3a953f22314f9a56b28c8ee4ed05dfaefec50d77",
+      "epochs": [
+        11
+      ],
+      "source_predictions_sha256": "965152e8e62cbb5fc773b695b2ea41e79ec9d9c46cd1a28c6d97fa667b533cf3",
+      "manifest_sha256": "48908b55368741d182805b6b50623700e0a70065e1d3947bd808d7dc6e182a74"
+    },
+    "issue-22_finefake_society_VREx_s2021_r01": {
+      "T_src": 3.7748808654828676,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "7bcc4facc68246b2fc27df94a6c12f1dbcecc98f14f2b6fd4513db6525c17272",
+      "epochs": [
+        6
+      ],
+      "source_predictions_sha256": "28af437369e9182e5ab0ab363c553381cfbfdfbdd60cb79923f7b23740aeff23",
+      "manifest_sha256": "565b0a8ef1225b15f3571b5ec363a3549871d95277b4fcc6365257d944bef884"
+    },
+    "issue-22_finefake_society_GroupDRO_s2021_r01": {
+      "T_src": 4.290574643968624,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "c86f9f303e40bd571fcfa843907fae17e3c337246f4d299c28809c15199273df",
+      "epochs": [
+        7
+      ],
+      "source_predictions_sha256": "053540c2c06d47c65af021ef1ccaa89c9cf38ae833565534e792838be6d9902a",
+      "manifest_sha256": "4605f9c8512be44f1c74870f758b133f83c65ba6f8b2e108656921689e4ee532"
+    },
+    "issue-22_finefake_business_FT_ERM_s2022_r01": {
+      "T_src": 1.77879225169941,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "129c840badc9cf83d46f55daaad26f957a43cb4b5bfc552fe5d7d8f991ebde0f",
+      "epochs": [
+        1,
+        5,
+        4
+      ],
+      "source_predictions_sha256": "5d081c8818750f0846c4b5a799a5b4af16c0e82968ad8baee94cf61429442199",
+      "manifest_sha256": "a56669ac1b02fbe2810b60cab7899d8012f0e299d6b63a3d17861cbe4514f62e"
+    },
+    "issue-22_finefake_business_A0_s2022_r01": {
+      "T_src": 1.760803246197311,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "54142d04bcb3483a5584dbd1b363371980c2402ec3140bb0e77f9d2600dd60d9",
+      "epochs": [
+        5,
+        4,
+        9,
+        1,
+        7
+      ],
+      "source_predictions_sha256": "4a9d8d389c9ec1acd0ed6b167ba80eee5f651aa45d3ab32e252e80d9ff9101c2",
+      "manifest_sha256": "de2651c65819663081fd04e441e405cf4bfe525748eadd2fecaf950d43ce2dda"
+    },
+    "issue-22_finefake_business_G1_s2022_r01": {
+      "T_src": 1.2969103703049323,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "50e086e798a797374961137f4bfe38db228fef1a87b8dc802e7cae20364b1657",
+      "epochs": [
+        4,
+        1,
+        5
+      ],
+      "source_predictions_sha256": "d2d778d1bebae6b9eaa1b1e68b3eb75466310530cd4089933fee93e378b95038",
+      "manifest_sha256": "6674bd1f8a8e4a6e5b5da33139e34ff7247b89751bb7e9cf90e0d73dd7c3a647"
+    },
+    "issue-22_finefake_conflict_FT_ERM_s2022_r01": {
+      "T_src": 4.409293624639407,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "4fa34a6b96be4a33c166d58e1f7aa3acf68c31e71e49746105044ba6787ce256",
+      "epochs": [
+        7
+      ],
+      "source_predictions_sha256": "3b04f7ec4bb2aabecbe1631353f88ae10070db89190a280b8af5419c1899a653",
+      "manifest_sha256": "a4b89118d368e349984b614936c5856ed94d718e9a0bc33ab3f57ca340032781"
+    },
+    "issue-22_finefake_conflict_A0_s2022_r01": {
+      "T_src": 2.905780148198293,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "1c81faa25e5ddb999f6ca950e96181481d3820e357779d34cfe0cb2a0ab48be4",
+      "epochs": [
+        9,
+        13,
+        5
+      ],
+      "source_predictions_sha256": "c268262dc59e9cb3457298d25ee30bf06a94a349b38a66f20b8b61a1da806701",
+      "manifest_sha256": "f8c400015872d4879b9af04d5acde36bb8b5d225c9d211666b53063c27a679ed"
+    },
+    "issue-22_finefake_conflict_G1_s2022_r01": {
+      "T_src": 1.9232346315207431,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "57aabf0139f284b0ce7e51c346456cad07471dec67065279c1b8770e126864f8",
+      "epochs": [
+        7
+      ],
+      "source_predictions_sha256": "709143fde5b4589a07eb1e10df2394cc1f0b5b681714493906518be184068970",
+      "manifest_sha256": "8ac232b438bcacd849c598292c45f92e87389413bfdbd172558b57895e5c094c"
+    },
+    "issue-22_finefake_entertainment_FT_ERM_s2022_r01": {
+      "T_src": 1.6844661622223212,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "6a87533aef42a403aa2abfed8ec1cf1e8f977a6fe540cf3ddedc60484953bd69",
+      "epochs": [
+        2,
+        5,
+        1,
+        6,
+        3
+      ],
+      "source_predictions_sha256": "ccc6da02a48df57b28b8b42a8495f47436c8edf2ff062e7e646ac7d3456881e4",
+      "manifest_sha256": "8723ed0325713c8e0c1c32312db5ee1fca668081fb600d6b6be12db13498fbfe"
+    },
+    "issue-22_finefake_entertainment_A0_s2022_r01": {
+      "T_src": 2.481017627378648,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "57c9b470818f560a6043ea900bb789f7a946f5b2f225387f98f60267ef8cf308",
+      "epochs": [
+        8,
+        9,
+        6,
+        11,
+        4
+      ],
+      "source_predictions_sha256": "c6e9860304599e7bf4cb7286c5af188c02d20b7f8c04db76ad326f8cad8680f3",
+      "manifest_sha256": "3af33d9ffc7d5b8593f318c800a53b082dbb337adb705eaf632d7d9db0ee77e5"
+    },
+    "issue-22_finefake_entertainment_G1_s2022_r01": {
+      "T_src": 1.5048777491974217,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "9999a2f25f78d1ce145eac18d5522e700c8221f33f79f98787fa240d7aacd48d",
+      "epochs": [
+        6,
+        5,
+        4,
+        3,
+        8
+      ],
+      "source_predictions_sha256": "34bb7eaf7d65bfa3b574ad702770d04300a80503997fd9e9af36c52f3dcb56c8",
+      "manifest_sha256": "229bc678441e0c2d2ee61ae5b3935340883aa7c477dd9cdfc3e2aebbaf53a0b1"
+    },
+    "issue-22_finefake_health_FT_ERM_s2022_r01": {
+      "T_src": 5.199908414292011,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "87f92f44d58b64261ed89c9efe24bebfcdf316382f3d85878444e2e45d5e9bf4",
+      "epochs": [
+        7
+      ],
+      "source_predictions_sha256": "4eace7e093f827ca0ac44b6f073ed801cb8c2b5296e326f5e298c8ef180ff229",
+      "manifest_sha256": "3f27a05c6855b0396f86298cdb9ad21b0a693e137d3bedbacbd721a8e51c0d80"
+    },
+    "issue-22_finefake_health_A0_s2022_r01": {
+      "T_src": 1.4046122417713396,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "12c4f213ec3203e910f4bc6e4ff91b293090d5e3c89cbcdc0f1b0ec8bcedaa7e",
+      "epochs": [
+        3,
+        4,
+        6
+      ],
+      "source_predictions_sha256": "d662fb284e1eb832a430f891b5cb73ae567ae6f54a245bb71cd5ff6c00d0279f",
+      "manifest_sha256": "4c71c00f89a3229e32744a971b0ca124e3a7e6e5aa255431654737eaf68d83df"
+    },
+    "issue-22_finefake_health_G1_s2022_r01": {
+      "T_src": 1.7818314434337252,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "293cd712be53717e53a006a129ff77dec0ad47e685759c2bf5898c5e1b2e4e87",
+      "epochs": [
+        7,
+        10,
+        4
+      ],
+      "source_predictions_sha256": "d03f4d6f7410a637bf551e1f80d6f03044620b2ebe7f957e13d007ce918714e9",
+      "manifest_sha256": "f1c6c8a9ed50434bc06f0a8340a7207ce3491b7a7b3fe2c335142c6c27db25b0"
+    },
+    "issue-22_finefake_politics_FT_ERM_s2022_r01": {
+      "T_src": 1.5917202275223887,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "0e9a7e5ce752e8c31ebca99e23550fc64bb64be4bdb6bdb28a55a85c41325e7b",
+      "epochs": [
+        1,
+        4,
+        2,
+        3,
+        6
+      ],
+      "source_predictions_sha256": "b68166a79d9314bd15d76845a41cb30e57cdde982dc6d579243efc72a0b45573",
+      "manifest_sha256": "1b56be8630d94b8da4b7b99d0d9ed362c8f695084d02af33dd5b51b1d8875980"
+    },
+    "issue-22_finefake_politics_A0_s2022_r01": {
+      "T_src": 2.5932796145934462,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "3bb68dacd3a1f519d1c5c08ab3553ba6288f2e400bf943aadb497cf454c23e9b",
+      "epochs": [
+        7,
+        4,
+        11
+      ],
+      "source_predictions_sha256": "b02862a62a59aa1d39bbd72d23ca1d579b81dfb46336e3443b4adab36a2acff5",
+      "manifest_sha256": "e58e2d128dff732543f87dd782a9e114bf54759aafc95b1b99d28e473e75af3a"
+    },
+    "issue-22_finefake_politics_G1_s2022_r01": {
+      "T_src": 1.3722898280932925,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "ebcd5c03308e97c2c3cef1c431702d15367a4f8d045f596fbe7a4f63c3bd2697",
+      "epochs": [
+        4
+      ],
+      "source_predictions_sha256": "821fab7a5d3d6484bf055ad75c63463660156401cb3791429fd1b7bce731f326",
+      "manifest_sha256": "8bfdd0b22c61ac0bf2be49da256ceac5420c6f7fddf57a64141e297411b2b84c"
+    },
+    "issue-22_finefake_society_FT_ERM_s2022_r01": {
+      "T_src": 2.7721012589123433,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "82bb54f2349f254410b194cecd9596d0a8d6f85abce034f0a1652c363d6fc748",
+      "epochs": [
+        3,
+        6,
+        5
+      ],
+      "source_predictions_sha256": "68dec6e95065de07c9c07b7dbd3c1257c1bccf6aa2438ac9d6461714cfdf446e",
+      "manifest_sha256": "661e53d1459a02e016405edc9eaad5bb1299446bd6ae371b52f3051d7c6c14c6"
+    },
+    "issue-22_finefake_society_A0_s2022_r01": {
+      "T_src": 1.6716704426996263,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "3ff2e5456fd1a0b55a702fef32e2cd667665900a9e1a68f39752b5782d36cc54",
+      "epochs": [
+        6,
+        5,
+        4,
+        8,
+        2
+      ],
+      "source_predictions_sha256": "0842a3188e112cac79802d6b59b89678f98f296f8df2f98e4a08385c4bbd62eb",
+      "manifest_sha256": "053cfe6f4ce4bafde151fae6d613c99b3e7cdf640a39a7e0f587da5e76e7415a"
+    },
+    "issue-22_finefake_society_G1_s2022_r01": {
+      "T_src": 1.262052999230384,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "9ec6f6271ce39aaac6d16668cec38a9f1def4e71780f5e96d35bfc2f76dcd00c",
+      "epochs": [
+        3
+      ],
+      "source_predictions_sha256": "6cad3f6e3d71928d3b608292f42afff856d4ff59e9d918cb3f6b9b6e9162b45b",
+      "manifest_sha256": "737b3862ec5abaa451d01631ee871f13391a37a9f1173c8c58156932727f327b"
+    },
+    "issue-22_finefake_business_FT_ERM_s2023_r01": {
+      "T_src": 1.4769383811490386,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "e515a135b061593358a74f5c980adb5f89dade262591c8426ee3e7a7142b6cb2",
+      "epochs": [
+        3,
+        1,
+        5
+      ],
+      "source_predictions_sha256": "72d1f93debe82334e64213745d551bf64770c88a432e11f7982f4cf976391145",
+      "manifest_sha256": "d05c6187c19abd371429c946f9d988b7f1994dbc42df7ed336e157cc0752b2a3"
+    },
+    "issue-22_finefake_business_A0_s2023_r01": {
+      "T_src": 1.3083401497286804,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "268564cdc7bb430688a0bae7268971f1473221c9cfd716f2a4ef3faab35cfa02",
+      "epochs": [
+        3,
+        5,
+        8,
+        4,
+        1
+      ],
+      "source_predictions_sha256": "7a77a29475097e6874d41ce23d9a40d891fedc9d5721e7f389160b7951e5face",
+      "manifest_sha256": "bdb613ec68934b56adee348bab4fd1c938355068d829f0740064360d81bd1226"
+    },
+    "issue-22_finefake_business_G1_s2023_r01": {
+      "T_src": 1.3139859672394283,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "18a06e116361adca7f7aab9e118411665ca79be4d213752db94ab1a3f17db311",
+      "epochs": [
+        5
+      ],
+      "source_predictions_sha256": "62b2191e6743aac1d8ffae50ed2414b69ac813fd19c9b73fb949b721fa3c159b",
+      "manifest_sha256": "aa48676594ffd6c846aa3b7be4a1dc4a27653042fb1c0749d263d2ceac8ec875"
+    },
+    "issue-22_finefake_conflict_FT_ERM_s2023_r01": {
+      "T_src": 2.8795017929370186,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "9cc6d67b168c289b7618d212aa30caa952c082fea3e87fbe6385615bc2b561cd",
+      "epochs": [
+        6,
+        4,
+        2,
+        3,
+        9
+      ],
+      "source_predictions_sha256": "7d71f5f118e3886a02b713997ee75bfb360f5b955679da16deee35f9832d7606",
+      "manifest_sha256": "740a3b18b4acdbe4f8dddee5a46e46076aebb23c0fb2e45b033310a002b5f67f"
+    },
+    "issue-22_finefake_conflict_A0_s2023_r01": {
+      "T_src": 1.5914539712919649,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "b41381a13eb7677f11c3c4ed90dd64bd4454a083ba2c48495390d0cbb8df1ef3",
+      "epochs": [
+        4
+      ],
+      "source_predictions_sha256": "e52772e79daf3224b5d1a4886071d543ce68302b25785586d979ff585f9d2ab5",
+      "manifest_sha256": "4464e1561cc7be520e2db6cd846ac86957be470c758b998cec5ef12f27252619"
+    },
+    "issue-22_finefake_conflict_G1_s2023_r01": {
+      "T_src": 1.5646488992058134,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "3e25b8998c1c566f76b743906c7c5e391da2a36debe6944a26651604482a72f9",
+      "epochs": [
+        4,
+        6,
+        5
+      ],
+      "source_predictions_sha256": "ec50b8e7cbc59e8521e4b2938d16eea16b06c8af0022d5a18b9fc1db301e8621",
+      "manifest_sha256": "900014b33351a737b7a5e8ade48ab3ba1135d8d9b4cad12448ec32214e46e842"
+    },
+    "issue-22_finefake_entertainment_FT_ERM_s2023_r01": {
+      "T_src": 1.8606121456627356,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "d60d3f13be226f09b9488f38e4012fbc909a7242eb50a45136c13f0bd189f470",
+      "epochs": [
+        3,
+        8,
+        2
+      ],
+      "source_predictions_sha256": "30a0089863acd840f7d39394025acfbf8ebda948ec1bd03dafeccf47a3bc7c26",
+      "manifest_sha256": "9eb730fef6cadc37a7154ad7ce3a49a676c7f496881985c2962d5003c17dd176"
+    },
+    "issue-22_finefake_entertainment_A0_s2023_r01": {
+      "T_src": 1.3820203647617813,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "539abe3cd89100c59195490b16126efdb8837b22f2b3673a573aff7d218f0898",
+      "epochs": [
+        4,
+        5,
+        2
+      ],
+      "source_predictions_sha256": "9652d502a548d906e3f7ef6e70a58cb56ea3def6814402bec07ebb9527503f95",
+      "manifest_sha256": "3bb0e059e3182bbfeb0cd7a6c1644dc66defc0b1d80b6b8f1afef837a711de8e"
+    },
+    "issue-22_finefake_entertainment_G1_s2023_r01": {
+      "T_src": 1.8460833529646377,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "44fd2079d4debe3afc194a114adabacd5a37b70b721b6f231a66df8b19c88cc9",
+      "epochs": [
+        5,
+        6,
+        8,
+        3,
+        7
+      ],
+      "source_predictions_sha256": "fcffbc294f456781401ba86b52bd8f22e69c0ce83dbcbac3e287f6e7edad93ba",
+      "manifest_sha256": "0f49a03cf98ee48c641c5c721091fa8a5a54d66bc545185c74f09f0c3b208045"
+    },
+    "issue-22_finefake_health_FT_ERM_s2023_r01": {
+      "T_src": 1.468524183162371,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "60d153b10bbcbc2c1e0caeb2a2e1c3574fead971609e8c80fcdb699f36fef1d8",
+      "epochs": [
+        3
+      ],
+      "source_predictions_sha256": "dcba94c77641c528f29abdd55480159bec79583a375552c1af5be0026cf9e6d1",
+      "manifest_sha256": "8c53e6ad6728f7f292e58625337ab912e369a681329bcdccac3c0fbfcbee5960"
+    },
+    "issue-22_finefake_health_A0_s2023_r01": {
+      "T_src": 1.281262835758008,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "2f751c1cb94b8338cad98f5933e6179f1bdee70f778995fe9bb0a73e19fcaec9",
+      "epochs": [
+        4,
+        2,
+        3,
+        5,
+        6
+      ],
+      "source_predictions_sha256": "e70330273b197828ba2c06be40549a3d9c29a01e79c7e68536ef50b62354c0ea",
+      "manifest_sha256": "7689fa358fba4806d9544d8f2829694f88a7a87075a0186458421196d7cd2edf"
+    },
+    "issue-22_finefake_health_G1_s2023_r01": {
+      "T_src": 1.2004447279606119,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "4a5517d4e0f6ffaf6782f5756451818f2643133b05793d330c12f63386144c28",
+      "epochs": [
+        4,
+        7,
+        5,
+        2,
+        3
+      ],
+      "source_predictions_sha256": "540c8fd2b4f537598d051db1c8e09a21e975c5be4bb69f87df57c4c91513bd94",
+      "manifest_sha256": "6da2b22e0f47b63f74acc34075f3635633d0ecf314330101739aca1ba46037ca"
+    },
+    "issue-22_finefake_politics_FT_ERM_s2023_r01": {
+      "T_src": 4.77151485093783,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "8f9b5a9e54b92fe22ee675381754c11ece627e5f8595d737d3bc979c85cd1d52",
+      "epochs": [
+        6
+      ],
+      "source_predictions_sha256": "5359cd1220ba86929373a3e98ba5f72df265155f6a8ddcb4acc9a479d27ffae6",
+      "manifest_sha256": "286be134a88933f6a8ac8f65d27fdad5bb97f5acf1dd6d6408f71838805ddeb7"
+    },
+    "issue-22_finefake_politics_A0_s2023_r01": {
+      "T_src": 1.6897578733133631,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "e757aa6ab39f4ff69f9f83c780f7a47512633040d1d7ef39cdf1f312b54aa21d",
+      "epochs": [
+        3,
+        6,
+        5
+      ],
+      "source_predictions_sha256": "cd9f1981e29833d2cbb2369ad6a93698c4ec0155c738d437f46b5861af0e4254",
+      "manifest_sha256": "cecf666faa469b8cd0b6ab9654c1a5cbf3b3f105106250386eb69e0f8998bca1"
+    },
+    "issue-22_finefake_politics_G1_s2023_r01": {
+      "T_src": 2.0696064539445724,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "41decb14af5f764144d3f4ce265fb70bf0bd468a9499f2aac6b99b209bb7f116",
+      "epochs": [
+        8,
+        9,
+        4
+      ],
+      "source_predictions_sha256": "c8f571115c10997f5d4da0f29566aac6c6b76337f81673995dfa96685821e72b",
+      "manifest_sha256": "56b4a208c42323a17907f6ad3e3ee0b2cb17c62f441412d07f95534094b2e4e9"
+    },
+    "issue-22_finefake_society_FT_ERM_s2023_r01": {
+      "T_src": 2.2616846010426706,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "2d95a2c0172db7dd29b72d81741694b68e42bb64ed7cd9652240af9bfc06b91b",
+      "epochs": [
+        3,
+        6,
+        8,
+        2,
+        4
+      ],
+      "source_predictions_sha256": "8ba5a7075cc4b71abbc8b818597e2cf38a5d9d03f852f039a1807868b3c633c4",
+      "manifest_sha256": "3bb56a0c976edbc3a1409b1feddc9a1b8df8b2728d0175928e9e212b4c635ab5"
+    },
+    "issue-22_finefake_society_A0_s2023_r01": {
+      "T_src": 1.8304191287602811,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "726ed8b294265d45a7cce2b013dc97c52a57b4a6124978787f88f780dc417015",
+      "epochs": [
+        3,
+        7,
+        8
+      ],
+      "source_predictions_sha256": "a77f1dbadbcd2eba9eab768edac2b9e74ba0b877d3829bc75a9995219a0d9f5f",
+      "manifest_sha256": "f37f6630e1d19d8f4e277dcb8429a66f661e280f30b347f2c97cd7773a139fbe"
+    },
+    "issue-22_finefake_society_G1_s2023_r01": {
+      "T_src": 1.813929266318997,
+      "tau_src": 0.0,
+      "use_loso_tau": false,
+      "best_sha256": "770dea6c629548dbc78ad29b649499bdbe9b618495cf948ece38561dd7b88287",
+      "epochs": [
+        4,
+        8,
+        9
+      ],
+      "source_predictions_sha256": "f9c1f1a698b8e072840129de99968cf2c603a6da417b524b5eaf82f63a971f9f",
+      "manifest_sha256": "4c9da29e0a1056533c2811539c7657936ee9e770a46c9aea904a4d5f0ae74ead"
+    }
+  },
+  "at": "2026-12-25T11:27:30.041395+08:00"
+}

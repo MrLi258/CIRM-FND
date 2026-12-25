@@ -1,0 +1,261 @@
+{
+  "n": 1628,
+  "domain_macro_f1": 0.6894743302833726,
+  "macro_f1": 0.6894743302833726,
+  "accuracy": 0.6898034398034398,
+  "auroc": 0.7572224563375006,
+  "bce": 0.6164186196005029,
+  "ece": 0.08232929709170088,
+  "real_fpr": 0.36081242532855434,
+  "fake_recall": 0.7433628318584071,
+  "pred_fake_rate": 0.5466830466830467,
+  "logit_mean": 0.4096687006596747,
+  "logit_std": 1.330475352197533,
+  "logit_median": 0.21624880784106318,
+  "confusion_matrix": [
+    [
+      535,
+      302
+    ],
+    [
+      203,
+      588
+    ]
+  ],
+  "per_domain": {
+    "conflict": {
+      "n": 1628,
+      "macro_f1": 0.6894743302833726,
+      "accuracy": 0.6898034398034398,
+      "auroc": 0.7572224563375006,
+      "pred_fake_rate": 0.5466830466830467,
+      "true_fake_rate": 0.4858722358722359
+    }
+  },
+  "routing": {
+    "num_moe_modules": 0,
+    "effE": null
+  },
+  "subgroups": {
+    "fine_grained_label": {
+      "0": {
+        "n": 837,
+        "accuracy": 0.6391875746714456,
+        "recall": {
+          "0": 0.6391875746714456,
+          "1": null
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "1": {
+        "n": 101,
+        "accuracy": 0.6435643564356436,
+        "recall": {
+          "0": null,
+          "1": 0.6435643564356436
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "2": {
+        "n": 173,
+        "accuracy": 0.7341040462427746,
+        "recall": {
+          "0": null,
+          "1": 0.7341040462427746
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "3": {
+        "n": 472,
+        "accuracy": 0.8029661016949152,
+        "recall": {
+          "0": null,
+          "1": 0.8029661016949152
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "4": {
+        "n": 10,
+        "accuracy": 0.4,
+        "recall": {
+          "0": null,
+          "1": 0.4
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "5": {
+        "n": 35,
+        "accuracy": 0.37142857142857144,
+        "recall": {
+          "0": null,
+          "1": 0.37142857142857144
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      }
+    },
+    "platform": {
+      "apnews": {
+        "n": 102,
+        "accuracy": 0.9117647058823529,
+        "recall": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "cdc_gov": {
+        "n": 11,
+        "accuracy": 1.0,
+        "recall": {
+          "0": 1.0,
+          "1": null
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "cnn": {
+        "n": 173,
+        "accuracy": 0.8728323699421965,
+        "recall": {
+          "0": 0.993421052631579,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "reddit": {
+        "n": 69,
+        "accuracy": 0.6956521739130435,
+        "recall": {
+          "0": 0.36666666666666664,
+          "1": 0.9487179487179487
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "snope": {
+        "n": 1036,
+        "accuracy": 0.6534749034749034,
+        "recall": {
+          "0": 0.3869346733668342,
+          "1": 0.8197492163009404
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "twitter": {
+        "n": 99,
+        "accuracy": 0.43434343434343436,
+        "recall": {
+          "0": 0.28846153846153844,
+          "1": 0.5957446808510638
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "washingtonpost": {
+        "n": 138,
+        "accuracy": 0.7246376811594203,
+        "recall": {
+          "0": 0.9900990099009901,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      }
+    }
+  },
+  "run_id": "issue-22_finefake_conflict_FT_ERM_s2023_r01",
+  "source_lock_sha256": "014b82b3b040c64d5d658490d49da13209222cf54826ad4ecdbe04b293863ea3",
+  "best_sha256": "9cc6d67b168c289b7618d212aa30caa952c082fea3e87fbe6385615bc2b561cd",
+  "target_split": {
+    "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\finefake\\finefake_lodo_v1\\conflict",
+    "manifest_sha256": "b8d888f9d85ff54c772ec6640bf319c59266507e8eb797cddbb077b209bbd0ff",
+    "ids_sha256": "fd46eff0d76c3af0b9f6b513198fed501abe109969c8e28e6c89a126f21d064a",
+    "jsonl_sha256": "f5d016b05bdfb9c8e792aa9ad6a8a6fa2f1d68d2b5ed3f52f157534eaaf0ce03",
+    "mapping_sha256": "69db98e7771e3a90b93837a9ebe95644b1eb45578fc65ad661495f90ed307f8a",
+    "n": 1628
+  },
+  "calibration": {
+    "raw": {
+      "n": 1628,
+      "domain_macro_f1": 0.6894743302833726,
+      "macro_f1": 0.6894743302833726,
+      "accuracy": 0.6898034398034398,
+      "auroc": 0.7572224563375006,
+      "bce": 0.9681263947405583,
+      "ece": 0.19746380438938396,
+      "real_fpr": 0.36081242532855434,
+      "fake_recall": 0.7433628318584071,
+      "pred_fake_rate": 0.5466830466830467,
+      "logit_mean": 1.179641758059712,
+      "logit_std": 3.831106162111308,
+      "logit_median": 0.6226888298988342,
+      "confusion_matrix": [
+        [
+          535,
+          302
+        ],
+        [
+          203,
+          588
+        ]
+      ],
+      "per_domain": {
+        "conflict": {
+          "n": 1628,
+          "macro_f1": 0.6894743302833726,
+          "accuracy": 0.6898034398034398,
+          "auroc": 0.7572224563375006,
+          "pred_fake_rate": 0.5466830466830467,
+          "true_fake_rate": 0.4858722358722359
+        }
+      }
+    },
+    "tau_zero": {
+      "n": 1628,
+      "domain_macro_f1": 0.6894743302833726,
+      "macro_f1": 0.6894743302833726,
+      "accuracy": 0.6898034398034398,
+      "auroc": 0.7572224563375006,
+      "bce": 0.6164186196005029,
+      "ece": 0.08232929709170088,
+      "real_fpr": 0.36081242532855434,
+      "fake_recall": 0.7433628318584071,
+      "pred_fake_rate": 0.5466830466830467,
+      "logit_mean": 0.4096687006596747,
+      "logit_std": 1.330475352197533,
+      "logit_median": 0.21624880784106318,
+      "confusion_matrix": [
+        [
+          535,
+          302
+        ],
+        [
+          203,
+          588
+        ]
+      ],
+      "per_domain": {
+        "conflict": {
+          "n": 1628,
+          "macro_f1": 0.6894743302833726,
+          "accuracy": 0.6898034398034398,
+          "auroc": 0.7572224563375006,
+          "pred_fake_rate": 0.5466830466830467,
+          "true_fake_rate": 0.4858722358722359
+        }
+      }
+    },
+    "T_src": 2.8795017929370186,
+    "tau_src": 0.0
+  },
+  "predictions_sha256": "494565a270e85be75367b737e1e8ebf773e11bdec68d3b6b7b051e462bbc0df9"
+}
