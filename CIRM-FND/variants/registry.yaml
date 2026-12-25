@@ -1,8 +1,8 @@
 schema_version: 1
-registry_status: historical_issue6_and_issue10_stage0_stage1_stage15_stage2a_stage2b_stage2c_and_issue15_stage_a_and_issue19_bilingual_registration
+registry_status: historical_issue6_and_issue10_stage0_stage1_stage15_stage2a_stage2b_stage2c_and_issue15_stage_a_and_issue19_bilingual_and_issue22_completion_registration
 runtime_integration: false
 runtime_integration_note: "Registry remains metadata for the unchanged default selector; Issue 3, Issue 6, and Issue 10 Stage 0/1/1.5/2A/2B/2C use isolated loaders."
-updated_at: "2026-12-23"
+updated_at: "2026-12-25"
 policy_ref: docs/research_handoff/COLLABORATION.md
 variants:
   - variant_id: proposed_v1
@@ -1214,3 +1214,567 @@ variants:
     - reports/issue-19/bilingual/issue-19_finefake_health_G1_s2021_r01/run_manifest.json
     - reports/issue-19/bilingual/issue-19_finefake_politics_G1_s2021_r01/run_manifest.json
     - reports/issue-19/bilingual/issue-19_finefake_society_G1_s2021_r01/run_manifest.json
+
+  # Issue 22 | FineFake six-fold completion. Prior attempts remain unchanged.
+  - variant_id: baseline_ft_eann_text_v1
+    parent_variant: finetune_fulltext_v1
+    attempt_id: issue-22
+    stage: completion
+    task_revision: 1
+    implementation_revision: 1
+    cell: EANN_Text
+    issue: https://github.com/MrLi258/CIRM-FND/issues/22
+    pr: https://github.com/MrLi258/CIRM-FND/pull/23
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: Balanced full-text TextCNN with gradient reversal and a source-domain adversary
+    execution_code_ref: f196b7e39696f95186aa9dec14258b9576742d49
+    sealed_plan_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    archive_tag: arch/baseline_ft_eann_text_v1-r1
+    archive_tag_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    implementation_path: finefake_completion/baselines.py
+    config_ref: reports/issue-22/completion/run_plan.json
+    protocol: finefake_lodo_v1
+    seeds:
+    - 2021
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-22/completion/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-22/completion/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: not_authorized
+    run_ids:
+    - issue-22_finefake_business_EANN_Text_s2021_r01
+    - issue-22_finefake_conflict_EANN_Text_s2021_r01
+    - issue-22_finefake_entertainment_EANN_Text_s2021_r01
+    - issue-22_finefake_health_EANN_Text_s2021_r01
+    - issue-22_finefake_politics_EANN_Text_s2021_r01
+    - issue-22_finefake_society_EANN_Text_s2021_r01
+    evidence_paths:
+    - reports/issue-22/completion/source_lock.json
+    - reports/issue-22/completion/target_once.lock
+    - reports/issue-22/completion/training_receipt.json
+    - reports/issue-22/completion/completion_summary.json
+    - reports/issue-22/completion/completion_summary.md
+    - reports/issue-22/completion/lodo_archive_summary.json
+    - reports/issue-22/completion/summarize_completion.py
+    - docs/research_handoff/rounds/2026-12-25_issue22_finefake_completion_eval.md
+    - reports/issue-22/completion/issue-22_finefake_business_EANN_Text_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_conflict_EANN_Text_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_entertainment_EANN_Text_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_health_EANN_Text_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_politics_EANN_Text_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_society_EANN_Text_s2021_r01/run_manifest.json
+    equal_domain_macro_f1_by_seed:
+      2021: 0.7617396267504143
+    seed: 2021
+    notes: Six FineFake folds. Source selection only. Previously observed targets.
+  - variant_id: baseline_ft_mdfend_v1
+    parent_variant: finetune_fulltext_v1
+    attempt_id: issue-22
+    stage: completion
+    task_revision: 1
+    implementation_revision: 1
+    cell: MDFEND
+    issue: https://github.com/MrLi258/CIRM-FND/issues/22
+    pr: https://github.com/MrLi258/CIRM-FND/pull/23
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: Balanced full-text five-expert CNN with mean source embedding for unseen domains
+    execution_code_ref: f196b7e39696f95186aa9dec14258b9576742d49
+    sealed_plan_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    archive_tag: arch/baseline_ft_mdfend_v1-r1
+    archive_tag_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    implementation_path: finefake_completion/baselines.py
+    config_ref: reports/issue-22/completion/run_plan.json
+    protocol: finefake_lodo_v1
+    seeds:
+    - 2021
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-22/completion/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-22/completion/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: not_authorized
+    run_ids:
+    - issue-22_finefake_business_MDFEND_s2021_r01
+    - issue-22_finefake_conflict_MDFEND_s2021_r01
+    - issue-22_finefake_entertainment_MDFEND_s2021_r01
+    - issue-22_finefake_health_MDFEND_s2021_r01
+    - issue-22_finefake_politics_MDFEND_s2021_r01
+    - issue-22_finefake_society_MDFEND_s2021_r01
+    evidence_paths:
+    - reports/issue-22/completion/source_lock.json
+    - reports/issue-22/completion/target_once.lock
+    - reports/issue-22/completion/training_receipt.json
+    - reports/issue-22/completion/completion_summary.json
+    - reports/issue-22/completion/completion_summary.md
+    - reports/issue-22/completion/lodo_archive_summary.json
+    - reports/issue-22/completion/summarize_completion.py
+    - docs/research_handoff/rounds/2026-12-25_issue22_finefake_completion_eval.md
+    - reports/issue-22/completion/issue-22_finefake_business_MDFEND_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_conflict_MDFEND_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_entertainment_MDFEND_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_health_MDFEND_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_politics_MDFEND_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_society_MDFEND_s2021_r01/run_manifest.json
+    equal_domain_macro_f1_by_seed:
+      2021: 0.7598964022495281
+    seed: 2021
+    notes: Six FineFake folds. Source selection only. Previously observed targets. Entertainment reached the 16-epoch cap.
+  - variant_id: baseline_ft_plain_moe_v1
+    parent_variant: finetune_fulltext_v1
+    attempt_id: issue-22
+    stage: completion
+    task_revision: 1
+    implementation_revision: 1
+    cell: PlainMoE
+    issue: https://github.com/MrLi258/CIRM-FND/issues/22
+    pr: https://github.com/MrLi258/CIRM-FND/pull/23
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: Balanced full-text soft mixture of five CNN experts without domain IDs
+    execution_code_ref: f196b7e39696f95186aa9dec14258b9576742d49
+    sealed_plan_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    archive_tag: arch/baseline_ft_plain_moe_v1-r1
+    archive_tag_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    implementation_path: finefake_completion/baselines.py
+    config_ref: reports/issue-22/completion/run_plan.json
+    protocol: finefake_lodo_v1
+    seeds:
+    - 2021
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-22/completion/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-22/completion/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: not_authorized
+    run_ids:
+    - issue-22_finefake_business_PlainMoE_s2021_r01
+    - issue-22_finefake_conflict_PlainMoE_s2021_r01
+    - issue-22_finefake_entertainment_PlainMoE_s2021_r01
+    - issue-22_finefake_health_PlainMoE_s2021_r01
+    - issue-22_finefake_politics_PlainMoE_s2021_r01
+    - issue-22_finefake_society_PlainMoE_s2021_r01
+    evidence_paths:
+    - reports/issue-22/completion/source_lock.json
+    - reports/issue-22/completion/target_once.lock
+    - reports/issue-22/completion/training_receipt.json
+    - reports/issue-22/completion/completion_summary.json
+    - reports/issue-22/completion/completion_summary.md
+    - reports/issue-22/completion/lodo_archive_summary.json
+    - reports/issue-22/completion/summarize_completion.py
+    - docs/research_handoff/rounds/2026-12-25_issue22_finefake_completion_eval.md
+    - reports/issue-22/completion/issue-22_finefake_business_PlainMoE_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_conflict_PlainMoE_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_entertainment_PlainMoE_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_health_PlainMoE_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_politics_PlainMoE_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_society_PlainMoE_s2021_r01/run_manifest.json
+    equal_domain_macro_f1_by_seed:
+      2021: 0.7431988691356128
+    seed: 2021
+    notes: Six FineFake folds. Source selection only. Previously observed targets.
+  - variant_id: baseline_ft_vrex_v1
+    parent_variant: finetune_fulltext_v1
+    attempt_id: issue-22
+    stage: completion
+    task_revision: 1
+    implementation_revision: 1
+    cell: VREx
+    issue: https://github.com/MrLi258/CIRM-FND/issues/22
+    pr: https://github.com/MrLi258/CIRM-FND/pull/23
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: Balanced full-text ERM with variance penalty on five source risks
+    execution_code_ref: f196b7e39696f95186aa9dec14258b9576742d49
+    sealed_plan_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    archive_tag: arch/baseline_ft_vrex_v1-r1
+    archive_tag_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    implementation_path: finefake_completion/baselines.py
+    config_ref: reports/issue-22/completion/run_plan.json
+    protocol: finefake_lodo_v1
+    seeds:
+    - 2021
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-22/completion/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-22/completion/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: not_authorized
+    run_ids:
+    - issue-22_finefake_business_VREx_s2021_r01
+    - issue-22_finefake_conflict_VREx_s2021_r01
+    - issue-22_finefake_entertainment_VREx_s2021_r01
+    - issue-22_finefake_health_VREx_s2021_r01
+    - issue-22_finefake_politics_VREx_s2021_r01
+    - issue-22_finefake_society_VREx_s2021_r01
+    evidence_paths:
+    - reports/issue-22/completion/source_lock.json
+    - reports/issue-22/completion/target_once.lock
+    - reports/issue-22/completion/training_receipt.json
+    - reports/issue-22/completion/completion_summary.json
+    - reports/issue-22/completion/completion_summary.md
+    - reports/issue-22/completion/lodo_archive_summary.json
+    - reports/issue-22/completion/summarize_completion.py
+    - docs/research_handoff/rounds/2026-12-25_issue22_finefake_completion_eval.md
+    - reports/issue-22/completion/issue-22_finefake_business_VREx_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_conflict_VREx_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_entertainment_VREx_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_health_VREx_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_politics_VREx_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_society_VREx_s2021_r01/run_manifest.json
+    equal_domain_macro_f1_by_seed:
+      2021: 0.7452120494621765
+    seed: 2021
+    notes: Six FineFake folds. Source selection only. Previously observed targets.
+  - variant_id: baseline_ft_groupdro_v1
+    parent_variant: finetune_fulltext_v1
+    attempt_id: issue-22
+    stage: completion
+    task_revision: 1
+    implementation_revision: 1
+    cell: GroupDRO
+    issue: https://github.com/MrLi258/CIRM-FND/issues/22
+    pr: https://github.com/MrLi258/CIRM-FND/pull/23
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: Balanced full-text ERM with exponential source-group reweighting
+    execution_code_ref: f196b7e39696f95186aa9dec14258b9576742d49
+    sealed_plan_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    archive_tag: arch/baseline_ft_groupdro_v1-r1
+    archive_tag_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    implementation_path: finefake_completion/baselines.py
+    config_ref: reports/issue-22/completion/run_plan.json
+    protocol: finefake_lodo_v1
+    seeds:
+    - 2021
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-22/completion/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-22/completion/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: not_authorized
+    run_ids:
+    - issue-22_finefake_business_GroupDRO_s2021_r01
+    - issue-22_finefake_conflict_GroupDRO_s2021_r01
+    - issue-22_finefake_entertainment_GroupDRO_s2021_r01
+    - issue-22_finefake_health_GroupDRO_s2021_r01
+    - issue-22_finefake_politics_GroupDRO_s2021_r01
+    - issue-22_finefake_society_GroupDRO_s2021_r01
+    evidence_paths:
+    - reports/issue-22/completion/source_lock.json
+    - reports/issue-22/completion/target_once.lock
+    - reports/issue-22/completion/training_receipt.json
+    - reports/issue-22/completion/completion_summary.json
+    - reports/issue-22/completion/completion_summary.md
+    - reports/issue-22/completion/lodo_archive_summary.json
+    - reports/issue-22/completion/summarize_completion.py
+    - docs/research_handoff/rounds/2026-12-25_issue22_finefake_completion_eval.md
+    - reports/issue-22/completion/issue-22_finefake_business_GroupDRO_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_conflict_GroupDRO_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_entertainment_GroupDRO_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_health_GroupDRO_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_politics_GroupDRO_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_society_GroupDRO_s2021_r01/run_manifest.json
+    equal_domain_macro_f1_by_seed:
+      2021: 0.760352590135379
+    seed: 2021
+    notes: Six FineFake folds. Source selection only. Previously observed targets.
+  - variant_id: baseline_ft_erm_fulltext_v1
+    parent_variant: null
+    attempt_id: issue-22
+    stage: completion
+    task_revision: 1
+    implementation_revision: 1
+    cell: FT_ERM
+    issue: https://github.com/MrLi258/CIRM-FND/issues/22
+    pr: https://github.com/MrLi258/CIRM-FND/pull/23
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: FineFake full encoder fine-tuning with plain BCE and BF16 snapshots
+    execution_code_ref: f196b7e39696f95186aa9dec14258b9576742d49
+    sealed_plan_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    archive_tag: null
+    archive_tag_commit: null
+    implementation_path: cirm_v3/model.py
+    config_ref: reports/issue-22/completion/run_plan.json
+    protocol: finefake_lodo_v1
+    seeds:
+    - 2022
+    - 2023
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-22/completion/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-22/completion/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_fixed_split_seed_stability
+    default_promotion: not_authorized
+    run_ids:
+    - issue-22_finefake_business_FT_ERM_s2022_r01
+    - issue-22_finefake_conflict_FT_ERM_s2022_r01
+    - issue-22_finefake_entertainment_FT_ERM_s2022_r01
+    - issue-22_finefake_health_FT_ERM_s2022_r01
+    - issue-22_finefake_politics_FT_ERM_s2022_r01
+    - issue-22_finefake_society_FT_ERM_s2022_r01
+    - issue-22_finefake_business_FT_ERM_s2023_r01
+    - issue-22_finefake_conflict_FT_ERM_s2023_r01
+    - issue-22_finefake_entertainment_FT_ERM_s2023_r01
+    - issue-22_finefake_health_FT_ERM_s2023_r01
+    - issue-22_finefake_politics_FT_ERM_s2023_r01
+    - issue-22_finefake_society_FT_ERM_s2023_r01
+    evidence_paths:
+    - reports/issue-22/completion/source_lock.json
+    - reports/issue-22/completion/target_once.lock
+    - reports/issue-22/completion/training_receipt.json
+    - reports/issue-22/completion/completion_summary.json
+    - reports/issue-22/completion/completion_summary.md
+    - reports/issue-22/completion/lodo_archive_summary.json
+    - reports/issue-22/completion/summarize_completion.py
+    - docs/research_handoff/rounds/2026-12-25_issue22_finefake_completion_eval.md
+    - reports/issue-22/completion/issue-22_finefake_business_FT_ERM_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_conflict_FT_ERM_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_entertainment_FT_ERM_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_health_FT_ERM_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_politics_FT_ERM_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_society_FT_ERM_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_business_FT_ERM_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_conflict_FT_ERM_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_entertainment_FT_ERM_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_health_FT_ERM_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_politics_FT_ERM_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_society_FT_ERM_s2023_r01/run_manifest.json
+    equal_domain_macro_f1_by_seed:
+      2022: 0.7565954431703835
+      2023: 0.7511068196291307
+    reused_seed_2021_run_ids:
+    - issue-19_finefake_business_FT_ERM_s2021_r01
+    - issue-19_finefake_conflict_FT_ERM_s2021_r01
+    - issue-19_finefake_entertainment_FT_ERM_s2021_r01
+    - issue-19_finefake_health_FT_ERM_s2021_r01
+    - issue-19_finefake_politics_FT_ERM_s2021_r01
+    - issue-19_finefake_society_FT_ERM_s2021_r01
+    reused_evidence: reports/issue-19/bilingual/bilingual_summary.json
+    three_seed_single_model_f1:
+      mean: 0.7547630247835889
+      sample_sd: 0.0031663694864666365
+    three_seed_calibrated_ensemble_f1: 0.7592103140103598
+    notes: Six folds per seed. New runs in 2022/2023, read-only 2021 controls from Issue 19. Same split and previously observed targets.
+  - variant_id: cirm_v2_ablation_a0_plain_lora_r32
+    parent_variant: cirm_v2_b32_anchored_r16_v1
+    attempt_id: issue-22
+    stage: completion
+    task_revision: 1
+    implementation_revision: 1
+    cell: A0
+    issue: https://github.com/MrLi258/CIRM-FND/issues/22
+    pr: https://github.com/MrLi258/CIRM-FND/pull/23
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: FineFake single-path LoRA control, single view
+    execution_code_ref: f196b7e39696f95186aa9dec14258b9576742d49
+    sealed_plan_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    archive_tag: null
+    archive_tag_commit: null
+    implementation_path: cirm_v3/model.py
+    config_ref: reports/issue-22/completion/run_plan.json
+    protocol: finefake_lodo_v1
+    seeds:
+    - 2022
+    - 2023
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-22/completion/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-22/completion/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_fixed_split_seed_stability
+    default_promotion: not_authorized
+    run_ids:
+    - issue-22_finefake_business_A0_s2022_r01
+    - issue-22_finefake_conflict_A0_s2022_r01
+    - issue-22_finefake_entertainment_A0_s2022_r01
+    - issue-22_finefake_health_A0_s2022_r01
+    - issue-22_finefake_politics_A0_s2022_r01
+    - issue-22_finefake_society_A0_s2022_r01
+    - issue-22_finefake_business_A0_s2023_r01
+    - issue-22_finefake_conflict_A0_s2023_r01
+    - issue-22_finefake_entertainment_A0_s2023_r01
+    - issue-22_finefake_health_A0_s2023_r01
+    - issue-22_finefake_politics_A0_s2023_r01
+    - issue-22_finefake_society_A0_s2023_r01
+    evidence_paths:
+    - reports/issue-22/completion/source_lock.json
+    - reports/issue-22/completion/target_once.lock
+    - reports/issue-22/completion/training_receipt.json
+    - reports/issue-22/completion/completion_summary.json
+    - reports/issue-22/completion/completion_summary.md
+    - reports/issue-22/completion/lodo_archive_summary.json
+    - reports/issue-22/completion/summarize_completion.py
+    - docs/research_handoff/rounds/2026-12-25_issue22_finefake_completion_eval.md
+    - reports/issue-22/completion/issue-22_finefake_business_A0_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_conflict_A0_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_entertainment_A0_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_health_A0_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_politics_A0_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_society_A0_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_business_A0_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_conflict_A0_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_entertainment_A0_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_health_A0_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_politics_A0_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_society_A0_s2023_r01/run_manifest.json
+    equal_domain_macro_f1_by_seed:
+      2022: 0.7598683883692562
+      2023: 0.7639958151724261
+    reused_seed_2021_run_ids:
+    - issue-19_finefake_business_A0_s2021_r01
+    - issue-19_finefake_conflict_A0_s2021_r01
+    - issue-19_finefake_entertainment_A0_s2021_r01
+    - issue-19_finefake_health_A0_s2021_r01
+    - issue-19_finefake_politics_A0_s2021_r01
+    - issue-19_finefake_society_A0_s2021_r01
+    reused_evidence: reports/issue-19/bilingual/bilingual_summary.json
+    three_seed_single_model_f1:
+      mean: 0.7632846281183109
+      sample_sd: 0.003122001852286679
+    three_seed_calibrated_ensemble_f1: 0.7697921936493048
+    notes: Six folds per seed. New runs in 2022/2023, read-only 2021 controls from Issue 19. Same split and previously observed targets.
+  - variant_id: cirm_v2_b32_anchored_r16_v1
+    parent_variant: cirm_v2_final_loramoe_v1
+    attempt_id: issue-22
+    stage: completion
+    task_revision: 1
+    implementation_revision: 1
+    cell: G1
+    issue: https://github.com/MrLi258/CIRM-FND/issues/22
+    pr: https://github.com/MrLi258/CIRM-FND/pull/23
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: FineFake Top-2 four-expert LoRA-MoE control with CF masking and ortho_w
+    execution_code_ref: f196b7e39696f95186aa9dec14258b9576742d49
+    sealed_plan_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    archive_tag: null
+    archive_tag_commit: null
+    implementation_path: cirm_v3/model.py
+    config_ref: reports/issue-22/completion/run_plan.json
+    protocol: finefake_lodo_v1
+    seeds:
+    - 2022
+    - 2023
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-22/completion/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-22/completion/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_fixed_split_seed_stability
+    default_promotion: not_authorized
+    run_ids:
+    - issue-22_finefake_business_G1_s2022_r01
+    - issue-22_finefake_conflict_G1_s2022_r01
+    - issue-22_finefake_entertainment_G1_s2022_r01
+    - issue-22_finefake_health_G1_s2022_r01
+    - issue-22_finefake_politics_G1_s2022_r01
+    - issue-22_finefake_society_G1_s2022_r01
+    - issue-22_finefake_business_G1_s2023_r01
+    - issue-22_finefake_conflict_G1_s2023_r01
+    - issue-22_finefake_entertainment_G1_s2023_r01
+    - issue-22_finefake_health_G1_s2023_r01
+    - issue-22_finefake_politics_G1_s2023_r01
+    - issue-22_finefake_society_G1_s2023_r01
+    evidence_paths:
+    - reports/issue-22/completion/source_lock.json
+    - reports/issue-22/completion/target_once.lock
+    - reports/issue-22/completion/training_receipt.json
+    - reports/issue-22/completion/completion_summary.json
+    - reports/issue-22/completion/completion_summary.md
+    - reports/issue-22/completion/lodo_archive_summary.json
+    - reports/issue-22/completion/summarize_completion.py
+    - docs/research_handoff/rounds/2026-12-25_issue22_finefake_completion_eval.md
+    - reports/issue-22/completion/issue-22_finefake_business_G1_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_conflict_G1_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_entertainment_G1_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_health_G1_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_politics_G1_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_society_G1_s2022_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_business_G1_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_conflict_G1_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_entertainment_G1_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_health_G1_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_politics_G1_s2023_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_society_G1_s2023_r01/run_manifest.json
+    equal_domain_macro_f1_by_seed:
+      2022: 0.7741368744924176
+      2023: 0.7667308733887501
+    reused_seed_2021_run_ids:
+    - issue-19_finefake_business_G1_s2021_r01
+    - issue-19_finefake_conflict_G1_s2021_r01
+    - issue-19_finefake_entertainment_G1_s2021_r01
+    - issue-19_finefake_health_G1_s2021_r01
+    - issue-19_finefake_politics_G1_s2021_r01
+    - issue-19_finefake_society_G1_s2021_r01
+    reused_evidence: reports/issue-19/bilingual/bilingual_summary.json
+    three_seed_single_model_f1:
+      mean: 0.7686197592532947
+      sample_sd: 0.004856464700046333
+    three_seed_calibrated_ensemble_f1: 0.7729189151573593
+    notes: Six folds per seed. New runs in 2022/2023, read-only 2021 controls from Issue 19. Same split and previously observed targets.
+  - variant_id: cirm_v3_ps_ortho_loso_only_v1
+    parent_variant: cirm_v2_ablation_a0_plain_lora_r32
+    attempt_id: issue-22
+    stage: completion
+    task_revision: 1
+    implementation_revision: 1
+    cell: V3_debiased
+    issue: https://github.com/MrLi258/CIRM-FND/issues/22
+    pr: https://github.com/MrLi258/CIRM-FND/pull/23
+    implementation_status: implemented_and_validated
+    execution_status: completed
+    method: Single-path LoRA with CF masking, detached principal subspace, midpoint and LOSO
+    execution_code_ref: f196b7e39696f95186aa9dec14258b9576742d49
+    sealed_plan_commit: 06c26f595ae3826e72f799d3ff3df3f7db6587e4
+    archive_tag: null
+    archive_tag_commit: null
+    implementation_path: cirm_v3/model.py
+    config_ref: reports/issue-22/completion/run_plan.json
+    protocol: finefake_lodo_v1
+    seeds:
+    - 2021
+    split_seed: 2021
+    batch_size: 32
+    checkpoint_status: retained_local
+    checkpoint_path: outputs/issue-22/completion/<run_id>/best.pt
+    checkpoint_sha256_ref: reports/issue-22/completion/training_receipt.json#checkpoints
+    scientific_evidence_level: exploratory_single_seed
+    default_promotion: not_authorized
+    run_ids:
+    - issue-22_finefake_business_V3_debiased_s2021_r01
+    - issue-22_finefake_conflict_V3_debiased_s2021_r01
+    - issue-22_finefake_entertainment_V3_debiased_s2021_r01
+    - issue-22_finefake_health_V3_debiased_s2021_r01
+    - issue-22_finefake_politics_V3_debiased_s2021_r01
+    - issue-22_finefake_society_V3_debiased_s2021_r01
+    evidence_paths:
+    - reports/issue-22/completion/source_lock.json
+    - reports/issue-22/completion/target_once.lock
+    - reports/issue-22/completion/training_receipt.json
+    - reports/issue-22/completion/completion_summary.json
+    - reports/issue-22/completion/completion_summary.md
+    - reports/issue-22/completion/lodo_archive_summary.json
+    - reports/issue-22/completion/summarize_completion.py
+    - docs/research_handoff/rounds/2026-12-25_issue22_finefake_completion_eval.md
+    - reports/issue-22/completion/issue-22_finefake_business_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_conflict_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_entertainment_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_health_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_politics_V3_debiased_s2021_r01/run_manifest.json
+    - reports/issue-22/completion/issue-22_finefake_society_V3_debiased_s2021_r01/run_manifest.json
+    equal_domain_macro_f1_by_seed:
+      2021: 0.7546087486921521
+    seed: 2021
+    notes: Six FineFake folds. Source selection only. Previously observed targets. LOSO safety gate rejected shifts in all six folds.
+      Zero-shift reference reuses the locked predictions.

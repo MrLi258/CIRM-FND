@@ -1,0 +1,261 @@
+{
+  "n": 3205,
+  "domain_macro_f1": 0.817668358405411,
+  "macro_f1": 0.817668358405411,
+  "accuracy": 0.8199687987519501,
+  "auroc": 0.9107143136619666,
+  "bce": 0.38206647621895173,
+  "ece": 0.03927463569582008,
+  "real_fpr": 0.23994638069705093,
+  "fake_recall": 0.87215411558669,
+  "pred_fake_rate": 0.5778471138845553,
+  "logit_mean": 0.3438025052279171,
+  "logit_std": 2.2672924142547686,
+  "logit_median": 0.32194146389680744,
+  "confusion_matrix": [
+    [
+      1134,
+      358
+    ],
+    [
+      219,
+      1494
+    ]
+  ],
+  "per_domain": {
+    "entertainment": {
+      "n": 3205,
+      "macro_f1": 0.817668358405411,
+      "accuracy": 0.8199687987519501,
+      "auroc": 0.9107143136619666,
+      "pred_fake_rate": 0.5778471138845553,
+      "true_fake_rate": 0.5344773790951638
+    }
+  },
+  "routing": {
+    "num_moe_modules": 0,
+    "effE": null
+  },
+  "subgroups": {
+    "fine_grained_label": {
+      "0": {
+        "n": 1492,
+        "accuracy": 0.760053619302949,
+        "recall": {
+          "0": 0.760053619302949,
+          "1": null
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "1": {
+        "n": 401,
+        "accuracy": 0.9027431421446384,
+        "recall": {
+          "0": null,
+          "1": 0.9027431421446384
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "2": {
+        "n": 283,
+        "accuracy": 0.7773851590106007,
+        "recall": {
+          "0": null,
+          "1": 0.7773851590106007
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "3": {
+        "n": 585,
+        "accuracy": 0.8358974358974359,
+        "recall": {
+          "0": null,
+          "1": 0.8358974358974359
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "4": {
+        "n": 420,
+        "accuracy": 0.9833333333333333,
+        "recall": {
+          "0": null,
+          "1": 0.9833333333333333
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "5": {
+        "n": 24,
+        "accuracy": 0.4166666666666667,
+        "recall": {
+          "0": null,
+          "1": 0.4166666666666667
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      }
+    },
+    "platform": {
+      "apnews": {
+        "n": 108,
+        "accuracy": 0.9074074074074074,
+        "recall": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "cdc_gov": {
+        "n": 14,
+        "accuracy": 1.0,
+        "recall": {
+          "0": 1.0,
+          "1": null
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "cnn": {
+        "n": 486,
+        "accuracy": 0.9629629629629629,
+        "recall": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "reddit": {
+        "n": 1057,
+        "accuracy": 0.924314096499527,
+        "recall": {
+          "0": 0.8484848484848485,
+          "1": 0.9539473684210527
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "snope": {
+        "n": 1358,
+        "accuracy": 0.6944035346097202,
+        "recall": {
+          "0": 0.4393063583815029,
+          "1": 0.8522050059594756
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "twitter": {
+        "n": 123,
+        "accuracy": 0.6097560975609756,
+        "recall": {
+          "0": 0.4883720930232558,
+          "1": 0.675
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "washingtonpost": {
+        "n": 59,
+        "accuracy": 0.8983050847457628,
+        "recall": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      }
+    }
+  },
+  "run_id": "issue-22_finefake_entertainment_A0_s2023_r01",
+  "source_lock_sha256": "014b82b3b040c64d5d658490d49da13209222cf54826ad4ecdbe04b293863ea3",
+  "best_sha256": "539abe3cd89100c59195490b16126efdb8837b22f2b3673a573aff7d218f0898",
+  "target_split": {
+    "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\finefake\\finefake_lodo_v1\\entertainment",
+    "manifest_sha256": "d09b0105f7ef36c4bf56fc43e42dccffc323e18c27b0172b551ea2b2437d9755",
+    "ids_sha256": "1c1c976c73eee8509ef4af90a0751b8f37748880a58727c98dd627372af6cbd9",
+    "jsonl_sha256": "e0fc0adaa9ea9dfa06098c80cf49769385d1be719448a60c06ce70ec19241a19",
+    "mapping_sha256": "6940e816b1f7aaf159d80d740abaf509a6f97974fe23f5724d54f914cb962543",
+    "n": 3205
+  },
+  "calibration": {
+    "raw": {
+      "n": 3205,
+      "domain_macro_f1": 0.817668358405411,
+      "macro_f1": 0.817668358405411,
+      "accuracy": 0.8199687987519501,
+      "auroc": 0.9107143136619666,
+      "bce": 0.3730571029295055,
+      "ece": 0.018323158500271757,
+      "real_fpr": 0.23994638069705093,
+      "fake_recall": 0.87215411558669,
+      "pred_fake_rate": 0.5778471138845553,
+      "logit_mean": 0.4751420636811002,
+      "logit_std": 3.133444289369995,
+      "logit_median": 0.44492965936660767,
+      "confusion_matrix": [
+        [
+          1134,
+          358
+        ],
+        [
+          219,
+          1494
+        ]
+      ],
+      "per_domain": {
+        "entertainment": {
+          "n": 3205,
+          "macro_f1": 0.817668358405411,
+          "accuracy": 0.8199687987519501,
+          "auroc": 0.9107143136619666,
+          "pred_fake_rate": 0.5778471138845553,
+          "true_fake_rate": 0.5344773790951638
+        }
+      }
+    },
+    "tau_zero": {
+      "n": 3205,
+      "domain_macro_f1": 0.817668358405411,
+      "macro_f1": 0.817668358405411,
+      "accuracy": 0.8199687987519501,
+      "auroc": 0.9107143136619666,
+      "bce": 0.38206647621895173,
+      "ece": 0.03927463569582008,
+      "real_fpr": 0.23994638069705093,
+      "fake_recall": 0.87215411558669,
+      "pred_fake_rate": 0.5778471138845553,
+      "logit_mean": 0.3438025052279171,
+      "logit_std": 2.2672924142547686,
+      "logit_median": 0.32194146389680744,
+      "confusion_matrix": [
+        [
+          1134,
+          358
+        ],
+        [
+          219,
+          1494
+        ]
+      ],
+      "per_domain": {
+        "entertainment": {
+          "n": 3205,
+          "macro_f1": 0.817668358405411,
+          "accuracy": 0.8199687987519501,
+          "auroc": 0.9107143136619666,
+          "pred_fake_rate": 0.5778471138845553,
+          "true_fake_rate": 0.5344773790951638
+        }
+      }
+    },
+    "T_src": 1.3820203647617813,
+    "tau_src": 0.0
+  },
+  "predictions_sha256": "e71d276ca991131f518b10efdcaf9750f4fc520f3fcb68207f2986c4cdc93208"
+}

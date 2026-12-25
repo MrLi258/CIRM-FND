@@ -1,0 +1,261 @@
+{
+  "n": 5230,
+  "domain_macro_f1": 0.7511674966105764,
+  "macro_f1": 0.7511674966105764,
+  "accuracy": 0.7512428298279159,
+  "auroc": 0.8310514225665762,
+  "bce": 0.5087384041402823,
+  "ece": 0.039985630569531874,
+  "real_fpr": 0.24379232505643342,
+  "fake_recall": 0.7461119751166407,
+  "pred_fake_rate": 0.49082217973231357,
+  "logit_mean": -0.07331968084059715,
+  "logit_std": 1.9135113260372953,
+  "logit_median": -0.05970064322809766,
+  "confusion_matrix": [
+    [
+      2010,
+      648
+    ],
+    [
+      653,
+      1919
+    ]
+  ],
+  "per_domain": {
+    "politics": {
+      "n": 5230,
+      "macro_f1": 0.7511674966105764,
+      "accuracy": 0.7512428298279159,
+      "auroc": 0.8310514225665762,
+      "pred_fake_rate": 0.49082217973231357,
+      "true_fake_rate": 0.49177820267686423
+    }
+  },
+  "routing": {
+    "num_moe_modules": 0,
+    "effE": null
+  },
+  "subgroups": {
+    "fine_grained_label": {
+      "0": {
+        "n": 2658,
+        "accuracy": 0.7562076749435666,
+        "recall": {
+          "0": 0.7562076749435666,
+          "1": null
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "1": {
+        "n": 512,
+        "accuracy": 0.580078125,
+        "recall": {
+          "0": null,
+          "1": 0.580078125
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "2": {
+        "n": 501,
+        "accuracy": 0.7664670658682635,
+        "recall": {
+          "0": null,
+          "1": 0.7664670658682635
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "3": {
+        "n": 1201,
+        "accuracy": 0.832639467110741,
+        "recall": {
+          "0": null,
+          "1": 0.832639467110741
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "4": {
+        "n": 218,
+        "accuracy": 0.9357798165137615,
+        "recall": {
+          "0": null,
+          "1": 0.9357798165137615
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "5": {
+        "n": 140,
+        "accuracy": 0.24285714285714285,
+        "recall": {
+          "0": null,
+          "1": 0.24285714285714285
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      }
+    },
+    "platform": {
+      "apnews": {
+        "n": 325,
+        "accuracy": 0.8769230769230769,
+        "recall": {
+          "0": 0.9965034965034965,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "cdc_gov": {
+        "n": 55,
+        "accuracy": 0.9454545454545454,
+        "recall": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "cnn": {
+        "n": 860,
+        "accuracy": 0.8569767441860465,
+        "recall": {
+          "0": 0.9946018893387314,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "reddit": {
+        "n": 786,
+        "accuracy": 0.9173027989821882,
+        "recall": {
+          "0": 0.8920454545454546,
+          "1": 0.9377880184331797
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "snope": {
+        "n": 2414,
+        "accuracy": 0.6843413421706711,
+        "recall": {
+          "0": 0.3490683229813665,
+          "1": 0.8520820385332505
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "twitter": {
+        "n": 315,
+        "accuracy": 0.5873015873015873,
+        "recall": {
+          "0": 0.36220472440944884,
+          "1": 0.7393617021276596
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "washingtonpost": {
+        "n": 475,
+        "accuracy": 0.6252631578947369,
+        "recall": {
+          "0": 1.0,
+          "1": 0.011111111111111112
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      }
+    }
+  },
+  "run_id": "issue-22_finefake_politics_A0_s2023_r01",
+  "source_lock_sha256": "014b82b3b040c64d5d658490d49da13209222cf54826ad4ecdbe04b293863ea3",
+  "best_sha256": "e757aa6ab39f4ff69f9f83c780f7a47512633040d1d7ef39cdf1f312b54aa21d",
+  "target_split": {
+    "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\finefake\\finefake_lodo_v1\\politics",
+    "manifest_sha256": "a467c39734acb966a6c4bbbea919d65ea1eb38815879ae6cb081fd14613c5cda",
+    "ids_sha256": "e95be546a60ae9be4b393faabb0ad2b11e36ccbc69a899a377b0e51d5dac5270",
+    "jsonl_sha256": "0c0fe2ec07365d068aa8b84387dc841f2ba8bbf0d55a372ce53494ae534314b8",
+    "mapping_sha256": "e271b8bb97eb109d7b1b088349c28e99221602688b8ee5567ed0ec5060ca4fd8",
+    "n": 5230
+  },
+  "calibration": {
+    "raw": {
+      "n": 5230,
+      "domain_macro_f1": 0.7511674966105764,
+      "macro_f1": 0.7511674966105764,
+      "accuracy": 0.7512428298279159,
+      "auroc": 0.8310514225665762,
+      "bce": 0.5923657018589116,
+      "ece": 0.11550998623220218,
+      "real_fpr": 0.24379232505643342,
+      "fake_recall": 0.7461119751166407,
+      "pred_fake_rate": 0.49082217973231357,
+      "logit_mean": -0.12389250796922192,
+      "logit_std": 3.2333708288458136,
+      "logit_median": -0.10087963193655014,
+      "confusion_matrix": [
+        [
+          2010,
+          648
+        ],
+        [
+          653,
+          1919
+        ]
+      ],
+      "per_domain": {
+        "politics": {
+          "n": 5230,
+          "macro_f1": 0.7511674966105764,
+          "accuracy": 0.7512428298279159,
+          "auroc": 0.8310514225665762,
+          "pred_fake_rate": 0.49082217973231357,
+          "true_fake_rate": 0.49177820267686423
+        }
+      }
+    },
+    "tau_zero": {
+      "n": 5230,
+      "domain_macro_f1": 0.7511674966105764,
+      "macro_f1": 0.7511674966105764,
+      "accuracy": 0.7512428298279159,
+      "auroc": 0.8310514225665762,
+      "bce": 0.5087384041402823,
+      "ece": 0.039985630569531874,
+      "real_fpr": 0.24379232505643342,
+      "fake_recall": 0.7461119751166407,
+      "pred_fake_rate": 0.49082217973231357,
+      "logit_mean": -0.07331968084059715,
+      "logit_std": 1.9135113260372953,
+      "logit_median": -0.05970064322809766,
+      "confusion_matrix": [
+        [
+          2010,
+          648
+        ],
+        [
+          653,
+          1919
+        ]
+      ],
+      "per_domain": {
+        "politics": {
+          "n": 5230,
+          "macro_f1": 0.7511674966105764,
+          "accuracy": 0.7512428298279159,
+          "auroc": 0.8310514225665762,
+          "pred_fake_rate": 0.49082217973231357,
+          "true_fake_rate": 0.49177820267686423
+        }
+      }
+    },
+    "T_src": 1.6897578733133631,
+    "tau_src": 0.0
+  },
+  "predictions_sha256": "c7c5a1145c64456525e57a472a0472e427361a4b2ef082e673abf07931e03dfd"
+}

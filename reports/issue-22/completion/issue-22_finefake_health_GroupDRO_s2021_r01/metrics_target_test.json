@@ -1,0 +1,258 @@
+{
+  "n": 686,
+  "domain_macro_f1": 0.8016666666666667,
+  "macro_f1": 0.8016666666666667,
+  "accuracy": 0.8017492711370262,
+  "auroc": 0.8718353338852096,
+  "bce": 0.4534150591716118,
+  "ece": 0.07963225316205147,
+  "real_fpr": 0.265625,
+  "fake_recall": 0.8874172185430463,
+  "pred_fake_rate": 0.5393586005830904,
+  "logit_mean": 0.04698109985184352,
+  "logit_std": 1.9164059195742225,
+  "logit_median": 0.27951219556986406,
+  "confusion_matrix": [
+    [
+      282,
+      102
+    ],
+    [
+      34,
+      268
+    ]
+  ],
+  "per_domain": {
+    "health": {
+      "n": 686,
+      "macro_f1": 0.8016666666666667,
+      "accuracy": 0.8017492711370262,
+      "auroc": 0.8718353338852096,
+      "pred_fake_rate": 0.5393586005830904,
+      "true_fake_rate": 0.4402332361516035
+    }
+  },
+  "routing": {},
+  "subgroups": {
+    "fine_grained_label": {
+      "0": {
+        "n": 384,
+        "accuracy": 0.734375,
+        "recall": {
+          "0": 0.734375,
+          "1": null
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "1": {
+        "n": 29,
+        "accuracy": 0.9310344827586207,
+        "recall": {
+          "0": null,
+          "1": 0.9310344827586207
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "2": {
+        "n": 57,
+        "accuracy": 0.7894736842105263,
+        "recall": {
+          "0": null,
+          "1": 0.7894736842105263
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "3": {
+        "n": 210,
+        "accuracy": 0.9142857142857143,
+        "recall": {
+          "0": null,
+          "1": 0.9142857142857143
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "4": {
+        "n": 2,
+        "accuracy": 1.0,
+        "recall": {
+          "0": null,
+          "1": 1.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "5": {
+        "n": 4,
+        "accuracy": 0.5,
+        "recall": {
+          "0": null,
+          "1": 0.5
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      }
+    },
+    "platform": {
+      "apnews": {
+        "n": 28,
+        "accuracy": 0.9285714285714286,
+        "recall": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "cdc_gov": {
+        "n": 108,
+        "accuracy": 0.9907407407407407,
+        "recall": {
+          "0": 0.9907407407407407,
+          "1": null
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "cnn": {
+        "n": 97,
+        "accuracy": 0.9278350515463918,
+        "recall": {
+          "0": 1.0,
+          "1": 0.125
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "reddit": {
+        "n": 29,
+        "accuracy": 0.8620689655172413,
+        "recall": {
+          "0": 0.5,
+          "1": 1.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "snope": {
+        "n": 383,
+        "accuracy": 0.6919060052219321,
+        "recall": {
+          "0": 0.2231404958677686,
+          "1": 0.9083969465648855
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "twitter": {
+        "n": 10,
+        "accuracy": 0.7,
+        "recall": {
+          "0": 0.0,
+          "1": 1.0
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      },
+      "washingtonpost": {
+        "n": 31,
+        "accuracy": 0.967741935483871,
+        "recall": {
+          "0": 1.0,
+          "1": 0.5
+        },
+        "gate_mean": null,
+        "gate_quantiles": null
+      }
+    }
+  },
+  "run_id": "issue-22_finefake_health_GroupDRO_s2021_r01",
+  "source_lock_sha256": "014b82b3b040c64d5d658490d49da13209222cf54826ad4ecdbe04b293863ea3",
+  "best_sha256": "2cfb49c8ffb3fe4de3cba1f4b5d78f21df03ee352d354e0281bd66bf1326fbae",
+  "target_split": {
+    "split_dir": "D:\\course_files\\mentor_group\\graduate_paper\\experiments\\data\\splits\\finefake\\finefake_lodo_v1\\health",
+    "manifest_sha256": "85618875016d6e6de2b75db4cd1ca31881f0c52001d4bec76eb1ddc0cf7aebaf",
+    "ids_sha256": "badf8e8a0e9f12497fa26800b54a8fc547fbc72921a51d849382fef6e6a6ca23",
+    "jsonl_sha256": "d01ac8286e5acd0f87562965d43678289c843ae69ddc67f79c6326232444a884",
+    "mapping_sha256": "6c3f7d1c289b8242270a616fc2c4d15b7f487107bc861df2a13462e2426d2c06",
+    "n": 686
+  },
+  "calibration": {
+    "raw": {
+      "n": 686,
+      "domain_macro_f1": 0.8016666666666667,
+      "macro_f1": 0.8016666666666667,
+      "accuracy": 0.8017492711370262,
+      "auroc": 0.8718353338852096,
+      "bce": 0.5057459263946282,
+      "ece": 0.09604092418968577,
+      "real_fpr": 0.265625,
+      "fake_recall": 0.8874172185430463,
+      "pred_fake_rate": 0.5393586005830904,
+      "logit_mean": 0.07509989710931962,
+      "logit_std": 3.0633997039996483,
+      "logit_median": 0.44680386781692505,
+      "confusion_matrix": [
+        [
+          282,
+          102
+        ],
+        [
+          34,
+          268
+        ]
+      ],
+      "per_domain": {
+        "health": {
+          "n": 686,
+          "macro_f1": 0.8016666666666667,
+          "accuracy": 0.8017492711370262,
+          "auroc": 0.8718353338852096,
+          "pred_fake_rate": 0.5393586005830904,
+          "true_fake_rate": 0.4402332361516035
+        }
+      }
+    },
+    "tau_zero": {
+      "n": 686,
+      "domain_macro_f1": 0.8016666666666667,
+      "macro_f1": 0.8016666666666667,
+      "accuracy": 0.8017492711370262,
+      "auroc": 0.8718353338852096,
+      "bce": 0.4534150591716118,
+      "ece": 0.07963225316205147,
+      "real_fpr": 0.265625,
+      "fake_recall": 0.8874172185430463,
+      "pred_fake_rate": 0.5393586005830904,
+      "logit_mean": 0.04698109985184352,
+      "logit_std": 1.9164059195742225,
+      "logit_median": 0.27951219556986406,
+      "confusion_matrix": [
+        [
+          282,
+          102
+        ],
+        [
+          34,
+          268
+        ]
+      ],
+      "per_domain": {
+        "health": {
+          "n": 686,
+          "macro_f1": 0.8016666666666667,
+          "accuracy": 0.8017492711370262,
+          "auroc": 0.8718353338852096,
+          "pred_fake_rate": 0.5393586005830904,
+          "true_fake_rate": 0.4402332361516035
+        }
+      }
+    },
+    "T_src": 1.5985129625775,
+    "tau_src": 0.0
+  },
+  "predictions_sha256": "dd62fa5d2f16230f1cd9f2032fbe8fa65ea21247fa98e4fccdd4ab8536e547b7"
+}
