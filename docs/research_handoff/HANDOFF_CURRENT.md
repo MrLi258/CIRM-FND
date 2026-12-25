@@ -4,7 +4,7 @@
 
 # CIRM-FND 当前研究状态
 
-整理时间：2026-12-23T10:55:23+08:00。进度来源时间：2026-11-17 12:29:03 +0800。结果快照时间：2026-11-16 17:23:27 +0800。
+整理时间：2026-12-25T18:03:49+08:00。进度来源时间：2026-11-17 12:29:03 +0800。结果快照时间：2026-11-16 17:23:27 +0800。
 
 ## 已保存的实验进度
 
@@ -37,7 +37,7 @@ seed 2021 完成 183/226，剩余 43 项。
 
 ## 版本与证据
 
-- 本地 Git HEAD：`ded21aa06a0c259f54c23f1db068f3c5193b6b0e`；已有跟踪文件改动：true。此 HEAD 只标识当前工作区基底，不代表各次训练实际源码。
+- 本地 Git HEAD：`5e7fa96a6c14b502b0960a6c964466d317ddfbf3`；已有跟踪文件改动：true。此 HEAD 只标识当前工作区基底，不代表各次训练实际源码。
 - 实际训练版本以 run manifest、封存 runtime_source 和源码哈希为准。
 - 结果与诊断快照：`output/cirm_chatgpt_handoff_20261116`；证据 SHA-256 见 `evidence.json` 和原包 `manifest.json`。
 - 进度源：`reports/finetune_fulltext_20261113/progress_seed2021.json`；旧批次与新批次分别保留。
@@ -108,6 +108,20 @@ seed 2021，B32，域等权，单种子探索。Weibo21 九折与 FineFake 六�
 | finefake | V3_full | 75.517% | 75.634% | 83.772% |
 | finefake | V3_full_zero | 75.405% | 75.549% | 83.772% |
 
+## Issue #22 FineFake 十方法与三种子复核（已完成）
+
+FineFake 六折，15,283 条，split_seed=2021，B32。共 96 个模型，新增 72 项，复用 #19 的 24 项。零偏移诊断和概率集成不重复计数。见[十方法表和双语留一域归档](../../reports/issue-22/completion/completion_summary.md)及[训练与终评账本](../../reports/issue-22/completion/training_receipt.json)。
+
+单模型域等权 Macro-F1（%），训练种子 2021、2022、2023。Weibo21 九折单列，不与英文混合。
+
+| 方法 | 均值 ± 样本标准差 |
+|---|---:|
+| G1 | 76.862 ± 0.486 |
+| A0 | 76.328 ± 0.312 |
+| FT_ERM | 75.476 ± 0.317 |
+
+G1 相对 A0 平均 +0.534 个百分点，折级双侧精确 p=0.15625。已观察目标域上的探索性复核，未晋升。
+
 
 ---
 
@@ -144,6 +158,12 @@ CIRM-FND 仅凭新闻正文判断真假（0 真、1 假）。主问题是领域�
 ---
 
 # 已确认的研究和运行决定
+
+## 2026-12-25　Issue #22 FineFake 留一域归档与收单
+
+用户在主会话明确要求“ok，如果Issue#22的任务完成了就把对应的PR和issue都合并结束吧”。核验[修订 1](../../reports/issue-22/task_contract.md)和[训练与终评账本](../../reports/issue-22/completion/training_receipt.json)后，将 [PR #23](https://github.com/MrLi258/CIRM-FND/pull/23) 以普通合并（`--merge`）纳入 main，合并提交 `5e7fa96a6c14b502b0960a6c964466d317ddfbf3`。按完成处理 [Issue #22](https://github.com/MrLi258/CIRM-FND/issues/22)。
+
+FineFake 六折共 96 个模型，新增 72 项，复用 #19 的 24 项。[三训练种子单模型域等权 Macro-F1](../../reports/issue-22/completion/completion_summary.md)（均值 ± 样本标准差）为 G1 76.862 ± 0.486% > A0 76.328 ± 0.312% > FT_ERM 75.476 ± 0.317%。目标域此前已观察，均值排序仅作探索性描述。保留 [champion.yaml](../../CIRM-FND/champion.yaml) 的 `proposed_v1`（`metadata_only`），晋升 G1 须另有明确决定。未授权新实验。
 
 ## 2026-12-23　Issue #19 双语评测与英文补表
 
@@ -304,7 +324,13 @@ G1 在参考 Weibo21 目标域结果后入选，九折三种子单模型域等�
 
 # 科学问题和建议验证
 
-## 2026-12-23　Issue #19 双语评测与英文补表
+## 2026-12-25　Issue #22 已回答英文补表与跨种子问题
+
+**已完成。** [FineFake 六折十方法表](../../reports/issue-22/completion/completion_summary.md)中，训练种子为 2021 时，五个新增外部基线以 EANN_Text 最高（76.174%），V3_debiased 为 75.461%。固定 split_seed=2021，三个训练种子的单模型域等权 Macro-F1 为 G1 76.862 ± 0.486%、A0 76.328 ± 0.312%、FT_ERM 75.476 ± 0.317%。G1 与 A0 均在三个种子上高于 FT_ERM，G1 相对 A0 的差值依次为 −0.100、+1.427、+0.274 个百分点，方向不一致。折级双侧精确 p=0.15625，不能据此认定 G1 稳定优于 A0。见[逐折数据与配对统计](../../reports/issue-22/completion/lodo_archive_summary.json)和[双语归档索引](rounds/2026-12-25_issue22_finefake_completion_eval.md)。
+
+**待决定。** 是否补充已知域参考，或直接基于留一域证据进入论文写作？是否按明确的适用范围和选择标准将 G1 晋升为默认推荐？两项均待用户决定。
+
+## 2026-12-23　Issue #19 双语评测与英文补表（补表与三种子复核已由 #22 完成）
 
 停止架构搜索。FineFake 六折复用已封存的 24 项后，五种经典基线及 V3_debiased 的表现如何？固定 split_seed=2021，FT_ERM/A0/G1 的域等权差异能否跨三个训练种子保持方向？分列单模型均值与样本标准差、概率集成和细分类别。H1 的负结果不能识别捷径机制，轻量版本的排序损失也不能单独归因于正交约束。
 

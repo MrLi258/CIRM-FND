@@ -1,5 +1,11 @@
 # 已确认的研究和运行决定
 
+## 2026-12-25　Issue #22 FineFake 留一域归档与收单
+
+用户在主会话明确要求“ok，如果Issue#22的任务完成了就把对应的PR和issue都合并结束吧”。核验[修订 1](../../reports/issue-22/task_contract.md)和[训练与终评账本](../../reports/issue-22/completion/training_receipt.json)后，将 [PR #23](https://github.com/MrLi258/CIRM-FND/pull/23) 以普通合并（`--merge`）纳入 main，合并提交 `5e7fa96a6c14b502b0960a6c964466d317ddfbf3`。按完成处理 [Issue #22](https://github.com/MrLi258/CIRM-FND/issues/22)。
+
+FineFake 六折共 96 个模型，新增 72 项，复用 #19 的 24 项。[三训练种子单模型域等权 Macro-F1](../../reports/issue-22/completion/completion_summary.md)（均值 ± 样本标准差）为 G1 76.862 ± 0.486% > A0 76.328 ± 0.312% > FT_ERM 75.476 ± 0.317%。目标域此前已观察，均值排序仅作探索性描述。保留 [champion.yaml](../../CIRM-FND/champion.yaml) 的 `proposed_v1`（`metadata_only`），晋升 G1 须另有明确决定。未授权新实验。
+
 ## 2026-12-23　Issue #19 双语评测与英文补表
 
 用户于 2026-12-23 回复“选项1”，普通合并 #20，停止架构搜索，保留现有 champion。下一轮只补 FineFake 六折经典基线、无路由 V3_debiased 及 FT_ERM/A0/G1 的 2022、2023 训练种子。已观察目标仅用于探索及跨种子稳定性分析。

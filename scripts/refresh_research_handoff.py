@@ -60,17 +60,35 @@ def main():
     group_labels = {"full_cirm_fnd": "CIRM-FND 完整模型", "ablation": "中文消融", "baselines": "基线与参考"}
     group_lines = [f"- {group_labels.get(k, k)}：{v['completed']}/{v['total']}。" for k, v in progress["groups"].items()]
     github = route["github"]
-    current = f"""# CIRM-FND 当前研究状态
-
-整理时间：{generated}。进度来源时间：{local_time(progress['updated_utc'])}。结果快照时间：{local_time(metrics['created_at_utc'])}。
-
-## 已保存的实验进度
-
-seed {progress['seed']} 完成 {progress['completed']}/{progress['total']}，剩余 {progress['total']-progress['completed']} 项。
+    asset_label = "." if asset_root == ROOT else str(asset_root)
+    progress_source = asset_label
+    progress_updated = progress["updated_utc"]
+    progress_hash = hashlib.sha256(progress_bytes).hexdigest()
+    progress_count = f"{progress['completed']}/{progress['total']}"
+    progress_text = f"""seed {progress['seed']} 完成 {progress_count}，剩余 {progress['total']-progress['completed']} 项。
 
 {chr(10).join(group_lines)}
 
-进度文件最后记录状态 `{progress['state']}`，当前项 `{progress.get('active_job')}`，batch={progress.get('active_batch_size')}。这是磁盘快照；本次维护未核验实时进程，不据此估算剩余时间。
+进度文件最后记录状态 `{progress['state']}`，当前项 `{progress.get('active_job')}`，batch={progress.get('active_batch_size')}。这是磁盘快照；本次维护未核验实时进程，不据此估算剩余时间。"""
+    # An isolated checkout can have an older copy of the legacy queue.
+    previous = load(DOCS / "evidence.json") if (DOCS / "evidence.json").exists() else None
+    if previous and datetime.fromisoformat(progress_updated) < datetime.fromisoformat(previous["progress_updated_utc"]):
+        saved = (DOCS / "CURRENT_STATE.md").read_text(encoding="utf-8")
+        progress_updated = previous["progress_updated_utc"]
+        if local_time(progress_updated) not in saved or route["progress_path"] not in saved:
+            raise ValueError("Saved progress provenance does not match evidence.json")
+        progress_text = saved.split("## 已保存的实验进度\n\n", 1)[1].split("\n\n## ", 1)[0]
+        progress_count = progress_text.split("完成 ", 1)[1].split("，", 1)[0]
+        progress_hash = previous["progress_sha256"]
+        progress_source = previous.get("progress_asset_root", previous["asset_root"])
+        print("Preserving newer saved queue snapshot", progress_updated)
+    current = f"""# CIRM-FND 当前研究状态
+
+整理时间：{generated}。进度来源时间：{local_time(progress_updated)}。结果快照时间：{local_time(metrics['created_at_utc'])}。
+
+## 已保存的实验进度
+
+{progress_text}
 
 ## 已完成的可比结果
 
@@ -109,7 +127,7 @@ seed {progress['seed']} 完成 {progress['completed']}/{progress['total']}，剩
 此处来源为本地 [attempt_status.json](../../reports/issue-3/attempt_status.json)，证据时间 {attempt['updated_at']}。
 完成情况：{attempt['summary']}。正式完成 {attempt['formal_completed']}/8；GPU 累计 {attempt['gpu_seconds_used']} 秒。
 接手基准 `c483208d46bef1f2e6d46e8f4fa29020b446d766`；新旧运行分开登记，默认模型未变。
-上述旧队列进度来自只读资产根 `{asset_root}`，不是本任务训练进度。
+上述旧队列进度来自只读资产根 `{progress_source}`，不是本任务训练进度。
 """
         current += addition
     issue6_path = ROOT / 'reports/issue-6/postprocess/training_acceptance.json'
@@ -188,15 +206,44 @@ seed {summary['seed']}，B32，域等权，单种子探索。Weibo21 九折与 F
         for dataset in ("weibo21", "finefake"):
             for name, row in summary[dataset]["aggregate"].items():
                 current += f"| {dataset} | {name} | {row['macro_f1']:.3%} | {row['accuracy']:.3%} | {row['auroc']:.3%} |\n"
+    lodo = ROOT / "reports/issue-22/completion/lodo_archive_summary.json"
+    lodo_bytes = lodo.read_bytes() if lodo.is_file() else None
+    if lodo_bytes is not None:
+        summary = json.loads(lodo_bytes)
+        seeds = summary["seeds"]
+        run_ids = {row["run_id"] for seed in seeds for fold in summary["folds"][str(seed)].values()
+                   for row in fold.values()}
+        new = sum(run.startswith("issue-22_") for run in run_ids)
+        reused = sum(run.startswith("issue-19_") for run in run_ids)
+        if (new, reused, len(run_ids)) != (72, 24, 96):
+            raise ValueError("Unexpected Issue #22 run inventory")
+        paired = summary["contrasts"]["seed_mean"]["G1-A0"]["macro_f1"]
+        current += f"""
+## Issue #22 FineFake 十方法与三种子复核（已完成）
+
+FineFake 六折，{summary['documents']:,} 条，split_seed={summary['split_seed']}，B{summary['batch_size']}。共 {len(run_ids)} 个模型，新增 {new} 项，复用 #19 的 {reused} 项。零偏移诊断和概率集成不重复计数。见[十方法表和双语留一域归档](../../reports/issue-22/completion/completion_summary.md)及[训练与终评账本](../../reports/issue-22/completion/training_receipt.json)。
+
+单模型域等权 Macro-F1（%），训练种子 {'、'.join(map(str, seeds))}。Weibo21 九折单列，不与英文混合。
+
+| 方法 | 均值 ± 样本标准差 |
+|---|---:|
+"""
+        for name in ("G1", "A0", "FT_ERM"):
+            f1 = summary["three_seed"][name]["aggregate"]["macro_f1"]
+            current += f"| {name} | {100*f1['mean']:.3f} ± {100*f1['sample_sd']:.3f} |\n"
+        current += f"""
+G1 相对 A0 平均 {paired['delta_pp']:+.3f} 个百分点，折级双侧精确 p={paired['exact_p_two_sided']}。已观察目标域上的探索性复核，未晋升。
+"""
     pieces = [current]
     for name in ("BACKGROUND.md", "DECISIONS.md", "OPEN_QUESTIONS.md"):
         pieces.append((DOCS / name).read_text(encoding="utf-8"))
     handoff = "# CIRM-FND GitHub 研究交接\n\n从 GitHub 上已核验的指定提交读取本页与相关证据。区分已保存的事实、研究判断和待验证建议；模型评审回复不构成启动训练的指令。\n\n" + "\n\n---\n\n".join(pieces)
     files = [archive / "manifest.json", archive / manifest["main_report"], archive / manifest["code_excerpt"], archive / "metrics.json", archive / "diagnostic_summary.json", archive / "implementation_audit.json"]
     evidence = {"generated_at": generated, "git_head": git_head, "tracked_worktree_dirty": git_dirty,
-                "progress_updated_utc": progress["updated_utc"], "progress_sha256": hashlib.sha256(progress_bytes).hexdigest(),
+                "progress_updated_utc": progress_updated, "progress_sha256": progress_hash,
+                "progress_asset_root": progress_source,
                 "results_snapshot_utc": metrics["created_at_utc"],
-                "asset_root": str(asset_root),
+                "asset_root": asset_label,
                 "artifacts": [{"path": p.relative_to(asset_root).as_posix(), "bytes": p.stat().st_size, "sha256": digest(p)} for p in files]}
     if confirmation_bytes is not None:
         evidence["artifacts"].append({
@@ -215,10 +262,15 @@ seed {summary['seed']}，B32，域等权，单种子探索。Weibo21 九折与 F
             "path": bilingual.relative_to(ROOT).as_posix(), "root": "worktree",
             "bytes": len(bilingual_bytes), "sha256": hashlib.sha256(bilingual_bytes).hexdigest(),
         })
+    if lodo_bytes is not None:
+        evidence["artifacts"].append({
+            "path": lodo.relative_to(ROOT).as_posix(), "root": "worktree",
+            "bytes": len(lodo_bytes), "sha256": hashlib.sha256(lodo_bytes).hexdigest(),
+        })
     write("CURRENT_STATE.md", current)
     write("HANDOFF_CURRENT.md", handoff)
     write("evidence.json", json.dumps(evidence, ensure_ascii=False, indent=2))
-    print(json.dumps({"written": ["CURRENT_STATE.md", "HANDOFF_CURRENT.md", "evidence.json"], "progress": f"{progress['completed']}/{progress['total']}", "snapshot_utc": progress["updated_utc"]}, ensure_ascii=False))
+    print(json.dumps({"written": ["CURRENT_STATE.md", "HANDOFF_CURRENT.md", "evidence.json"], "progress": progress_count, "snapshot_utc": progress_updated}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
